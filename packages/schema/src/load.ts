@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, type Dirent, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
 import { z } from "zod";
@@ -47,15 +47,28 @@ export function loadDataset(root: string): Dataset {
     return existsSync(file) ? (readYaml(file, name, z.array(schema)) ?? []) : [];
   }
 
+  function isYamlFile(entry: Dirent, rel: string): boolean {
+    if (entry.isFile() && entry.name.endsWith(".yaml")) return true;
+    problems.push(`${rel}: (file): expected a .yaml data file`);
+    return false;
+  }
+
   const endpoints = [];
   for (const group of listDir(join(root, "endpoints"))) {
-    if (!group.isDirectory()) continue;
+    if (!group.isDirectory()) {
+      problems.push(`endpoints/${group.name}: (file): expected a group folder`);
+      continue;
+    }
     for (const f of listDir(join(root, "endpoints", group.name))) {
-      if (!f.isFile() || !f.name.endsWith(".yaml")) continue;
       const rel = `endpoints/${group.name}/${f.name}`;
+      if (!isYamlFile(f, rel)) continue;
       const ep = readYaml(join(root, rel), rel, EndpointSchema);
       if (!ep) continue;
       const expected = `${group.name}/${f.name.slice(0, -".yaml".length)}`;
+      if (ep.group !== group.name) {
+        problems.push(`${rel}: group: expected "${group.name}" to match the file's folder, got "${ep.group}"`);
+        continue;
+      }
       if (ep.id !== expected) {
         problems.push(`${rel}: id: expected "${expected}" to match the file's folder and name, got "${ep.id}"`);
         continue;
@@ -66,8 +79,8 @@ export function loadDataset(root: string): Dataset {
 
   const apps = [];
   for (const f of listDir(join(root, "apps"))) {
-    if (!f.isFile() || !f.name.endsWith(".yaml")) continue;
     const rel = `apps/${f.name}`;
+    if (!isYamlFile(f, rel)) continue;
     const app = readYaml(join(root, rel), rel, AppSchema);
     if (!app) continue;
     const expected = f.name.slice(0, -".yaml".length);

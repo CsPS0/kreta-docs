@@ -21,7 +21,7 @@ test("reports every broken file at once, with file and key", () => {
 });
 
 test("the id must match the file's folder and name", () => {
-  expect(() => loadDataset(fixture("wrong-id"))).toThrow(/id/);
+  expect(() => loadDataset(fixture("wrong-id"))).toThrow(/real-name\.yaml: id: expected "mobile\/real-name"/);
 });
 
 test("unknown keys are errors and name the key", () => {
@@ -31,4 +31,36 @@ test("unknown keys are errors and name the key", () => {
 test("a missing folder is an empty dataset", () => {
   const ds = loadDataset(fixture("does-not-exist"));
   expect(ds).toEqual({ endpoints: [], apps: [], sources: [], fields: [], leftOut: [] });
+});
+
+test("the group must match the folder", () => {
+  expect(() => loadDataset(fixture("wrong-group"))).toThrow(
+    /endpoints\/mobile\/x\.yaml: group: expected "mobile".*"idp"/,
+  );
+});
+
+test("the app slug must match the file name", () => {
+  expect(() => loadDataset(fixture("wrong-slug"))).toThrow(
+    /apps\/real-name\.yaml: slug: expected "real-name".*"other-name"/,
+  );
+});
+
+test("output order is by code point, not by locale or OS", () => {
+  const ds = loadDataset(fixture("order"));
+  expect(ds.endpoints.map((e) => e.id)).toEqual(["idp/a", "mobile/b"]);
+  expect(ds.apps.map((a) => a.slug)).toEqual(["Zed", "alpha"]);
+});
+
+test("a malformed YAML file is reported with its path", () => {
+  expect(() => loadDataset(fixture("malformed"))).toThrow(/endpoints\/mobile\/bad\.yaml: \(file\)/);
+});
+
+test("repos.yaml is not part of the dataset and is ignored", () => {
+  expect(() => loadDataset(fixture("valid"))).not.toThrow();
+});
+
+test("a file that does not end in .yaml is reported, not skipped", () => {
+  expect(() => loadDataset(fixture("unexpected-file"))).toThrow(
+    /endpoints\/mobile\/a\.yml[\s\S]*apps\/b\.yml/,
+  );
 });

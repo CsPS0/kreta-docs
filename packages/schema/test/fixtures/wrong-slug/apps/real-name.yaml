@@ -1,0 +1,12 @@
+slug: other-name
+repo: example/x
+url: https://example.invalid
+commit: "abc"
+name: X
+kind: app
+family: f
+familyReason: r
+status: unknown
+statusReason: r
+license: null
+lastActive: "2026-01-01"

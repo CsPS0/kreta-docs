@@ -13,7 +13,7 @@
     "lint": "bun run --cwd apps/site lint"
   },
   "devDependencies": {
-    "@types/bun": "latest",
+    "@types/bun": "^1.3.0",
     "typescript": "^5.9.3"
   }
 }

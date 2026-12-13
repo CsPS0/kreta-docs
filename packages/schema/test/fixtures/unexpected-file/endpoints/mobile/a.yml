@@ -1,0 +1,11 @@
+id: mobile/a
+group: mobile
+host: example.invalid
+path: /x
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations: []
+usage: []
+sources: []

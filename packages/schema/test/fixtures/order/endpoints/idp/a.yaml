@@ -1,0 +1,11 @@
+id: idp/a
+group: idp
+host: example.invalid
+path: /x
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations: []
+usage: []
+sources: []
