@@ -12,12 +12,6 @@ operations:
     params: []
     errors: []
 usage:
-  - app: atlantisz
-    method: unknown
-    state: docs-only
-    evidence:
-      - file: kreta_docs.md
-        line: 488
   - app: ellenorzo
     method: unknown
     state: unchecked
@@ -48,10 +42,6 @@ usage:
     method: unknown
     state: unchecked
     evidence:
-      - file: RadirKit/Sources/RadirKit/Messaging/Messaging.swift
-        line: 125
-      - file: RadirKit/Sources/RadirKit/Messaging/Messaging.swift
-        line: 132
       - file: marketing/og/og-api.html
         line: 40
 sources:

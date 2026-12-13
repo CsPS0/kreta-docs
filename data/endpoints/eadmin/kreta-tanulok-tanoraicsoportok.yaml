@@ -1,7 +1,7 @@
-id: dkt-web/intezmenyek-tanulok-tanoraicsoportok
-group: dkt-web
-host: kretadktapi.e-kreta.hu
-path: /dktapi/intezmenyek/tanulok/tanoraicsoportok
+id: eadmin/kreta-tanulok-tanoraicsoportok
+group: eadmin
+host: eugyintezes.e-kreta.hu
+path: /api/v1/kreta/tanulok/tanoraicsoportok
 address: assumed
 quirks: []
 reviewed: false

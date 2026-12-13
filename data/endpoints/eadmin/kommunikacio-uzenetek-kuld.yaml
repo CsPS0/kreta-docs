@@ -17,7 +17,5 @@ usage:
     state: unchecked
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
-        line: 104
-      - file: kreta_api/lib/src/endpoints.dart
         line: 107
 sources: []

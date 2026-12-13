@@ -44,5 +44,7 @@ usage:
     evidence:
       - file: android/app/src/main/kotlin/hu/mlnlbrt/tintanaplo/KretaSyncWorker.kt
         line: 154
+      - file: kreta_api/lib/src/endpoints.dart
+        line: 71
 sources:
   - e-kreta-api-docs

@@ -15,6 +15,12 @@ operations:
         required: true
     errors: []
 usage:
+  - app: atlantisz
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: index.js
+        line: 176
   - app: e-kreta-cli
     method: unknown
     state: unchecked
@@ -33,5 +39,11 @@ usage:
     evidence:
       - file: lib/Helpers/RequestHelper.dart
         line: 90
+  - app: tinta-naplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta_api/lib/src/endpoints.dart
+        line: 92
 sources:
   - e-kreta-api-docs

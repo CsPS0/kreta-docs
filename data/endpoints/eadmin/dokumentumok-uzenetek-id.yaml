@@ -75,6 +75,8 @@ usage:
     method: unknown
     state: unchecked
     evidence:
+      - file: RadirKit/Sources/RadirKit/Messaging/Messaging.swift
+        line: 136
       - file: web/public/kreta-api/index.html
         line: 367
   - app: sulihub
@@ -101,8 +103,6 @@ usage:
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 110
-      - file: kreta_api/lib/src/endpoints.dart
-        line: 113
   - app: webkreta
     method: unknown
     state: unchecked

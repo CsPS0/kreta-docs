@@ -2,7 +2,7 @@ id: mobile/sajat-ertekelesek-atlagok-tantargyiatlagok
 group: mobile
 host: school
 path: /ellenorzo/V3/Sajat/Ertekelesek/Atlagok/TantargyiAtlagok
-address: assumed
+address: confirmed
 quirks: []
 reviewed: false
 verified: null
@@ -64,6 +64,8 @@ usage:
     evidence:
       - file: RadirKit/Sources/RadirKit/Grades/GradesService.swift
         line: 43
+      - file: RadirKit/Tests/RadirKitTests/GradesServiceTests.swift
+        line: 32
       - file: web/public/kreta-api/index.html
         line: 281
   - app: tinta

@@ -49,10 +49,15 @@ export function canonical(raw: string, repo: string): Candidate | null {
 
   let written = "";
   let rest = s;
-  const url = /^https?:\/\/([^/]*)(.*)$/i.exec(s);
+  const url = /^https?:?\/{1,2}([^/]*)(.*)$/i.exec(s);
+  const bare = /^((?:[a-z0-9.\-{}]*e-?kreta\.hu)|kretamobile\.blob\.core\.windows\.net|(?:eugyintezes|idp)(?=\/)|[a-z0-9.\-]+:\d+(?=\/))(\/.*)?$/i.exec(s);
   if (url) {
     written = url[1]!.toLowerCase();
     rest = url[2]!;
+  } else if (bare) {
+    const label = bare[1]!.toLowerCase();
+    written = label === "eugyintezes" || label === "idp" ? `${label}.e-kreta.hu` : label;
+    rest = bare[2] ?? "";
   }
 
   let l = "/" + rest.replace(/^\/+|\/+$/g, "");
@@ -97,20 +102,22 @@ export function canonical(raw: string, repo: string): Candidate | null {
   const legacyToken = /^\/idp\/api\/v1\/token/i.exec(l);
   if (legacyToken) return done("legacy", "school", legacyToken[0]);
 
+  if (/\/integration-kretamobile-api\/v\d\/\{\}$/i.test(l)) return null; // a base with a variable: it builds the others
   if (low().includes("integration-kretamobile-api")) {
     return done("legacy", "eugyintezes.e-kreta.hu", l.replace(/^.*(integration-kretamobile-api)/i, "/$1"));
   }
 
+  if (/\/mapi\/api\/v\d\/\{\}$/i.test(l)) return null; // a base with a variable: it builds the others
   if (low().includes("/mapi/api/v1/")) return done("legacy", "school", l.slice(low().indexOf("/mapi")));
 
   if (/^\/api\/bff/i.test(l) || low() === "/api/signin-oidc") return done("eadmin-web", "eugyintezes.e-kreta.hu", l);
 
   const mobile =
-    /^(\/ellenorzo\/v3)?\/(sajat\/(?!tanevek$|tanulo$|modulok$|sent$|biztons|igazolasok$)[a-z].*|(?:lep|nep|pedter|targyieszkoz|bejelentes|felhasznalok|profil|documents)\/.*)$/i.exec(l);
+    /^((?:\/ellenorzo)?\/v3)?\/(sajat\/(?!tanevek$|tanulo$|modulok$|sent$|biztons|igazolasok$)[a-z].*|(?:lep|nep|pedter|targyieszkoz|bejelentes|felhasznalok|profil|documents)\/.*)$/i.exec(l);
   if (mobile) {
     const second = mobile[2]!.split("/")[1];
     if (second === "{}") return null;
-    return mobile[1] ? done("mobile", "school", l) : done("mobile", "school", `/ellenorzo/v3/${mobile[2]}`, true);
+    return mobile[1]?.toLowerCase() === "/ellenorzo/v3" ? done("mobile", "school", l) : done("mobile", "school", `/ellenorzo/v3/${mobile[2]}`, true);
   }
 
   if (/^\/ertekelesek\/atlagok\//i.test(l) || /^\/tanuloadatlap\/tovabbi/i.test(l)) {
@@ -136,6 +143,20 @@ export function canonical(raw: string, repo: string): Candidate | null {
   if (/^\/naplo\/v/i.test(l)) return done("teacher", "school", l);
   if (/^\/orarend\/(bejelentett|hetirend|jelenlet|oranaplozas|orarendelem)/i.test(l)) {
     return done("teacher", "school", `/naplo/v3${l}`, true);
+  }
+
+  if (!written && /^\/intezmenyek\/(hetirendek|tanevrendje)/i.test(l)) {
+    return done("mobile", "school", `/ellenorzo/v3/sajat${l}`, true);
+  }
+  if (!written && /^\/intezmenyek\/kreta\/publikus/i.test(l)) return done("global", "kretaglobalapi.e-kreta.hu", l, true);
+  if (!written && /^\/intezmenyek\/[a-z]/i.test(l) && !/^\/intezmenyek\/(funkciojogosultsagok|sajat)/i.test(l)) {
+    if (low().includes("/mobil/")) return done("dkt-mobil", "school", `/dktapi/mobil${l.replace(/\/mobil(?=\/)/i, "")}`, true);
+    if (/^\/intezmenyek\/(bff|munkaterek)(\/|$)/i.test(l)) return done("dkt", "school", `/dktapi${l}`, true);
+    return done("dkt-web", "kretadktapi.e-kreta.hu", `/dktapi${l}`, true);
+  }
+
+  if (/^\/osztalycsoport\//i.test(l) && tanulokGroup(repo) === "teacher") {
+    return done("teacher", "school", `/naplo/v3${l.replace(/%+$/, "")}`, true);
   }
 
   const apiPrefix = /^\/api\/v1/i.exec(l);

@@ -51,11 +51,13 @@ usage:
     method: unknown
     state: unchecked
     evidence:
+      - file: RadirKit/Tests/RadirKitTests/SchoolDataTests.swift
+        line: 60
       - file: web/public/kreta-api/index.html
         line: 332
   - app: tinta-naplo
     method: unknown
-    state: defined-only
+    state: docs-only
     evidence:
       - file: lib/services/kreta_client.dart
         line: 1592

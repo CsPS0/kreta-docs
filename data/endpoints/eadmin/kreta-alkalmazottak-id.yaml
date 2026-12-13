@@ -1,7 +1,7 @@
-id: eadmin/kreta-alkalmazottak
+id: eadmin/kreta-alkalmazottak-id
 group: eadmin
 host: eugyintezes.e-kreta.hu
-path: /api/v1/kreta/alkalmazottak
+path: /api/v1/kreta/alkalmazottak/{}
 address: assumed
 quirks: []
 reviewed: false
@@ -9,7 +9,10 @@ verified: null
 operations:
   - method: unknown
     effect: unknown
-    params: []
+    params:
+      - name: id
+        in: path
+        required: true
     errors: []
 usage:
   - app: radir

@@ -6,3 +6,9 @@
   reason: Csak egy képernyőt leíró megjegyzésben szerepel, a kód nem kéri le.
 - path: kretadktapi.e-kreta.hu/dktapi/intezmenyek/tanulok/hazifeladatok/beadasok
   reason: Csak egy marketingkártya rövidített útvonallistájában szerepel, a kód nem kéri le.
+- path: kretadktapi.e-kreta.hu/dktapi/intezmenyek/tanulok
+  reason: Csak egy összefűzött cím eleje (a webkreta endpoints.ts 46. sora ehhez fűzi a tananyagok/fajlok szakaszt), önmagában nem végpont.
+- path: kretadktapi.e-kreta.hu/dktapi/intezmenyek/tanulok/globaltananyagtar
+  reason: Csak egy összefűzött cím eleje (a webkreta endpoints.ts 46. sora ehhez fűzi a tananyagok/fajlok szakaszt), önmagában nem végpont.
+- path: "{school}/intezmeny/informaciokintezmeny"
+  reason: Csak egy Referer fejléc értéke az iOS alkalmazásban, a kód nem ezt a címet kéri le.

@@ -1,7 +1,7 @@
-id: teacher/v3-tanulok-ertekeles
+id: teacher/v3-osztalycsoport-tanulok-ertekeles-id
 group: teacher
 host: school
-path: /naplo/v3/Tanulok/Ertekeles
+path: /naplo/v3/OsztalyCsoport/Tanulok/Ertekeles/{}
 address: assumed
 quirks: []
 reviewed: false
@@ -9,7 +9,10 @@ verified: null
 operations:
   - method: unknown
     effect: unknown
-    params: []
+    params:
+      - name: id
+        in: path
+        required: true
     errors: []
 usage:
   - app: kreta-js
@@ -17,17 +20,17 @@ usage:
     state: unchecked
     evidence:
       - file: src/api.ts
-        line: 83
+        line: 137
+      - file: src/api.ts
+        line: 145
   - app: weboldal
     method: unknown
     state: unchecked
     evidence:
-      - file: tanar/kreta_tanar/kreta_client.py
-        line: 278
       - file: tanar/kreta_tanar/providers/kreta.py
-        line: 191
+        line: 13
       - file: tanar/kreta_tanar/providers/kreta.py
-        line: 296
+        line: 369
       - file: tanar/kreta_tanar/providers/kreta.py
-        line: 409
+        line: 372
 sources: []

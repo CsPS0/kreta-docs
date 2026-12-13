@@ -9,14 +9,17 @@ verified: null
 operations:
   - method: DELETE
     effect: unknown
-    params: &a1
+    params:
       - name: id
         in: path
         required: true
     errors: []
   - method: POST
     effect: unknown
-    params: *a1
+    params:
+      - name: id
+        in: path
+        required: true
     errors: []
 usage:
   - app: e-kreta-hun0r

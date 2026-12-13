@@ -2,7 +2,7 @@ id: eadmin-web/api-v1-uzenet-postaladaelemek-beerkezett
 group: eadmin-web
 host: eugyintezes.e-kreta.hu
 path: /api/v1/uzenet/postaladaelemek/beerkezett
-address: assumed
+address: confirmed
 quirks: []
 reviewed: false
 verified: null

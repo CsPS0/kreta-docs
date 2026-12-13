@@ -38,5 +38,11 @@ usage:
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 116
+  - app: webkreta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/dkt/endpoints.ts
+        line: 18
 sources:
   - kreten-desktop-docs

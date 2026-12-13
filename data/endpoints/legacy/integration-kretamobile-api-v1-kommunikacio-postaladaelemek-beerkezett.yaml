@@ -1,0 +1,21 @@
+id: legacy/integration-kretamobile-api-v1-kommunikacio-postaladaelemek-beerkezett
+group: legacy
+host: eugyintezes.e-kreta.hu
+path: /integration-kretamobile-api/v1/kommunikacio/postaladaelemek/beerkezett
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: tinta-naplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta_api/lib/src/endpoints.dart
+        line: 80
+sources: []

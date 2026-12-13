@@ -2,7 +2,7 @@ id: web/adminisztracio-szerepkorvalaszto-changerole
 group: web
 host: school
 path: /Adminisztracio/SzerepkorValaszto/ChangeRole
-address: assumed
+address: confirmed
 quirks: []
 reviewed: false
 verified: null

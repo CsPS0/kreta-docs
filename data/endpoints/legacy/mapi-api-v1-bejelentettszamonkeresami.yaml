@@ -2,7 +2,7 @@ id: legacy/mapi-api-v1-bejelentettszamonkeresami
 group: legacy
 host: school
 path: /mapi/api/v1/BejelentettSzamonkeresAmi
-address: assumed
+address: confirmed
 quirks: []
 reviewed: false
 verified: null

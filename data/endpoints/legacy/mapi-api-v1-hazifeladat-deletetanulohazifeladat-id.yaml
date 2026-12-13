@@ -1,7 +1,7 @@
 id: legacy/mapi-api-v1-hazifeladat-deletetanulohazifeladat-id
 group: legacy
 host: school
-path: /mapi/api/v1/hazifeladat/deletetanulohazifeladat/{}
+path: /mapi/api/v1/HaziFeladat/DeleteTanuloHaziFeladat/{}
 address: assumed
 quirks: []
 reviewed: false
@@ -14,6 +14,12 @@ operations:
         in: path
         required: true
     errors: []
-usage: []
+usage:
+  - app: ellenorzo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/app/_services/kreta.service.ts
+        line: 946
 sources:
   - e-kreta-api-docs

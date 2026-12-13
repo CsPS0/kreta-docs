@@ -20,6 +20,12 @@ usage:
         line: 233
       - file: e_kreta/api/kreta_api.py
         line: 236
+  - app: e-kreta-hun0r-2-0
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/kreta/mobile/endpoints.py
+        line: 326
   - app: kreta-api
     method: unknown
     state: unchecked
@@ -38,12 +44,24 @@ usage:
     evidence:
       - file: src/api.ts
         line: 65
+  - app: kreten-desktop
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: crates/kreten-core/src/sync.rs
+        line: 87
   - app: micr0softstore-kreten
     method: unknown
     state: unchecked
     evidence:
       - file: kreta_utils.py
         line: 299
+  - app: okos-kreta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: custom_components/okos_kreta/api.py
+        line: 370
   - app: tinta
     method: unknown
     state: unchecked
@@ -60,4 +78,5 @@ usage:
         line: 241
 sources:
   - ekreta-api-2023
+  - kreten-desktop-docs
   - nzx

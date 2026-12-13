@@ -21,4 +21,18 @@ usage:
     evidence:
       - file: lib.php
         line: 538
+  - app: ellenorzo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/app/_services/kreta.service.ts
+        line: 441
+      - file: src/app/_services/kreta.service.ts
+        line: 485
+  - app: szivacs-naplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/Helpers/RequestHelper.dart
+        line: 98
 sources: []

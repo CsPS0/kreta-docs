@@ -102,6 +102,8 @@ usage:
         line: 96
       - file: apple/KretaKit/Sources/KretaKit/Auth/LoginAttempt.swift
         line: 64
+      - file: apple/KretaKit/Tests/KretaKitTests/LoginAttemptTests.swift
+        line: 13
   - app: kreta-plusz
     method: unknown
     state: unchecked
@@ -120,6 +122,16 @@ usage:
     evidence:
       - file: KretaStudent/App/Authentication/OIDCAuthenticator.swift
         line: 180
+      - file: KretaStudent/Tests/AutoLoginTests.swift
+        line: 41
+      - file: KretaStudent/Tests/AutoLoginTests.swift
+        line: 49
+      - file: KretaStudent/Tests/AutoLoginTests.swift
+        line: 71
+      - file: KretaStudent/Tests/AutoLoginTests.swift
+        line: 125
+      - file: KretaStudent/Tests/AutoLoginTests.swift
+        line: 133
       - file: api-tester/kreta_tester/mock_server.py
         line: 67
   - app: kreta-tui
@@ -200,6 +212,8 @@ usage:
     evidence:
       - file: RadirKit/Sources/RadirKit/Kreta/LoginRequest.swift
         line: 14
+      - file: RadirKit/Tests/RadirKitTests/LoginRequestTests.swift
+        line: 24
       - file: web/public/kreta-api/index.html
         line: 130
       - file: web/public/kreta-api/index.html

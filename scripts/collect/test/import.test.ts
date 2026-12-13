@@ -208,24 +208,25 @@ describe("importEndpoints", () => {
     expect(summary.notFetched).toEqual(["gone"]);
   });
 
-  test("a line that moved is found again and reported", () => {
+  test("the code decides the line; a research line that holds nothing is listed", () => {
     setup({ repos: [{ slug: "alpha", files: { "x.js": js("// a", "// b", `get("${url(PATH)}");`) } }] });
     const summary = call(research({ [KEY]: ep({ code: { o_alpha: ["x.js:2"] } }) }));
     expect(read("mobile/sajat-ertekelesek").usage[0].evidence).toEqual([{ file: "x.js", line: 3 }]);
-    expect(summary.refound).toEqual([{ app: "alpha", id: "mobile/sajat-ertekelesek", from: "x.js:2", to: "x.js:3" }]);
+    expect(summary.movedLines).toEqual([{ app: "alpha", id: "mobile/sajat-ertekelesek", line: "x.js:2" }]);
   });
 
-  test("a line in a folder the walk skips is read from its file", () => {
-    setup({ repos: [{ slug: "alpha", files: { "docs/specs/a.md": js("# a", url(PATH)) } }] });
-    call(research({ [KEY]: ep({ docs: { o_alpha: ["docs/specs/a.md:2"] } }) }));
-    expect(read("mobile/sajat-ertekelesek").usage[0].evidence).toEqual([{ file: "docs/specs/a.md", line: 2 }]);
+  test("an address found in a checkout that the research did not list is added", () => {
+    setup({ repos: [{ slug: "alpha", files: { "x.js": js(`get("${url("/ellenorzo/v3/sajat/Neu")}");`) } }] });
+    call(research({}));
+    expect(read("mobile/sajat-neu").usage).toEqual([
+      { app: "alpha", method: "unknown", state: "unchecked", evidence: [{ file: "x.js", line: 1 }] },
+    ]);
   });
 
-  test("a line that is nowhere in the checkout is dropped and reported", () => {
+  test("a research key with nothing in the checkouts stays an endpoint without usage", () => {
     setup({ repos: [{ slug: "alpha", files: { "x.js": js("// nothing") } }] });
-    const summary = call(research({ [KEY]: ep({ code: { o_alpha: ["x.js:1"] } }) }));
-    expect(read("mobile/sajat-ertekelesek").usage[0].evidence).toEqual([]);
-    expect(summary.unlocated).toEqual([{ app: "alpha", id: "mobile/sajat-ertekelesek", line: "x.js:1" }]);
+    call(research({ [KEY]: ep({ code: { o_alpha: ["x.js:1"] } }) }));
+    expect(read("mobile/sajat-ertekelesek")).toMatchObject({ usage: [], address: "assumed" });
   });
 
   test("an address written with the host in full is confirmed, a rule-made one is assumed", () => {
@@ -234,24 +235,33 @@ describe("importEndpoints", () => {
     expect(read("mobile/sajat-ertekelesek").address).toBe("assumed");
   });
 
-  test("rsfilc evidence from the ekreta crate belongs to ekreta-rs", () => {
+  test("rsfilc and the ekreta crate are two apps, each from its own checkout", () => {
     const rs = `    let u = "${url(PATH)}";\n`;
     setup({
       repos: [
         { slug: "rsfilc", repo: "jark/rsfilc", files: { "src/a.rs": rs } },
-        { slug: "ekreta-rs", repo: "jark/ekreta-rs", files: { "src/endpoints/m.rs": "// x\n" + rs, "src/endpoints/n.rs": "// none\n" } },
+        { slug: "ekreta-rs", repo: "jark/ekreta-rs", files: { "src/endpoints/m.rs": "// x\n" + rs } },
       ],
     });
-    call(research({
-      [KEY]: ep({ code: { jarjk_rsfilc: ["src/a.rs:1", "ekreta-0.4.5/src/endpoints/m.rs:1", "ekreta-0.4.5/src/endpoints/n.rs:9"] } }),
-    }));
+    call(research({ [KEY]: ep({ code: { jarjk_rsfilc: ["src/a.rs:1", "ekreta-0.4.5/src/endpoints/m.rs:1"] } }) }));
     expect(read("mobile/sajat-ertekelesek").usage).toEqual([
-      { app: "ekreta-rs", method: "unknown", state: "unchecked", evidence: [
-        { file: "src/endpoints/m.rs", line: 2 },
-        { url: "https://docs.rs/ekreta/0.4.5/src/ekreta/endpoints/n.rs.html#9", readOn: "2026-12-13" },
-      ] },
+      { app: "ekreta-rs", method: "unknown", state: "unchecked", evidence: [{ file: "src/endpoints/m.rs", line: 2 }] },
       { app: "rsfilc", method: "unknown", state: "unchecked", evidence: [{ file: "src/a.rs", line: 1 }] },
     ]);
+  });
+
+  test("the crate's docs.rs page is the evidence where its checkout lacks the endpoint", () => {
+    setup({
+      repos: [
+        { slug: "rsfilc", repo: "jark/rsfilc", files: { "src/a.rs": `let u = "${url(PATH)}";\n` } },
+        { slug: "ekreta-rs", repo: "jark/ekreta-rs", files: { "src/endpoints/n.rs": "// none\n" } },
+      ],
+    });
+    call(research({ [KEY]: ep({ code: { jarjk_rsfilc: ["src/a.rs:1", "ekreta-0.4.5/src/endpoints/n.rs:9"] } }) }));
+    expect(read("mobile/sajat-ertekelesek").usage.find((u: { app: string }) => u.app === "ekreta-rs")).toEqual({
+      app: "ekreta-rs", method: "unknown", state: "unchecked",
+      evidence: [{ url: "https://docs.rs/ekreta/0.4.5/src/ekreta/endpoints/n.rs.html#9", readOn: "2026-12-13" }],
+    });
   });
 
   test("an endpoint nothing found in code has only docs-only usages or sources", () => {
@@ -286,6 +296,39 @@ describe("importEndpoints", () => {
       "{school}/dktapi/intezmenyek/z": ep({ group: "dkt" }),
     }));
     expect(summary.byGroup).toEqual({ mobile: 2, dkt: 1 });
+  });
+});
+
+describe("documentation comments, anchors and corrections", () => {
+  test("a documentation comment is text about the code, not commented-out code", () => {
+    setup({
+      repos: [
+        { slug: "alpha", files: { "a.dart": js(`/// Calls ${url(PATH)}`, `get("${url(PATH)}");`) } },
+        { slug: "beta", files: { "a.dart": js(`/// Calls ${url(PATH)}`) } },
+        { slug: "gamma", files: { "a.dart": js(`// get("${url(PATH)}");`) } },
+      ],
+    });
+    call(research({}));
+    expect(read("mobile/sajat-ertekelesek").usage).toEqual([
+      { app: "alpha", method: "unknown", state: "unchecked", evidence: [{ file: "a.dart", line: 1 }, { file: "a.dart", line: 2 }] },
+      { app: "beta", method: "unknown", state: "docs-only", evidence: [{ file: "a.dart", line: 1 }] },
+      { app: "gamma", method: "unknown", state: "defined-only", evidence: [{ file: "a.dart", line: 1 }] },
+    ]);
+  });
+
+  test("operations of one endpoint do not share their parameters as YAML anchors", () => {
+    call(research({ "{school}/ellenorzo/v3/sajat/a/{}": ep({ method: ["POST", "DELETE"] }) }));
+    const text = readFileSync(join(dataDir, "endpoints/mobile/sajat-a-id.yaml"), "utf8");
+    expect(text).not.toMatch(/[&*]a\d/);
+    expect(read("mobile/sajat-a-id").operations.map((o: { params: unknown[] }) => o.params.length)).toEqual([1, 1]);
+  });
+
+  test("a corrected research key is no endpoint; its methods and source go to its only target", () => {
+    setup({ repos: [{ slug: "alpha", files: { "x.js": js(`get("${url("/ellenorzo/v3/sajat/Real")}");`) } }] });
+    write(dataDir, "corrections.yaml", stringify([{ from: "{school}/ellenorzo/v3/sajat/cut", to: ["mobile/sajat-real"], reason: "The address was cut." }]));
+    call(research({ "{school}/ellenorzo/v3/sajat/cut": ep({ method: ["GET"], nzx: "name" }) }));
+    expect(existsSync(join(dataDir, "endpoints/mobile/sajat-cut.yaml"))).toBe(false);
+    expect(read("mobile/sajat-real")).toMatchObject({ sources: ["nzx"], operations: [{ method: "GET" }] });
   });
 });
 
@@ -335,6 +378,27 @@ describe("running again", () => {
     expect(e.usage.map((u: { app: string; state: string }) => [u.app, u.state])).toEqual([["alpha", "called"], ["beta", "unchecked"]]);
     expect(e.usage[0].how).toBe("by hand");
     expect(summary.extended).toBe(1);
+  });
+
+  test("an appended usage leaves comments and block text in the file as they were", () => {
+    setup({
+      repos: [
+        { slug: "alpha", files: { "x.js": js(`get("${url(PATH)}");`) } },
+        { slug: "beta" },
+      ],
+    });
+    call(research({ [KEY]: ep({ code: { o_alpha: ["x.js:1"] } }) }));
+    write(repoDir, "beta/x.js", js(`get("${url(PATH)}");`));
+    const file = join(dataDir, "endpoints/mobile/sajat-ertekelesek.yaml");
+    const text = readFileSync(file, "utf8");
+    const edited = "# written by hand\n" + text.replace("quirks: []", "summary: |\n  First line\n\n  Second   line  # not a comment\nquirks: []");
+    writeFileSync(file, edited);
+    const summary = call(research({ [KEY]: ep({ code: { o_alpha: ["x.js:1"], o_beta: ["x.js:1"] } }) }));
+    expect(summary.extended).toBe(1);
+    const after = readFileSync(file, "utf8");
+    expect(after.startsWith("# written by hand\n")).toBe(true);
+    expect(after).toContain("summary: |\n  First line\n\n  Second   line  # not a comment\n");
+    expect(read("mobile/sajat-ertekelesek").usage.map((u: { app: string }) => u.app)).toEqual(["alpha", "beta"]);
   });
 
   test("does not bring a left-out entry back", () => {

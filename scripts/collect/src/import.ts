@@ -7,7 +7,7 @@ import {
 import { Document, parse, parseDocument, visit } from "yaml";
 import { z } from "zod";
 import { canonical, type Candidate } from "./canonical.ts";
-import { extract, extractRepo } from "./extract.ts";
+import { extract, extractRepo, type Hit } from "./extract.ts";
 import { fetchAll, loadRepos, type RepoEntry } from "./repos.ts";
 
 const ResearchEndpointSchema = z.object({
@@ -32,8 +32,8 @@ export type ImportSummary = {
   leftOut: number;
   byGroup: Record<string, number>;
   ties: { id: string; spellings: string[] }[];
-  refound: { app: string; id: string; from: string; to: string }[];
-  unlocated: { app: string; id: string; line: string }[];
+  /** Research lines of a kept endpoint that hold nothing in the checkout: the code decides, so these only show a moved line. */
+  movedLines: { app: string; id: string; line: string }[];
   notFetched: string[];
 };
 
@@ -76,6 +76,22 @@ const splitKey = (key: string): { host: string; path: string } => {
   return { host: school ? "school" : key.slice(0, at), path: key.slice(at) };
 };
 
+export const CorrectionSchema = z.strictObject({
+  from: z.string(),
+  to: z.array(z.string()).min(1),
+  reason: z.string(),
+});
+export type Correction = z.infer<typeof CorrectionSchema>;
+
+/** Research addresses that were misread: where each one went. Missing file means none. */
+export function loadCorrections(dataDir: string): Correction[] {
+  const file = join(dataDir, "corrections.yaml");
+  if (!existsSync(file)) return [];
+  const result = z.array(CorrectionSchema).safeParse(parse(readFileSync(file, "utf8")));
+  if (!result.success) throw new DataError(result.error.issues.map((i) => `corrections.yaml: ${i.path.join(".")}: ${i.message}`));
+  return result.data;
+}
+
 const RSFILC_NAME = "jarjk_rsfilc";
 const ECKRETA_PREFIX = "ekreta-0.4.5/";
 const DOCS_SOURCES: Record<string, string> = {
@@ -83,39 +99,36 @@ const DOCS_SOURCES: Record<string, string> = {
   "kreta-student-ios-app": "kreta-student-ios-docs",
 };
 const READ_ON = "2026-12-13";
+const isText = (file: string) => /\.md$/i.test(file);
 
 type Located = {
-  file: string; line: number; commented: boolean; address: Candidate["address"]; path: string;
+  file: string; line: number; commented: boolean; doc: boolean; address: Candidate["address"]; path: string;
 };
 type Index = Map<string, Located[]>;
 
 const byCode = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
+function addHit(index: Index, repo: string, hit: Hit) {
+  const c = canonical(hit.raw, repo);
+  if (!c) return;
+  const id = `${c.group} ${keyOf(c)}`;
+  const list = index.get(id) ?? [];
+  if (list.some((x) => x.file === hit.file && x.line === hit.line)) return;
+  list.push({ file: hit.file, line: hit.line, commented: hit.commented, doc: hit.doc, address: c.address, path: c.path });
+  index.set(id, list);
+}
+
 function buildIndex(dir: string, repo: string): Index {
   const index: Index = new Map();
-  for (const hit of extractRepo(dir)) {
-    const c = canonical(hit.raw, repo);
-    if (!c) continue;
-    const id = `${c.group} ${keyOf(c)}`;
-    const list = index.get(id) ?? [];
-    list.push({ file: hit.file, line: hit.line, commented: hit.commented, address: c.address, path: c.path });
-    index.set(id, list);
-  }
+  for (const hit of extractRepo(dir)) addHit(index, repo, hit);
   return index;
 }
 
 /** The walk skips some folders (specs, test); a line the research names there is read from its file. */
-function scanFile(dir: string, file: string, repo: string): Map<string, Located[]> {
-  const found: Index = new Map();
+function addNamedLine(index: Index, dir: string, repo: string, file: string, line: number) {
   const full = join(dir, file);
-  if (!existsSync(full)) return found;
-  for (const hit of extract(readFileSync(full, "utf8"), file)) {
-    const c = canonical(hit.raw, repo);
-    if (!c) continue;
-    const id = `${c.group} ${keyOf(c)}`;
-    found.set(id, [...(found.get(id) ?? []), { file, line: hit.line, commented: hit.commented, address: c.address, path: c.path }]);
-  }
-  return found;
+  if (!existsSync(full)) return;
+  for (const hit of extract(readFileSync(full, "utf8"), file)) if (hit.line === line) addHit(index, repo, hit);
 }
 
 const parseLine = (text: string): [string, number] => {
@@ -131,161 +144,209 @@ function readLeftOut(dataDir: string): Set<string> {
   return new Set(result.data.map((l) => l.path.toLowerCase()));
 }
 
+type Candidate2 = {
+  key: string;
+  group: Group;
+  id: string;
+  rel: string;
+  hits: Map<string, Located[]>; // app slug -> hits
+};
+
+/**
+ * Endpoints and usages come from the addresses the extractor finds in every checkout.
+ * The research adds the nzx source, the known methods, and the entries only docs or nzx know.
+ */
 export function importEndpoints(research: Research, repoDir: string, dataDir: string): ImportSummary {
   const repos = loadRepos(dataDir);
   const bySlug = new Map(repos.map((r) => [r.slug, r]));
   const slugOf = new Map(repos.map((r) => [r.repo.replace("/", "_"), r.slug]));
   const leftOut = readLeftOut(dataDir);
+  const corrections = loadCorrections(dataDir);
 
   const summary: ImportSummary = {
-    created: 0, extended: 0, unchanged: 0, leftOut: 0, byGroup: {}, ties: [], refound: [], unlocated: [], notFetched: [],
+    created: 0, extended: 0, unchanged: 0, leftOut: 0, byGroup: {}, ties: [], movedLines: [], notFetched: [],
   };
 
-  // which endpoints, and where their files go
-  const keys = Object.keys(research.endpoints).sort(byCode);
-  const planned: { key: string; id: string; rel: string }[] = [];
-  const seenSlug = new Map<string, string>();
-  const clashes: string[] = [];
-  for (const key of keys) {
-    if (leftOut.has(key.toLowerCase())) {
-      summary.leftOut++;
+  // research lines per app: the names of the research become app slugs
+  const researchLines = (e: ResearchEndpoint, kind: "code" | "docs") => {
+    const out = new Map<string, string[]>();
+    for (const [name, lines] of Object.entries(e[kind])) {
+      const add = (slug: string, line: string) => out.set(slug, [...(out.get(slug) ?? []), line]);
+      if (name === RSFILC_NAME) {
+        for (const line of lines) line.startsWith(ECKRETA_PREFIX) ? add("ekreta-rs", line) : add("rsfilc", line);
+        continue;
+      }
+      const slug = slugOf.get(name);
+      if (!slug) throw new DataError([`the research names a repository that is not in repos.yaml: ${name}`]);
+      out.set(slug, lines);
+    }
+    return out;
+  };
+  const fileLine = (slug: string, line: string): [string, number] => {
+    const [file, n] = parseLine(slug === "ekreta-rs" && line.startsWith(ECKRETA_PREFIX) ? line.slice(ECKRETA_PREFIX.length) : line);
+    return [file, n];
+  };
+  for (const e of Object.values(research.endpoints)) {
+    researchLines(e, "code");
+    researchLines(e, "docs");
+  }
+
+  // 1. every address in every checkout
+  const indexes = new Map<string, Index>();
+  const missing = new Set<string>();
+  for (const repo of repos) {
+    const dir = join(repoDir, repo.slug);
+    if (!existsSync(dir)) continue;
+    indexes.set(repo.slug, buildIndex(dir, repo.repo));
+  }
+  for (const e of Object.values(research.endpoints)) {
+    for (const kind of ["code", "docs"] as const) {
+      for (const [slug, lines] of researchLines(e, kind)) {
+        const index = indexes.get(slug);
+        if (!index) continue;
+        for (const line of lines.filter((l) => l !== "")) {
+          const [file, n] = fileLine(slug, line);
+          addNamedLine(index, join(repoDir, slug), bySlug.get(slug)!.repo, file, n);
+        }
+      }
+    }
+  }
+
+  // 2. candidates
+  const candidates = new Map<string, Candidate2>();
+  const candidate = (group: Group, key: string): Candidate2 => {
+    const gk = `${group} ${key}`;
+    let c = candidates.get(gk);
+    if (!c) {
+      const slug = slugFor(splitKey(key).path, group);
+      c = { key, group, id: `${group}/${slug}`, rel: join("endpoints", group, `${slug}.yaml`), hits: new Map() };
+      candidates.set(gk, c);
+    }
+    return c;
+  };
+  const skipped = new Set<string>();
+  for (const [slug, index] of [...indexes].sort(([a], [b]) => byCode(a, b))) {
+    for (const [gk, hits] of index) {
+      const at = gk.indexOf(" ");
+      const key = gk.slice(at + 1);
+      if (leftOut.has(key)) {
+        skipped.add(key);
+        continue;
+      }
+      candidate(gk.slice(0, at) as Group, key).hits.set(slug, hits);
+    }
+  }
+  const foundKeys = new Set([...candidates.values()].map((c) => c.key));
+  const fixed = new Map(corrections.map((c) => [c.from.toLowerCase(), c]));
+  for (const [key, e] of Object.entries(research.endpoints)) {
+    const lower = key.toLowerCase();
+    if (leftOut.has(lower)) {
+      skipped.add(lower);
       continue;
     }
-    const group = research.endpoints[key]!.group;
-    const slug = slugFor(splitKey(key).path, group);
-    const id = `${group}/${slug}`;
-    if (slug === "") clashes.push(`${key}: the path leaves nothing for a file name`);
-    const other = seenSlug.get(id);
-    if (other !== undefined) clashes.push(`${id}: ${other} and ${key} give the same file name`);
-    seenSlug.set(id, key);
-    planned.push({ key, id, rel: join("endpoints", group, `${slug}.yaml`) });
+    if (foundKeys.has(lower) || fixed.has(lower)) continue;
+    candidate(e.group, lower); // known only from docs or nzx
+    foundKeys.add(lower);
+  }
+  summary.leftOut = skipped.size;
+  const ids = new Map<string, string>();
+  const clashes: string[] = [];
+  for (const c of candidates.values()) {
+    const other = ids.get(c.id);
+    if (other !== undefined) clashes.push(`${c.id}: ${other} and ${c.key} give the same file name`);
+    ids.set(c.id, c.key);
+    if (c.id.endsWith("/")) clashes.push(`${c.key}: the path leaves nothing for a file name`);
   }
   if (clashes.length > 0) throw new DataError(clashes);
 
-  const indexes = new Map<string, Index | null>();
-  const indexOf = (slug: string): Index | null => {
-    if (!indexes.has(slug)) {
-      const dir = join(repoDir, slug);
-      indexes.set(slug, existsSync(dir) ? buildIndex(dir, bySlug.get(slug)!.repo) : null);
-    }
-    return indexes.get(slug)!;
+  // the research entries of a candidate: its own, and those corrected to it alone
+  const entriesOf = (c: Candidate2): ResearchEndpoint[] => {
+    const own = Object.entries(research.endpoints).filter(([k]) => k.toLowerCase() === c.key).map(([, e]) => e);
+    const moved = corrections
+      .filter((x) => x.to.length === 1 && x.to[0] === c.id)
+      .flatMap((x) => Object.entries(research.endpoints).filter(([k]) => k.toLowerCase() === x.from.toLowerCase()).map(([, e]) => e));
+    return [...own, ...moved];
   };
-  const missing = new Set<string>();
 
-  for (const { key, id, rel } of planned) {
-    const e = research.endpoints[key]!;
-    const { host } = splitKey(key);
-    const wanted = `${e.group} ${key}`;
+  for (const c of [...candidates.values()].sort((a, b) => byCode(a.id, b.id))) {
+    const entries = entriesOf(c);
     const sources = new Set<string>();
-    if (e.nzx) sources.add("nzx");
-
-    // research name -> app slug -> its lines
-    const linesByApp = (kind: "code" | "docs") => {
-      const out = new Map<string, string[]>();
-      for (const [name, lines] of Object.entries(e[kind])) {
-        const add = (slug: string, line: string) => out.set(slug, [...(out.get(slug) ?? []), line]);
-        if (name === RSFILC_NAME) {
-          for (const line of lines) line.startsWith(ECKRETA_PREFIX) ? add("ekreta-rs", line) : add("rsfilc", line);
-          if (lines.length === 0) add("rsfilc", "");
-          continue;
-        }
-        const slug = slugOf.get(name);
-        if (!slug) throw new DataError([`${id}: the research names a repository that is not in repos.yaml: ${name}`]);
-        out.set(slug, lines);
-      }
-      return out;
-    };
-    const code = linesByApp("code");
-    const docs = linesByApp("docs");
-
-    const locate = (slug: string, lines: string[]) => {
-      const index = indexOf(slug);
-      const evidence: Evidence[] = [];
-      const found: Located[] = [];
-      const isCrate = slug === "ekreta-rs";
-      const parsed = lines.filter((l) => l !== "").map((l) => parseLine(isCrate ? l.slice(ECKRETA_PREFIX.length) : l));
-      if (index === null) {
-        missing.add(slug);
-        for (const [file, line] of parsed) evidence.push(isCrate ? docsRs(file, line) : { file, line });
-        return { evidence, found };
-      }
-      const matches = [...(index.get(wanted) ?? [])];
-      const repoName = bySlug.get(slug)!.repo;
-      const indexed = new Set(matches.map((m) => m.file));
-      for (const file of new Set(parsed.map(([f]) => f))) {
-        if (indexed.has(file)) continue;
-        for (const m of scanFile(join(repoDir, slug), file, repoName).get(wanted) ?? []) {
-          if (!matches.some((x) => x.file === m.file && x.line === m.line)) matches.push(m);
-        }
-      }
-      const used = new Set<Located>();
-      const pending: [string, number][] = [];
-      for (const [file, line] of parsed) {
-        const hit = matches.find((m) => m.file === file && m.line === line);
-        if (hit) {
-          used.add(hit);
-          found.push(hit);
-        } else pending.push([file, line]);
-      }
-      for (const [file, line] of pending) {
-        const free = matches.filter((m) => !used.has(m));
-        const same = free.filter((m) => m.file === file).sort((a, b) => Math.abs(a.line - line) - Math.abs(b.line - line));
-        const hit = same[0] ?? free[0];
-        if (hit) {
-          used.add(hit);
-          found.push(hit);
-          summary.refound.push({ app: slug, id, from: `${file}:${line}`, to: `${hit.file}:${hit.line}` });
-        } else if (isCrate) {
-          evidence.push(docsRs(file, line));
-        } else {
-          summary.unlocated.push({ app: slug, id, line: `${file}:${line}` });
-        }
-      }
-      for (const h of found) evidence.push({ file: h.file, line: h.line });
-      return { evidence, found };
-    };
-
+    if (entries.some((e) => e.nzx)) sources.add("nzx");
     const usages: Usage[] = [];
-    const codeHits: { app: string; hit: Located }[] = [];
-    for (const [slug, lines] of [...code].sort(([a], [b]) => byCode(a, b))) {
+    const counted: { app: string; hit: Located }[] = [];
+
+    for (const [slug, hits] of [...c.hits].sort(([a], [b]) => byCode(a, b))) {
       const repo = bySlug.get(slug)!;
       if (repo.source) {
         sources.add(repo.source);
         continue;
       }
-      const { evidence, found } = locate(slug, lines);
-      for (const hit of found) codeHits.push({ app: slug, hit });
-      const commented = found.length > 0 && found.every((h) => h.commented);
-      usages.push({ app: slug, method: "unknown", state: commented ? "defined-only" : "unchecked", evidence: sortEvidence(evidence) });
+      if (DOCS_SOURCES[slug] && hits.some((h) => isText(h.file))) sources.add(DOCS_SOURCES[slug]!);
+      for (const hit of hits) counted.push({ app: slug, hit });
+      const code = hits.filter((h) => !isText(h.file));
+      const text = hits.filter((h) => isText(h.file));
+      const live = code.some((h) => !h.commented);
+      let state: Usage["state"];
+      let lines: Located[];
+      if (live) [state, lines] = ["unchecked", code];
+      else if (code.some((h) => !h.doc)) [state, lines] = ["defined-only", code];
+      else [state, lines] = ["docs-only", [...code, ...text]];
+      usages.push({
+        app: slug, method: "unknown", state,
+        evidence: sortEvidence(lines.map((h) => ({ file: h.file, line: h.line }))),
+      });
     }
-    const docHits: { app: string; hit: Located }[] = [];
-    for (const [slug, lines] of [...docs].sort(([a], [b]) => byCode(a, b))) {
-      const repo = bySlug.get(slug)!;
-      if (repo.source) sources.add(repo.source);
-      if (DOCS_SOURCES[slug]) sources.add(DOCS_SOURCES[slug]!);
-      if (repo.source || code.has(slug)) continue;
-      const { evidence, found } = locate(slug, lines);
-      for (const hit of found) docHits.push({ app: slug, hit });
-      usages.push({ app: slug, method: "unknown", state: "docs-only", evidence: sortEvidence(evidence) });
+
+    // what the research knows about repositories that are not checked out, and the ekreta crate's docs
+    for (const e of entries) {
+      for (const kind of ["code", "docs"] as const) {
+        for (const [slug, lines] of researchLines(e, kind)) {
+          const repo = bySlug.get(slug)!;
+          const index = indexes.get(slug);
+          if (index) {
+            for (const line of lines.filter((l) => l !== "")) {
+              const [file, n] = fileLine(slug, line);
+              const here = [...index.values()].some((l) => l.some((h) => h.file === file && h.line === n));
+              if (!here && e === entries[0] && slug !== "ekreta-rs") summary.movedLines.push({ app: slug, id: c.id, line: `${file}:${n}` });
+            }
+          }
+          if (usages.some((u) => u.app === slug)) continue;
+          if (repo.source) {
+            sources.add(repo.source);
+            continue;
+          }
+          if (DOCS_SOURCES[slug] && kind === "docs") sources.add(DOCS_SOURCES[slug]!);
+          if (index && slug !== "ekreta-rs") continue; // checked out, and the code shows nothing of it
+          if (!index) missing.add(slug);
+          const evidence = lines.filter((l) => l !== "").map((l): Evidence => {
+            const [file, n] = fileLine(slug, l);
+            return slug === "ekreta-rs" ? docsRs(file, n) : { file, line: n };
+          });
+          usages.push({ app: slug, method: "unknown", state: kind === "code" ? "unchecked" : "docs-only", evidence: sortEvidence(evidence) });
+        }
+      }
     }
     usages.sort((a, b) => byCode(a.app, b.app));
 
-    const chosen = spelling(codeHits.length > 0 ? codeHits : docHits);
-    const path = chosen?.path ?? splitKey(key).path;
-    if (chosen && chosen.tie) summary.ties.push({ id, spellings: chosen.tied });
-    const address = [...codeHits, ...docHits].some((h) => h.hit.address === "confirmed") ? "confirmed" : "assumed";
+    const chosen = spelling(counted.some((x) => !isText(x.hit.file)) ? counted.filter((x) => !isText(x.hit.file)) : counted);
+    const path = chosen?.path ?? splitKey(c.key).path;
+    if (chosen?.tie) summary.ties.push({ id: c.id, spellings: chosen.tied });
+    const address = counted.some((x) => x.hit.address === "confirmed") ? "confirmed" : "assumed";
 
-    const parts = (path.match(/\{\}/g) ?? []).length;
-    const params = Array.from({ length: parts }, (_, i) => ({ name: i === 0 ? "id" : `id${i + 1}`, in: "path", required: true }));
-    const operations = (e.method.length > 0 ? [...new Set<Method>(e.method)] : (["unknown"] as Method[]))
-      .map((method) => ({ method, effect: "unknown", params, errors: [] as string[] }));
+    const pathParams = Array.from({ length: (path.match(/\{\}/g) ?? []).length }, (_, i) => i === 0 ? "id" : `id${i + 1}`);
+    const methods = [...new Set<Method>(entries.flatMap((e) => e.method))];
+    const operations = (methods.length > 0 ? methods : (["unknown"] as Method[])).map((method) => ({
+      method, effect: "unknown",
+      params: pathParams.map((name) => ({ name, in: "path", required: true })),
+      errors: [] as string[],
+    }));
 
     const endpoint = {
-      id, group: e.group, host, path, address, quirks: [], reviewed: false, verified: null,
+      id: c.id, group: c.group, host: splitKey(c.key).host, path, address, quirks: [], reviewed: false, verified: null,
       operations, usage: usages, sources: [...sources].sort(byCode),
     };
-    summary.byGroup[e.group] = (summary.byGroup[e.group] ?? 0) + 1;
-    writeEndpoint(join(dataDir, rel), endpoint, summary);
+    summary.byGroup[c.group] = (summary.byGroup[c.group] ?? 0) + 1;
+    writeEndpoint(join(dataDir, c.rel), endpoint, summary);
   }
   summary.notFetched = [...missing].sort(byCode);
   return summary;
@@ -394,8 +455,7 @@ function runImport(args: Args) {
   console.log(`Új fájl: ${s.created}, bővített: ${s.extended}, változatlan: ${s.unchanged}, kihagyott: ${s.leftOut}`);
   console.log("Csoportonként:", Object.entries(s.byGroup).sort(([a], [b]) => byCode(a, b)).map(([g, n]) => `${g} ${n}`).join(", "));
   for (const t of s.ties) console.log(`Egyenlő írásmód: ${t.id}: ${t.spellings.join(" | ")}`);
-  for (const r of s.refound) console.log(`Újra megtalált sor: ${r.app} ${r.id}: ${r.from} -> ${r.to}`);
-  for (const u of s.unlocated) console.log(`Nem található sor: ${u.app} ${u.id}: ${u.line}`);
+  for (const m of s.movedLines) console.log(`A kutatás sora már nem tartalmazza: ${m.app} ${m.id}: ${m.line}`);
   for (const slug of s.notFetched) console.log(`Nincs letöltve: ${slug} (a kutatás saját sorszámai maradtak)`);
 }
 

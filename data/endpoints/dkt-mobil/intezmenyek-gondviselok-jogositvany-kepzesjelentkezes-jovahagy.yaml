@@ -11,6 +11,12 @@ operations:
     effect: unknown
     params: []
     errors: []
-usage: []
+usage:
+  - app: kreta-api
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: DktApi.cs
+        line: 148
 sources:
   - nzx

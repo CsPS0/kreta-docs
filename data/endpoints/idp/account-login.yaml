@@ -90,16 +90,18 @@ usage:
         line: 33
       - file: tests_ical.py
         line: 54
+  - app: kreta-ora
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: apple/KretaKit/Tests/KretaKitTests/LoginAttemptTests.swift
+        line: 107
   - app: kreta-student-ios-app
     method: unknown
-    state: docs-only
+    state: unchecked
     evidence:
-      - file: api-docs/authentication.md
-        line: 35
-      - file: api-docs/authentication.md
-        line: 37
-      - file: api-docs/authentication.md
-        line: 45
+      - file: KretaStudent/Tests/AutoLoginTests.swift
+        line: 52
   - app: kreten-desktop
     method: unknown
     state: docs-only

@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { loadDataset, type Dataset, type Problem } from "@kreta-docs/schema";
 import { canonical } from "./canonical.ts";
 import { extract, type Hit } from "./extract.ts";
-import { keyOf } from "./import.ts";
+import { keyOf, loadCorrections, type Correction } from "./import.ts";
 import { loadRepos } from "./repos.ts";
 
 type Pin = { slug: string; repo: string; commit: string };
@@ -45,6 +45,11 @@ export function checkEvidence(ds: Dataset, repoDir: string, pins: Pin[] = ds.app
     const where = `endpoints/${e.id}.yaml`;
     const wanted = keyOf(e);
     e.usage.forEach((u, i) => {
+      const seen: boolean[] = []; // for each evidence line that holds the endpoint: is it commented out?
+      const label = `usage[${i}] (${u.app})`;
+      if (u.evidence.length === 0 && ["unchecked", "called", "defined-only"].includes(u.state)) {
+        problems.push({ file: where, message: `${label}: state is ${u.state} but evidence is empty` });
+      }
       u.evidence.forEach((ev, j) => {
         const at = `usage[${i}] (${u.app}).evidence[${j}]`;
         const bad = (message: string) => problems.push({ file: where, message: `${at}: ${message}` });
@@ -77,28 +82,54 @@ export function checkEvidence(ds: Dataset, repoDir: string, pins: Pin[] = ds.app
         const file = readFile(u.app, ev.file);
         if (!file) return void bad(`${ev.file} does not exist in ${u.app}`);
         if (ev.line > file.lines) return void bad(`${ev.file}:${ev.line} is past the end of the file (${file.lines} lines)`);
-        const found = file.hits.some((h) => {
+        const here = file.hits.filter((h) => {
           if (h.line !== ev.line) return false;
           const c = canonical(h.raw, pin.repo);
           return c !== null && c.group === e.group && keyOf(c) === wanted;
         });
-        if (!found) bad(`${ev.file}:${ev.line} does not hold this endpoint`);
+        if (here.length === 0) bad(`${ev.file}:${ev.line} does not hold this endpoint`);
+        else seen.push(here.every((h) => h.commented));
       });
+      if (u.state === "defined-only" && seen.some((commented) => !commented)) {
+        problems.push({ file: where, message: `${label}: defined-only but an evidence line is live code` });
+      }
+      if ((u.state === "unchecked" || u.state === "called") && seen.length > 0 && seen.every(Boolean)) {
+        problems.push({ file: where, message: `${label}: ${u.state} but every evidence line is commented out` });
+      }
     });
   }
   return problems;
 }
 
-export function runEvidence(args: { data: string; cache: string; research: string }) {
+/** Every research address must be an endpoint, a left-out entry or a correction; every correction must point at endpoints. */
+export function checkAccounted(ds: Dataset, researchKeys: string[], corrections: Correction[]): Problem[] {
+  const problems: Problem[] = [];
+  const have = new Set(ds.endpoints.map((e) => keyOf(e)));
+  const leftOut = new Set(ds.leftOut.map((l) => l.path.toLowerCase()));
+  const fixed = new Set(corrections.map((c) => c.from.toLowerCase()));
+  for (const key of researchKeys) {
+    const k = key.toLowerCase();
+    if (!have.has(k) && !leftOut.has(k) && !fixed.has(k)) {
+      problems.push({ file: "research-keys.json", message: `${key}: not an endpoint, not left out and not corrected` });
+    }
+  }
+  const ids = new Set(ds.endpoints.map((e) => e.id));
+  for (const c of corrections) {
+    for (const id of c.to) if (!ids.has(id)) problems.push({ file: "corrections.yaml", message: `${c.from}: target ${id} is not an endpoint` });
+    if (have.has(c.from.toLowerCase())) problems.push({ file: "corrections.yaml", message: `${c.from}: is corrected but still an endpoint` });
+  }
+  return problems;
+}
+
+export function runEvidence(args: { data: string; cache: string }) {
   const ds = loadDataset(args.data);
   const pins = loadRepos(args.data);
-  const problems = checkEvidence(ds, args.cache, pins).map((p) => `${p.file}: ${p.message}`);
-  const total = ds.endpoints.length + ds.leftOut.length;
-  console.log(`Végpont: ${ds.endpoints.length}, kihagyott: ${ds.leftOut.length}, összesen: ${total}`);
-  if (existsSync(args.research)) {
-    const expected = Object.keys(JSON.parse(readFileSync(args.research, "utf8")).endpoints).length;
-    if (total !== expected) problems.push(`összeg: ${total} jelölt van, a kutatásban ${expected}`);
-  }
+  const keys = JSON.parse(readFileSync(join(import.meta.dir, "..", "research-keys.json"), "utf8")) as string[];
+  const problems = [
+    ...checkEvidence(ds, args.cache, pins),
+    ...checkAccounted(ds, keys, loadCorrections(args.data)),
+  ].map((p) => `${p.file}: ${p.message}`);
+  console.log(`Végpont: ${ds.endpoints.length}, kihagyott: ${ds.leftOut.length}, kutatási cím: ${keys.length}`);
   if (problems.length > 0) {
     console.error(problems.join("\n"));
     console.error(`${problems.length} hiba a bizonyítékokban.`);

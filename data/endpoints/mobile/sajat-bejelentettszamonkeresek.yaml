@@ -48,6 +48,12 @@ usage:
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 77
+  - app: ekreta-rs
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/endpoints/announced_tests.rs
+        line: 24
   - app: ellenorzo
     method: unknown
     state: unchecked

@@ -49,8 +49,6 @@ usage:
       - file: android/app/src/main/kotlin/hu/mlnlbrt/tintanaplo/KretaSyncWorker.kt
         line: 157
       - file: kreta_api/lib/src/endpoints.dart
-        line: 80
-      - file: kreta_api/lib/src/endpoints.dart
         line: 86
   - app: webkreta
     method: unknown

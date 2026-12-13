@@ -18,5 +18,11 @@ usage:
     evidence:
       - file: api-docs/endpoints.md
         line: 118
+  - app: webkreta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/eugyintezes/endpoints.ts
+        line: 7
 sources:
   - kreta-student-ios-docs

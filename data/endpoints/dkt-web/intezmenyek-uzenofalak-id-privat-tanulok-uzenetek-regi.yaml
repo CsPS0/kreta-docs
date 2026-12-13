@@ -1,7 +1,7 @@
-id: dkt-web/intezmenyek-tanulok-alkalmazottak
+id: dkt-web/intezmenyek-uzenofalak-id-privat-tanulok-uzenetek-regi
 group: dkt-web
 host: kretadktapi.e-kreta.hu
-path: /dktapi/intezmenyek/tanulok/alkalmazottak
+path: /dktapi/intezmenyek/uzenofalak/{}/privat/tanulok/uzenetek/regi
 address: assumed
 quirks: []
 reviewed: false
@@ -9,7 +9,10 @@ verified: null
 operations:
   - method: unknown
     effect: unknown
-    params: []
+    params:
+      - name: id
+        in: path
+        required: true
     errors: []
 usage:
   - app: webkreta
@@ -17,5 +20,5 @@ usage:
     state: unchecked
     evidence:
       - file: src/dkt/endpoints.ts
-        line: 48
+        line: 55
 sources: []

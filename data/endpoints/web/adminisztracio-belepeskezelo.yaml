@@ -2,7 +2,7 @@ id: web/adminisztracio-belepeskezelo
 group: web
 host: school
 path: /Adminisztracio/BelepesKezelo
-address: assumed
+address: confirmed
 quirks: []
 reviewed: false
 verified: null

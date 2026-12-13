@@ -30,5 +30,11 @@ usage:
     evidence:
       - file: lib/Helpers/RequestHelper.dart
         line: 208
+  - app: tinta-naplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta_api/lib/src/endpoints.dart
+        line: 98
 sources:
   - e-kreta-api-docs

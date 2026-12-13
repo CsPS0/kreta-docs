@@ -2,7 +2,7 @@ id: web/adminisztracio-elfelejtettjelszo
 group: web
 host: school
 path: /Adminisztracio/ElfelejtettJelszo
-address: assumed
+address: confirmed
 quirks: []
 reviewed: false
 verified: null

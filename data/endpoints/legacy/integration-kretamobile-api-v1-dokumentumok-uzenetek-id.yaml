@@ -27,4 +27,10 @@ usage:
     evidence:
       - file: src/app/_services/kreta.service.ts
         line: 1103
+  - app: tinta-naplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta_api/lib/src/endpoints.dart
+        line: 113
 sources: []

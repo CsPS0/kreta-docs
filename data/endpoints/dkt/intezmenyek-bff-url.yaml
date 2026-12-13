@@ -12,10 +12,24 @@ operations:
     params: []
     errors: []
 usage:
+  - app: kreta-tui
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/api/client.rs
+        line: 15
+      - file: src/api/client.rs
+        line: 109
   - app: radir
     method: unknown
     state: unchecked
     evidence:
       - file: web/public/kreta-api/index.html
         line: 402
+  - app: webkreta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/dkt/endpoints.ts
+        line: 14
 sources: []

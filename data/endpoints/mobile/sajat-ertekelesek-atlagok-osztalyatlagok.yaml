@@ -2,7 +2,7 @@ id: mobile/sajat-ertekelesek-atlagok-osztalyatlagok
 group: mobile
 host: school
 path: /ellenorzo/v3/sajat/Ertekelesek/Atlagok/OsztalyAtlagok
-address: assumed
+address: confirmed
 quirks: []
 reviewed: false
 verified: null
@@ -74,6 +74,8 @@ usage:
     method: unknown
     state: unchecked
     evidence:
+      - file: crates/kreten-core/src/integration_tests.rs
+        line: 343
       - file: crates/kreten-core/src/sync.rs
         line: 332
   - app: micr0softstore-kreten
@@ -110,6 +112,8 @@ usage:
     evidence:
       - file: RadirKit/Sources/RadirKit/Grades/GradesService.swift
         line: 38
+      - file: RadirKit/Tests/RadirKitTests/GradesServiceTests.swift
+        line: 31
       - file: web/public/kreta-api/index.html
         line: 279
   - app: tinta

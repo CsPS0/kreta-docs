@@ -2,7 +2,7 @@ id: eadmin/kommunikacio-postaladaelemek-elkuldott
 group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kommunikacio/postaladaelemek/elkuldott
-address: assumed
+address: confirmed
 quirks: []
 reviewed: false
 verified: null
@@ -24,12 +24,16 @@ usage:
     evidence:
       - file: src/app/_services/kreta-eugy.service.ts
         line: 45
+  - app: radir
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: RadirKit/Tests/RadirKitTests/MessagingTests.swift
+        line: 32
   - app: tinta-naplo
     method: unknown
     state: unchecked
     evidence:
-      - file: kreta_api/lib/src/endpoints.dart
-        line: 83
       - file: kreta_api/lib/src/endpoints.dart
         line: 89
   - app: webkreta

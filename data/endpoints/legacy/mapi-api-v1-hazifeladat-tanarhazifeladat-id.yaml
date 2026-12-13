@@ -15,6 +15,12 @@ operations:
         required: true
     errors: []
 usage:
+  - app: atlantisz
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: index.js
+        line: 245
   - app: e-kreta-cli
     method: unknown
     state: unchecked
@@ -27,4 +33,18 @@ usage:
     evidence:
       - file: lib.php
         line: 548
+  - app: ellenorzo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/app/_services/kreta.service.ts
+        line: 554
+      - file: src/app/_services/kreta.service.ts
+        line: 595
+  - app: szivacs-naplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/Helpers/RequestHelper.dart
+        line: 103
 sources: []

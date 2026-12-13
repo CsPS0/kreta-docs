@@ -1,4 +1,4 @@
-import { expect, test } from "bun:test";
+import { describe, expect, test } from "bun:test";
 import { extract } from "../src/extract.ts";
 
 const commentedOf = (text: string, file: string) => extract(text, file).map((h) => h.commented);
@@ -8,7 +8,7 @@ test("commented code is marked", () =>
 
 test("a hit has its file, line and raw text", () =>
   expect(extract('x\nget("/ellenorzo/V3/Sajat/Ertekelesek?a=1")', "lib/a.dart")).toEqual([
-    { raw: "/ellenorzo/V3/Sajat/Ertekelesek?a=1", file: "lib/a.dart", line: 2, commented: false },
+    { raw: "/ellenorzo/V3/Sajat/Ertekelesek?a=1", file: "lib/a.dart", line: 2, commented: false, doc: false },
   ]));
 
 test("code is not marked", () =>
@@ -57,3 +57,74 @@ test("HTML comments span lines", () =>
 
 test("very long lines are skipped", () =>
   expect(extract(`/ellenorzo/v3/sajat/A ${"x".repeat(3000)}`, "a.js")).toEqual([]));
+
+const raws = (text: string, file = "a.ts") => extract(text, file).map((h) => h.raw);
+
+describe("the whole address", () => {
+  test("a Dart string with a base variable keeps what follows the base", () =>
+    expect(raws('"$eugyintezesBase/integration-kretamobile-api/v1/kommunikacio/uzenetek/kuld";', "a.dart"))
+      .toEqual(["/integration-kretamobile-api/v1/kommunikacio/uzenetek/kuld"]));
+
+  test("a template with parts in braces is one address", () =>
+    expect(raws("`/intezmenyek/alkalmazottak/${id(teacherId)}/uzenofalak/${id(b)}/tanulok/uzenetek/regi`"))
+      .toEqual(["/intezmenyek/alkalmazottak/{}/uzenofalak/{}/tanulok/uzenetek/regi"]));
+
+  test("a Rust format string drops its base", () =>
+    expect(raws('http.get(format!("{DKT_ENTRY}/intezmenyek/bff/url"))', "a.rs")).toEqual(["/intezmenyek/bff/url"]));
+
+  test("a word-like token in text starts at the space before it", () =>
+    expect(raws("GET eugyintezes.e-kreta.hu/integration-kretamobile-api/v1/x", "a.md"))
+      .toEqual(["eugyintezes.e-kreta.hu/integration-kretamobile-api/v1/x"]));
+
+  test("a Swift interpolation is a variable", () =>
+    expect(raws('URL(string: "\\(schoolOrigin)/Adminisztracio/SzerepkorValaszto/ChangeRole")', "a.swift"))
+      .toEqual(["/Adminisztracio/SzerepkorValaszto/ChangeRole"]));
+
+  test("a path that ends in a slash and is joined to a variable ends in a placeholder", () => {
+    expect(raws('url + "/mapi/api/v1/HaziFeladat/TanarHaziFeladat/" + id')).toEqual(["/mapi/api/v1/HaziFeladat/TanarHaziFeladat/{}"]);
+    expect(raws('url + "/mapi/api/v1/Lesson?fromDate=" + d')).toEqual(["/mapi/api/v1/Lesson?fromDate="]);
+  });
+
+  test("a Swift interpolation after the address is part of it", () =>
+    expect(raws('get(from: base.appending(path: "api/v1/kreta/alkalmazottak/\\(path)"))', "a.swift")).toEqual(["api/v1/kreta/alkalmazottak/{}"]));
+
+  test("a placeholder in angle brackets after a slash is part of the address", () => {
+    expect(raws("GET eugyintezes.e-kreta.hu/integration-kretamobile-api/v1/kommunikacio/postaladaelemek/<azonosito>", "a.md"))
+      .toEqual(["eugyintezes.e-kreta.hu/integration-kretamobile-api/v1/kommunikacio/postaladaelemek/<azonosito>"]);
+    expect(raws("<code>/api/v1/x/</code>", "a.html")).toEqual(["/api/v1/x/"]);
+  });
+
+  test("a port after a base is part of the base", () =>
+    expect(raws("`${this.links.PROD}:443/api/v2/Institute`")).toEqual(["/api/v2/Institute"]));
+
+  test("a host with a conditional in it still gives the whole address", () =>
+    expect(raws('x = `https://${a ? `${b}` : ""}.e-kreta.hu/Adminisztracio/ElfelejtettJelszo`')).toEqual([
+      "https://{}.e-kreta.hu/Adminisztracio/ElfelejtettJelszo",
+    ]));
+
+  test("a path joined to a base in code stays partial", () => {
+    expect(raws('base + "/tanulok/orarend"')).toEqual(["/tanulok/orarend"]);
+    expect(raws('get(`${base}/tanulok/orarend`)')).toEqual(["/tanulok/orarend"]);
+  });
+
+  test("a relative path in a string starts at the quote", () =>
+    expect(raws('byClasses: "kreta/tanulok/osztalyok",')).toEqual(["kreta/tanulok/osztalyok"]));
+
+  test("text before the address in a sentence is not taken", () =>
+    expect(raws('log("Calling /api/v1/kreta/status now")')).toEqual(["/api/v1/kreta/status"]));
+});
+
+describe("documentation comments", () => {
+  const doc = (text: string, file: string) => extract(text, file).map((h) => [h.commented, h.doc]);
+  test("/// and /** are documentation, // and /* are not", () => {
+    expect(doc("/// GET /ellenorzo/v3/sajat/A", "a.dart")).toEqual([[true, true]]);
+    expect(doc("//! GET /ellenorzo/v3/sajat/A", "a.rs")).toEqual([[true, true]]);
+    expect(doc("/** GET /ellenorzo/v3/sajat/A */", "a.ts")).toEqual([[true, true]]);
+    expect(doc("/**\n * GET /ellenorzo/v3/sajat/A\n */", "a.ts")).toEqual([[true, true]]);
+    expect(doc('// get("/ellenorzo/v3/sajat/A")', "a.ts")).toEqual([[true, false]]);
+    expect(doc("/* /ellenorzo/v3/sajat/A */", "a.ts")).toEqual([[true, false]]);
+    expect(doc("//// /ellenorzo/v3/sajat/A", "a.ts")).toEqual([[true, false]]);
+    expect(doc("# /ellenorzo/v3/sajat/A", "a.py")).toEqual([[true, false]]);
+  });
+  test("code is neither", () => expect(doc('get("/ellenorzo/v3/sajat/A")', "a.ts")).toEqual([[false, false]]));
+});

@@ -18,11 +18,23 @@ usage:
     evidence:
       - file: EAdminApi.cs
         line: 134
+  - app: kreta-js
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 16
   - app: kreta-student-ios-app
     method: unknown
     state: unchecked
     evidence:
       - file: api-tester/kreta_tester/mock_server.py
         line: 120
+  - app: webkreta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/eugyintezes/endpoints.ts
+        line: 6
 sources:
   - kreta-student-ios-docs

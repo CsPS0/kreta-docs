@@ -32,8 +32,6 @@ usage:
         line: 62
       - file: tools/createTemplate.js
         line: 22
-      - file: tools/createTemplate.js
-        line: 22
   - app: folio-extension
     method: unknown
     state: unchecked
@@ -58,8 +56,6 @@ usage:
         line: 159
       - file: settings/index.js
         line: 62
-      - file: tools/createTemplate.js
-        line: 22
       - file: tools/createTemplate.js
         line: 22
   - app: kreta-atlag-szamito-ext

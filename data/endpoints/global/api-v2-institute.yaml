@@ -2,7 +2,7 @@ id: global/api-v2-institute
 group: global
 host: kretaglobalmobileapi2.ekreta.hu
 path: /api/v2/Institute
-address: assumed
+address: confirmed
 quirks: []
 reviewed: false
 verified: null
@@ -16,8 +16,6 @@ usage:
     method: unknown
     state: unchecked
     evidence:
-      - file: index.js
-        line: 37
       - file: index.js
         line: 47
   - app: neo-naplo

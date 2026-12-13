@@ -1,7 +1,8 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-export type Hit = { raw: string; file: string; line: number; commented: boolean };
+/** `commented` is true inside any comment; `doc` is true when that comment is a documentation comment (text about the code). */
+export type Hit = { raw: string; file: string; line: number; commented: boolean; doc: boolean };
 
 const TAIL = String.raw`[^\s"'` + "`" + String.raw`<>\\)`;
 const ADDRESS = new RegExp(
@@ -10,6 +11,7 @@ const ADDRESS = new RegExp(
     String.raw`https?://kretamobile\.blob${TAIL}]*`,
     String.raw`/?(?:ellenorzo|naplo|mapi|dktapi|lep)/(?:api/)?(?:v\d|intezmenyek)${TAIL},]*`,
     String.raw`/?api/v\d/${TAIL},]+`,
+    String.raw`/?intezmenyek/[A-Za-z]${TAIL},]*`,
     String.raw`/?sajat/[A-Za-z]${TAIL},]*`,
     String.raw`/?(?:v\d/)?(?:dokumentumok|ideiglenesfajlok|kommunikacio|adatszotarak)/?${TAIL},]*`,
     String.raw`/?(?:api/(?:[A-Za-z]+Api)|Orarend|Intezmeny|Tanulo[A-Za-z]*|Layout|Home|Adminisztracio|Hianyzas[A-Za-z]*|Ertekeles[A-Za-z]*)/[A-Z][A-Za-z/]+${TAIL},]*`,
@@ -59,22 +61,22 @@ syntax(["rb", "sh", "yaml", "yml"], { hash: true });
 
 const syntaxOf = (file: string): Syntax => SYNTAX[file.slice(file.lastIndexOf(".") + 1).toLowerCase()] ?? none;
 
-type State = { block: "*/" | "-->" | null; triple: string | null; backtick: boolean };
-type Range = [number, number];
+type State = { block: "*/" | "-->" | null; triple: string | null; backtick: boolean; doc: boolean };
+type Range = [number, number, boolean];
 
 /** Finds the commented parts of one line and carries multi-line state to the next. */
 function scan(line: string, syn: Syntax, state: State): Range[] {
   const ranges: Range[] = [];
   const n = line.length;
   if (syn.slashes && state.block === null && state.triple === null && !state.backtick && line.trimStart().startsWith("*")) {
-    return [[0, n]];
+    return [[0, n, false]];
   }
   let i = 0;
   while (i < n) {
     if (state.block) {
       const end = line.indexOf(state.block, i);
       const stop = end === -1 ? n : end + state.block.length;
-      ranges.push([i, stop]);
+      ranges.push([i, stop, state.doc]);
       if (end === -1) return ranges;
       state.block = null;
       i = stop;
@@ -112,17 +114,18 @@ function scan(line: string, syn: Syntax, state: State): Range[] {
       continue;
     }
     if (syn.slashes && c === "/" && line[i + 1] === "/" && line[i - 1] !== ":") {
-      ranges.push([i, n]);
+      ranges.push([i, n, (line[i + 2] === "/" && line[i + 3] !== "/") || line[i + 2] === "!"]);
       return ranges;
     }
     if (syn.slashes && c === "/" && line[i + 1] === "*") {
       state.block = "*/";
+      state.doc = line[i + 2] === "*" && line[i + 3] !== "/";
       const end = line.indexOf("*/", i + 2);
       if (end === -1) {
-        ranges.push([i, n]);
+        ranges.push([i, n, state.doc]);
         return ranges;
       }
-      ranges.push([i, end + 2]);
+      ranges.push([i, end + 2, state.doc]);
       state.block = null;
       i = end + 2;
       continue;
@@ -131,15 +134,16 @@ function scan(line: string, syn: Syntax, state: State): Range[] {
       const end = line.indexOf("-->", i + 4);
       if (end === -1) {
         state.block = "-->";
-        ranges.push([i, n]);
+        state.doc = false;
+        ranges.push([i, n, false]);
         return ranges;
       }
-      ranges.push([i, end + 3]);
+      ranges.push([i, end + 3, false]);
       i = end + 3;
       continue;
     }
     if (syn.hash && c === "#" && (i === 0 || /\s/.test(line[i - 1]!))) {
-      ranges.push([i, n]);
+      ranges.push([i, n, false]);
       return ranges;
     }
     i++;
@@ -147,21 +151,137 @@ function scan(line: string, syn: Syntax, state: State): Range[] {
   return ranges;
 }
 
+const BOUNDARY = /[\s"'`(),;=<>|\[\]+*^\\]/;
+const LEADING_BASE = /^(?:\{\}|\$[A-Za-z_][\w.]*|%s)(?::\d+)?(?=\/)/;
+
+/** Every {...} or ${...} part, nested ones included, becomes {}: it is a variable, whatever is inside. */
+export function collapseBraces(token: string): string {
+  let out = "";
+  let depth = 0;
+  token = token.replace(/\\\((?:[^()]|\([^()]*\))*\)/g, "{}");
+  for (const c of token) {
+    if (c === "{") {
+      if (depth === 0) out = out.replace(/\$$/, "") + "{}";
+      depth++;
+    } else if (c === "}" && depth > 0) depth--;
+    else if (depth === 0) out += c;
+  }
+  return depth === 0 ? out : token; // a part that never closes stays as it is
+}
+
+/**
+ * Where the whole address starts: from the hit to the left up to the start of the string,
+ * template or word-like token. A {...} or ${...} part counts as one piece, even with spaces in it.
+ */
+export function tokenStart(line: string, at: number): number {
+  let j = at;
+  while (j > 0) {
+    const c = line[j - 1]!;
+    if (c === "}") {
+      let depth = 0;
+      let k = j - 1;
+      for (; k >= 0; k--) {
+        if (line[k] === "}") depth++;
+        else if (line[k] === "{" && --depth === 0) break;
+      }
+      if (k < 0) break;
+      j = k > 0 && line[k - 1] === "$" ? k - 1 : k;
+      continue;
+    }
+    if (c === ")") { // a Swift \(...) part is a variable too
+      let depth = 0;
+      let k = j - 1;
+      for (; k >= 0; k--) {
+        if (line[k] === ")") depth++;
+        else if (line[k] === "(" && --depth === 0) break;
+      }
+      if (k > 0 && line[k - 1] === "\\") {
+        j = k - 1;
+        continue;
+      }
+    }
+    if (BOUNDARY.test(c)) break;
+    j--;
+  }
+  return j;
+}
+
+/** Where the address ends: a {...} or ${...} part that the match cut off is finished, and what follows it is added. */
+function tokenEnd(line: string, start: number, end: number): number {
+  const tail = /[^\s"'`<>\\)]/;
+  for (;;) {
+    let depth = 0;
+    for (let k = start; k < end; k++) {
+      if (line[k] === "{") depth++;
+      else if (line[k] === "}") depth = Math.max(0, depth - 1);
+    }
+    let moved = false;
+    for (let k = end; depth > 0 && k < line.length; k++) {
+      if (line[k] === "{") depth++;
+      else if (line[k] === "}") depth--;
+      end = k + 1;
+      moved = true;
+    }
+    if (depth > 0) return end; // never closed: the text is cut by the line end
+    if (line.startsWith("\\(", end)) { // a Swift \(...) part
+      let open = 0;
+      for (let k = end + 1; k < line.length; k++) {
+        if (line[k] === "(") open++;
+        else if (line[k] === ")" && --open === 0) {
+          end = k + 1;
+          moved = true;
+          break;
+        }
+      }
+    }
+    const placeholder = /^<[^<>\s/"'`]*>/.exec(line.slice(end));
+    if (placeholder && line[end - 1] === "/") { // /path/<id>
+      end += placeholder[0].length;
+      moved = true;
+    }
+    while (end < line.length && tail.test(line[end]!)) {
+      end++;
+      moved = true;
+    }
+    if (!moved) return end;
+  }
+}
+
+/** A base held in a variable ($base/..., {base}/...) is not part of the address: what follows stays partial. */
+export function withoutBase(token: string): string {
+  if (/^https?:/i.test(token)) return token;
+  let out = token;
+  for (let guard = 0; guard < 3; guard++) {
+    const m = LEADING_BASE.exec(out);
+    if (!m) break;
+    out = out.slice(m[0].length);
+  }
+  return out;
+}
+
 /** Finds every Kréta address in a source text. Pure: the file name only sets the comment rules. */
 export function extract(text: string, file: string): Hit[] {
   const syn = syntaxOf(file);
-  const state: State = { block: null, triple: null, backtick: false };
+  const state: State = { block: null, triple: null, backtick: false, doc: false };
   const hits: Hit[] = [];
   text.split("\n").forEach((line, index) => {
     const comments = scan(line, syn, state);
     if (line.length > MAX_LINE) return;
+    let covered = 0; // a later match inside an address already taken is the same address
     for (const m of line.matchAll(ADDRESS)) {
       const at = m.index;
+      if (at < covered) continue;
+      const range = comments.find(([from, to]) => at >= from && at < to);
+      const start = tokenStart(line, at);
+      const end = tokenEnd(line, start, at + m[0].length);
+      covered = end;
+      const joined = line.slice(start, end).endsWith("/") && /^["'`]\s*\+/.test(line.slice(end)); // "/path/" + id
       hits.push({
-        raw: m[0],
+        raw: withoutBase(collapseBraces(line.slice(start, end))) + (joined ? "{}" : ""),
         file,
         line: index + 1,
-        commented: comments.some(([from, to]) => at >= from && at < to),
+        commented: range !== undefined,
+        doc: range?.[2] ?? false,
       });
     }
   });

@@ -2,7 +2,7 @@ id: eadmin/ugy-aktualisintezmenyadatok
 group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/ugy/aktualisIntezmenyAdatok
-address: assumed
+address: confirmed
 quirks: []
 reviewed: false
 verified: null

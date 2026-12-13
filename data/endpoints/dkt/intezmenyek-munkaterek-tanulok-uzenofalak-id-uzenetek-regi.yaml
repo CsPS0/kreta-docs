@@ -1,7 +1,7 @@
-id: dkt-web/intezmenyek-tanulok-globaltananyagtar
-group: dkt-web
-host: kretadktapi.e-kreta.hu
-path: /dktapi/intezmenyek/tanulok/globaltananyagtar
+id: dkt/intezmenyek-munkaterek-tanulok-uzenofalak-id-uzenetek-regi
+group: dkt
+host: school
+path: /dktapi/intezmenyek/munkaterek/tanulok/uzenofalak/{}/uzenetek/regi
 address: assumed
 quirks: []
 reviewed: false
@@ -9,7 +9,10 @@ verified: null
 operations:
   - method: unknown
     effect: unknown
-    params: []
+    params:
+      - name: id
+        in: path
+        required: true
     errors: []
 usage:
   - app: webkreta
@@ -17,5 +20,5 @@ usage:
     state: unchecked
     evidence:
       - file: src/dkt/endpoints.ts
-        line: 46
+        line: 57
 sources: []

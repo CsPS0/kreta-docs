@@ -9,11 +9,11 @@ verified: null
 operations:
   - method: GET
     effect: unknown
-    params: &a1 []
+    params: []
     errors: []
   - method: POST
     effect: unknown
-    params: *a1
+    params: []
     errors: []
 usage:
   - app: kreta-api

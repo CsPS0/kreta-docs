@@ -25,7 +25,7 @@ usage:
         line: 98
   - app: tinta
     method: unknown
-    state: defined-only
+    state: docs-only
     evidence:
       - file: folio_kreta_api/lib/models/justification.dart
         line: 299

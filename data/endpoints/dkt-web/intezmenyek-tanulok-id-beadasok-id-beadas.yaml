@@ -1,0 +1,33 @@
+id: dkt-web/intezmenyek-tanulok-id-beadasok-id-beadas
+group: dkt-web
+host: kretadktapi.e-kreta.hu
+path: /dktapi/intezmenyek/tanulok/{}/beadasok/{}/beadas
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params:
+      - name: id
+        in: path
+        required: true
+      - name: id2
+        in: path
+        required: true
+    errors: []
+usage:
+  - app: kreta-tui
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/api/client.rs
+        line: 161
+  - app: radir
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: web/public/kreta-api/index.html
+        line: 418
+sources: []

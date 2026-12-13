@@ -12,12 +12,6 @@ operations:
     params: []
     errors: []
 usage:
-  - app: atlantisz
-    method: unknown
-    state: docs-only
-    evidence:
-      - file: kreta_docs.md
-        line: 565
   - app: neo-naplo
     method: unknown
     state: unchecked
@@ -28,8 +22,6 @@ usage:
     method: unknown
     state: unchecked
     evidence:
-      - file: kreta_api/lib/src/endpoints.dart
-        line: 98
       - file: kreta_api/lib/src/endpoints.dart
         line: 101
       - file: lib/services/kreta_client.dart

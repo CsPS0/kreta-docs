@@ -1,0 +1,38 @@
+- from: kretadktapi.e-kreta.hu/dktapi/intezmenyek/tanulok/alkalmazottak
+  to: [dkt-web/intezmenyek-uzenofalak-privat-tanulok-alkalmazottak]
+  reason: The code address is /intezmenyek/uzenofalak/privat/tanulok/alkalmazottak and the import had cut off its first part.
+- from: kretadktapi.e-kreta.hu/dktapi/intezmenyek/tanulok/osztalyok
+  to: [eadmin/kreta-tanulok-osztalyok]
+  reason: The code address is kreta/tanulok/osztalyok on the e-administration API, not a DKT path.
+- from: kretadktapi.e-kreta.hu/dktapi/intezmenyek/tanulok/tanoraicsoportok
+  to: [eadmin/kreta-tanulok-tanoraicsoportok]
+  reason: The code address is kreta/tanulok/tanoraicsoportok on the e-administration API, not a DKT path.
+- from: kretadktapi.e-kreta.hu/dktapi/intezmenyek/tanulok/uzenetek/regi
+  to:
+    - dkt-web/intezmenyek-alkalmazottak-id-uzenofalak-id-tanulok-uzenetek-regi
+    - dkt-web/intezmenyek-uzenofalak-id-privat-tanulok-uzenetek-regi
+  reason: The two code lines are the ends of two longer addresses that differ in their first parts.
+- from: kretadktapi.e-kreta.hu/dktapi/intezmenyek/tanulok/uzenofalak/{}
+  to: [dkt/intezmenyek-munkaterek-tanulok-uzenofalak-id-uzenetek-regi]
+  reason: The code address is /intezmenyek/munkaterek/tanulok/uzenofalak/{id}/uzenetek/regi and the import had cut it on both sides.
+- from: "{school}/naplo/v3/tanulok/ertekeles"
+  to: [teacher/v3-osztalycsoport-tanulok-ertekeles]
+  reason: The code address is OsztalyCsoport/Tanulok/Ertekeles and the import had lost its first segment.
+- from: "{school}/naplo/v3/tanulok/ertekeles/{}"
+  to: [teacher/v3-osztalycsoport-tanulok-ertekeles-id]
+  reason: The code address is OsztalyCsoport/Tanulok/Ertekeles/{id} and the import had lost its first segment.
+- from: eugyintezes.e-kreta.hu/api/v1/kreta/alkalmazottak
+  to: [eadmin/kreta-alkalmazottak-id]
+  reason: The code address ends in a variable (kreta/alkalmazottak/{role}) and the import had cut the variable off.
+- from: eugyintezes.e-kreta.hu/integration-kretamobile-api/v1/kommunikacio/postaladaelemek
+  to: [legacy/integration-kretamobile-api-v1-kommunikacio-postaladaelemek-id]
+  reason: The code and the docs append an id to this address, which the import had cut off.
+- from: "{school}/mapi/api/v1/hazifeladat/deletetanulohazifeladat"
+  to: [legacy/mapi-api-v1-hazifeladat-deletetanulohazifeladat-id]
+  reason: The code appends the homework id to this address after a slash, which the import had cut off.
+- from: "{school}/mapi/api/v1/hazifeladat/tanarhazifeladat"
+  to: [legacy/mapi-api-v1-hazifeladat-tanarhazifeladat-id]
+  reason: The code and the docs append the homework id to this address after a slash, which the import had cut off.
+- from: "{school}/mapi/api/v1/hazifeladat/tanulohazifeladatlista"
+  to: [legacy/mapi-api-v1-hazifeladat-tanulohazifeladatlista-id]
+  reason: The code appends the homework id to this address after a slash, which the import had cut off.

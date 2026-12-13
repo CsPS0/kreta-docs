@@ -36,8 +36,6 @@ usage:
         line: 61
       - file: tools/createTemplate.js
         line: 23
-      - file: tools/createTemplate.js
-        line: 23
   - app: folio-extension
     method: unknown
     state: unchecked
@@ -60,8 +58,6 @@ usage:
         line: 172
       - file: settings/index.js
         line: 61
-      - file: tools/createTemplate.js
-        line: 23
       - file: tools/createTemplate.js
         line: 23
   - app: kreta-student-ios-app

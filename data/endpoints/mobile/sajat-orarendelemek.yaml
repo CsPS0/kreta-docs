@@ -100,6 +100,8 @@ usage:
         line: 52
       - file: apple/KretaKit/Sources/KretaKit/Net/KretaAPI.swift
         line: 51
+      - file: apple/KretaKit/Tests/KretaKitTests/SyncEngineTests.swift
+        line: 51
   - app: kreta-plusz
     method: unknown
     state: unchecked
@@ -128,6 +130,8 @@ usage:
     method: unknown
     state: unchecked
     evidence:
+      - file: crates/kreten-core/src/integration_tests.rs
+        line: 98
       - file: crates/kreten-core/src/lib.rs
         line: 255
   - app: micr0softstore-kreten
@@ -162,6 +166,8 @@ usage:
     evidence:
       - file: RadirKit/Sources/RadirKit/Timetable/TimetableService.swift
         line: 8
+      - file: RadirKit/Tests/RadirKitTests/TimetableServiceTests.swift
+        line: 15
       - file: marketing/og/og-api.html
         line: 37
       - file: web/public/kreta-api/index.html

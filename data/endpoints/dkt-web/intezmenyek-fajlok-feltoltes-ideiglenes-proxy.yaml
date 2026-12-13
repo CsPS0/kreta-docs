@@ -1,7 +1,7 @@
-id: dkt-web/intezmenyek-tanulok-osztalyok
+id: dkt-web/intezmenyek-fajlok-feltoltes-ideiglenes-proxy
 group: dkt-web
 host: kretadktapi.e-kreta.hu
-path: /dktapi/intezmenyek/tanulok/osztalyok
+path: /dktapi/intezmenyek/fajlok/feltoltes/ideiglenes/proxy
 address: assumed
 quirks: []
 reviewed: false
@@ -12,16 +12,16 @@ operations:
     params: []
     errors: []
 usage:
-  - app: ellenorzo
+  - app: kreta-tui
     method: unknown
     state: unchecked
     evidence:
-      - file: src/app/_services/administration.service.ts
-        line: 73
-  - app: naplo
+      - file: src/api/client.rs
+        line: 177
+  - app: radir
     method: unknown
     state: unchecked
     evidence:
-      - file: src/app/_services/kreta-eugy.service.ts
-        line: 66
+      - file: web/public/kreta-api/index.html
+        line: 426
 sources: []

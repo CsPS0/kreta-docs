@@ -16,22 +16,16 @@ usage:
     method: unknown
     state: unchecked
     evidence:
-      - file: refilc/lib/api/login.dart
-        line: 24
       - file: refilc/lib/api/providers/status_provider.dart
         line: 93
       - file: refilc_kreta_api/lib/client/api.dart
         line: 106
-      - file: refilc_kreta_api/lib/client/client.dart
-        line: 7
   - app: bru02-kreten
     method: unknown
     state: unchecked
     evidence:
       - file: lib/client/api.dart
         line: 52
-      - file: lib/client/client.dart
-        line: 5
   - app: chalkbot
     method: unknown
     state: unchecked
@@ -52,18 +46,6 @@ usage:
         line: 96
       - file: folio_kreta_api/lib/client/api.dart
         line: 119
-  - app: kreten-desktop
-    method: unknown
-    state: docs-only
-    evidence:
-      - file: docs/UPSTREAM.md
-        line: 51
-  - app: naplo-archive
-    method: unknown
-    state: unchecked
-    evidence:
-      - file: filcnaplo/lib/api/login.dart
-        line: 22
   - app: novynaplo
     method: unknown
     state: unchecked
@@ -76,14 +58,6 @@ usage:
     evidence:
       - file: lib/api/api.dart
         line: 137
-  - app: proxy
-    method: unknown
-    state: unchecked
-    evidence:
-      - file: src/services/ekreta.ts
-        line: 2
-      - file: src/services/ekreta.ts
-        line: 6
   - app: radir
     method: unknown
     state: unchecked

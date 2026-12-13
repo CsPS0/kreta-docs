@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import type { Dataset, Endpoint, Evidence } from "@kreta-docs/schema";
-import { checkEvidence } from "../src/evidence.ts";
+import { checkAccounted, checkEvidence } from "../src/evidence.ts";
 
 const work = mkdtempSync(join(tmpdir(), "collect-evidence-"));
 afterAll(() => rmSync(work, { recursive: true, force: true }));
@@ -79,5 +79,52 @@ describe("checkEvidence", () => {
     const d = ds(endpoint([{ file: "api.js", line: 2 }]));
     d.apps = [{ slug: "alpha", repo: "o/alpha", commit: "a".repeat(40) } as never];
     expect(checkEvidence(d, repoDir).filter((p) => !p.message.includes("commit"))).toEqual([]);
+  });
+});
+
+describe("checkEvidence: state against the lines", () => {
+  put("alpha/live.js", `get("https://klik.e-kreta.hu/ellenorzo/V3/Sajat/Ertekelesek");\n`);
+  put("alpha/dead.js", `// get("https://klik.e-kreta.hu/ellenorzo/V3/Sajat/Ertekelesek");\n`);
+  const withState = (state: "unchecked" | "called" | "defined-only" | "docs-only", evidence: Evidence[]) => {
+    const e = endpoint(evidence);
+    e.usage[0]!.state = state;
+    return checkEvidence(ds(e), repoDir, [{ slug: "alpha", repo: "o/alpha", commit: "a".repeat(40) }])
+      .map((p) => p.message).filter((m) => !m.includes("commit"));
+  };
+  const live: Evidence = { file: "live.js", line: 1 };
+  const dead: Evidence = { file: "dead.js", line: 1 };
+
+  test("a code state with no evidence", () => {
+    expect(withState("unchecked", [])).toEqual([expect.stringContaining("evidence is empty")]);
+    expect(withState("defined-only", [])).toEqual([expect.stringContaining("evidence is empty")]);
+    expect(withState("docs-only", [])).toEqual([]);
+  });
+  test("defined-only on a live line", () => {
+    expect(withState("defined-only", [dead])).toEqual([]);
+    expect(withState("defined-only", [dead, live])).toEqual([expect.stringContaining("live code")]);
+  });
+  test("unchecked or called with every line commented out", () => {
+    expect(withState("unchecked", [dead])).toEqual([expect.stringContaining("commented out")]);
+    expect(withState("called", [dead])).toEqual([expect.stringContaining("commented out")]);
+    expect(withState("unchecked", [dead, live])).toEqual([]);
+  });
+});
+
+describe("checkAccounted", () => {
+  const e = (path: string): Endpoint => ({ ...endpoint([]), id: `mobile/${path.slice(1)}`, path });
+  const accounted = (keys: string[], endpoints: Endpoint[], leftOut: string[], corrections: { from: string; to: string[] }[]) =>
+    checkAccounted(
+      { ...ds(endpoint([])), endpoints, leftOut: leftOut.map((path) => ({ path, reason: "x" })) },
+      keys, corrections.map((c) => ({ ...c, reason: "x" })),
+    ).map((p) => p.message);
+
+  test("a key must be an endpoint, left out or corrected", () => {
+    const keys = ["host/a", "host/b", "host/c", "host/d"];
+    expect(accounted(keys, [{ ...e("/a"), host: "host" }], ["host/b"], [{ from: "host/c", to: ["mobile/a"] }]))
+      .toEqual([expect.stringContaining("host/d")]);
+  });
+  test("a correction must point at endpoints and must not be one itself", () => {
+    expect(accounted(["host/a"], [{ ...e("/a"), host: "host" }], [], [{ from: "host/a", to: ["mobile/nowhere"] }]))
+      .toEqual([expect.stringContaining("mobile/nowhere"), expect.stringContaining("still an endpoint")]);
   });
 });

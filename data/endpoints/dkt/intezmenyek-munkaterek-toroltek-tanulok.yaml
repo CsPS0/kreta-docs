@@ -1,7 +1,7 @@
-id: dkt-web/intezmenyek-tanulok-uzenetek-regi
-group: dkt-web
-host: kretadktapi.e-kreta.hu
-path: /dktapi/intezmenyek/tanulok/uzenetek/regi
+id: dkt/intezmenyek-munkaterek-toroltek-tanulok
+group: dkt
+host: school
+path: /dktapi/intezmenyek/munkaterek/toroltek/tanulok
 address: assumed
 quirks: []
 reviewed: false
@@ -17,7 +17,5 @@ usage:
     state: unchecked
     evidence:
       - file: src/dkt/endpoints.ts
-        line: 53
-      - file: src/dkt/endpoints.ts
-        line: 55
+        line: 19
 sources: []

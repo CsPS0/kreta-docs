@@ -18,12 +18,6 @@ usage:
     evidence:
       - file: refilc_kreta_api/lib/client/api.dart
         line: 128
-  - app: atlantisz
-    method: unknown
-    state: docs-only
-    evidence:
-      - file: kreta_docs.md
-        line: 421
   - app: bru02-kreten
     method: unknown
     state: defined-only
@@ -84,8 +78,6 @@ usage:
     method: unknown
     state: unchecked
     evidence:
-      - file: kreta_api/lib/src/endpoints.dart
-        line: 71
       - file: kreta_api/lib/src/endpoints.dart
         line: 74
 sources:

@@ -30,7 +30,7 @@ usage:
         line: 260
   - app: kreta
     method: unknown
-    state: defined-only
+    state: docs-only
     evidence:
       - file: kreta-rs/src/types.rs
         line: 5

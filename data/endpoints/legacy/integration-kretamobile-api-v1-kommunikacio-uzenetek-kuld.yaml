@@ -1,8 +1,8 @@
-id: legacy/integration-kretamobile-api-v1-kommunikacio-postaladaelemek
+id: legacy/integration-kretamobile-api-v1-kommunikacio-uzenetek-kuld
 group: legacy
 host: eugyintezes.e-kreta.hu
-path: /integration-kretamobile-api/v1/kommunikacio/postaladaelemek
-address: confirmed
+path: /integration-kretamobile-api/v1/kommunikacio/uzenetek/kuld
+address: assumed
 quirks: []
 reviewed: false
 verified: null
@@ -12,10 +12,10 @@ operations:
     params: []
     errors: []
 usage:
-  - app: atlantisz
+  - app: tinta-naplo
     method: unknown
     state: unchecked
     evidence:
-      - file: index.js
-        line: 176
+      - file: kreta_api/lib/src/endpoints.dart
+        line: 104
 sources: []

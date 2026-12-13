@@ -1,7 +1,7 @@
-id: web/intezmeny-informaciokintezmeny
-group: web
+id: teacher/v3-osztalycsoport-ertekeles-mondatbank
+group: teacher
 host: school
-path: /Intezmeny/InformaciokIntezmeny
+path: /naplo/v3/OsztalyCsoport/Ertekeles/Mondatbank
 address: assumed
 quirks: []
 reviewed: false
@@ -12,10 +12,10 @@ operations:
     params: []
     errors: []
 usage:
-  - app: kreta-student-ios-app
+  - app: kreta-js
     method: unknown
     state: unchecked
     evidence:
-      - file: KretaStudent/App/Networking/KretaEndpoint.swift
-        line: 231
+      - file: src/api.ts
+        line: 88
 sources: []

@@ -1,7 +1,7 @@
-id: dkt-web/intezmenyek-tanulok-uzenofalak-id
+id: dkt-web/intezmenyek-tanulok-id
 group: dkt-web
 host: kretadktapi.e-kreta.hu
-path: /dktapi/intezmenyek/tanulok/uzenofalak/{}
+path: /dktapi/intezmenyek/tanulok/{}
 address: assumed
 quirks: []
 reviewed: false
@@ -15,10 +15,16 @@ operations:
         required: true
     errors: []
 usage:
-  - app: webkreta
+  - app: kreta-tui
     method: unknown
     state: unchecked
     evidence:
-      - file: src/dkt/endpoints.ts
-        line: 57
+      - file: src/api/client.rs
+        line: 257
+  - app: radir
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: web/public/kreta-api/index.html
+        line: 414
 sources: []

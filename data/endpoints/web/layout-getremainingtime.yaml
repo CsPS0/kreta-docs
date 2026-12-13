@@ -2,7 +2,7 @@ id: web/layout-getremainingtime
 group: web
 host: school
 path: /Layout/GetRemainingTime
-address: assumed
+address: confirmed
 quirks: []
 reviewed: false
 verified: null

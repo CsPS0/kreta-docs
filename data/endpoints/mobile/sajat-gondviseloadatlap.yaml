@@ -9,11 +9,11 @@ verified: null
 operations:
   - method: GET
     effect: unknown
-    params: &a1 []
+    params: []
     errors: []
   - method: PUT
     effect: unknown
-    params: *a1
+    params: []
     errors: []
 usage:
   - app: e-kreta-hun0r

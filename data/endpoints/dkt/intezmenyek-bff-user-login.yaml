@@ -1,7 +1,7 @@
-id: legacy/mapi-api-v1-hazifeladat-deletetanulohazifeladat
-group: legacy
+id: dkt/intezmenyek-bff-user-login
+group: dkt
 host: school
-path: /mapi/api/v1/HaziFeladat/DeleteTanuloHaziFeladat
+path: /dktapi/intezmenyek/bff/user-login
 address: assumed
 quirks: []
 reviewed: false
@@ -12,10 +12,10 @@ operations:
     params: []
     errors: []
 usage:
-  - app: ellenorzo
+  - app: webkreta
     method: unknown
     state: unchecked
     evidence:
-      - file: src/app/_services/kreta.service.ts
-        line: 946
+      - file: src/dkt/endpoints.ts
+        line: 13
 sources: []

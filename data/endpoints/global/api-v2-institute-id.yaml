@@ -1,0 +1,24 @@
+id: global/api-v2-institute-id
+group: global
+host: kretaglobalmobileapi2.ekreta.hu
+path: /api/v2/Institute/{}
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params:
+      - name: id
+        in: path
+        required: true
+    errors: []
+usage:
+  - app: atlantisz
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: index.js
+        line: 37
+sources: []

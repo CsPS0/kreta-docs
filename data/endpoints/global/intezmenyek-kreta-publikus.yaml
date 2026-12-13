@@ -18,12 +18,24 @@ usage:
     evidence:
       - file: src/endpoints/schools.rs
         line: 25
+  - app: kreta-api
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: GlobalApi.cs
+        line: 17
   - app: kreta-ical
     method: unknown
     state: unchecked
     evidence:
       - file: tests_ical.py
         line: 153
+  - app: kreta-js
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 32
   - app: kreten-desktop
     method: unknown
     state: unchecked
