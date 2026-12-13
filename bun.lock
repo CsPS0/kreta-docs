@@ -17,8 +17,19 @@
         "zod": "^4.0.0",
       },
     },
+    "scripts/collect": {
+      "name": "@kreta-docs/collect",
+      "version": "0.0.0",
+      "dependencies": {
+        "@kreta-docs/schema": "workspace:*",
+        "yaml": "^2.8.0",
+        "zod": "^4.0.0",
+      },
+    },
   },
   "packages": {
+    "@kreta-docs/collect": ["@kreta-docs/collect@workspace:scripts/collect"],
+
     "@kreta-docs/schema": ["@kreta-docs/schema@workspace:packages/schema"],
 
     "@types/bun": ["@types/bun@1.4.5", "", { "dependencies": { "bun-types": "1.4.5" } }, "sha512-DpgwNI9z0L1S0gtb45QLCWgwCUcMLnsHYMJHQvpNj7erGiCGBvpggltAIeARrtobNMKMuy0UP7i56tKKgwFs/Q=="],

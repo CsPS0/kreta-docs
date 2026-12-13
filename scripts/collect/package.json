@@ -1,0 +1,11 @@
+{
+  "name": "@kreta-docs/collect",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@kreta-docs/schema": "workspace:*",
+    "yaml": "^2.8.0",
+    "zod": "^4.0.0"
+  }
+}
