@@ -1,0 +1,190 @@
+import type { Dataset, Endpoint, FieldList, Group, Why } from "./types.ts";
+
+export type Problem = { file: string; message: string };
+
+const BUILTIN_TYPES = new Set(["string", "integer", "number", "boolean", "datetime", "unknown"]);
+const ISO_8601 = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})?)?$/;
+const TYPE_GRAMMAR = /^([^[\]?\s]+)(\[\])?(\?)?$/;
+
+const blank = (s: string | undefined) => !s || s.trim() === "";
+const fileOf = (e: Endpoint) => `endpoints/${e.id}.yaml`;
+const isObject = (v: unknown): v is Record<string, unknown> =>
+  typeof v === "object" && v !== null && !Array.isArray(v);
+
+const normalizedPath = (p: string) => p.toLowerCase().replace(/\{[^}]*\}/g, "{}");
+
+const ARROWS_AND_MARKS = /[\u00A9\u00AE\u2122\u2190-\u21FF]/u;
+const PICTOGRAPH = /\p{Extended_Pictographic}|\p{Emoji_Presentation}|[\uFE0F\u20E3]/gu;
+function hasEmoji(text: string): boolean {
+  return (text.match(PICTOGRAPH) ?? []).some((m) => !ARROWS_AND_MARKS.test(m));
+}
+
+function forEachText(value: unknown, path: string, visit: (text: string, path: string) => void) {
+  if (typeof value === "string") visit(value, path);
+  else if (Array.isArray(value)) value.forEach((v, i) => forEachText(v, `${path}[${i}]`, visit));
+  else if (isObject(value))
+    for (const [k, v] of Object.entries(value)) forEachText(v, path ? `${path}.${k}` : k, visit);
+}
+
+type ParsedType = { base: string; list: boolean; optional: boolean };
+function parseType(type: string): ParsedType | undefined {
+  const m = TYPE_GRAMMAR.exec(type);
+  return m ? { base: m[1]!, list: !!m[2], optional: !!m[3] } : undefined;
+}
+
+function checkSample(
+  value: unknown, list: FieldList, lists: Map<string, FieldList>, path: string, out: string[],
+) {
+  if (!isObject(value)) {
+    out.push(`${path}: expected an object for field list "${list.name}"`);
+    return;
+  }
+  const known = new Set(list.fields.map((f) => f.name));
+  for (const key of Object.keys(value))
+    if (!known.has(key)) out.push(`${path}.${key}: not a field of "${list.name}"`);
+
+  for (const field of list.fields) {
+    const here = `${path}.${field.name}`;
+    const type = parseType(field.type);
+    if (!type) continue; // reported by the type check
+    const v = value[field.name];
+    if (v === undefined || v === null) {
+      if (!type.optional && !(v === null && type.base === "unknown" && !type.list))
+        out.push(`${here}: missing, but type "${field.type}" is not optional`);
+      continue;
+    }
+    if (type.list) {
+      if (!Array.isArray(v)) {
+        out.push(`${here}: expected a list for type "${field.type}"`);
+        continue;
+      }
+      v.forEach((item, i) => checkValue(item, type.base, field.type, lists, `${here}[${i}]`, out));
+    } else {
+      checkValue(v, type.base, field.type, lists, here, out);
+    }
+  }
+}
+
+function checkValue(
+  v: unknown, base: string, typeText: string, lists: Map<string, FieldList>, path: string, out: string[],
+) {
+  const wrong = (what: string) => out.push(`${path}: expected ${what} for type "${typeText}"`);
+  switch (base) {
+    case "unknown": return;
+    case "string": if (typeof v !== "string") wrong("a string"); return;
+    case "integer": if (!Number.isInteger(v)) wrong("an integer"); return;
+    case "number": if (typeof v !== "number" || !Number.isFinite(v)) wrong("a number"); return;
+    case "boolean": if (typeof v !== "boolean") wrong("a boolean"); return;
+    case "datetime": if (typeof v !== "string" || !ISO_8601.test(v)) wrong("an ISO 8601 string"); return;
+  }
+  const inner = lists.get(base);
+  if (inner) checkSample(v, inner, lists, path, out);
+}
+
+function checkFieldLists(ds: Dataset): Problem[] {
+  const problems: Problem[] = [];
+  const lists = new Map(ds.fields.map((f) => [f.name, f]));
+  for (const list of ds.fields) {
+    const out: string[] = [];
+    for (const field of list.fields) {
+      const type = parseType(field.type);
+      const at = `${list.name}.${field.name}`;
+      if (!type) out.push(`${at}: type "${field.type}" cannot be parsed`);
+      else if (!BUILTIN_TYPES.has(type.base) && !lists.has(type.base))
+        out.push(`${at}: type "${field.type}" names an unknown field list "${type.base}"`);
+    }
+    checkSample(list.sample, list, lists, `${list.name}.sample`, out);
+    problems.push(...out.map((message) => ({ file: "fields.yaml", message })));
+  }
+  return problems;
+}
+
+function checkWhy(why: Why | undefined, hasEvidence: boolean, at: string, file: string): Problem[] {
+  if (!why || why.origin !== "author" || !blank(why.link) || hasEvidence) return [];
+  return [{ file, message: `${at}: why.origin is "author" but there is no link${at === "why" ? "" : " or evidence"}` }];
+}
+
+export function checkDataset(ds: Dataset): Problem[] {
+  const problems: Problem[] = [];
+  const apps = new Set(ds.apps.map((a) => a.slug));
+  const sources = new Set(ds.sources.map((s) => s.slug));
+  const lists = new Set(ds.fields.map((f) => f.name));
+
+  for (const e of ds.endpoints) {
+    const file = fileOf(e);
+    const add = (message: string) => problems.push({ file, message });
+
+    e.usage.forEach((u, i) => {
+      if (!apps.has(u.app)) add(`usage[${i}]: unknown app "${u.app}"`);
+      problems.push(...checkWhy(u.why, u.evidence.length > 0, `usage[${i}]`, file));
+    });
+    for (const s of e.sources) if (!sources.has(s)) add(`sources: unknown source "${s}"`);
+    problems.push(...checkWhy(e.why, false, "why", file));
+
+    const seen = new Set<string>();
+    e.operations.forEach((op, i) => {
+      if (op.response !== undefined) {
+        const name = op.response.endsWith("[]") ? op.response.slice(0, -2) : op.response;
+        if (!lists.has(name)) add(`operations[${i}]: unknown field list "${op.response}"`);
+      }
+      if (seen.has(op.method)) add(`operations[${i}]: method ${op.method} appears more than once`);
+      seen.add(op.method);
+    });
+  }
+
+  const byPath = new Map<string, Endpoint[]>();
+  for (const e of ds.endpoints) {
+    const key = normalizedPath(e.path);
+    byPath.set(key, [...(byPath.get(key) ?? []), e]);
+  }
+  for (const group of byPath.values()) {
+    const [first, ...rest] = group;
+    for (const e of rest) {
+      const message = e.host.toLowerCase() === first!.host.toLowerCase()
+        ? `same host and path as ${first!.id}`
+        : `same path as ${first!.id} on another host ("${first!.host}" and "${e.host}")`;
+      problems.push({ file: fileOf(e), message });
+    }
+  }
+
+  problems.push(...checkFieldLists(ds));
+
+  const emoji = (file: string, value: unknown) =>
+    forEachText(value, "", (text, path) => {
+      if (hasEmoji(text)) problems.push({ file, message: `${path || "(value)"}: contains an emoji` });
+    });
+  for (const e of ds.endpoints) emoji(fileOf(e), e);
+  for (const a of ds.apps) emoji(`apps/${a.slug}.yaml`, a);
+  emoji("sources.yaml", ds.sources);
+  emoji("fields.yaml", ds.fields);
+  emoji("left-out.yaml", ds.leftOut);
+
+  return problems;
+}
+
+export function checkComplete(ds: Dataset, group: Group): Problem[] {
+  const problems: Problem[] = [];
+  for (const e of ds.endpoints.filter((x) => x.group === group)) {
+    const add = (message: string) => problems.push({ file: fileOf(e), message });
+
+    if (blank(e.title)) add("title is missing");
+    if (blank(e.summary)) add("summary is missing");
+    if (!e.why || blank(e.why.text)) add("why is missing");
+    if (e.address === "assumed" && blank(e.addressNote))
+      add("address is assumed and addressNote does not explain it");
+
+    e.usage.forEach((u, i) => {
+      if (u.state === "unchecked") add(`usage[${i}] (${u.app}): state is unchecked`);
+      if (u.state === "called" && blank(u.how)) add(`usage[${i}] (${u.app}): called but has no how`);
+    });
+
+    e.operations.forEach((op, i) => {
+      const at = `operations[${i}] (${op.method})`;
+      if ((op.method === "unknown" || op.effect === "unknown") && blank(op.responseNote))
+        add(`${at}: method or effect is unknown and responseNote does not explain it`);
+      if (op.response === undefined && blank(op.responseNote))
+        add(`${at}: has neither response nor responseNote`);
+    });
+  }
+  return problems;
+}

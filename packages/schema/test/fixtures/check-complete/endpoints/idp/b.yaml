@@ -1,0 +1,21 @@
+id: idp/b
+group: idp
+host: example.invalid
+path: /b
+address: confirmed
+title: B
+summary: B summary
+why:
+  text: Because.
+  origin: our-reading
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: read
+    params: []
+    responseNote: Empty answer.
+    errors: []
+usage: []
+sources: []

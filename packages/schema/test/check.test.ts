@@ -1,0 +1,183 @@
+import { describe, expect, test } from "bun:test";
+import { checkComplete, checkDataset, type Dataset, type Endpoint, type Operation } from "../src/index.ts";
+import { app, dataset, endpoint, fieldList, source, usage } from "./helpers.ts";
+
+const op = (over: Partial<Operation> = {}): Operation => ({
+  method: "GET", effect: "read", params: [], response: "List", errors: [], ...over,
+});
+const base = (over: Partial<Dataset> = {}) =>
+  dataset({
+    apps: [app("folio", "folio")],
+    sources: [source("nzx", "nzx")],
+    fields: [fieldList("List", [{ name: "id", type: "integer" }], { id: 1 })],
+    ...over,
+  });
+const messages = (ds: Dataset) => checkDataset(ds).map((p) => p.message);
+const ep = (over: Partial<Endpoint> = {}) => endpoint({ operations: [op()], ...over });
+
+describe("checkDataset", () => {
+  test("a clean dataset has no problems", () =>
+    expect(checkDataset(base({ endpoints: [ep({ usage: [usage("folio")], sources: ["nzx"] })] }))).toEqual([]));
+
+  test("unknown app", () => {
+    const p = checkDataset(base({ endpoints: [ep({ usage: [usage("ghost")] })] }));
+    expect(p).toEqual([{ file: "endpoints/mobile/a.yaml", message: expect.stringContaining('unknown app "ghost"') }]);
+  });
+  test("unknown source", () =>
+    expect(messages(base({ endpoints: [ep({ sources: ["ghost"] })] }))).toEqual([expect.stringContaining('unknown source "ghost"')]));
+  test("unknown field list in a response, also as a list", () => {
+    const ds = base({ endpoints: [ep({ operations: [op({ response: "Nope[]" })] })] });
+    expect(messages(ds)).toEqual([expect.stringContaining('unknown field list "Nope[]"')]);
+  });
+  test("a response that is a list of a known field list is fine", () =>
+    expect(checkDataset(base({ endpoints: [ep({ operations: [op({ response: "List[]" })] })] }))).toEqual([]));
+
+  test("same host and path ignoring case, and any placeholder name", () => {
+    const ds = base({
+      endpoints: [
+        ep({ id: "mobile/a", path: "/Sajat/{id}" }),
+        ep({ id: "mobile/b", path: "/sajat/{other}", host: "EXAMPLE.invalid" }),
+      ],
+    });
+    const p = checkDataset(ds);
+    expect(p).toEqual([{ file: "endpoints/mobile/b.yaml", message: "same host and path as mobile/a" }]);
+  });
+  test("the same path on two hosts", () => {
+    const ds = base({ endpoints: [ep({ id: "mobile/a" }), ep({ id: "mobile/b", host: "other.invalid" })] });
+    expect(messages(ds)).toEqual([expect.stringContaining("same path as mobile/a on another host")]);
+  });
+  test("the same method twice in one endpoint", () =>
+    expect(messages(base({ endpoints: [ep({ operations: [op(), op()] })] }))).toEqual([
+      expect.stringContaining("method GET appears more than once"),
+    ]));
+
+  describe("why.origin author", () => {
+    const author = { text: "t", origin: "author" as const };
+    test("endpoint level needs a link", () => {
+      expect(messages(base({ endpoints: [ep({ why: author })] }))).toEqual([expect.stringContaining("no link")]);
+      expect(checkDataset(base({ endpoints: [ep({ why: { ...author, link: "https://example.invalid/x" } })] }))).toEqual([]);
+    });
+    test("usage level needs a link or evidence", () => {
+      const bare = base({ endpoints: [ep({ usage: [usage("folio", { why: author })] })] });
+      expect(messages(bare)).toEqual([expect.stringContaining("no link or evidence")]);
+      const withEvidence = base({
+        endpoints: [ep({ usage: [usage("folio", { why: author, evidence: [{ file: "a.dart", line: 1 }] })] })],
+      });
+      expect(checkDataset(withEvidence)).toEqual([]);
+    });
+    test("our-reading needs nothing", () =>
+      expect(checkDataset(base({ endpoints: [ep({ why: { text: "t", origin: "our-reading" } })] }))).toEqual([]));
+  });
+
+  describe("emoji", () => {
+    test("is found in any text value, with its file", () => {
+      const ds = base({
+        endpoints: [ep({ quirks: ["fine", "bad \u{1F600}"] })],
+        apps: [{ ...app("folio", "folio"), summary: "ok \u2705" }],
+        leftOut: [{ path: "/x", reason: "\u26A0\uFE0F" }],
+      });
+      const p = checkDataset(ds);
+      expect(p.map((x) => x.file).sort()).toEqual(["apps/folio.yaml", "endpoints/mobile/a.yaml", "left-out.yaml"]);
+      expect(p.every((x) => x.message.includes("emoji"))).toBe(true);
+      expect(p.find((x) => x.file.startsWith("endpoints"))!.message).toContain("quirks[1]");
+    });
+    test("Hungarian letters, dashes, arrows and typographic quotes are not emoji", () => {
+      const text = "Árvíztűrő tükörfúrógép \u2013 \u2014 \u2192 \u2194 \u201Eidézet\u201D \u00A9";
+      expect(checkDataset(base({ endpoints: [ep({ quirks: [text] })] }))).toEqual([]);
+    });
+  });
+
+  describe("field lists", () => {
+    const check = (fields: { name: string; type: string }[], sample: unknown, extra = []) =>
+      checkDataset(base({ fields: [fieldList("T", fields, sample), ...extra] })).map((p) => p.message);
+
+    test("a missing field", () =>
+      expect(check([{ name: "a", type: "string" }, { name: "b", type: "string" }], { a: "x" })).toEqual([
+        expect.stringContaining("T.sample.b: missing"),
+      ]));
+    test("an extra field", () =>
+      expect(check([{ name: "a", type: "string" }], { a: "x", z: 1 })).toEqual([
+        expect.stringContaining("T.sample.z: not a field"),
+      ]));
+    test("a wrongly typed field", () =>
+      expect(check([{ name: "a", type: "integer" }], { a: "x" })).toEqual([
+        expect.stringContaining("T.sample.a: expected an integer"),
+      ]));
+    test("optional allows missing and null", () => {
+      expect(check([{ name: "a", type: "string?" }], {})).toEqual([]);
+      expect(check([{ name: "a", type: "string?" }], { a: null })).toEqual([]);
+      expect(check([{ name: "a", type: "string" }], { a: null })).toHaveLength(1);
+    });
+    test("lists, datetime and unknown", () => {
+      const fields = [
+        { name: "l", type: "integer[]" }, { name: "d", type: "datetime" }, { name: "u", type: "unknown" },
+      ];
+      expect(check(fields, { l: [1, 2], d: "2026-01-01T10:00:00Z", u: { any: 1 } })).toEqual([]);
+      expect(check(fields, { l: [1, "x"], d: "yesterday", u: 1 })).toEqual([
+        expect.stringContaining("T.sample.l[1]"),
+        expect.stringContaining("T.sample.d: expected an ISO 8601"),
+      ]);
+      expect(check([{ name: "l", type: "integer[]" }], { l: 3 })).toEqual([expect.stringContaining("expected a list")]);
+    });
+    test("a type naming another list is checked recursively", () => {
+      const inner = fieldList("Inner", [{ name: "n", type: "number" }], { n: 1 });
+      const fields = [{ name: "i", type: "Inner" }, { name: "many", type: "Inner[]" }];
+      expect(check(fields, { i: { n: 1 }, many: [{ n: 2 }] }, [inner] as never)).toEqual([]);
+      expect(check(fields, { i: { n: "x" }, many: [{ n: 2, q: 1 }] }, [inner] as never)).toEqual([
+        expect.stringContaining("T.sample.i.n: expected a number"),
+        expect.stringContaining("T.sample.many[0].q: not a field"),
+      ]);
+    });
+    test("an unknown list name or an unparsable type is a problem", () => {
+      expect(check([{ name: "a", type: "Ghost[]?" }], { a: [] })).toEqual([expect.stringContaining('unknown field list "Ghost"')]);
+      expect(check([{ name: "a", type: "string?[]" }], {})).toEqual([expect.stringContaining("cannot be parsed")]);
+      expect(check([{ name: "a", type: "" }], {})).toEqual([expect.stringContaining("cannot be parsed")]);
+    });
+    test("lists that refer to each other in a circle do not hang", () => {
+      const a = fieldList("A", [{ name: "b", type: "B?" }], { b: { a: null } });
+      const b = fieldList("B", [{ name: "a", type: "A?" }], { a: { b: null } });
+      expect(checkDataset(base({ fields: [a, b] }))).toEqual([]);
+    });
+    test("a sample that is not an object", () =>
+      expect(check([{ name: "a", type: "string" }], [1])).toEqual([expect.stringContaining("expected an object")]));
+  });
+});
+
+describe("checkComplete", () => {
+  const full = (over: Partial<Endpoint> = {}) =>
+    ep({
+      title: "T", summary: "S", why: { text: "w", origin: "our-reading" },
+      usage: [usage("folio")], ...over,
+    });
+  const run = (e: Endpoint, group = "mobile" as const) => checkComplete(base({ endpoints: [e] }), group).map((p) => p.message);
+
+  test("a complete endpoint has no problems", () => expect(run(full())).toEqual([]));
+  test("missing title, summary, why", () => {
+    const m = run(full({ title: undefined, summary: " ", why: undefined }));
+    expect(m).toEqual(["title is missing", "summary is missing", "why is missing"]);
+  });
+  test("an unchecked usage", () =>
+    expect(run(full({ usage: [usage("folio", { state: "unchecked" })] }))).toEqual([expect.stringContaining("unchecked")]));
+  test("a called usage needs how, docs-only does not", () => {
+    expect(run(full({ usage: [usage("folio", { how: undefined })] }))).toEqual([expect.stringContaining("no how")]);
+    expect(run(full({ usage: [usage("folio", { how: undefined, state: "docs-only" })] }))).toEqual([]);
+  });
+  test("unknown method or effect needs a responseNote", () => {
+    expect(run(full({ operations: [op({ method: "unknown" })] }))).toEqual([expect.stringContaining("unknown")]);
+    expect(run(full({ operations: [op({ effect: "unknown" })] }))).toEqual([expect.stringContaining("unknown")]);
+    expect(run(full({ operations: [op({ effect: "unknown", responseNote: "why" })] }))).toEqual([]);
+  });
+  test("an operation needs a response or a responseNote", () => {
+    expect(run(full({ operations: [op({ response: undefined })] }))).toEqual([expect.stringContaining("neither response")]);
+    expect(run(full({ operations: [op({ response: undefined, responseNote: "empty" })] }))).toEqual([]);
+  });
+  test("an assumed address needs an addressNote", () => {
+    expect(run(full({ address: "assumed" }))).toEqual([expect.stringContaining("assumed")]);
+    expect(run(full({ address: "assumed", addressNote: "seen in docs" }))).toEqual([]);
+  });
+  test("only the asked group is checked", () => {
+    const incomplete = ep({ id: "idp/x", group: "idp" });
+    expect(checkComplete(base({ endpoints: [incomplete] }), "mobile")).toEqual([]);
+    expect(checkComplete(base({ endpoints: [incomplete] }), "idp").length).toBeGreaterThan(0);
+  });
+});
