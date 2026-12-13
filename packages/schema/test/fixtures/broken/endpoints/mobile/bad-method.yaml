@@ -1,0 +1,16 @@
+id: mobile/bad-method
+group: mobile
+host: example.invalid
+path: /x
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: FETCH
+    effect: read
+    params: []
+    errors: []
+usage: []
+sources: []
+

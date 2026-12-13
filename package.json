@@ -1,0 +1,19 @@
+{
+  "name": "kreta-docs",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*", "scripts/*", "apps/*"],
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "check": "bun run packages/schema/src/cli.ts",
+    "collect": "bun run scripts/collect/src/import.ts",
+    "dev": "bun run --cwd apps/site dev",
+    "build": "bun run --cwd apps/site build",
+    "lint": "bun run --cwd apps/site lint"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.9.3"
+  }
+}

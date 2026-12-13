@@ -1,0 +1,12 @@
+slug: demo-app
+repo: example/demo-app
+url: https://example.invalid/demo-app
+commit: "0000000000000000000000000000000000000000"
+name: Demo app
+kind: app
+family: demo
+familyReason: invented example
+status: unknown
+statusReason: invented example
+license: null
+lastActive: "2026-01-01"

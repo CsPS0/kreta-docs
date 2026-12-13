@@ -1,0 +1,8 @@
+- slug: demo-docs
+  name: Demo docs
+  url: https://example.invalid/docs
+  license: null
+  readOn: "2026-01-01"
+  family: demo
+  covers: nothing real
+  era: current

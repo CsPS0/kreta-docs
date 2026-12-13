@@ -1,0 +1,19 @@
+id: mobile/sajat-ertekelesek
+group: mobile
+host: example.invalid
+path: /ellenorzo/V3/Sajat/Ertekelesek
+address: confirmed
+title: Ertekelesek
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: read
+    params:
+      - name: datumTol
+        in: query
+        required: false
+    errors: []
+usage: []
+sources: []

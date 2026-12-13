@@ -1,0 +1,90 @@
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { parse } from "yaml";
+import { z } from "zod";
+import {
+  AppSchema, EndpointSchema, FieldListSchema, LeftOutSchema, SourceSchema,
+  type Dataset,
+} from "./types.ts";
+
+export class DataError extends Error {
+  constructor(readonly problems: string[]) {
+    super(`${problems.length} data problem(s):\n${problems.join("\n")}`);
+    this.name = "DataError";
+  }
+}
+
+const byCode = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+
+const listDir = (dir: string) =>
+  existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).sort((a, b) => byCode(a.name, b.name)) : [];
+
+function describe(rel: string, error: z.ZodError): string[] {
+  return error.issues.map((i) => `${rel}: ${i.path.join(".") || "(file)"}: ${i.message}`);
+}
+
+export function loadDataset(root: string): Dataset {
+  const problems: string[] = [];
+
+  function readYaml<T>(file: string, rel: string, schema: z.ZodType<T>): T | undefined {
+    let raw: unknown;
+    try {
+      raw = parse(readFileSync(file, "utf8"));
+    } catch (e) {
+      problems.push(`${rel}: (file): ${(e as Error).message.split("\n")[0]}`);
+      return undefined;
+    }
+    const result = schema.safeParse(raw);
+    if (!result.success) {
+      problems.push(...describe(rel, result.error));
+      return undefined;
+    }
+    return result.data;
+  }
+
+  function readList<T>(name: string, schema: z.ZodType<T>): T[] {
+    const file = join(root, name);
+    return existsSync(file) ? (readYaml(file, name, z.array(schema)) ?? []) : [];
+  }
+
+  const endpoints = [];
+  for (const group of listDir(join(root, "endpoints"))) {
+    if (!group.isDirectory()) continue;
+    for (const f of listDir(join(root, "endpoints", group.name))) {
+      if (!f.isFile() || !f.name.endsWith(".yaml")) continue;
+      const rel = `endpoints/${group.name}/${f.name}`;
+      const ep = readYaml(join(root, rel), rel, EndpointSchema);
+      if (!ep) continue;
+      const expected = `${group.name}/${f.name.slice(0, -".yaml".length)}`;
+      if (ep.id !== expected) {
+        problems.push(`${rel}: id: expected "${expected}" to match the file's folder and name, got "${ep.id}"`);
+        continue;
+      }
+      endpoints.push(ep);
+    }
+  }
+
+  const apps = [];
+  for (const f of listDir(join(root, "apps"))) {
+    if (!f.isFile() || !f.name.endsWith(".yaml")) continue;
+    const rel = `apps/${f.name}`;
+    const app = readYaml(join(root, rel), rel, AppSchema);
+    if (!app) continue;
+    const expected = f.name.slice(0, -".yaml".length);
+    if (app.slug !== expected) {
+      problems.push(`${rel}: slug: expected "${expected}" to match the file name, got "${app.slug}"`);
+      continue;
+    }
+    apps.push(app);
+  }
+
+  const sources = readList("sources.yaml", SourceSchema).sort((a, b) => byCode(a.slug, b.slug));
+  const fields = readList("fields.yaml", FieldListSchema).sort((a, b) => byCode(a.name, b.name));
+  const leftOut = readList("left-out.yaml", LeftOutSchema).sort((a, b) => byCode(a.path, b.path));
+
+  if (problems.length) throw new DataError(problems);
+
+  endpoints.sort((a, b) => byCode(a.id, b.id));
+  apps.sort((a, b) => byCode(a.slug, b.slug));
+  return { endpoints, apps, sources, fields, leftOut };
+}
