@@ -1,0 +1,21 @@
+id: web/comboboxhelperapi-gettantargylist
+group: web
+host: school
+path: /api/ComboBoxHelperApi/GetTantargyList
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: webkreta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/gradebook/endpoints.ts
+        line: 39
+sources: []

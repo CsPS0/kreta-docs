@@ -1,0 +1,21 @@
+id: dkt/intezmenyek-bff-url
+group: dkt
+host: school
+path: /dktapi/intezmenyek/bff/url
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: radir
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: web/public/kreta-api/index.html
+        line: 402
+sources: []

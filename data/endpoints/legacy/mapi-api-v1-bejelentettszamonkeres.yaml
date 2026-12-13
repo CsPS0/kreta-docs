@@ -1,0 +1,22 @@
+id: legacy/mapi-api-v1-bejelentettszamonkeres
+group: legacy
+host: school
+path: /mapi/api/v1/BejelentettSzamonkeres
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: szivacs-naplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/Helpers/RequestHelper.dart
+        line: 84
+sources:
+  - e-kreta-api-docs

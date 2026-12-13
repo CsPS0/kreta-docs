@@ -1,0 +1,21 @@
+id: teacher/v2-orarend-oranaplozas
+group: teacher
+host: school
+path: /Naplo/v2/Orarend/OraNaplozas
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: naplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/app/_services/kreta.service.ts
+        line: 359
+sources: []

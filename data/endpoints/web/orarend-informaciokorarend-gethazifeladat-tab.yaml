@@ -1,0 +1,38 @@
+id: web/orarend-informaciokorarend-gethazifeladat-tab
+group: web
+host: school
+path: /Orarend/InformaciokOrarend/GetHaziFeladat_Tab
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: firka-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: timetable/timetable.js
+        line: 183
+  - app: folio-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: dashboard/dashboard.js
+        line: 509
+      - file: timetable/timetable.js
+        line: 183
+  - app: kreta-student-ios-app
+    method: unknown
+    state: docs-only
+    evidence:
+      - file: api-docs/endpoints.md
+        line: 57
+      - file: api-docs/feature-coverage.md
+        line: 13
+sources:
+  - kreta-student-ios-docs

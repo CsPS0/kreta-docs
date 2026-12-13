@@ -1,0 +1,21 @@
+id: idp/well-known-openid-configuration
+group: idp
+host: idp.e-kreta.hu
+path: /.well-known/openid-configuration
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: kreta-recap
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: scripts/check-kreta-connection.mjs
+        line: 4
+sources: []

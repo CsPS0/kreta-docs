@@ -1,0 +1,348 @@
+import { afterAll, beforeEach, describe, expect, test } from "bun:test";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { loadDataset } from "@kreta-docs/schema";
+import { parse, stringify } from "yaml";
+import { importEndpoints, slugFor, toYaml, type Research, type ResearchEndpoint } from "../src/import.ts";
+
+const work = mkdtempSync(join(tmpdir(), "collect-import-"));
+afterAll(() => rmSync(work, { recursive: true, force: true }));
+
+describe("slugFor", () => {
+  test("slug", () =>
+    expect(slugFor("/ellenorzo/v3/Sajat/Ertekelesek/Atlagok/OsztalyAtlagok", "mobile"))
+      .toBe("sajat-ertekelesek-atlagok-osztalyatlagok"));
+  test("an id placeholder has a name in the slug", () =>
+    expect(slugFor("/ellenorzo/v3/Sajat/HaziFeladatok/{}", "mobile")).toBe("sajat-hazifeladatok-id"));
+  test("every group drops its own prefix", () => {
+    const cases: [string, string, string][] = [
+      ["eadmin", "/api/v1/Kommunikacio/Uzenetek", "kommunikacio-uzenetek"],
+      ["eadmin-web", "/api/bff/x/y", "x-y"],
+      ["dkt-mobil", "/dktapi/mobil/intezmenyek/a", "intezmenyek-a"],
+      ["dkt", "/dktapi/intezmenyek/a", "intezmenyek-a"],
+      ["dkt-web", "/dktapi/intezmenyek/a", "intezmenyek-a"],
+      ["teacher", "/naplo/v3/a/b", "v3-a-b"],
+      ["web", "/api/FooApi/Bar", "fooapi-bar"],
+      ["idp", "/connect/token", "connect-token"],
+      ["config", "/configuration/configurationdescriptor.json", "configuration-configurationdescriptor-json"],
+    ];
+    for (const [group, path, slug] of cases) expect(slugFor(path, group as never)).toBe(slug);
+  });
+  test("a path without the prefix keeps all its parts", () =>
+    expect(slugFor("/Other/Thing", "mobile")).toBe("other-thing"));
+});
+
+describe("toYaml", () => {
+  test("text that another YAML reader could take for something else is quoted", () => {
+    const text = toYaml({ a: "on", b: "no", c: "123", d: "1e3", e: "null", f: "~", g: "/plain/path", h: "true" });
+    for (const word of ["on", "no", "123", "1e3", "null", "~", "true"]) expect(text).toContain(`"${word}"`);
+    expect(text).toContain("g: /plain/path");
+    expect(parse(text)).toEqual({ a: "on", b: "no", c: "123", d: "1e3", e: "null", f: "~", g: "/plain/path", h: "true" });
+  });
+});
+
+// ---- fixtures
+
+type Files = Record<string, string>;
+type Setup = { repos: { slug: string; repo?: string; source?: string; files?: Files }[]; leftOut?: { path: string; reason: string }[] };
+
+let n = 0;
+let dataDir: string;
+let repoDir: string;
+const ep = (over: Partial<ResearchEndpoint> = {}): ResearchEndpoint => ({
+  group: "mobile", code: {}, docs: {}, nzx: null, method: [], ...over,
+});
+const research = (endpoints: Record<string, ResearchEndpoint>): Research => ({ generated: "x", commits: {}, endpoints });
+const write = (root: string, rel: string, text: string) => {
+  mkdirSync(dirname(join(root, rel)), { recursive: true });
+  writeFileSync(join(root, rel), text);
+};
+const setup = ({ repos, leftOut }: Setup) => {
+  n++;
+  dataDir = join(work, `data${n}`);
+  repoDir = join(work, `repos${n}`);
+  mkdirSync(dataDir, { recursive: true });
+  mkdirSync(repoDir, { recursive: true });
+  const entries = repos.map((r) => ({
+    slug: r.slug, repo: r.repo ?? `o/${r.slug}`, url: `https://x.invalid/${r.slug}`, commit: "a".repeat(40),
+    ...(r.source ? { source: r.source } : {}),
+  }));
+  write(dataDir, "repos.yaml", stringify(entries));
+  if (leftOut) write(dataDir, "left-out.yaml", stringify(leftOut));
+  for (const r of repos) if (r.files) for (const [f, t] of Object.entries(r.files)) write(repoDir, `${r.slug}/${f}`, t);
+};
+const call = (r: Research) => importEndpoints(r, repoDir, dataDir);
+const read = (id: string) => parse(readFileSync(join(dataDir, "endpoints", `${id}.yaml`), "utf8"));
+const url = (path: string) => `https://klik.e-kreta.hu${path}`;
+const js = (...lines: string[]) => lines.join("\n") + "\n";
+
+const KEY = "{school}/ellenorzo/v3/sajat/ertekelesek";
+const PATH = "/ellenorzo/V3/Sajat/Ertekelesek";
+
+beforeEach(() => setup({ repos: [] }));
+
+describe("importEndpoints", () => {
+  test("writes one valid file per endpoint, with the spelling found in the code", () => {
+    setup({ repos: [{ slug: "alpha", files: { "api.js": js("// top", `get("${url(PATH)}");`) } }] });
+    const summary = call(research({ [KEY]: ep({ code: { o_alpha: ["api.js:2"] }, method: ["GET"] }) }));
+    expect(summary.created).toBe(1);
+    expect(read("mobile/sajat-ertekelesek")).toEqual({
+      id: "mobile/sajat-ertekelesek", group: "mobile", host: "school", path: PATH, address: "confirmed",
+      quirks: [], reviewed: false, verified: null,
+      operations: [{ method: "GET", effect: "unknown", params: [], errors: [] }],
+      usage: [{ app: "alpha", method: "unknown", state: "unchecked", evidence: [{ file: "api.js", line: 2 }] }],
+      sources: [],
+    });
+    expect(loadDataset(dataDir).endpoints.length).toBe(1);
+  });
+
+  test("the spelling is the most common over all code lines, then the one most apps use, then alphabetical", () => {
+    const a = url("/ellenorzo/v3/sajat/ertekelesek");
+    const b = url(PATH);
+    setup({
+      repos: [
+        { slug: "alpha", files: { "x.js": js(`get("${a}");`, `get("${a}");`) } },
+        { slug: "beta", files: { "x.js": js(`get("${b}");`) } },
+        { slug: "gamma", files: { "x.js": js(`get("${b}");`) } },
+      ],
+    });
+    const summary = call(research({
+      [KEY]: ep({ code: { o_alpha: ["x.js:1", "x.js:2"], o_beta: ["x.js:1"], o_gamma: ["x.js:1"] } }),
+    }));
+    expect(read("mobile/sajat-ertekelesek").path).toBe(PATH);
+    expect(summary.ties).toEqual([{ id: "mobile/sajat-ertekelesek", spellings: [PATH, "/ellenorzo/v3/sajat/ertekelesek"] }]);
+  });
+
+  test("a tie in lines and apps goes alphabetical", () => {
+    const a = url("/ellenorzo/v3/sajat/ertekelesek");
+    setup({
+      repos: [
+        { slug: "alpha", files: { "x.js": js(`get("${a}");`) } },
+        { slug: "beta", files: { "x.js": js(`get("${url(PATH)}");`) } },
+      ],
+    });
+    call(research({ [KEY]: ep({ code: { o_alpha: ["x.js:1"], o_beta: ["x.js:1"] } }) }));
+    expect(read("mobile/sajat-ertekelesek").path).toBe(PATH);
+  });
+
+  test("several methods become several operations", () => {
+    setup({ repos: [] });
+    call(research({ "{school}/ellenorzo/v3/sajat/bankszamla": ep({ method: ["POST", "DELETE"], docs: {} }) }));
+    expect(read("mobile/sajat-bankszamla").operations.map((o: { method: string }) => o.method).sort()).toEqual(["DELETE", "POST"]);
+  });
+
+  test("no known method is one unknown operation", () => {
+    call(research({ "{school}/ellenorzo/v3/sajat/x": ep() }));
+    expect(read("mobile/sajat-x").operations).toEqual([{ method: "unknown", effect: "unknown", params: [], errors: [] }]);
+  });
+
+  test("each placeholder gets a path parameter", () => {
+    call(research({ "{school}/ellenorzo/v3/sajat/a/{}/b/{}": ep({ method: ["GET"] }) }));
+    const e = read("mobile/sajat-a-id-b-id");
+    expect(e.path).toBe("/ellenorzo/v3/sajat/a/{}/b/{}");
+    expect(e.operations[0].params).toEqual([
+      { name: "id", in: "path", required: true },
+      { name: "id2", in: "path", required: true },
+    ]);
+  });
+
+  test("the host is the school or the host name", () => {
+    call(research({ "kretamobile.blob.core.windows.net/configuration/a.json": ep({ group: "config" }) }));
+    expect(read("config/configuration-a-json")).toMatchObject({ host: "kretamobile.blob.core.windows.net", path: "/configuration/a.json" });
+  });
+
+  test("a commented-out hit is defined-only, a docs hit alone is docs-only", () => {
+    setup({
+      repos: [
+        { slug: "alpha", files: { "x.js": js(`// get("${url(PATH)}");`) } },
+        { slug: "beta", files: { "README.md": js("# docs", `Call ${url(PATH)} to read.`) } },
+      ],
+    });
+    call(research({ [KEY]: ep({ code: { o_alpha: ["x.js:1"] }, docs: { o_beta: ["README.md:2"] } }) }));
+    expect(read("mobile/sajat-ertekelesek").usage).toEqual([
+      { app: "alpha", method: "unknown", state: "defined-only", evidence: [{ file: "x.js", line: 1 }] },
+      { app: "beta", method: "unknown", state: "docs-only", evidence: [{ file: "README.md", line: 2 }] },
+    ]);
+  });
+
+  test("an app with code and docs hits gets its code evidence only", () => {
+    setup({ repos: [{ slug: "alpha", files: { "x.js": js(`get("${url(PATH)}");`), "README.md": js(`${url(PATH)}`) } }] });
+    call(research({ [KEY]: ep({ code: { o_alpha: ["x.js:1"] }, docs: { o_alpha: ["README.md:1"] } }) }));
+    expect(read("mobile/sajat-ertekelesek").usage[0].evidence).toEqual([{ file: "x.js", line: 1 }]);
+  });
+
+  test("a repository with a source is a source, never a usage", () => {
+    setup({
+      repos: [
+        { slug: "docs-repo", source: "the-docs", files: { "README.md": js(url(PATH)) } },
+        { slug: "kreten-desktop", files: { "README.md": js(url(PATH)) } },
+        { slug: "kreta-student-ios-app", files: { "README.md": js(url(PATH)) } },
+      ],
+    });
+    call(research({
+      [KEY]: ep({
+        docs: { "o_docs-repo": ["README.md:1"], "o_kreten-desktop": ["README.md:1"], "o_kreta-student-ios-app": ["README.md:1"] }, nzx: "someName",
+      }),
+    }));
+    const e = read("mobile/sajat-ertekelesek");
+    expect(e.sources).toEqual(["kreta-student-ios-docs", "kreten-desktop-docs", "nzx", "the-docs"]);
+    expect(e.usage.map((u: { app: string }) => u.app)).toEqual(["kreta-student-ios-app", "kreten-desktop"]);
+  });
+
+  test("a source repository gives its source value", () => {
+    setup({ repos: [{ slug: "docs-repo", source: "the-docs" }] });
+    call(research({ [KEY]: ep({ docs: { "o_docs-repo": ["README.md:1"] } }) }));
+    const e = read("mobile/sajat-ertekelesek");
+    expect(e.sources).toEqual(["the-docs"]);
+    expect(e.usage).toEqual([]);
+  });
+
+  test("a repository that could not be fetched keeps the research lines", () => {
+    setup({ repos: [{ slug: "gone" }] });
+    const summary = call(research({ [KEY]: ep({ code: { o_gone: ["src/a.js:7"] } }) }));
+    expect(read("mobile/sajat-ertekelesek")).toMatchObject({
+      address: "assumed", path: "/ellenorzo/v3/sajat/ertekelesek",
+      usage: [{ app: "gone", state: "unchecked", evidence: [{ file: "src/a.js", line: 7 }] }],
+    });
+    expect(summary.notFetched).toEqual(["gone"]);
+  });
+
+  test("a line that moved is found again and reported", () => {
+    setup({ repos: [{ slug: "alpha", files: { "x.js": js("// a", "// b", `get("${url(PATH)}");`) } }] });
+    const summary = call(research({ [KEY]: ep({ code: { o_alpha: ["x.js:2"] } }) }));
+    expect(read("mobile/sajat-ertekelesek").usage[0].evidence).toEqual([{ file: "x.js", line: 3 }]);
+    expect(summary.refound).toEqual([{ app: "alpha", id: "mobile/sajat-ertekelesek", from: "x.js:2", to: "x.js:3" }]);
+  });
+
+  test("a line in a folder the walk skips is read from its file", () => {
+    setup({ repos: [{ slug: "alpha", files: { "docs/specs/a.md": js("# a", url(PATH)) } }] });
+    call(research({ [KEY]: ep({ docs: { o_alpha: ["docs/specs/a.md:2"] } }) }));
+    expect(read("mobile/sajat-ertekelesek").usage[0].evidence).toEqual([{ file: "docs/specs/a.md", line: 2 }]);
+  });
+
+  test("a line that is nowhere in the checkout is dropped and reported", () => {
+    setup({ repos: [{ slug: "alpha", files: { "x.js": js("// nothing") } }] });
+    const summary = call(research({ [KEY]: ep({ code: { o_alpha: ["x.js:1"] } }) }));
+    expect(read("mobile/sajat-ertekelesek").usage[0].evidence).toEqual([]);
+    expect(summary.unlocated).toEqual([{ app: "alpha", id: "mobile/sajat-ertekelesek", line: "x.js:1" }]);
+  });
+
+  test("an address written with the host in full is confirmed, a rule-made one is assumed", () => {
+    setup({ repos: [{ slug: "alpha", files: { "x.js": js(`get("/Sajat/Ertekelesek");`) } }] });
+    call(research({ [KEY]: ep({ code: { o_alpha: ["x.js:1"] } }) }));
+    expect(read("mobile/sajat-ertekelesek").address).toBe("assumed");
+  });
+
+  test("rsfilc evidence from the ekreta crate belongs to ekreta-rs", () => {
+    const rs = `    let u = "${url(PATH)}";\n`;
+    setup({
+      repos: [
+        { slug: "rsfilc", repo: "jark/rsfilc", files: { "src/a.rs": rs } },
+        { slug: "ekreta-rs", repo: "jark/ekreta-rs", files: { "src/endpoints/m.rs": "// x\n" + rs, "src/endpoints/n.rs": "// none\n" } },
+      ],
+    });
+    call(research({
+      [KEY]: ep({ code: { jarjk_rsfilc: ["src/a.rs:1", "ekreta-0.4.5/src/endpoints/m.rs:1", "ekreta-0.4.5/src/endpoints/n.rs:9"] } }),
+    }));
+    expect(read("mobile/sajat-ertekelesek").usage).toEqual([
+      { app: "ekreta-rs", method: "unknown", state: "unchecked", evidence: [
+        { file: "src/endpoints/m.rs", line: 2 },
+        { url: "https://docs.rs/ekreta/0.4.5/src/ekreta/endpoints/n.rs.html#9", readOn: "2026-12-13" },
+      ] },
+      { app: "rsfilc", method: "unknown", state: "unchecked", evidence: [{ file: "src/a.rs", line: 1 }] },
+    ]);
+  });
+
+  test("an endpoint nothing found in code has only docs-only usages or sources", () => {
+    call(research({ "{school}/ellenorzo/v3/sajat/zzz": ep({ nzx: "n" }) }));
+    expect(read("mobile/sajat-zzz")).toMatchObject({ usage: [], sources: ["nzx"], address: "assumed" });
+  });
+
+  test("two paths with one slug are an error that names both", () => {
+    expect(() => call(research({
+      "{school}/ellenorzo/v3/sajat/a-b": ep(),
+      "{school}/ellenorzo/v3/sajat/a/b": ep(),
+    }))).toThrow(/sajat\/a-b[\s\S]*sajat\/a\/b|sajat\/a\/b[\s\S]*sajat\/a-b/);
+    expect(existsSync(join(dataDir, "endpoints"))).toBe(false);
+  });
+
+  test("an unknown repository name in the research is an error", () => {
+    expect(() => call(research({ [KEY]: ep({ code: { o_nobody: ["a.js:1"] } }) }))).toThrow(/o_nobody/);
+  });
+
+  test("candidates in left-out.yaml are skipped", () => {
+    setup({ repos: [], leftOut: [{ path: "{school}/ellenorzo/v3/sajat/x", reason: "Nem végpont." }] });
+    const summary = call(research({ "{school}/ellenorzo/v3/sajat/x": ep(), "{school}/ellenorzo/v3/sajat/y": ep() }));
+    expect(existsSync(join(dataDir, "endpoints/mobile/sajat-x.yaml"))).toBe(false);
+    expect(existsSync(join(dataDir, "endpoints/mobile/sajat-y.yaml"))).toBe(true);
+    expect(summary.leftOut).toBe(1);
+  });
+
+  test("counts per group", () => {
+    const summary = call(research({
+      "{school}/ellenorzo/v3/sajat/x": ep(),
+      "{school}/ellenorzo/v3/sajat/y": ep(),
+      "{school}/dktapi/intezmenyek/z": ep({ group: "dkt" }),
+    }));
+    expect(summary.byGroup).toEqual({ mobile: 2, dkt: 1 });
+  });
+});
+
+describe("running again", () => {
+  const r = () => research({ [KEY]: ep({ code: { o_alpha: ["x.js:1"] } }) });
+  const edit = (id: string, change: Record<string, unknown>) => {
+    const file = join(dataDir, "endpoints", `${id}.yaml`);
+    writeFileSync(file, stringify({ ...parse(readFileSync(file, "utf8")), ...change }));
+  };
+
+  test("keeps text written by hand", () => {
+    setup({ repos: [{ slug: "alpha", files: { "x.js": js(`get("${url(PATH)}");`) } }] });
+    call(r());
+    edit("mobile/sajat-ertekelesek", { title: "Értékelések", reviewed: true });
+    const summary = call(r());
+    expect(read("mobile/sajat-ertekelesek")).toMatchObject({ title: "Értékelések", reviewed: true });
+    expect(summary.created).toBe(0);
+    expect(summary.unchanged).toBe(1);
+  });
+
+  test("leaves a file that needs nothing byte for byte as it was", () => {
+    setup({ repos: [{ slug: "alpha", files: { "x.js": js(`get("${url(PATH)}");`) } }] });
+    call(r());
+    const file = join(dataDir, "endpoints/mobile/sajat-ertekelesek.yaml");
+    writeFileSync(file, "# a comment\n" + readFileSync(file, "utf8"));
+    const before = readFileSync(file, "utf8");
+    call(r());
+    expect(readFileSync(file, "utf8")).toBe(before);
+  });
+
+  test("adds the usage of an app that is not listed yet and nothing else", () => {
+    setup({
+      repos: [
+        { slug: "alpha", files: { "x.js": js(`get("${url(PATH)}");`) } },
+        { slug: "beta", files: { "x.js": js(`get("${url(PATH)}");`) } },
+      ],
+    });
+    call(r());
+    edit("mobile/sajat-ertekelesek", { title: "T" });
+    const usageOfAlpha = read("mobile/sajat-ertekelesek").usage[0];
+    usageOfAlpha.state = "called";
+    usageOfAlpha.how = "by hand";
+    edit("mobile/sajat-ertekelesek", { usage: [usageOfAlpha] });
+    const summary = call(research({ [KEY]: ep({ code: { o_alpha: ["x.js:1"], o_beta: ["x.js:1"] } }) }));
+    const e = read("mobile/sajat-ertekelesek");
+    expect(e.title).toBe("T");
+    expect(e.usage.map((u: { app: string; state: string }) => [u.app, u.state])).toEqual([["alpha", "called"], ["beta", "unchecked"]]);
+    expect(e.usage[0].how).toBe("by hand");
+    expect(summary.extended).toBe(1);
+  });
+
+  test("does not bring a left-out entry back", () => {
+    setup({ repos: [] });
+    call(research({ "{school}/ellenorzo/v3/sajat/x": ep() }));
+    rmSync(join(dataDir, "endpoints/mobile/sajat-x.yaml"));
+    write(dataDir, "left-out.yaml", stringify([{ path: "{school}/ellenorzo/v3/sajat/x", reason: "Nem végpont." }]));
+    call(research({ "{school}/ellenorzo/v3/sajat/x": ep() }));
+    expect(existsSync(join(dataDir, "endpoints/mobile/sajat-x.yaml"))).toBe(false);
+  });
+});

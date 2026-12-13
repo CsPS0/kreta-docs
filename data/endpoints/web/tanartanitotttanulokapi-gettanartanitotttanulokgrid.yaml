@@ -1,0 +1,21 @@
+id: web/tanartanitotttanulokapi-gettanartanitotttanulokgrid
+group: web
+host: school
+path: /api/TanarTanitottTanulokApi/GetTanarTanitottTanulokGrid
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: webkreta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/gradebook/teacher/endpoints.ts
+        line: 23
+sources: []

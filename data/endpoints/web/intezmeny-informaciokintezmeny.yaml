@@ -1,0 +1,21 @@
+id: web/intezmeny-informaciokintezmeny
+group: web
+host: school
+path: /Intezmeny/InformaciokIntezmeny
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: kreta-student-ios-app
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: KretaStudent/App/Networking/KretaEndpoint.swift
+        line: 231
+sources: []

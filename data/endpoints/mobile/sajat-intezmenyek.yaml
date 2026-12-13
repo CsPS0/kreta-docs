@@ -1,0 +1,76 @@
+id: mobile/sajat-intezmenyek
+group: mobile
+host: school
+path: /ellenorzo/V3/Sajat/Intezmenyek
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: app-legacy
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: refilc_kreta_api/lib/client/api.dart
+        line: 120
+  - app: bru02-kreten
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/client/api.dart
+        line: 64
+  - app: chalkbot
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: utils/commonEndpoints.json
+        line: 13
+  - app: folio
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 134
+  - app: kreta-js
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 56
+  - app: micr0softstore-kreten
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta_utils.py
+        line: 87
+  - app: novynaplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/API/apiEndpoints.dart
+        line: 51
+  - app: pala
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/api/api.dart
+        line: 153
+  - app: radir
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: web/public/kreta-api/index.html
+        line: 351
+  - app: tinta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 204
+sources:
+  - ekreta-docs-v3

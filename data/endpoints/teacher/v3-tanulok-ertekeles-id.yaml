@@ -1,0 +1,36 @@
+id: teacher/v3-tanulok-ertekeles-id
+group: teacher
+host: school
+path: /naplo/v3/Tanulok/Ertekeles/{}
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params:
+      - name: id
+        in: path
+        required: true
+    errors: []
+usage:
+  - app: kreta-js
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 137
+      - file: src/api.ts
+        line: 145
+  - app: weboldal
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: tanar/kreta_tanar/providers/kreta.py
+        line: 13
+      - file: tanar/kreta_tanar/providers/kreta.py
+        line: 369
+      - file: tanar/kreta_tanar/providers/kreta.py
+        line: 372
+sources: []

@@ -1,0 +1,83 @@
+id: mobile/sajat-bankszamla
+group: mobile
+host: school
+path: /ellenorzo/v3/sajat/Bankszamla
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: DELETE
+    effect: unknown
+    params: &a1 []
+    errors: []
+  - method: POST
+    effect: unknown
+    params: *a1
+    errors: []
+usage:
+  - app: e-kreta-hun0r
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: e_kreta/api/kreta_api.py
+        line: 72
+      - file: e_kreta/api/kreta_api.py
+        line: 75
+      - file: e_kreta/api/kreta_api.py
+        line: 261
+      - file: e_kreta/api/kreta_api.py
+        line: 264
+  - app: e-kreta-hun0r-2-0
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/kreta/mobile/endpoints.py
+        line: 40
+      - file: src/kreta/mobile/endpoints.py
+        line: 392
+  - app: folio
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 140
+  - app: kreta-api
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: MobileApi.cs
+        line: 25
+      - file: MobileApi.cs
+        line: 206
+  - app: kreta-js
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 43
+      - file: src/api.ts
+        line: 70
+  - app: kreten-desktop
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: crates/kreten-core/src/lib.rs
+        line: 311
+      - file: crates/kreten-core/src/lib.rs
+        line: 324
+  - app: micr0softstore-kreten
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta_utils.py
+        line: 93
+  - app: tinta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 210
+sources:
+  - ekreta-api-2023
+  - nzx

@@ -1,0 +1,48 @@
+id: web/hianyzasokapi-gethianyzasgrid
+group: web
+host: school
+path: /api/HianyzasokApi/GetHianyzasGrid
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: firka-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: absences/absences.js
+        line: 18
+  - app: folio-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: absences/absences.js
+        line: 18
+      - file: dashboard/dashboard.js
+        line: 388
+  - app: kreta-student-ios-app
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: KretaStudent/App/Models/AttendanceModels.swift
+        line: 3
+      - file: KretaStudent/App/Networking/KretaEndpoint.swift
+        line: 187
+      - file: api-tester/kreta_tester/client.py
+        line: 307
+      - file: api-tester/kreta_tester/mock_server.py
+        line: 142
+  - app: webkreta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/gradebook/endpoints.ts
+        line: 7
+sources:
+  - kreta-student-ios-docs

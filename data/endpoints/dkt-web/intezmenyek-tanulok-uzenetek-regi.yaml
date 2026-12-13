@@ -1,0 +1,23 @@
+id: dkt-web/intezmenyek-tanulok-uzenetek-regi
+group: dkt-web
+host: kretadktapi.e-kreta.hu
+path: /dktapi/intezmenyek/tanulok/uzenetek/regi
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: webkreta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/dkt/endpoints.ts
+        line: 53
+      - file: src/dkt/endpoints.ts
+        line: 55
+sources: []

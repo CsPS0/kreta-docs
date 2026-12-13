@@ -1,0 +1,34 @@
+id: eadmin/adatszotarak-kerelemtipusok
+group: eadmin
+host: eugyintezes.e-kreta.hu
+path: /api/v1/adatszotarak/kerelemtipusok
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: kreta-api
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: EAdminApi.cs
+        line: 104
+  - app: kreta-js
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 11
+  - app: tinta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 231
+sources:
+  - nzx

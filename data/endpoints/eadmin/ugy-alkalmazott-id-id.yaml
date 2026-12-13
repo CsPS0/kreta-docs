@@ -1,0 +1,33 @@
+id: eadmin/ugy-alkalmazott-id-id
+group: eadmin
+host: eugyintezes.e-kreta.hu
+path: /api/v1/ugy/alkalmazott/{}/{}
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params:
+      - name: id
+        in: path
+        required: true
+      - name: id2
+        in: path
+        required: true
+    errors: []
+usage:
+  - app: kreta-api
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: EAdminApi.cs
+        line: 164
+  - app: tinta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 135
+sources: []

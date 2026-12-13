@@ -1,0 +1,42 @@
+id: legacy/idp-api-v1-token
+group: legacy
+host: school
+path: /idp/api/v1/Token
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: asztal
+    method: unknown
+    state: defined-only
+    evidence:
+      - file: api.py
+        line: 55
+  - app: e-kreta-cli
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/utils.js
+        line: 23
+  - app: efilc
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: index.php
+        line: 132
+      - file: lib.php
+        line: 555
+  - app: radir
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: web/public/kreta-api/index.html
+        line: 442
+sources:
+  - e-kreta-api-docs

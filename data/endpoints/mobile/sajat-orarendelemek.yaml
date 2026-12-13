@@ -1,0 +1,226 @@
+id: mobile/sajat-orarendelemek
+group: mobile
+host: school
+path: /ellenorzo/V3/Sajat/OrarendElemek
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: app-legacy
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: refilc_kreta_api/lib/client/api.dart
+        line: 116
+  - app: asztal
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: api.py
+        line: 306
+  - app: bru02-kreten
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/client/api.dart
+        line: 60
+  - app: chalkbot
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: utils/commonEndpoints.json
+        line: 9
+  - app: e-kreta-hun0r
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: e_kreta/api/kreta_api.py
+        line: 197
+      - file: e_kreta/api/kreta_api.py
+        line: 200
+  - app: ekreta-rs
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/endpoints/lessons.rs
+        line: 105
+  - app: ellenorzo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/app/_services/kreta-v3.service.ts
+        line: 57
+  - app: firka
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta_api/lib/src/endpoints.dart
+        line: 56
+  - app: folio
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 130
+  - app: kreta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta-rs/src/client/timetable.rs
+        line: 22
+  - app: kreta-api
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: MobileApi.cs
+        line: 120
+  - app: kreta-homeassistant
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: custom_components/kreta/api/client.py
+        line: 220
+  - app: kreta-js
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 59
+  - app: kreta-ora
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: android/core/src/main/kotlin/hu/kretaora/core/net/KretaApi.kt
+        line: 52
+      - file: apple/KretaKit/Sources/KretaKit/Net/KretaAPI.swift
+        line: 51
+  - app: kreta-plusz
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta_plusz/config.py
+        line: 33
+  - app: kretaplusz
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: app.py
+        line: 41
+  - app: kretasync
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: public/relay/kreta_relay.py
+        line: 38
+      - file: relay/kreta_relay.py
+        line: 38
+      - file: src/kreta/client.ts
+        line: 7
+      - file: src/kreta/client.ts
+        line: 151
+  - app: kreten-desktop
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: crates/kreten-core/src/lib.rs
+        line: 255
+  - app: micr0softstore-kreten
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta_utils.py
+        line: 83
+  - app: novynaplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/API/apiEndpoints.dart
+        line: 43
+  - app: pala
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: extension/shared/kreta_api.js
+        line: 1698
+      - file: lib/api/api.dart
+        line: 148
+  - app: proxy
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/services/timetable.ts
+        line: 17
+  - app: radir
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: RadirKit/Sources/RadirKit/Timetable/TimetableService.swift
+        line: 8
+      - file: marketing/og/og-api.html
+        line: 37
+      - file: web/public/kreta-api/index.html
+        line: 287
+  - app: rm2-vellum-packages
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: tinta/backend/app.go
+        line: 121
+      - file: tinta/backend/app.go
+        line: 122
+      - file: tinta/dev/mini-kamu/server.py
+        line: 153
+  - app: sulihub
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta_api.py
+        line: 617
+  - app: tablafilc
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: api.js
+        line: 159
+  - app: tinta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 200
+  - app: tinta-naplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta_api/lib/src/endpoints.dart
+        line: 57
+      - file: shared/kreta_config.json
+        line: 15
+  - app: toll
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: backend/kreta/timetable.go
+        line: 43
+  - app: uzenofuzet
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: core/src/mcp/kretaTools.ts
+        line: 249
+  - app: weboldal
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: zsirkreta/config.py
+        line: 63
+sources:
+  - ekreta-api-2023
+  - ekreta-docs-v3
+  - nzx

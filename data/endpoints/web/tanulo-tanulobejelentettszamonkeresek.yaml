@@ -1,0 +1,33 @@
+id: web/tanulo-tanulobejelentettszamonkeresek
+group: web
+host: school
+path: /Tanulo/TanuloBejelentettSzamonkeresek
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: firka-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: dashboard/dashboard.js
+        line: 474
+  - app: folio-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: dashboard/dashboard.js
+        line: 767
+  - app: kreta-student-ios-app
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: KretaStudent/App/Networking/KretaEndpoint.swift
+        line: 165
+sources: []

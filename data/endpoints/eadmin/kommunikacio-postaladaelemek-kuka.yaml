@@ -1,0 +1,83 @@
+id: eadmin/kommunikacio-postaladaelemek-kuka
+group: eadmin
+host: eugyintezes.e-kreta.hu
+path: /api/v1/kommunikacio/postaladaelemek/kuka
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: POST
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: app-legacy
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: refilc_kreta_api/lib/client/api.dart
+        line: 141
+  - app: bru02-kreten
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/client/api.dart
+        line: 78
+  - app: ellenorzo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/app/_services/administration.service.ts
+        line: 55
+  - app: firka-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: messages/messages.js
+        line: 128
+  - app: folio
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 161
+  - app: folio-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: messages/messages.js
+        line: 128
+  - app: kreta-api
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: EAdminApi.cs
+        line: 213
+  - app: kreta-js
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 27
+  - app: naplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 48
+  - app: novynaplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/API/apiEndpoints.dart
+        line: 69
+  - app: tinta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 236
+sources:
+  - ekreta-docs-v3
+  - nzx

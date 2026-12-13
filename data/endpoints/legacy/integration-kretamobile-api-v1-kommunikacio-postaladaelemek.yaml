@@ -1,0 +1,21 @@
+id: legacy/integration-kretamobile-api-v1-kommunikacio-postaladaelemek
+group: legacy
+host: eugyintezes.e-kreta.hu
+path: /integration-kretamobile-api/v1/kommunikacio/postaladaelemek
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: atlantisz
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: index.js
+        line: 176
+sources: []

@@ -1,0 +1,68 @@
+id: mobile/sajat-fogadoorak-id
+group: mobile
+host: school
+path: /ellenorzo/v3/sajat/Fogadoorak/{}
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: unknown
+    params:
+      - name: id
+        in: path
+        required: true
+    errors: []
+usage:
+  - app: e-kreta-hun0r
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: e_kreta/api/kreta_api.py
+        line: 127
+      - file: e_kreta/api/kreta_api.py
+        line: 130
+  - app: e-kreta-hun0r-2-0
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/kreta/mobile/endpoints.py
+        line: 123
+  - app: kreta-api
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: MobileApi.cs
+        line: 60
+  - app: kreta-js
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 127
+  - app: kreten-desktop
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: crates/kreten-core/src/lib.rs
+        line: 273
+  - app: tinta
+    method: unknown
+    state: docs-only
+    evidence:
+      - file: docs/superpowers/plans/2026-10-27-fogadoorak.md
+        line: 15
+      - file: docs/superpowers/plans/2026-10-27-fogadoorak.md
+        line: 46
+      - file: docs/superpowers/specs/2026-10-27-fogadoorak-design.md
+        line: 21
+  - app: uzenofuzet
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: core/src/mcp/kretaTools.ts
+        line: 310
+sources:
+  - ekreta-api-2023
+  - nzx

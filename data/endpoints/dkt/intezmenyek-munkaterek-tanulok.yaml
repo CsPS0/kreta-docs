@@ -1,0 +1,42 @@
+id: dkt/intezmenyek-munkaterek-tanulok
+group: dkt
+host: school
+path: /dktapi/intezmenyek/munkaterek/tanulok
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: firka
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta_api/lib/src/endpoints.dart
+        line: 68
+  - app: grafit
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: app/src/main/java/hu/grafit/data/KretaSync.kt
+        line: 188
+      - file: app/src/main/java/hu/grafit/data/KretaSync.kt
+        line: 243
+  - app: kreten-desktop
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: crates/kreten-core/src/sync.rs
+        line: 129
+  - app: tinta-naplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta_api/lib/src/endpoints.dart
+        line: 116
+sources:
+  - kreten-desktop-docs

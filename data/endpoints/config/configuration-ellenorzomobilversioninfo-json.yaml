@@ -1,0 +1,21 @@
+id: config/configuration-ellenorzomobilversioninfo-json
+group: config
+host: kretamobile.blob.core.windows.net
+path: /configuration/EllenorzoMobilVersionInfo.json
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: atlantisz
+    method: unknown
+    state: docs-only
+    evidence:
+      - file: kreta_docs.md
+        line: 28
+sources: []

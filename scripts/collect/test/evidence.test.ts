@@ -1,0 +1,83 @@
+import { afterAll, describe, expect, test } from "bun:test";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import type { Dataset, Endpoint, Evidence } from "@kreta-docs/schema";
+import { checkEvidence } from "../src/evidence.ts";
+
+const work = mkdtempSync(join(tmpdir(), "collect-evidence-"));
+afterAll(() => rmSync(work, { recursive: true, force: true }));
+
+const repoDir = join(work, "repos");
+const put = (rel: string, text: string) => {
+  mkdirSync(dirname(join(repoDir, rel)), { recursive: true });
+  writeFileSync(join(repoDir, rel), text);
+};
+put("alpha/api.js", `// top\nget("https://klik.e-kreta.hu/ellenorzo/V3/Sajat/Ertekelesek");\n`);
+
+const endpoint = (evidence: Evidence[], over: Partial<Endpoint> = {}): Endpoint => ({
+  id: "mobile/sajat-ertekelesek", group: "mobile", host: "school", path: "/ellenorzo/V3/Sajat/Ertekelesek",
+  address: "confirmed", quirks: [], reviewed: false, verified: null, operations: [], sources: [],
+  usage: [{ app: "alpha", method: "unknown", state: "unchecked", evidence }], ...over,
+});
+const ds = (e: Endpoint): Dataset => ({ endpoints: [e], apps: [], sources: [], fields: [], leftOut: [] });
+const check = (evidence: Evidence[], over: Partial<Endpoint> = {}) =>
+  checkEvidence(ds(endpoint(evidence, over)), repoDir, [{ slug: "alpha", repo: "o/alpha", commit: "a".repeat(40) }])
+    .map((p) => p.message).filter((m) => !m.includes("commit"));
+
+describe("checkEvidence", () => {
+  test("a line that holds the endpoint is fine", () => expect(check([{ file: "api.js", line: 2 }])).toEqual([]));
+
+  test("the spelling of the path does not matter", () =>
+    expect(check([{ file: "api.js", line: 2 }], { path: "/ellenorzo/v3/sajat/ertekelesek" })).toEqual([]));
+
+  test("a missing file", () =>
+    expect(check([{ file: "nope.js", line: 1 }])).toEqual([expect.stringContaining("nope.js")]));
+
+  test("a line past the end", () =>
+    expect(check([{ file: "api.js", line: 99 }])).toEqual([expect.stringContaining("api.js:99")]));
+
+  test("a line that holds another endpoint or none", () => {
+    expect(check([{ file: "api.js", line: 1 }])).toEqual([expect.stringContaining("api.js:1")]);
+    expect(check([{ file: "api.js", line: 2 }], { path: "/ellenorzo/V3/Sajat/Other" })).toEqual([expect.stringContaining("api.js:2")]);
+  });
+
+  test("a repository that is not checked out is one problem, not one per line", () => {
+    const e = endpoint([{ file: "a.js", line: 1 }, { file: "a.js", line: 2 }]);
+    e.usage[0]!.app = "ghost";
+    const problems = checkEvidence(ds(e), repoDir, [{ slug: "ghost", repo: "o/ghost", commit: "a".repeat(40) }]);
+    expect(problems.length).toBe(1);
+    expect(problems[0]!.message).toContain("ghost");
+  });
+
+  test("a web page is only checked for its form", () => {
+    expect(check([{ url: "https://docs.rs/ekreta/0.4.5/src/ekreta/a.rs.html#9", readOn: "2026-12-13" }])).toEqual([]);
+    expect(check([{ url: "not a url", readOn: "2026-12-13" }])).toEqual([expect.stringContaining("not a url")]);
+    expect(check([{ url: "http://docs.rs/x", readOn: "2026-12-13" }])).toEqual([expect.stringContaining("http://docs.rs/x")]);
+    expect(check([{ url: "https://docs.rs/x", readOn: "yesterday" }])).toEqual([expect.stringContaining("readOn")]);
+  });
+
+  test("a checkout that is not at the pinned commit", () => {
+    const dir = join(repoDir, "beta");
+    mkdirSync(dir, { recursive: true });
+    const git = (...a: string[]) =>
+      execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false", ...a], { cwd: dir, encoding: "utf8" }).trim();
+    git("init", "-q");
+    writeFileSync(join(dir, "api.js"), `get("https://klik.e-kreta.hu/ellenorzo/V3/Sajat/Ertekelesek");\n`);
+    git("add", "api.js");
+    git("commit", "-q", "-m", "one");
+    const head = git("rev-parse", "HEAD");
+    const e = endpoint([{ file: "api.js", line: 1 }]);
+    e.usage[0]!.app = "beta";
+    expect(checkEvidence(ds(e), repoDir, [{ slug: "beta", repo: "o/beta", commit: head }])).toEqual([]);
+    const problems = checkEvidence(ds(e), repoDir, [{ slug: "beta", repo: "o/beta", commit: "b".repeat(40) }]);
+    expect(problems.map((p) => p.message)).toEqual([expect.stringContaining("commit")]);
+  });
+
+  test("the repository list defaults to the dataset's apps", () => {
+    const d = ds(endpoint([{ file: "api.js", line: 2 }]));
+    d.apps = [{ slug: "alpha", repo: "o/alpha", commit: "a".repeat(40) } as never];
+    expect(checkEvidence(d, repoDir).filter((p) => !p.message.includes("commit"))).toEqual([]);
+  });
+});

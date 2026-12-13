@@ -1,0 +1,37 @@
+id: legacy/integration-kretamobile-api-v1-kommunikacio-postaladaelemek-id
+group: legacy
+host: eugyintezes.e-kreta.hu
+path: /integration-kretamobile-api/v1/kommunikacio/postaladaelemek/{}
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params:
+      - name: id
+        in: path
+        required: true
+    errors: []
+usage:
+  - app: e-kreta-cli
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/messages.js
+        line: 34
+  - app: ellenorzo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/app/_services/kreta.service.ts
+        line: 826
+  - app: szivacs-naplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/Helpers/RequestHelper.dart
+        line: 90
+sources:
+  - e-kreta-api-docs

@@ -1,0 +1,23 @@
+id: eadmin/kommunikacio-uzenetek-kuld
+group: eadmin
+host: eugyintezes.e-kreta.hu
+path: /api/v1/kommunikacio/uzenetek/kuld
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: tinta-naplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta_api/lib/src/endpoints.dart
+        line: 104
+      - file: kreta_api/lib/src/endpoints.dart
+        line: 107
+sources: []

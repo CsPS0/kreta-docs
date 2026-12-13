@@ -1,0 +1,28 @@
+id: dkt-mobil/intezmenyek-tanulok-orak-oraifeladatok-beadasok-id-fajlok-id
+group: dkt-mobil
+host: school
+path: /dktapi/mobil/intezmenyek/tanulok/orak/oraifeladatok/beadasok/{}/fajlok/{}
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: DELETE
+    effect: unknown
+    params:
+      - name: id
+        in: path
+        required: true
+      - name: id2
+        in: path
+        required: true
+    errors: []
+usage:
+  - app: kreta-api
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: DktApi.cs
+        line: 31
+sources:
+  - nzx

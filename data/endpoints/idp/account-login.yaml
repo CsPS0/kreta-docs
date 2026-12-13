@@ -1,0 +1,149 @@
+id: idp/account-login
+group: idp
+host: idp.e-kreta.hu
+path: /Account/Login
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: e-kreta-hun0r
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: e_kreta/api/idp_api.py
+        line: 41
+      - file: e_kreta/api/idp_api.py
+        line: 47
+      - file: e_kreta/api/idp_api.py
+        line: 59
+  - app: e-kreta-hun0r-2-0
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/kreta/idp/login.py
+        line: 12
+      - file: src/kreta/idp/login.py
+        line: 31
+  - app: firka-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: manifest.json
+        line: 53
+      - file: manifest.json
+        line: 87
+      - file: manifest_fox.json
+        line: 53
+      - file: manifest_fox.json
+        line: 87
+  - app: folio-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: manifest.json
+        line: 53
+      - file: manifest.json
+        line: 87
+      - file: manifest_fox.json
+        line: 53
+      - file: manifest_fox.json
+        line: 87
+  - app: grafit
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: app/src/main/java/hu/grafit/data/KretaApi.kt
+        line: 25
+  - app: kreta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta-rs/src/login/login_flow.rs
+        line: 128
+      - file: kreta-rs/src/login/login_flow.rs
+        line: 229
+      - file: thanks.py
+        line: 39
+  - app: kreta-api-new
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: routes/login.js
+        line: 28
+  - app: kreta-homeassistant
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: custom_components/kreta/api/client.py
+        line: 88
+  - app: kreta-ical
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: tests_ical.py
+        line: 33
+      - file: tests_ical.py
+        line: 54
+  - app: kreta-student-ios-app
+    method: unknown
+    state: docs-only
+    evidence:
+      - file: api-docs/authentication.md
+        line: 35
+      - file: api-docs/authentication.md
+        line: 37
+      - file: api-docs/authentication.md
+        line: 45
+  - app: kreten-desktop
+    method: unknown
+    state: docs-only
+    evidence:
+      - file: docs/API.md
+        line: 188
+  - app: kretenkreta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreten - kreta/Form1.cs
+        line: 47
+  - app: pala
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/api/client.dart
+        line: 203
+  - app: radir
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: web/public/kreta-api/index.html
+        line: 150
+  - app: school-dash
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: index.html
+        line: 153
+      - file: index.html
+        line: 339
+  - app: sulihub
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta_api.py
+        line: 56
+  - app: tinta-naplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: shared/kreta_config.json
+        line: 4
+sources:
+  - kreta-student-ios-docs
+  - kreten-desktop-docs

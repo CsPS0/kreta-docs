@@ -1,0 +1,63 @@
+id: mobile/sajat-intezmenyek-tanevrendjeelemek
+group: mobile
+host: school
+path: /ellenorzo/v3/sajat/Intezmenyek/TanevRendjeElemek
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: e-kreta-hun0r
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: e_kreta/api/kreta_api.py
+        line: 233
+      - file: e_kreta/api/kreta_api.py
+        line: 236
+  - app: kreta-api
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: MobileApi.cs
+        line: 165
+  - app: kreta-homeassistant
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: custom_components/kreta/api/client.py
+        line: 369
+  - app: kreta-js
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 65
+  - app: micr0softstore-kreten
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta_utils.py
+        line: 299
+  - app: tinta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 193
+      - file: folio_kreta_api/lib/models/school_calendar.dart
+        line: 2
+  - app: uzenofuzet
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: core/src/mcp/kretaTools.ts
+        line: 241
+sources:
+  - ekreta-api-2023
+  - nzx

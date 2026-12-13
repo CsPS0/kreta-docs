@@ -1,0 +1,75 @@
+id: web/orarend-informaciokorarend
+group: web
+host: school
+path: /Orarend/InformaciokOrarend
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: ekreta-caldav
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: sync.py
+        line: 38
+      - file: sync.py
+        line: 290
+  - app: firka-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: manifest.json
+        line: 60
+      - file: manifest.json
+        line: 172
+      - file: manifest_fox.json
+        line: 60
+      - file: manifest_fox.json
+        line: 172
+      - file: settings/index.js
+        line: 61
+      - file: tools/createTemplate.js
+        line: 23
+      - file: tools/createTemplate.js
+        line: 23
+  - app: folio-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: dashboard/dashboard.js
+        line: 676
+      - file: dashboard/dashboard.js
+        line: 732
+      - file: dashboard/dashboard.js
+        line: 803
+      - file: global/theme.js
+        line: 198
+      - file: manifest.json
+        line: 60
+      - file: manifest.json
+        line: 172
+      - file: manifest_fox.json
+        line: 60
+      - file: manifest_fox.json
+        line: 172
+      - file: settings/index.js
+        line: 61
+      - file: tools/createTemplate.js
+        line: 23
+      - file: tools/createTemplate.js
+        line: 23
+  - app: kreta-student-ios-app
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: KretaStudent/App/Networking/KretaEndpoint.swift
+        line: 91
+      - file: KretaStudent/App/Networking/KretaEndpoint.swift
+        line: 113
+sources: []

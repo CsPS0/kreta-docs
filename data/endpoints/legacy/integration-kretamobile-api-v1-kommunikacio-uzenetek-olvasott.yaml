@@ -1,0 +1,34 @@
+id: legacy/integration-kretamobile-api-v1-kommunikacio-uzenetek-olvasott
+group: legacy
+host: eugyintezes.e-kreta.hu
+path: /integration-kretamobile-api/v1/kommunikacio/uzenetek/olvasott
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: atlantisz
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: index.js
+        line: 206
+  - app: ellenorzo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/app/_services/kreta.service.ts
+        line: 857
+  - app: szivacs-naplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/Helpers/RequestHelper.dart
+        line: 208
+sources:
+  - e-kreta-api-docs

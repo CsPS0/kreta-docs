@@ -1,0 +1,24 @@
+id: eadmin/kreta-gondviselok-osztaly-id
+group: eadmin
+host: eugyintezes.e-kreta.hu
+path: /api/v1/kreta/gondviselok/osztaly/{}
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params:
+      - name: id
+        in: path
+        required: true
+    errors: []
+usage:
+  - app: kreta-api
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: EAdminApi.cs
+        line: 68
+sources: []

@@ -1,0 +1,34 @@
+id: legacy/mapi-api-v1-lesson
+group: legacy
+host: school
+path: /mapi/api/v1/Lesson
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: e-kreta-cli
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/assignments.js
+        line: 26
+  - app: efilc
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib.php
+        line: 492
+  - app: szivacs-naplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/Helpers/RequestHelper.dart
+        line: 114
+sources:
+  - e-kreta-api-docs

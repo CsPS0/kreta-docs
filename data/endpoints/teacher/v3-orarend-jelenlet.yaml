@@ -1,0 +1,31 @@
+id: teacher/v3-orarend-jelenlet
+group: teacher
+host: school
+path: /naplo/v3/Orarend/Jelenlet
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: kreta-js
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 91
+  - app: weboldal
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: tanar/kreta_tanar/kreta_client.py
+        line: 279
+      - file: tanar/kreta_tanar/providers/kreta.py
+        line: 271
+      - file: tanar/kreta_tanar/providers/kreta.py
+        line: 422
+sources: []

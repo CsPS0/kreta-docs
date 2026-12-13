@@ -1,0 +1,24 @@
+id: eadmin/kommunikacio-uzenetek-id
+group: eadmin
+host: eugyintezes.e-kreta.hu
+path: /api/v1/kommunikacio/uzenetek/{}
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params:
+      - name: id
+        in: path
+        required: true
+    errors: []
+usage:
+  - app: neo-naplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: app/KretaApi.php
+        line: 475
+sources: []

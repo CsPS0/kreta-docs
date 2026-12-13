@@ -1,0 +1,23 @@
+id: config/configuration-configurationdescriptor-json
+group: config
+host: kretamobile.blob.core.windows.net
+path: /configuration/ConfigurationDescriptor.json
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: tablafilc
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: api.js
+        line: 101
+sources:
+  - e-kreta-api-docs
+  - ekreta-docs-v3

@@ -1,0 +1,22 @@
+id: mobile/nep-programok-gondviseloengedelyezes
+group: mobile
+host: school
+path: /ellenorzo/v3/Nep/Programok/GondviseloEngedelyezes
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: POST
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: kreta-api
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: MobileApi.cs
+        line: 258
+sources:
+  - nzx

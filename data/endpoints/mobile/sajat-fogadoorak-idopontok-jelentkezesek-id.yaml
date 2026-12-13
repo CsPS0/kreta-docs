@@ -1,0 +1,68 @@
+id: mobile/sajat-fogadoorak-idopontok-jelentkezesek-id
+group: mobile
+host: school
+path: /ellenorzo/v3/sajat/Fogadoorak/Idopontok/Jelentkezesek/{}
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: DELETE
+    effect: unknown
+    params: &a1
+      - name: id
+        in: path
+        required: true
+    errors: []
+  - method: POST
+    effect: unknown
+    params: *a1
+    errors: []
+usage:
+  - app: e-kreta-hun0r
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: e_kreta/api/kreta_api.py
+        line: 79
+      - file: e_kreta/api/kreta_api.py
+        line: 82
+      - file: e_kreta/api/kreta_api.py
+        line: 282
+      - file: e_kreta/api/kreta_api.py
+        line: 285
+  - app: e-kreta-hun0r-2-0
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/kreta/mobile/endpoints.py
+        line: 50
+  - app: kreta-api
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: MobileApi.cs
+        line: 30
+      - file: MobileApi.cs
+        line: 234
+  - app: kreta-js
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 124
+      - file: src/api.ts
+        line: 132
+  - app: tinta
+    method: unknown
+    state: docs-only
+    evidence:
+      - file: docs/superpowers/plans/2026-10-27-fogadoorak.md
+        line: 15
+      - file: docs/superpowers/specs/2026-10-27-fogadoorak-design.md
+        line: 22
+      - file: docs/superpowers/specs/2026-10-27-fogadoorak-design.md
+        line: 23
+sources:
+  - ekreta-api-2023
+  - nzx

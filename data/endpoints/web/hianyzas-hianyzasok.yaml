@@ -1,0 +1,69 @@
+id: web/hianyzas-hianyzasok
+group: web
+host: school
+path: /Hianyzas/Hianyzasok
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: firka-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: absences/absences.js
+        line: 491
+      - file: dashboard/dashboard.js
+        line: 424
+      - file: manifest.json
+        line: 56
+      - file: manifest.json
+        line: 111
+      - file: manifest_fox.json
+        line: 56
+      - file: manifest_fox.json
+        line: 111
+      - file: settings/index.js
+        line: 63
+      - file: tools/createTemplate.js
+        line: 24
+      - file: tools/createTemplate.js
+        line: 24
+  - app: folio-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: absences/absences.js
+        line: 491
+      - file: dashboard/dashboard.js
+        line: 870
+      - file: dashboard/dashboard.js
+        line: 928
+      - file: global/theme.js
+        line: 199
+      - file: manifest.json
+        line: 56
+      - file: manifest.json
+        line: 111
+      - file: manifest_fox.json
+        line: 56
+      - file: manifest_fox.json
+        line: 111
+      - file: settings/index.js
+        line: 63
+      - file: tools/createTemplate.js
+        line: 24
+      - file: tools/createTemplate.js
+        line: 24
+  - app: kreta-student-ios-app
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: KretaStudent/App/Networking/KretaEndpoint.swift
+        line: 194
+sources: []

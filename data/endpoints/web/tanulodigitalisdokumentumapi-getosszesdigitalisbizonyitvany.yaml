@@ -1,0 +1,21 @@
+id: web/tanulodigitalisdokumentumapi-getosszesdigitalisbizonyitvany
+group: web
+host: school
+path: /api/TanuloDigitalisDokumentumApi/GetOsszesDigitalisBizonyitvany
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: webkreta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/gradebook/endpoints.ts
+        line: 23
+sources: []

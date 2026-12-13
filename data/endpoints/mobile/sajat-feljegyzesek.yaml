@@ -1,0 +1,152 @@
+id: mobile/sajat-feljegyzesek
+group: mobile
+host: school
+path: /ellenorzo/v3/sajat/Feljegyzesek
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: app-legacy
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: refilc_kreta_api/lib/client/api.dart
+        line: 107
+  - app: bru02-kreten
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/client/api.dart
+        line: 53
+  - app: chalkbot
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: utils/commonEndpoints.json
+        line: 3
+  - app: e-kreta-hun0r
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: e_kreta/api/kreta_api.py
+        line: 204
+      - file: e_kreta/api/kreta_api.py
+        line: 207
+  - app: e-kreta-hun0r-2-0
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/kreta/mobile/endpoints.py
+        line: 278
+  - app: ekreta-rs
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/endpoints/messages.rs
+        line: 89
+  - app: ellenorzo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/app/_services/kreta-v3.service.ts
+        line: 52
+  - app: firka
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta_api/lib/src/endpoints.dart
+        line: 47
+  - app: folio
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 120
+  - app: kreta-api
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: MobileApi.cs
+        line: 130
+  - app: kreta-js
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 61
+  - app: kreta-plusz
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta_plusz/config.py
+        line: 37
+  - app: kretaplusz
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: app.py
+        line: 45
+  - app: micr0softstore-kreten
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta_utils.py
+        line: 76
+  - app: novynaplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/API/apiEndpoints.dart
+        line: 35
+  - app: pala
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/api/api.dart
+        line: 138
+  - app: radir
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: web/public/kreta-api/index.html
+        line: 338
+  - app: sulihub
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta_api.py
+        line: 643
+  - app: tinta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 178
+  - app: tinta-naplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta_api/lib/src/endpoints.dart
+        line: 48
+  - app: uzenofuzet
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: core/src/mcp/kretaTools.ts
+        line: 236
+  - app: weboldal
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: zsirkreta/config.py
+        line: 67
+sources:
+  - ekreta-api-2023
+  - ekreta-docs-v3
+  - nzx

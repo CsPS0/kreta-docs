@@ -1,0 +1,96 @@
+id: web/tanuloertekeles-osztalyzatok
+group: web
+host: school
+path: /TanuloErtekeles/Osztalyzatok
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: firka-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: dashboard/dashboard.js
+        line: 399
+      - file: grades/grades.js
+        line: 802
+      - file: manifest.json
+        line: 59
+      - file: manifest.json
+        line: 159
+      - file: manifest_fox.json
+        line: 59
+      - file: manifest_fox.json
+        line: 159
+      - file: settings/index.js
+        line: 62
+      - file: tools/createTemplate.js
+        line: 22
+      - file: tools/createTemplate.js
+        line: 22
+  - app: folio-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: dashboard/dashboard.js
+        line: 353
+      - file: dashboard/dashboard.js
+        line: 833
+      - file: dashboard/dashboard.js
+        line: 856
+      - file: global/theme.js
+        line: 197
+      - file: grades/grades.js
+        line: 802
+      - file: manifest.json
+        line: 59
+      - file: manifest.json
+        line: 159
+      - file: manifest_fox.json
+        line: 59
+      - file: manifest_fox.json
+        line: 159
+      - file: settings/index.js
+        line: 62
+      - file: tools/createTemplate.js
+        line: 22
+      - file: tools/createTemplate.js
+        line: 22
+  - app: kreta-atlag-szamito-ext
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: content.js
+        line: 5
+  - app: kreta-student-ios-app
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: KretaStudent/App/Core/HTMLUtilities.swift
+        line: 102
+      - file: KretaStudent/App/Models/GradeModels.swift
+        line: 3
+      - file: KretaStudent/App/Networking/KretaEndpoint.swift
+        line: 119
+      - file: KretaStudent/App/Networking/KretaEndpoint.swift
+        line: 135
+      - file: KretaStudent/App/Networking/KretaEndpoint.swift
+        line: 149
+      - file: api-tester/kreta_tester/client.py
+        line: 228
+      - file: api-tester/kreta_tester/mock_server.py
+        line: 156
+  - app: webkreta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/gradebook/endpoints.ts
+        line: 2
+sources:
+  - kreta-student-ios-docs

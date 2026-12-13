@@ -1,0 +1,40 @@
+id: eadmin/ugy-kerelmek
+group: eadmin
+host: eugyintezes.e-kreta.hu
+path: /api/v1/ugy/kerelmek
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: unknown
+    params: &a1 []
+    errors: []
+  - method: POST
+    effect: unknown
+    params: *a1
+    errors: []
+usage:
+  - app: kreta-api
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: EAdminApi.cs
+        line: 36
+      - file: EAdminApi.cs
+        line: 110
+  - app: tinta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 233
+      - file: folio_kreta_api/lib/models/justification.dart
+        line: 2
+      - file: folio_kreta_api/lib/models/justification.dart
+        line: 49
+      - file: folio_kreta_api/lib/models/justification.dart
+        line: 126
+sources:
+  - nzx

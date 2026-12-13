@@ -1,0 +1,31 @@
+id: web/intezmenyapi-getintezmenyfeladatellatasihelygrid-id
+group: web
+host: school
+path: /api/IntezmenyApi/GetIntezmenyFeladatEllatasiHelyGrid/{}
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params:
+      - name: id
+        in: path
+        required: true
+    errors: []
+usage:
+  - app: kreta-student-ios-app
+    method: unknown
+    state: docs-only
+    evidence:
+      - file: api-docs/endpoints.md
+        line: 101
+  - app: webkreta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/gradebook/endpoints.ts
+        line: 21
+sources:
+  - kreta-student-ios-docs

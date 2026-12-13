@@ -1,0 +1,21 @@
+id: legacy/mapi-api-v1-tantargyiatlagami
+group: legacy
+host: school
+path: /mapi/api/v1/TantargyiAtlagAmi
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: atlantisz
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: index.js
+        line: 225
+sources: []

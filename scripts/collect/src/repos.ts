@@ -1,5 +1,5 @@
 import { execFile } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, statfsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
 import { DataError } from "@kreta-docs/schema";
@@ -46,6 +46,11 @@ const GIT_ENV = {
   GIT_ALLOW_PROTOCOL: "file:https",
 };
 
+/** True when git's message says the server refuses to send a commit by its hash. */
+export const isRefusedCommit = (message: string): boolean =>
+  /not our ref|unadvertised object|couldn't find remote ref|did not match any|no such remote ref|allowReachableSHA1InWant/i
+    .test(message);
+
 /**
  * Makes sure cacheDir/<slug> holds entry.commit and returns that folder.
  * Nothing in the repository is run: no hooks, no LFS downloads, no symlinks, no submodules.
@@ -85,7 +90,9 @@ export async function fetchRepo(entry: RepoEntry, cacheDir: string): Promise<str
   const fetch = ["fetch", "--no-tags", "--no-recurse-submodules"];
   try {
     await git(...fetch, "--depth", "1", "origin", entry.commit);
-  } catch {
+  } catch (e) {
+    const message = `${(e as Error).message}\n${(e as { stderr?: string }).stderr ?? ""}`;
+    if (!isRefusedCommit(message)) throw e;
     await git(...fetch, "origin"); // the server refused the hash: take the full history
   }
   try {
@@ -94,4 +101,47 @@ export async function fetchRepo(entry: RepoEntry, cacheDir: string): Promise<str
     throw new Error(`commit ${entry.commit} not found in ${entry.url}`);
   }
   return dir;
+}
+
+export type FetchAllOptions = {
+  minFreeBytes: number;
+  fetchOne?: (entry: RepoEntry, cacheDir: string) => Promise<string>;
+  freeBytes?: (dir: string) => number;
+  log?: (line: string) => void;
+};
+export type FetchAllResult = { fetched: string[]; failed: { slug: string; reason: string }[]; notStarted: string[] };
+
+export const freeBytesOf = (dir: string): number => {
+  mkdirSync(dir, { recursive: true });
+  const s = statfsSync(dir);
+  return s.bavail * s.bsize;
+};
+
+/**
+ * Fetches the repositories one at a time. A gone repository does not stop the rest,
+ * but a disk with too little free space does: the repositories after it are not started.
+ */
+export async function fetchAll(entries: RepoEntry[], cacheDir: string, options: FetchAllOptions): Promise<FetchAllResult> {
+  const fetchOne = options.fetchOne ?? fetchRepo;
+  const freeBytes = options.freeBytes ?? freeBytesOf;
+  const log = options.log ?? (() => {});
+  const result: FetchAllResult = { fetched: [], failed: [], notStarted: [] };
+  for (const [i, entry] of entries.entries()) {
+    const free = freeBytes(cacheDir);
+    if (free < options.minFreeBytes) {
+      log(`Kevés a szabad hely (${(free / 1e9).toFixed(1)} GB): a letöltés megáll.`);
+      result.notStarted = entries.slice(i).map((e) => e.slug);
+      break;
+    }
+    log(`[${i + 1}/${entries.length}] ${entry.slug} ...`);
+    try {
+      await fetchOne(entry, cacheDir);
+      result.fetched.push(entry.slug);
+    } catch (e) {
+      rmSync(resolve(cacheDir, entry.slug), { recursive: true, force: true });
+      result.failed.push({ slug: entry.slug, reason: (e as Error).message.split("\n")[0]! });
+      log(`  nem sikerült: ${entry.slug}`);
+    }
+  }
+  return result;
 }

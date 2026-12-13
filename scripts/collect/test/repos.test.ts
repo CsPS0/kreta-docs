@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fetchRepo, loadRepos, type RepoEntry } from "../src/repos.ts";
+import { fetchAll, fetchRepo, isRefusedCommit, loadRepos, type RepoEntry } from "../src/repos.ts";
 
 const work = mkdtempSync(join(tmpdir(), "collect-repos-"));
 afterAll(() => rmSync(work, { recursive: true, force: true }));
@@ -143,4 +143,38 @@ test("fetchRepo fails for a commit the server does not have", async () => {
 test("fetchRepo refuses an unsafe entry", async () => {
   await expect(fetchRepo({ ...repoEntry(second), slug: "../x" }, join(work, "cache-x"))).rejects.toThrow(/slug/);
   await expect(fetchRepo({ ...repoEntry(second), url: "--upload-pack=x" }, join(work, "cache-y"))).rejects.toThrow(/url/);
+});
+
+test("only a refused commit leads to the full history", () => {
+  expect(isRefusedCommit("fatal: remote error: upload-pack: not our ref abc")).toBe(true);
+  expect(isRefusedCommit("error: Server does not allow request for unadvertised object abc")).toBe(true);
+  expect(isRefusedCommit("fatal: unable to access 'https://x/': Could not resolve host: x")).toBe(false);
+  expect(isRefusedCommit("fatal: unable to access 'https://x/': Failed to connect")).toBe(false);
+});
+
+test("fetchAll goes on after a failed repository and lists it", async () => {
+  const entries = ["a", "b", "c"].map((slug) => repoEntry(second, slug));
+  const cache = join(work, "cache-all");
+  const result = await fetchAll(entries, cache, {
+    minFreeBytes: 1,
+    freeBytes: () => 10,
+    fetchOne: async (e) => {
+      if (e.slug === "b") throw new Error("gone\nmore");
+      return join(cache, e.slug);
+    },
+  });
+  expect(result).toEqual({ fetched: ["a", "c"], failed: [{ slug: "b", reason: "gone" }], notStarted: [] });
+});
+
+test("fetchAll stops before a repository when the disk is nearly full", async () => {
+  const entries = ["a", "b", "c"].map((slug) => repoEntry(second, slug));
+  const free = [100, 100, 5];
+  const started: string[] = [];
+  const result = await fetchAll(entries, join(work, "cache-full"), {
+    minFreeBytes: 50,
+    freeBytes: () => free.shift()!,
+    fetchOne: async (e) => (started.push(e.slug), ""),
+  });
+  expect(started).toEqual(["a", "b"]);
+  expect(result.notStarted).toEqual(["c"]);
 });

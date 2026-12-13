@@ -1,0 +1,31 @@
+id: global/api-v3-institute
+group: global
+host: kretaglobalmobileapi2.ekreta.hu
+path: /api/v3/Institute
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: okos-kreta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: custom_components/okos_kreta/api.py
+        line: 47
+  - app: radir
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: web/public/kreta-api/index.html
+        line: 119
+      - file: web/public/kreta-api/index.html
+        line: 441
+sources:
+  - ekreta-api-docs-2022
+  - ekreta-docs-v3

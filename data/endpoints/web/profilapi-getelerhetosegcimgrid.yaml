@@ -1,0 +1,33 @@
+id: web/profilapi-getelerhetosegcimgrid
+group: web
+host: school
+path: /api/ProfilApi/GetElerhetosegCimGrid
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: firka-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: profile/profile.js
+        line: 17
+  - app: folio-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: profile/profile.js
+        line: 17
+  - app: webkreta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/gradebook/endpoints.ts
+        line: 15
+sources: []

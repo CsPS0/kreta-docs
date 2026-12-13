@@ -1,0 +1,66 @@
+id: eadmin/adatszotarak-cimzetttipusok
+group: eadmin
+host: eugyintezes.e-kreta.hu
+path: /api/v1/adatszotarak/cimzetttipusok
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: app-legacy
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: refilc_kreta_api/lib/client/api.dart
+        line: 134
+  - app: bru02-kreten
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/client/api.dart
+        line: 73
+  - app: folio
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 154
+  - app: kreta-api
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: EAdminApi.cs
+        line: 86
+  - app: kreta-js
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 9
+  - app: novynaplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/API/apiEndpoints.dart
+        line: 63
+  - app: radir
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: RadirKit/Sources/RadirKit/Messaging/Messaging.swift
+        line: 147
+      - file: web/public/kreta-api/index.html
+        line: 371
+  - app: tinta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 224
+sources:
+  - ekreta-docs-v3

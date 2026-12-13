@@ -1,0 +1,184 @@
+id: mobile/sajat-hazifeladatok
+group: mobile
+host: school
+path: /ellenorzo/V3/Sajat/HaziFeladatok
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: app-legacy
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: refilc_kreta_api/lib/client/api.dart
+        line: 118
+  - app: bru02-kreten
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/client/api.dart
+        line: 62
+  - app: chalkbot
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: utils/commonEndpoints.json
+        line: 11
+  - app: e-kreta-hun0r
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: e_kreta/api/kreta_api.py
+        line: 176
+      - file: e_kreta/api/kreta_api.py
+        line: 179
+  - app: e-kreta-hun0r-2-0
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/kreta/mobile/endpoints.py
+        line: 216
+  - app: ellenorzo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/app/_services/kreta-v3.service.ts
+        line: 50
+  - app: firka
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta_api/lib/src/endpoints.dart
+        line: 62
+  - app: folio
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 132
+  - app: homie
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: bin/homie.dart
+        line: 317
+  - app: kreta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta-rs/src/client/homework.rs
+        line: 37
+      - file: kreta-rs/src/types.rs
+        line: 175
+  - app: kreta-api
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: MobileApi.cs
+        line: 100
+  - app: kreta-homeassistant
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: custom_components/kreta/api/client.py
+        line: 344
+  - app: kreta-js
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 55
+  - app: kreta-plusz
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta_plusz/config.py
+        line: 35
+  - app: kretaplusz
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: app.py
+        line: 43
+  - app: micr0softstore-kreten
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta_utils.py
+        line: 85
+  - app: novynaplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/API/apiEndpoints.dart
+        line: 47
+  - app: pala
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/api/api.dart
+        line: 152
+  - app: radir
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: marketing/og/og-api.html
+        line: 39
+      - file: web/public/kreta-api/index.html
+        line: 331
+  - app: rm2-vellum-packages
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: tinta/backend/app.go
+        line: 124
+      - file: tinta/dev/mini-kamu/server.py
+        line: 155
+  - app: sulihub
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta_api.py
+        line: 637
+  - app: tinta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 202
+  - app: tinta-naplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta_api/lib/src/endpoints.dart
+        line: 63
+      - file: shared/kreta_config.json
+        line: 17
+  - app: toll
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: backend/kreta/homework.go
+        line: 26
+  - app: uzenofuzet
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: core/src/mcp/kretaTools.ts
+        line: 256
+  - app: weboldal
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: zsirkreta/config.py
+        line: 65
+sources:
+  - ekreta-api-2023
+  - ekreta-docs-v3
+  - nzx

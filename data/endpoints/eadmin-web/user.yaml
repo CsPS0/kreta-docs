@@ -1,0 +1,22 @@
+id: eadmin-web/user
+group: eadmin-web
+host: eugyintezes.e-kreta.hu
+path: /api/bff/user
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: kreta-student-ios-app
+    method: unknown
+    state: docs-only
+    evidence:
+      - file: api-docs/authentication.md
+        line: 75
+sources:
+  - kreta-student-ios-docs

@@ -1,0 +1,92 @@
+id: eadmin/kommunikacio-postaladaelemek-sajat
+group: eadmin
+host: eugyintezes.e-kreta.hu
+path: /api/v1/kommunikacio/postaladaelemek/sajat
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: app-legacy
+    method: unknown
+    state: defined-only
+    evidence:
+      - file: refilc_kreta_api/lib/client/api.dart
+        line: 128
+  - app: atlantisz
+    method: unknown
+    state: docs-only
+    evidence:
+      - file: kreta_docs.md
+        line: 421
+  - app: bru02-kreten
+    method: unknown
+    state: defined-only
+    evidence:
+      - file: lib/client/api.dart
+        line: 69
+  - app: folio
+    method: unknown
+    state: defined-only
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 148
+  - app: kreta-api
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: EAdminApi.cs
+        line: 158
+  - app: kreta-js
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 19
+  - app: novynaplo
+    method: unknown
+    state: defined-only
+    evidence:
+      - file: lib/API/apiEndpoints.dart
+        line: 57
+  - app: okos-kreta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: custom_components/okos_kreta/api.py
+        line: 46
+  - app: pala
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: extension/shared/kreta_api.js
+        line: 1353
+      - file: lib/api/api.dart
+        line: 154
+  - app: sulihub
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta_api.py
+        line: 702
+  - app: tinta
+    method: unknown
+    state: defined-only
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 218
+  - app: tinta-naplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta_api/lib/src/endpoints.dart
+        line: 71
+      - file: kreta_api/lib/src/endpoints.dart
+        line: 74
+sources:
+  - nzx

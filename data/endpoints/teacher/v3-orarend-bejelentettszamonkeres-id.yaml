@@ -1,0 +1,34 @@
+id: teacher/v3-orarend-bejelentettszamonkeres-id
+group: teacher
+host: school
+path: /naplo/v3/Orarend/BejelentettSzamonkeres/{}
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params:
+      - name: id
+        in: path
+        required: true
+    errors: []
+usage:
+  - app: kreta-js
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 136
+      - file: src/api.ts
+        line: 141
+  - app: weboldal
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: tanar/kreta_tanar/providers/kreta.py
+        line: 394
+      - file: tanar/kreta_tanar/providers/kreta.py
+        line: 438
+sources: []

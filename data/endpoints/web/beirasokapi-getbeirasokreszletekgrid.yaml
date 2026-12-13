@@ -1,0 +1,21 @@
+id: web/beirasokapi-getbeirasokreszletekgrid
+group: web
+host: school
+path: /api/BeirasokApi/GetBeirasokReszletekGrid
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: webkreta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/gradebook/teacher/endpoints.ts
+        line: 19
+sources: []

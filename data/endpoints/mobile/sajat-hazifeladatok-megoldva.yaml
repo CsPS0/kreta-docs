@@ -1,0 +1,64 @@
+id: mobile/sajat-hazifeladatok-megoldva
+group: mobile
+host: school
+path: /ellenorzo/V3/Sajat/HaziFeladatok/Megoldva
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: app-legacy
+    method: unknown
+    state: defined-only
+    evidence:
+      - file: refilc_kreta_api/lib/client/api.dart
+        line: 119
+  - app: bru02-kreten
+    method: unknown
+    state: defined-only
+    evidence:
+      - file: lib/client/api.dart
+        line: 63
+  - app: chalkbot
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: utils/commonEndpoints.json
+        line: 12
+  - app: folio
+    method: unknown
+    state: defined-only
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 133
+  - app: micr0softstore-kreten
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta_utils.py
+        line: 86
+  - app: novynaplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/API/apiEndpoints.dart
+        line: 50
+  - app: radir
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: web/public/kreta-api/index.html
+        line: 353
+  - app: tinta
+    method: unknown
+    state: defined-only
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 203
+sources:
+  - ekreta-docs-v3

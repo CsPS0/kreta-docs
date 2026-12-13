@@ -1,0 +1,30 @@
+id: mobile/sajat-hazifeladatok-csatolmanyok-id
+group: mobile
+host: school
+path: /ellenorzo/V3/Sajat/HaziFeladatok/Csatolmanyok/{}
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params:
+      - name: id
+        in: path
+        required: true
+    errors: []
+usage:
+  - app: bru02-kreten
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/client/api.dart
+        line: 65
+  - app: novynaplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/API/apiEndpoints.dart
+        line: 53
+sources: []

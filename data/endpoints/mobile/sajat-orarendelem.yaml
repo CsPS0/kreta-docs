@@ -1,0 +1,57 @@
+id: mobile/sajat-orarendelem
+group: mobile
+host: school
+path: /ellenorzo/v3/sajat/OrarendElem
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: e-kreta-hun0r
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: e_kreta/api/kreta_api.py
+        line: 190
+      - file: e_kreta/api/kreta_api.py
+        line: 193
+  - app: e-kreta-hun0r-2-0
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/kreta/mobile/endpoints.py
+        line: 242
+      - file: src/kreta/mobile/endpoints.py
+        line: 260
+  - app: kreta
+    method: unknown
+    state: defined-only
+    evidence:
+      - file: kreta-rs/src/types.rs
+        line: 5
+  - app: kreta-api
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: MobileApi.cs
+        line: 115
+  - app: kreta-js
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 58
+  - app: uzenofuzet
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: core/src/mcp/kretaTools.ts
+        line: 288
+sources:
+  - ekreta-api-2023
+  - nzx

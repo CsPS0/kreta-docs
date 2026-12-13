@@ -1,0 +1,19 @@
+id: legacy/mapi-api-v1-hazifeladat-deletetanulohazifeladat-id
+group: legacy
+host: school
+path: /mapi/api/v1/hazifeladat/deletetanulohazifeladat/{}
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params:
+      - name: id
+        in: path
+        required: true
+    errors: []
+usage: []
+sources:
+  - e-kreta-api-docs

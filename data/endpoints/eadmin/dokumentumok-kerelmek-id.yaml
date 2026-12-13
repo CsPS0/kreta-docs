@@ -1,0 +1,24 @@
+id: eadmin/dokumentumok-kerelmek-id
+group: eadmin
+host: eugyintezes.e-kreta.hu
+path: /api/v1/dokumentumok/kerelmek/{}
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params:
+      - name: id
+        in: path
+        required: true
+    errors: []
+usage:
+  - app: tinta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 137
+sources: []

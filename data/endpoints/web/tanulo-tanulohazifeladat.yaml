@@ -1,0 +1,52 @@
+id: web/tanulo-tanulohazifeladat
+group: web
+host: school
+path: /Tanulo/TanuloHaziFeladat
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: firka-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: manifest.json
+        line: 62
+      - file: manifest_fox.json
+        line: 62
+      - file: timetable/timetable.js
+        line: 1108
+      - file: timetable/timetable.js
+        line: 1137
+      - file: timetable/timetable.js
+        line: 1164
+  - app: folio-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: global/theme.js
+        line: 201
+      - file: manifest.json
+        line: 62
+      - file: manifest_fox.json
+        line: 62
+      - file: timetable/timetable.js
+        line: 1108
+      - file: timetable/timetable.js
+        line: 1137
+      - file: timetable/timetable.js
+        line: 1164
+  - app: kreta-student-ios-app
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: KretaStudent/App/Networking/KretaEndpoint.swift
+        line: 180
+sources:
+  - kreta-student-ios-docs

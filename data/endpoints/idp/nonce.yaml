@@ -1,0 +1,105 @@
+id: idp/nonce
+group: idp
+host: idp.e-kreta.hu
+path: /nonce
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: app-legacy
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: refilc/lib/api/login.dart
+        line: 24
+      - file: refilc/lib/api/providers/status_provider.dart
+        line: 93
+      - file: refilc_kreta_api/lib/client/api.dart
+        line: 106
+      - file: refilc_kreta_api/lib/client/client.dart
+        line: 7
+  - app: bru02-kreten
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/client/api.dart
+        line: 52
+      - file: lib/client/client.dart
+        line: 5
+  - app: chalkbot
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: utils/getToken.js
+        line: 5
+  - app: e-kreta-hun0r
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: e_kreta/api/idp_api.py
+        line: 34
+  - app: folio
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: folio/lib/api/providers/status_provider.dart
+        line: 96
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 119
+  - app: kreten-desktop
+    method: unknown
+    state: docs-only
+    evidence:
+      - file: docs/UPSTREAM.md
+        line: 51
+  - app: naplo-archive
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: filcnaplo/lib/api/login.dart
+        line: 22
+  - app: novynaplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/API/apiEndpoints.dart
+        line: 30
+  - app: pala
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/api/api.dart
+        line: 137
+  - app: proxy
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/services/ekreta.ts
+        line: 2
+      - file: src/services/ekreta.ts
+        line: 6
+  - app: radir
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: web/public/kreta-api/index.html
+        line: 440
+  - app: tinta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: folio/lib/api/providers/status_provider.dart
+        line: 115
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 177
+sources:
+  - ekreta-api-2023
+  - ekreta-docs-v3
+  - kreten-desktop-docs
+  - nzx

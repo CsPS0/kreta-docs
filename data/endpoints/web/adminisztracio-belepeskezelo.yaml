@@ -1,0 +1,64 @@
+id: web/adminisztracio-belepeskezelo
+group: web
+host: school
+path: /Adminisztracio/BelepesKezelo
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: firka-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: manifest.json
+        line: 57
+      - file: manifest.json
+        line: 135
+      - file: manifest_fox.json
+        line: 57
+      - file: manifest_fox.json
+        line: 135
+      - file: roleselect/roleselect.js
+        line: 204
+      - file: settings/index.js
+        line: 68
+  - app: folio-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: global/theme.js
+        line: 203
+      - file: manifest.json
+        line: 57
+      - file: manifest.json
+        line: 135
+      - file: manifest_fox.json
+        line: 57
+      - file: manifest_fox.json
+        line: 135
+      - file: roleselect/roleselect.js
+        line: 204
+      - file: settings/index.js
+        line: 68
+  - app: kreta-student-ios-app
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: KretaStudent/App/Authentication/OIDCAuthenticator.swift
+        line: 221
+      - file: KretaStudent/App/Authentication/OIDCAuthenticator.swift
+        line: 222
+      - file: KretaStudent/App/Authentication/OIDCAuthenticator.swift
+        line: 294
+      - file: KretaStudent/App/Authentication/WebOIDCLoginView.swift
+        line: 116
+      - file: KretaStudent/App/Networking/KretaEndpoint.swift
+        line: 62
+sources:
+  - kreta-student-ios-docs

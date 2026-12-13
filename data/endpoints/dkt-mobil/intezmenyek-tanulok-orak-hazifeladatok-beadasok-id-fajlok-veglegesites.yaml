@@ -1,0 +1,25 @@
+id: dkt-mobil/intezmenyek-tanulok-orak-hazifeladatok-beadasok-id-fajlok-veglegesites
+group: dkt-mobil
+host: school
+path: /dktapi/mobil/intezmenyek/tanulok/orak/hazifeladatok/beadasok/{}/fajlok/veglegesites
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: POST
+    effect: unknown
+    params:
+      - name: id
+        in: path
+        required: true
+    errors: []
+usage:
+  - app: kreta-api
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: DktApi.cs
+        line: 160
+sources:
+  - nzx

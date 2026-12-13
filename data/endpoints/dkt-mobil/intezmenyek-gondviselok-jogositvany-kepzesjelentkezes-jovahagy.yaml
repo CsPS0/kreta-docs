@@ -1,0 +1,16 @@
+id: dkt-mobil/intezmenyek-gondviselok-jogositvany-kepzesjelentkezes-jovahagy
+group: dkt-mobil
+host: school
+path: /dktapi/mobil/intezmenyek/gondviselok/jogositvany/kepzesjelentkezes/jovahagy
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: POST
+    effect: unknown
+    params: []
+    errors: []
+usage: []
+sources:
+  - nzx

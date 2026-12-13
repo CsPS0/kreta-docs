@@ -1,0 +1,53 @@
+id: idp/account-logout
+group: idp
+host: idp.e-kreta.hu
+path: /Account/Logout
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: firka-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: manifest.json
+        line: 54
+      - file: manifest.json
+        line: 123
+      - file: manifest_fox.json
+        line: 54
+      - file: manifest_fox.json
+        line: 123
+      - file: roleselect/roleselect.js
+        line: 194
+      - file: roleselect/roleselect.js
+        line: 196
+  - app: folio-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: manifest.json
+        line: 54
+      - file: manifest.json
+        line: 123
+      - file: manifest_fox.json
+        line: 54
+      - file: manifest_fox.json
+        line: 123
+      - file: roleselect/roleselect.js
+        line: 194
+      - file: roleselect/roleselect.js
+        line: 196
+  - app: neo-naplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: resources/views/skeleton.blade.php
+        line: 27
+sources: []

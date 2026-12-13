@@ -1,0 +1,45 @@
+id: eadmin/kommunikacio-postaladaelemek-torolt
+group: eadmin
+host: eugyintezes.e-kreta.hu
+path: /api/v1/kommunikacio/postaladaelemek/torolt
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: ellenorzo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/app/_services/administration.service.ts
+        line: 53
+  - app: firka-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: messages/messages.js
+        line: 79
+  - app: folio-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: messages/messages.js
+        line: 79
+  - app: naplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 46
+  - app: webkreta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/eugyintezes/endpoints.ts
+        line: 14
+sources: []

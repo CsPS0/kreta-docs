@@ -1,0 +1,34 @@
+id: eadmin-web/login
+group: eadmin-web
+host: eugyintezes.e-kreta.hu
+path: /api/bff/login
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: firka-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: tools/createTemplate.js
+        line: 25
+  - app: folio-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: tools/createTemplate.js
+        line: 25
+  - app: kreta-student-ios-app
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: KretaStudent/App/Authentication/OIDCAuthenticator.swift
+        line: 300
+sources:
+  - kreta-student-ios-docs

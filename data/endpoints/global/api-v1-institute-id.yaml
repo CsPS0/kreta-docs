@@ -1,0 +1,19 @@
+id: global/api-v1-institute-id
+group: global
+host: kretaglobalmobileapi2.ekreta.hu
+path: /api/v1/institute/{}
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params:
+      - name: id
+        in: path
+        required: true
+    errors: []
+usage: []
+sources:
+  - e-kreta-api-docs

@@ -1,0 +1,24 @@
+id: eadmin/kommunikacio-adatbekerok-visszajelzesek-id
+group: eadmin
+host: eugyintezes.e-kreta.hu
+path: /api/v1/kommunikacio/adatbekerok/visszajelzesek/{}
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params:
+      - name: id
+        in: path
+        required: true
+    errors: []
+usage:
+  - app: webkreta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/eugyintezes/endpoints.ts
+        line: 22
+sources: []

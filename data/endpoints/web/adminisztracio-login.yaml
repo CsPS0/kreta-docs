@@ -1,0 +1,30 @@
+id: web/adminisztracio-login
+group: web
+host: school
+path: /Adminisztracio/Login
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: neo-naplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: resources/views/skeleton.blade.php
+        line: 7
+      - file: resources/views/skeleton.blade.php
+        line: 15
+  - app: novynaplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/API/apiEndpoints.dart
+        line: 34
+sources:
+  - webapi-documentation

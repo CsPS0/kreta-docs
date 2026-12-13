@@ -1,0 +1,29 @@
+id: legacy/mapi-api-v1-studentami
+group: legacy
+host: school
+path: /mapi/api/v1/StudentAmi
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: atlantisz
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: index.js
+        line: 118
+  - app: ellenorzo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/app/_services/kreta.service.ts
+        line: 242
+      - file: src/assets/bgfetch/BackgroundFetchHeadlessTask.java
+        line: 379
+sources: []

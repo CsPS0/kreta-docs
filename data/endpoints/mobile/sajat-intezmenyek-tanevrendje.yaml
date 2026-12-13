@@ -1,0 +1,23 @@
+id: mobile/sajat-intezmenyek-tanevrendje
+group: mobile
+host: school
+path: /ellenorzo/V3/Sajat/Intezmenyek/TanevRendje
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: rm2-vellum-packages
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: tinta/backend/app.go
+        line: 135
+      - file: tinta/dev/mini-kamu/server.py
+        line: 159
+sources: []

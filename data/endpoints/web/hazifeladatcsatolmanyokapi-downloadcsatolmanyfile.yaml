@@ -1,0 +1,27 @@
+id: web/hazifeladatcsatolmanyokapi-downloadcsatolmanyfile
+group: web
+host: school
+path: /api/HaziFeladatCsatolmanyokApi/DownloadCsatolmanyFile
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: firka-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: timetable/timetable.js
+        line: 242
+  - app: folio-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: timetable/timetable.js
+        line: 242
+sources: []

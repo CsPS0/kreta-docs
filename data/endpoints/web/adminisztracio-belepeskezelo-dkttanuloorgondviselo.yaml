@@ -1,0 +1,27 @@
+id: web/adminisztracio-belepeskezelo-dkttanuloorgondviselo
+group: web
+host: school
+path: /Adminisztracio/BelepesKezelo/DKTTanuloOrGondviselo
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: firka-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: roleselect/roleselect.js
+        line: 184
+  - app: folio-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: roleselect/roleselect.js
+        line: 184
+sources: []

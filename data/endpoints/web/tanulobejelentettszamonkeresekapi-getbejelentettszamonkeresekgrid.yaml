@@ -1,0 +1,52 @@
+id: web/tanulobejelentettszamonkeresekapi-getbejelentettszamonkeresekgrid
+group: web
+host: school
+path: /api/TanuloBejelentettSzamonkeresekApi/GetBejelentettSzamonkeresekGrid
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: firka-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: timetable/timetable.js
+        line: 265
+      - file: timetable/timetable.js
+        line: 328
+  - app: folio-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: dashboard/dashboard.js
+        line: 301
+      - file: timetable/timetable.js
+        line: 265
+      - file: timetable/timetable.js
+        line: 328
+  - app: kreta-student-ios-app
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: KretaStudent/App/Models/HomeworkModels.swift
+        line: 67
+      - file: KretaStudent/App/Networking/KretaEndpoint.swift
+        line: 158
+      - file: api-tester/kreta_tester/client.py
+        line: 277
+      - file: api-tester/kreta_tester/mock_server.py
+        line: 140
+  - app: webkreta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/gradebook/endpoints.ts
+        line: 11
+sources:
+  - kreta-student-ios-docs

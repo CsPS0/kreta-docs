@@ -1,0 +1,21 @@
+id: web/comboboxhelperapi-getosztalycsoportlistbytanulo
+group: web
+host: school
+path: /api/ComboBoxHelperApi/GetOsztalyCsoportListByTanulo
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: webkreta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/gradebook/endpoints.ts
+        line: 44
+sources: []

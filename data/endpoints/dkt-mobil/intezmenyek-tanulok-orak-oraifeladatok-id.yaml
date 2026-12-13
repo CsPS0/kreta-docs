@@ -1,0 +1,25 @@
+id: dkt-mobil/intezmenyek-tanulok-orak-oraifeladatok-id
+group: dkt-mobil
+host: school
+path: /dktapi/mobil/intezmenyek/tanulok/orak/oraifeladatok/{}
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: unknown
+    params:
+      - name: id
+        in: path
+        required: true
+    errors: []
+usage:
+  - app: kreta-api
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: DktApi.cs
+        line: 42
+sources:
+  - nzx

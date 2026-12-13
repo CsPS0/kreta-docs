@@ -1,0 +1,25 @@
+id: eadmin-web/api-v1-uzenet-postaladaelemek-id
+group: eadmin-web
+host: eugyintezes.e-kreta.hu
+path: /api/v1/uzenet/postaladaelemek/{}
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params:
+      - name: id
+        in: path
+        required: true
+    errors: []
+usage:
+  - app: kreta-student-ios-app
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: api-tester/kreta_tester/runner.py
+        line: 15
+sources:
+  - kreta-student-ios-docs

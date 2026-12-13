@@ -1,0 +1,30 @@
+id: legacy/mapi-api-v1-hazifeladat-tanarhazifeladat-id
+group: legacy
+host: school
+path: /mapi/api/v1/HaziFeladat/TanarHaziFeladat/{}
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params:
+      - name: id
+        in: path
+        required: true
+    errors: []
+usage:
+  - app: e-kreta-cli
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/assignments.js
+        line: 43
+  - app: efilc
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib.php
+        line: 548
+sources: []

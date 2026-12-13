@@ -1,0 +1,34 @@
+id: eadmin/kommunikacio-postaladaelemek-olvasatlanokszama
+group: eadmin
+host: eugyintezes.e-kreta.hu
+path: /api/v1/kommunikacio/postaladaelemek/olvasatlanokszama
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: kreta-api
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: EAdminApi.cs
+        line: 194
+  - app: kreta-js
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 24
+  - app: webkreta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/eugyintezes/endpoints.ts
+        line: 17
+sources:
+  - nzx

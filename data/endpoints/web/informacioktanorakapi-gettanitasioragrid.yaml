@@ -1,0 +1,32 @@
+id: web/informacioktanorakapi-gettanitasioragrid
+group: web
+host: school
+path: /api/InformaciokTanorakApi/GetTanitasiOraGrid
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: kreta-student-ios-app
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: KretaStudent/App/Models/TimetableModels.swift
+        line: 235
+      - file: api-tester/kreta_tester/client.py
+        line: 217
+      - file: api-tester/kreta_tester/mock_server.py
+        line: 137
+  - app: webkreta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/gradebook/endpoints.ts
+        line: 9
+sources:
+  - kreta-student-ios-docs

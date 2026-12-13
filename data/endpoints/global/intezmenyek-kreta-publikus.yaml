@@ -1,0 +1,49 @@
+id: global/intezmenyek-kreta-publikus
+group: global
+host: kretaglobalapi.e-kreta.hu
+path: /intezmenyek/kreta/publikus
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: ekreta-rs
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/endpoints/schools.rs
+        line: 25
+  - app: kreta-ical
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: tests_ical.py
+        line: 153
+  - app: kreten-desktop
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: crates/kreten-core/src/lib.rs
+        line: 233
+  - app: micr0softstore-kreten
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: institutions.py
+        line: 10
+  - app: study-nest
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/pages/login/login.dart
+        line: 30
+sources:
+  - ekreta-api-2023
+  - ekreta-api-docs-2022
+  - kreten-desktop-docs
+  - nzx

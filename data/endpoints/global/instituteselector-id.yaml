@@ -1,0 +1,82 @@
+id: global/instituteselector-id
+group: global
+host: intezmenykereso.e-kreta.hu
+path: /instituteSelector/{}
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params:
+      - name: id
+        in: path
+        required: true
+    errors: []
+usage:
+  - app: ekreta-rs
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/endpoints/schools.rs
+        line: 42
+  - app: folio
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: folio/lib/api/client.dart
+        line: 92
+  - app: kreta-student-ios-app
+    method: unknown
+    state: docs-only
+    evidence:
+      - file: api-docs/authentication.md
+        line: 19
+  - app: kreten-desktop
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: crates/kreten-core/src/schools.rs
+        line: 41
+  - app: micr0softstore-kreten
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: institutions.py
+        line: 11
+  - app: nexus-chat
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/lib/kreta/server.ts
+        line: 108
+  - app: pala
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: extension/shared/kreta_api.js
+        line: 833
+      - file: lib/api/client.dart
+        line: 131
+  - app: tinta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: folio/lib/api/client.dart
+        line: 91
+  - app: toll
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: backend/kreta/institutes.go
+        line: 16
+  - app: uzenofuzet
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: core/src/institutes/search.ts
+        line: 3
+sources:
+  - kreta-student-ios-docs
+  - kreten-desktop-docs

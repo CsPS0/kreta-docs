@@ -1,0 +1,16 @@
+id: dkt-mobil/intezmenyek-gondviselok-jogositvany-kepzesjelentkezes
+group: dkt-mobil
+host: school
+path: /dktapi/mobil/intezmenyek/gondviselok/jogositvany/kepzesjelentkezes
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: unknown
+    params: []
+    errors: []
+usage: []
+sources:
+  - nzx

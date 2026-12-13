@@ -1,0 +1,24 @@
+id: web/tanuloapi-getgondviselokgrid-id
+group: web
+host: school
+path: /api/TanuloApi/GetGondviselokGrid/{}
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params:
+      - name: id
+        in: path
+        required: true
+    errors: []
+usage:
+  - app: webkreta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/gradebook/teacher/endpoints.ts
+        line: 15
+sources: []

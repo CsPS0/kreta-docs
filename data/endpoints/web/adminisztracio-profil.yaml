@@ -1,0 +1,53 @@
+id: web/adminisztracio-profil
+group: web
+host: school
+path: /Adminisztracio/Profil
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: firka-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: manifest.json
+        line: 61
+      - file: manifest.json
+        line: 184
+      - file: manifest_fox.json
+        line: 61
+      - file: manifest_fox.json
+        line: 184
+      - file: settings/index.js
+        line: 65
+      - file: tools/createTemplate.js
+        line: 72
+      - file: tools/createTemplate.js
+        line: 115
+  - app: folio-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: global/theme.js
+        line: 200
+      - file: manifest.json
+        line: 61
+      - file: manifest.json
+        line: 184
+      - file: manifest_fox.json
+        line: 61
+      - file: manifest_fox.json
+        line: 184
+      - file: settings/index.js
+        line: 65
+      - file: tools/createTemplate.js
+        line: 72
+      - file: tools/createTemplate.js
+        line: 115
+sources: []

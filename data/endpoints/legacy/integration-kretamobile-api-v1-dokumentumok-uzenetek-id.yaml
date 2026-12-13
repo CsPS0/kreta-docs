@@ -1,0 +1,30 @@
+id: legacy/integration-kretamobile-api-v1-dokumentumok-uzenetek-id
+group: legacy
+host: eugyintezes.e-kreta.hu
+path: /integration-kretamobile-api/v1/dokumentumok/uzenetek/{}
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params:
+      - name: id
+        in: path
+        required: true
+    errors: []
+usage:
+  - app: e-kreta-cli
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/messages.js
+        line: 78
+  - app: ellenorzo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/app/_services/kreta.service.ts
+        line: 1103
+sources: []

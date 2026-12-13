@@ -1,0 +1,21 @@
+id: web/tanulo-szakkepzesijuttatasok-loadapaczaiosztondijview
+group: web
+host: school
+path: /Tanulo/SzakkepzesiJuttatasok/LoadApaczaiOsztondijView
+address: assumed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: webkreta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/gradebook/endpoints.ts
+        line: 35
+sources: []

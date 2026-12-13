@@ -1,0 +1,8 @@
+- path: kretamobile.blob.core.windows.net/advertisement/nati_app.gif
+  reason: Egy hirdetőkép címe az intézménylista mintaválaszában, kép és nem végpont.
+- path: "{school}/ellenorzo/v3/sajat/osztalyatlagok"
+  reason: Csak egy nem megvalósított függvényben szerepel, amely a kérés előtt hibát dob, ezért az alkalmazás sosem kéri le.
+- path: "{school}/ellenorzo/v3/sajat/uzenetek"
+  reason: Csak egy képernyőt leíró megjegyzésben szerepel, a kód nem kéri le.
+- path: kretadktapi.e-kreta.hu/dktapi/intezmenyek/tanulok/hazifeladatok/beadasok
+  reason: Csak egy marketingkártya rövidített útvonallistájában szerepel, a kód nem kéri le.

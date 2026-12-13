@@ -1,0 +1,27 @@
+id: legacy/mapi-api-v1-event
+group: legacy
+host: school
+path: /mapi/api/v1/Event
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: unknown
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: efilc
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib.php
+        line: 209
+  - app: szivacs-naplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/Helpers/RequestHelper.dart
+        line: 107
+sources: []
