@@ -178,6 +178,7 @@ export function checkComplete(ds: Dataset, group: Group): Problem[] {
       if (u.state === "called" && blank(u.how)) add(`usage[${i}] (${u.app}): called but has no how`);
     });
 
+    if (e.operations.length === 0) add("no operations: even an unknown method needs one operation");
     e.operations.forEach((op, i) => {
       const at = `operations[${i}] (${op.method})`;
       if ((op.method === "unknown" || op.effect === "unknown") && blank(op.responseNote))

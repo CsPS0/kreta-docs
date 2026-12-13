@@ -171,6 +171,8 @@ describe("checkComplete", () => {
     expect(run(full({ operations: [op({ response: undefined })] }))).toEqual([expect.stringContaining("neither response")]);
     expect(run(full({ operations: [op({ response: undefined, responseNote: "empty" })] }))).toEqual([]);
   });
+  test("an endpoint with no operations is reported", () =>
+    expect(run(full({ operations: [] }))).toEqual(["no operations: even an unknown method needs one operation"]));
   test("an assumed address needs an addressNote", () => {
     expect(run(full({ address: "assumed" }))).toEqual([expect.stringContaining("assumed")]);
     expect(run(full({ address: "assumed", addressNote: "seen in docs" }))).toEqual([]);
