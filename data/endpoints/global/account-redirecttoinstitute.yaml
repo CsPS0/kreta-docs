@@ -35,5 +35,5 @@ sources:
 title: Átirányítás az intézményhez
 summary: "Az intézménykereső oldal segédművelete: a kiválasztott intézmény kódjából átirányítja a böngészőt az iskola saját címére."
 why:
-  text: A KRÉTA Student iOS-alkalmazás leírása szerint ez egy nem kötelező lépés a bejelentkezés előtt, az iskola megkeresésére.
+  text: A KRÉTA Student leírása szerint ez egy nem kötelező lépés a bejelentkezés előtt, az iskola megkeresésére.
   origin: our-reading

@@ -6,7 +6,7 @@ address: confirmed
 title: Beérkezett üzenetek (lapozva)
 summary: A beérkezett üzenetek lapozott listája a böngészős felület címén; a lapozást és a rendezést a törzs adja meg.
 why:
-  text: Az iOS-alkalmazás ebből építi fel a beérkezett üzenetek nézetét.
+  text: A KRÉTA Student ebből építi fel a beérkezett üzenetek nézetét.
   origin: our-reading
 quirks:
   - "A böngészős e-ügyintézés címe: a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet várja (forrás: KRÉTA Student); hogy Bearer-tokennel is elérhető-e, nem ismert."

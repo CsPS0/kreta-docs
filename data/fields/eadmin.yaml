@@ -21,7 +21,7 @@
   fields:
     - name: azonosito
       type: integer
-      note: A kreta.js szövegnek írja a típusát, az Arisztokréta és az ekreta-rs számnak.
+      note: A kreta.js szövegnek írja a típusát, az Arisztokréta számnak.
     - name: kod
       type: string
       note: A címezhető csoport kódja, többes számban.
@@ -41,7 +41,7 @@
   fields:
     - name: azonosito
       type: integer
-      note: A kreta.js szövegnek írja a típusát, az Arisztokréta és az ekreta-rs számnak.
+      note: A kreta.js szövegnek írja a típusát.
     - name: kod
       type: string
       note: A kérelem típusának kódja, például TMGI.
@@ -61,7 +61,7 @@
   fields:
     - name: azonosito
       type: integer
-      note: A kreta.js szövegnek írja a típusát, az Arisztokréta és az ekreta-rs számnak.
+      note: A kreta.js szövegnek írja a típusát.
     - name: kod
       type: string
       note: "Az igazolás típusának kódja. A Tinta négyet ismer: ORVOSI, HIVATALOS_TAVOLLET, SZOLGALTATOI és KIKERO."
