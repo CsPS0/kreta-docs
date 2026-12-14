@@ -26,6 +26,26 @@ describe("loadManual", () => {
     expect(m.ignore[0]!.reason).toBe("a comment");
   });
 
+  test("every kind of entry that names an excluded file is refused", () => {
+    writeFileSync(join(work, "excluded-sources.yaml"), "- {app: a, file: src/secret.js, reason: r}\n");
+    const entry = (kind: string, body: string) => writeFileSync(join(work, "manual.yaml"), `${kind}:\n  - ${body}\n`);
+    const cases: [string, string][] = [
+      ["add", "{app: a, group: mobile, host: school, path: /x, method: GET, file: src/secret.js, line: 1}"],
+      ["add", "{app: a, group: mobile, host: school, path: /x, method: GET, file: f.ts, line: 1, baseFile: src/secret.js, baseLine: 2}"],
+      ["ignore", "{app: a, file: src/secret.js, line: 9, reason: r}"],
+      ["ignoreFiles", "{app: a, file: src/secret.js, reason: r}"],
+      ["docFiles", "{app: a, file: src/secret.js, reason: r}"],
+      ["appFiles", "{app: a, file: src/secret.js, reason: r}"],
+    ];
+    for (const [kind, body] of cases) {
+      entry(kind, body);
+      expect(() => loadManual(work)).toThrow(/points to an excluded source/);
+    }
+    entry("add", "{app: b, group: mobile, host: school, path: /x, method: GET, file: src/secret.js, line: 1}");
+    expect(loadManual(work).add).toHaveLength(1);
+    rmSync(join(work, "excluded-sources.yaml"));
+  });
+
   test("an unknown key is refused", () => {
     writeFileSync(join(work, "manual.yaml"), "add:\n  - {app: a, group: mobile, host: school, path: /x, method: GET, file: f, line: 1, oops: 1}\n");
     expect(() => loadManual(work)).toThrow(/manual\.yaml/);
@@ -46,6 +66,25 @@ describe("checkAdd", () => {
     expect(checkAdd(add({ file: "z.ts" }), read({}), never)).toMatch(/does not exist/);
     expect(checkAdd(add({ line: 9 }), read({ "x.ts": ["a"] }), never)).toMatch(/past the end/);
     expect(checkAdd(add(), read({ "x.ts": ["a", "nothing"] }), never)).toMatch(/holds no part/);
+  });
+
+  describe("wordsNotChecked", () => {
+    const why = "the address is only written in a file we do not use";
+    test("skips the word search but still needs the file and a non-empty line", () => {
+      const entry = add({ wordsNotChecked: why });
+      expect(checkAdd(entry, read({ "x.ts": ["a", "nothing here"] }), never)).toBeNull();
+      expect(checkAdd(entry, read({}), never)).toMatch(/does not exist/);
+      expect(checkAdd({ ...entry, line: 9 }, read({ "x.ts": ["a"] }), never)).toMatch(/past the end/);
+      expect(checkAdd(entry, read({ "x.ts": ["a", "   "] }), never)).toMatch(/empty/);
+    });
+    test("needs no base file", () =>
+      expect(checkAdd(add({ wordsNotChecked: why, path: "/api/v1/foo" }), read({ "x.ts": ["a", "x"] }), never)).toBeNull());
+    test("is an error when the words are found anyway", () =>
+      expect(checkAdd(add({ wordsNotChecked: why }), read({ "x.ts": ["a", "get('sajat/foo')"] }), never)).toMatch(/wordsNotChecked is not needed/));
+    test("a reason of fewer than 10 characters is refused", () => {
+      writeFileSync(join(work, "manual.yaml"), "add:\n  - {app: a, group: mobile, host: school, path: /x, method: GET, file: f.ts, line: 1, wordsNotChecked: short}\n");
+      expect(() => loadManual(work)).toThrow(/wordsNotChecked/);
+    });
   });
 
   test("a fixed word put in for a variable must appear somewhere in the app", () => {

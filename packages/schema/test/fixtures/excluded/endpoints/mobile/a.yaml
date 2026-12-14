@@ -1,0 +1,20 @@
+id: mobile/a
+group: mobile
+host: example.invalid
+path: /a
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations: []
+usage:
+  - app: alpha
+    method: GET
+    state: called
+    how: x
+    evidence:
+      - file: src/ok.js
+        line: 1
+      - file: src/secret.js
+        line: 7
+sources: []

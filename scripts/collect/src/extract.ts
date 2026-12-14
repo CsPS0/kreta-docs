@@ -327,14 +327,14 @@ function listFiles(dir: string, rel = ""): string[] {
   return found;
 }
 
-/** The source files of a repository, and the app files the walk took for tests. */
-const sourceFiles = (dir: string, appFiles: ReadonlySet<string>): string[] =>
-  [...new Set([...listFiles(dir), ...[...appFiles].filter((f) => existsSync(join(dir, f)))])];
+/** The source files of a repository, and the app files the walk took for tests; never an excluded file. */
+const sourceFiles = (dir: string, appFiles: ReadonlySet<string>, excluded: ReadonlySet<string>): string[] =>
+  [...new Set([...listFiles(dir), ...[...appFiles].filter((f) => existsSync(join(dir, f)))])].filter((f) => !excluded.has(f.toLowerCase()));
 
-/** Walks a checked-out repository: no test files unless listed in appFiles, no build output, nothing over 900 kB, no symlinks. */
-export function extractRepo(dir: string, appFiles: ReadonlySet<string> = new Set()): Hit[] {
+/** Walks a checked-out repository: no test files unless listed in appFiles, no build output, nothing over 900 kB, no symlinks, no excluded file. */
+export function extractRepo(dir: string, appFiles: ReadonlySet<string> = new Set(), excluded: ReadonlySet<string> = new Set()): Hit[] {
   const hits: Hit[] = [];
-  for (const path of sourceFiles(dir, appFiles).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))) {
+  for (const path of sourceFiles(dir, appFiles, excluded).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))) {
     const full = join(dir, path);
     let text: string;
     try {
@@ -349,9 +349,9 @@ export function extractRepo(dir: string, appFiles: ReadonlySet<string> = new Set
 }
 
 /** All the text of a checked-out repository, lowercase: to see whether the app uses a word anywhere. */
-export function repoText(dir: string, appFiles: ReadonlySet<string>): string {
+export function repoText(dir: string, appFiles: ReadonlySet<string>, excluded: ReadonlySet<string> = new Set()): string {
   const parts: string[] = [];
-  for (const path of sourceFiles(dir, appFiles)) {
+  for (const path of sourceFiles(dir, appFiles, excluded)) {
     const full = join(dir, path);
     try {
       if (statSync(full).size > MAX_FILE) continue;
