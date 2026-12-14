@@ -1,0 +1,143 @@
+import type { Usage } from "@kreta-docs/schema";
+import Link from "next/link";
+import type { CSSProperties } from "react";
+import { agree, compare, MOST_APPS, TOO_MANY, type CompareData, type CompareRow } from "@/lib/compare";
+import { GROUPS, GROUP_ORDER } from "@/lib/groups";
+import { EndpointName } from "./EndpointName";
+import { Mark, wordsOf } from "./Label";
+
+type State = Usage["state"] | null;
+type Props = { data: CompareData; apps: string[]; onlyDifferent: boolean };
+
+/** What the comparison says in one sentence, and the table, if there is anything to show in it. */
+export function CompareTable({ data, apps, onlyDifferent }: Props) {
+  const refused = apps.length > MOST_APPS;
+  const all = refused ? [] : compare(data, apps);
+  const different = all.filter(({ states }) => !agree(states));
+  const narrowed = onlyDifferent && apps.length > 1;
+  const rows = narrowed ? different : all;
+  return (
+    <>
+      <p role="status" className={refused ? "font-bold" : ""}>
+        {refused ? `${TOO_MANY}. Vegyél ki közülük.` : summaryOf(apps.length, all.length, different.length, narrowed)}
+      </p>
+      {rows.length > 0 && <Table data={data} apps={apps} rows={rows} />}
+    </>
+  );
+}
+
+function summaryOf(apps: number, all: number, different: number, narrowed: boolean): string {
+  if (apps === 0) return "Válassz legalább egy alkalmazást.";
+  if (all === 0) return "Nem találtunk végpontot a kódjukban.";
+  if (apps === 1) return `${all} végpont. Az összehasonlításhoz válassz még egy alkalmazást.`;
+  if (different === 0) return `${all} végpont szerepel legalább az egyiknél, és az állapotuk mindenhol egyezik.`;
+  return narrowed
+    ? `${different} eltérő végpont a ${all} közül.`
+    : `${all} végpont szerepel legalább az egyiknél, ebből ${different} helyen van eltérés.`;
+}
+
+const CELL = "border-b border-line px-3 py-1.5";
+
+/** Scrolls inside its own box, so that the names of the apps and of the endpoints stay in sight. */
+function Table({ data, apps, rows }: { data: CompareData; apps: string[]; rows: CompareRow[] }) {
+  const entries = new Map(data.endpoints.map((e) => [e.id, e]));
+  return (
+    <div
+      role="region"
+      aria-label="Összehasonlítás"
+      tabIndex={0}
+      className="mt-4 max-h-[85dvh] scroll-pl-[10rem] scroll-pt-24 overflow-auto rounded-control border border-line sm:scroll-pl-[19rem]"
+    >
+      <table
+        style={{ "--apps": apps.length } as CSSProperties}
+        className="w-full min-w-[calc(10rem+var(--apps)*6rem)] table-fixed border-separate border-spacing-0 text-left sm:min-w-[calc(19rem+var(--apps)*7.5rem)]"
+      >
+        <caption className="sr-only">Melyik végpont melyik alkalmazásban szerepel</caption>
+        <colgroup>
+          <col />
+          {apps.map((slug) => <col key={slug} className="w-[6rem] sm:w-[7.5rem]" />)}
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col" className={`${CELL} sticky left-0 top-0 z-3 bg-paper align-bottom`}>Végpont</th>
+            {apps.map((slug) => {
+              const app = data.apps.find((a) => a.slug === slug)!;
+              return (
+                <th key={slug} scope="col" className={`${CELL} sticky top-0 z-2 bg-paper align-bottom`}>
+                  <Link href={`/alkalmazasok/${slug}`} prefetch={false} className="inline-flex min-h-touch items-end leading-tight">
+                    {app.name}
+                  </Link>
+                  <span className="block text-small font-normal tabular-nums text-soft">{app.endpoints} végpont</span>
+                </th>
+              );
+            })}
+          </tr>
+        </thead>
+        {GROUP_ORDER.map((group) => {
+          const ofGroup = rows.filter(({ endpoint }) => endpoint.startsWith(`${group}/`));
+          return ofGroup.length > 0 && (
+            <tbody key={group}>
+              <tr>
+                <th scope="rowgroup" colSpan={apps.length + 1} className={`${CELL} bg-sheet`}>
+                  <span className="sticky left-3 inline-block">{GROUPS[group].name}</span>
+                </th>
+              </tr>
+              {ofGroup.map(({ endpoint, states }) => (
+                <tr key={endpoint} className="group/row">
+                  <th scope="row" className={`${CELL} sticky left-0 z-1 bg-paper font-normal group-hover/row:bg-sheet`}>
+                    <Link
+                      href={`/vegpontok/${endpoint}`}
+                      prefetch={false}
+                      className="group block py-1 text-small text-inherit no-underline [&_span]:whitespace-normal"
+                    >
+                      <EndpointName {...entries.get(endpoint)!} />
+                    </Link>
+                  </th>
+                  {states.map((state, i) => (
+                    <td key={apps[i]} title={wordsFor(state)} className={`${CELL} group-hover/row:bg-sheet`}>
+                      <Sign state={state} />
+                      <span className="sr-only">{wordsFor(state)}</span>
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          );
+        })}
+      </table>
+    </div>
+  );
+}
+
+const wordsFor = (state: State): string => (state === null ? "nem találtuk" : wordsOf({ kind: "state", value: state }));
+
+const Sign = ({ state }: { state: State }) => (
+  <span aria-hidden="true" className="inline-flex size-5 flex-none scale-130 items-center justify-center align-middle">
+    {state === null ? <span className="h-[1.5px] w-2 bg-soft" /> : <Mark kind="state" value={state} />}
+  </span>
+);
+
+const LEGEND: [State, string][] = [
+  ["called", "a kódja elküldi a kérést"],
+  ["defined-only", "a cím megvan a kódjában, de semmi nem használja"],
+  ["unchecked", "a cím megvan a kódjában, de még nem tudjuk, hívja-e"],
+  ["docs-only", "a projekt leírja, a kódja nem használja"],
+  [null, "az olvasott változatban nem szerepel a cím"],
+];
+
+/** What the signs in the table mean. */
+export function CompareLegend() {
+  return (
+    <dl className="grid gap-x-8 gap-y-1.5 text-small lg:grid-cols-2">
+      {LEGEND.map(([state, meaning]) => (
+        <div key={state} className="flex gap-x-2.5">
+          <dt className="contents">
+            <Sign state={state} />
+            <span className="sr-only">{wordsFor(state)}</span>
+          </dt>
+          <dd><strong aria-hidden="true">{wordsFor(state)}: </strong>{meaning}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}

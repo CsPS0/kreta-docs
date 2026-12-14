@@ -1,0 +1,229 @@
+import { describe, expect, test } from "bun:test";
+import type { App } from "@kreta-docs/schema";
+import { renderToStaticMarkup } from "react-dom/server";
+import { AppList } from "@/components/AppList";
+import { AppPage } from "@/components/AppPage";
+import { CompareTable } from "@/components/CompareTable";
+import { Comparison } from "@/components/Comparison";
+import { appList, filterApps, readAppFilters, relativesOf, writeAppFilters } from "@/lib/apps";
+import { compareData } from "@/lib/compare";
+import { getData } from "@/lib/data";
+import { huDate } from "@/lib/dates";
+import { licenseName } from "@/lib/license";
+import { repoLink } from "@/lib/repo-link";
+import { builtPage } from "./built";
+import { endpoint, fixture } from "./fixture";
+
+const textOf = (html: string) => html.replace(/<wbr\/?>/g, "").replace(/<[^>]*>/g, "|").replace(/(\|\s*)+/g, "|");
+function hrefsOf(html: string): string[] {
+  const hrefs: string[] = [];
+  new HTMLRewriter().on("a", { element: (a) => void hrefs.push(a.getAttribute("href") ?? "") }).transform(html);
+  return hrefs;
+}
+const headingsOf = (html: string, level: 2 | 3) =>
+  [...html.matchAll(new RegExp(`<h${level}[^>]*>(.*?)</h${level}>`, "g"))].map((m) => m[1]!.replace(/<[^>]*>/g, ""));
+
+const base = { ...fixture.apps[0]!, url: "https://github.com/a/b", commit: "abc" };
+const ora: App = {
+  ...base, url: "https://github.com/a/ora", commit: "0123456789abcdef", family: "orak", familyReason: "Ugyanaz a készítő.",
+  status: "working", statusReason: "A 2.0 kiadás 2026-11-05-én jelent meg.", license: "MIT", lastActive: "2026-11-19",
+  login: "Webnézetben lép be.", summary: "Órarend terminálban.",
+};
+const ds = {
+  ...fixture,
+  apps: [
+    ora,
+    { ...fixture.apps[1]!, url: base.url, kind: "library" as const, lastActive: "2020-01-02" },
+    { ...fixture.apps[2]!, url: base.url, family: "orak" },
+    { ...fixture.apps[3]!, url: base.url, status: "retired" as const, statusReason: "A README szerint megszűnt.", summary: "Saját kérést nem küld.", lastActive: "2020-01" },
+  ],
+  sources: [{ slug: "leiras", name: "Óraleírás", url: "https://example.org/ora", license: null, readOn: "", family: "orak", covers: "", era: "current" as const }],
+};
+const page = (slug: string) => renderToStaticMarkup(<AppPage ds={ds} app={ds.apps.find((a) => a.slug === slug)!} />);
+
+test("the filters of the app list live in the address, and values that do not occur are ignored", () => {
+  const apps = appList(ds);
+  const shown = (query: string) => filterApps(apps, readAppFilters(query, apps)).map((a) => a.slug);
+  expect(shown("?fajta=library")).toEqual(["kek"]);
+  expect(shown("?fajta=app&allapot=retired")).toEqual(["never-used"]);
+  expect(shown("?fajta=library&allapot=working")).toEqual([]);
+  expect(shown("?fajta=docs&allapot=nincs-ilyen")).toHaveLength(4);
+  for (const filters of [{ kind: "", status: "" }, { kind: "library", status: "working" }] as const)
+    expect(readAppFilters(writeAppFilters(filters), apps)).toEqual(filters);
+  expect(writeAppFilters({ kind: "", status: "" })).toBe("");
+});
+
+test("dates are in Hungarian form, as exact as they are known", () => {
+  expect(huDate("2022")).toBe("2022");
+  expect(huDate("2022-11")).toBe("2022. november");
+  expect(huDate("2026-01-05")).toBe("2026. január 5.");
+});
+
+test("licenses are named as the site names them", () => {
+  expect(licenseName("AGPL-3.0")).toBe("AGPL-3.0");
+  expect(licenseName("LicenseRef-Non-Sellable")).toBe("egyedi licenc");
+  expect(licenseName(null)).toBe("nincs megadva");
+});
+
+test("links to a repository lead to the version that was read", () => {
+  const github = { ...base, url: "https://github.com/a/b", commit: "abc" };
+  expect(repoLink(github)).toBe("https://github.com/a/b/tree/abc");
+  expect(repoLink(github, "src/[id]/x y.ts")).toBe("https://github.com/a/b/blob/abc/src/%5Bid%5D/x%20y.ts");
+  expect(repoLink(github, "a.ts", 7)).toBe("https://github.com/a/b/blob/abc/a.ts#L7");
+  const codeberg = { ...base, url: "https://codeberg.org/a/b", commit: "abc" };
+  expect(repoLink(codeberg)).toBe("https://codeberg.org/a/b/src/commit/abc");
+  expect(repoLink(codeberg, "a.rs", 7)).toBe("https://codeberg.org/a/b/src/commit/abc/a.rs#L7");
+});
+
+describe("the app list", () => {
+  const html = renderToStaticMarkup(<AppList apps={appList(ds)} />);
+  const text = textOf(html);
+
+  test("has every app, the one with the most endpoints first, then by name", () => {
+    expect(appList(ds).map(({ slug, endpoints }) => [slug, endpoints])).toEqual([["kek", 3], ["ora", 3], ["szurke-ora", 1], ["never-used", 0]]);
+    expect(hrefsOf(html)).toEqual(["/alkalmazasok/kek", "/alkalmazasok/ora", "/alkalmazasok/szurke-ora", "/alkalmazasok/never-used"]);
+  });
+
+  test("says kind, license, number of endpoints, and the status with its reason", () => {
+    expect(text).toContain("könyvtár");
+    expect(text).toContain("nincs megadva");
+    expect(text).toContain("3 végpont");
+    expect(text).toMatch(/friss kiadása van[^a-zá-ű]*A 2\.0 kiadás 2026-11-05-én jelent meg\./);
+    expect(text).toMatch(/már nem működik[^a-zá-ű]*A README szerint megszűnt\./);
+  });
+
+  test("says why an app has no endpoint", () => {
+    expect(text).toContain("0 végpont");
+    expect(text).toContain("Saját kérést nem küld.");
+  });
+
+  test("offers only values that occur, and no control where scripts do not run", () => {
+    expect([...html.matchAll(/<option value="([^"]*)"/g)].map((m) => m[1])).toEqual(["", "app", "library", "", "working", "unknown", "retired"]);
+    expect(html).toMatch(/<form[^>]*class="[^"]*needs-script/);
+    expect(html.replace(/<form.*<\/form>/s, "")).not.toMatch(/<(input|select|button)/);
+  });
+});
+
+describe("the page of an app", () => {
+  test("has the facts, with the link to the version that was read and the date of its last change", () => {
+    const text = textOf(page("ora"));
+    for (const fact of ["Órarend terminálban.", "alkalmazás", "MIT", "2026. november 19.", "0123456"]) expect(text).toContain(fact);
+    expect(text).toMatch(/friss kiadása van[^a-zá-ű]*A 2\.0 kiadás/);
+    expect(hrefsOf(page("ora"))).toContain("https://github.com/a/ora/tree/0123456789abcdef");
+  });
+
+  test("says how it signs in only when that is known", () => {
+    expect(headingsOf(page("ora"), 2)).toEqual(["Bejelentkezés", "Rokon projektek", "Végpontok"]);
+    expect(page("ora")).toContain("Webnézetben lép be.");
+    expect(headingsOf(page("kek"), 2)).toEqual(["Rokon projektek", "Végpontok"]);
+  });
+
+  test("links the related projects and documents, not itself", () => {
+    expect(relativesOf(ora, ds)).toEqual({ apps: [ds.apps[2]!], sources: ds.sources });
+    const hrefs = hrefsOf(page("ora"));
+    expect(hrefs).toContain("/alkalmazasok/szurke-ora");
+    expect(hrefs).toContain("https://example.org/ora");
+    expect(hrefs).not.toContain("/alkalmazasok/ora");
+    expect(page("ora")).toContain("Ugyanaz a készítő.");
+  });
+
+  test("has its endpoints under their groups, with the state", () => {
+    expect(headingsOf(page("ora"), 3)).toEqual(["Mobil API", "Bejelentkezés"]);
+    expect(hrefsOf(page("ora"))).toContain("/vegpontok/idp/connect-token");
+    expect(textOf(page("ora"))).toContain("még nem néztük meg");
+    expect(hrefsOf(page("ora"))).not.toContain("/vegpontok/mobile/lista-osszes");
+  });
+
+  test("without endpoints says so and offers no comparison", () => {
+    expect(headingsOf(page("never-used"), 3)).toEqual([]);
+    expect(textOf(page("never-used"))).toContain("Nem találtunk");
+    expect(hrefsOf(page("never-used")).some((href) => href.includes("osszehasonlitas"))).toBe(false);
+    expect(hrefsOf(page("ora"))).toContain("/alkalmazasok/osszehasonlitas?app=ora");
+  });
+
+  test("shows text from the data as text", () => {
+    expect(page("kek")).toContain("Kék &lt;b&gt;Napló&lt;/b&gt;");
+    expect(page("kek")).not.toContain("<b>");
+  });
+});
+
+describe("the comparison", () => {
+  const data = compareData({
+    ...ds,
+    endpoints: [
+      ...ds.endpoints,
+      endpoint("web/egyforma", "/Egyforma", [], {
+        usage: ["ora", "kek"].map((app) => ({ app, method: "GET" as const, state: "called" as const, evidence: [] })),
+      }),
+    ],
+  });
+  const table = (apps: string[], onlyDifferent = false) =>
+    renderToStaticMarkup(<CompareTable data={data} apps={apps} onlyDifferent={onlyDifferent} />);
+
+  test("has a column for each app in the chosen order, and the groups in the site's order", () => {
+    const html = table(["ora", "never-used"]);
+    expect([...html.matchAll(/<th scope="col"[^>]*>(.*?)<\/th>/g)].map((m) => textOf(m[1]!)))
+      .toEqual(["Végpont", "|Kréta Óra|4 végpont|", "|Senkié|0 végpont|"]);
+    expect([...html.matchAll(/<th scope="rowgroup"[^>]*>(.*?)<\/th>/g)].map((m) => textOf(m[1]!).replaceAll("|", "")))
+      .toEqual(["Mobil API", "Bejelentkezés", "Webes napló"]);
+  });
+
+  test("says every state in words, also when an app does not have the endpoint", () => {
+    const rows = table(["ora", "kek"]).split("<tr").filter((row) => row.includes("<td"));
+    const cells = (id: string) => [...rows.find((row) => row.includes(`/vegpontok/${id}"`))!.matchAll(/<td[^>]*>(.*?)<\/td>/g)]
+      .map((m) => /sr-only">([^<]*)</.exec(m[1]!)?.[1]);
+    expect(cells("web/egyforma")).toEqual(["hívja", "hívja"]);
+    expect(cells("mobile/lista")).toEqual(["még nem néztük meg", "nem találtuk"]);
+  });
+
+  test("can hide the rows where all apps agree", () => {
+    expect(table(["ora", "kek"])).toContain("/vegpontok/web/egyforma");
+    const html = table(["ora", "kek"], true);
+    expect(html).not.toContain("/vegpontok/web/egyforma");
+    expect(html).not.toContain("Webes napló");
+    expect(html).toContain("/vegpontok/mobile/lista");
+  });
+
+  test("says so when nothing is left to show", () => {
+    expect(textOf(table([]))).toContain("Válassz");
+    expect(textOf(table(["never-used"]))).toContain("Nem találtunk");
+    const same = compareData({ ...ds, endpoints: [ds.endpoints[2]!] });
+    expect(textOf(renderToStaticMarkup(<CompareTable data={same} apps={["ora", "kek"]} onlyDifferent />))).toContain("egyezik");
+  });
+
+  test("refuses a seventh app with a message instead of a table", () => {
+    const many = { ...data, apps: "abcdefg".split("").map((slug) => ({ slug, name: slug, endpoints: 0 })) };
+    const html = renderToStaticMarkup(<CompareTable data={many} apps={"abcdefg".split("")} onlyDifferent={false} />);
+    expect(html).toContain("Legfeljebb 6 alkalmazás hasonlítható össze");
+    expect(html).not.toContain("<table");
+  });
+
+  test("offers no control where scripts do not run", () => {
+    const html = renderToStaticMarkup(<Comparison data={data} />);
+    expect(html).toMatch(/<div[^>]*class="[^"]*needs-script/);
+    for (const id of [...html.matchAll(/<(?:input|select)[^>]* id="([^"]+)"/g)].map((m) => m[1]!)) expect(html).toContain(`for="${id}"`);
+  });
+});
+
+describe("the built pages", () => {
+  const data = getData();
+
+  test("there is one for every app, with the state of every endpoint it has", () => {
+    for (const app of data.apps) {
+      const used = data.endpoints.filter((e) => e.usage.some((u) => u.app === app.slug)).map((e) => `/vegpontok/${e.id}`);
+      const links = hrefsOf(builtPage(`/alkalmazasok/${app.slug}`)).filter((href) => href.startsWith("/vegpontok/"));
+      expect({ app: app.slug, links: links.toSorted() }).toEqual({ app: app.slug, links: used.toSorted() });
+    }
+  });
+
+  test("the list has every app without scripts", () => {
+    const links = hrefsOf(builtPage("/alkalmazasok"));
+    for (const { slug } of data.apps) expect(links).toContain(`/alkalmazasok/${slug}`);
+    expect(links).toContain("/alkalmazasok/osszehasonlitas");
+  });
+
+  test("the comparison starts with Firka, Folio and Pala without scripts", () => {
+    const columns = [...builtPage("/alkalmazasok/osszehasonlitas").matchAll(/<th scope="col"[^>]*>(.*?)<\/th>/g)].map((m) => textOf(m[1]!));
+    expect(columns.map((c) => c.split("|")[1] ?? c)).toEqual(["Végpont", "Firka", "Folio", "Pala"]);
+  });
+});

@@ -1,11 +1,14 @@
 import type { ReactNode } from "react";
-import type { Confidence, Method, Operation, Usage } from "@kreta-docs/schema";
+import type { App, Confidence, Method, Operation, Usage } from "@kreta-docs/schema";
 
 type Props =
   | { kind: "method"; value: Method }
   | { kind: "effect"; value: Operation["effect"] }
   | { kind: "confidence"; value: Confidence }
   | { kind: "state"; value: Usage["state"] }
+  | { kind: "app-kind"; value: App["kind"] }
+  /** Always next to the app's statusReason: nobody has tried the apps. */
+  | { kind: "status"; value: App["status"] }
   /** Only an endpoint nobody has reviewed is labelled: {!e.reviewed && <Label kind="review" value={e.reviewed} />} */
   | { kind: "review"; value: false };
 
@@ -41,6 +44,19 @@ const STATE: Record<Usage["state"], Look> = {
   unchecked: { text: "még nem néztük meg", mark: <Round className="border-dashed" /> },
 };
 
+const APP_KIND: Record<App["kind"], Look> = {
+  app: { text: "alkalmazás" },
+  library: { text: "könyvtár" },
+  tool: { text: "eszköz" },
+  docs: { text: "leírás" },
+};
+
+const STATUS: Record<App["status"], Look> = {
+  working: { text: "friss kiadása van" },
+  retired: { text: "már nem működik" },
+  unknown: { text: "nem tudjuk" },
+};
+
 const NOT_REVIEWED: Look = { text: "még nem ellenőrizte ember", tone: "text-soft" };
 
 function lookOf(props: Exclude<Props, { kind: "method" }>): Look {
@@ -48,6 +64,8 @@ function lookOf(props: Exclude<Props, { kind: "method" }>): Look {
     case "effect": return EFFECT[props.value];
     case "confidence": return CONFIDENCE[props.value];
     case "state": return STATE[props.value];
+    case "app-kind": return APP_KIND[props.value];
+    case "status": return STATUS[props.value];
     case "review": return NOT_REVIEWED;
   }
 }
@@ -55,13 +73,18 @@ function lookOf(props: Exclude<Props, { kind: "method" }>): Look {
 /** The words of a label alone, for places that hold only text, such as an <option>. */
 export const wordsOf = (props: Exclude<Props, { kind: "method" }>): string => lookOf(props).text;
 
+/** The drawn mark of a label alone, where its words stand somewhere else. */
+export const Mark = (props: Exclude<Props, { kind: "method" }>) => (
+  <span aria-hidden="true" className="inline-flex flex-none gap-0.5">{lookOf(props).mark}</span>
+);
+
 /** The only place where values from the data become Hungarian words. Group names are in lib/groups.ts. */
 export function Label(props: Props) {
   if (props.kind === "method") return <MethodBox method={props.value} />;
   const { text, mark, tone = "" } = lookOf(props);
   return (
     <span className={`inline-flex items-center gap-[.45rem] text-small ${tone}`}>
-      {mark && <span aria-hidden="true" className="inline-flex flex-none gap-0.5">{mark}</span>}
+      {mark && <Mark {...props} />}
       {text}
     </span>
   );
