@@ -2,9 +2,14 @@ import { describe, expect, test } from "bun:test";
 import { join } from "node:path";
 import { checkAnswer, loadDataset } from "@kreta-docs/schema";
 import { createPracticeServer } from "../src/handler.ts";
+import { fixedTokens } from "../src/login/tokens.ts";
+import { loadPractice } from "../src/practice.ts";
 import { readPrefixes, PrefixError } from "../src/prefix.ts";
 
-const ds = loadDataset(join(import.meta.dir, "..", "..", "..", "data"));
+const dataDir = join(import.meta.dir, "..", "..", "..", "data");
+const ds = loadDataset(dataDir);
+const practice = loadPractice(join(dataDir, "practice"));
+const annaToken = fixedTokens(practice)["minta.anna"]!;
 const COVERED = new Set(["idp", "mobile", "eadmin", "global", "config"]);
 
 describe("readPrefixes", () => {
@@ -36,27 +41,30 @@ describe("readPrefixes", () => {
 
 describe("createPracticeServer", () => {
   test("returns valid documented sample for every covered endpoint with a field list", async () => {
-    const server = createPracticeServer({ dataset: ds, mode: "local" });
+    const server = createPracticeServer({ dataset: ds, practice, mode: "local" });
     for (const ep of ds.endpoints) {
       if (!COVERED.has(ep.group)) continue;
       const concrete = ep.path.replace(/\{[^}]*\}/g, "1");
       for (const op of ep.operations) {
         if (op.method === "unknown" || !op.response) continue;
-        const res = await server(new Request(`http://127.0.0.1:4010${concrete}`, { method: op.method }));
+        if (ep.id === "idp/connect-token") continue;
+        const headers =
+          ep.group === "mobile" || ep.group === "eadmin" ? { Authorization: `Bearer ${annaToken}` } : undefined;
+        const res = await server(new Request(`http://127.0.0.1:4010${concrete}`, { method: op.method, headers }));
         expect(res.status).toBe(200);
         const body = await res.json();
         if (op.response.endsWith("[]")) {
           expect(Array.isArray(body)).toBe(true);
         }
         expect(checkAnswer(body, op.response, ds)).toEqual([]);
-        expect(res.headers.get("X-Gyakorlo")).toContain("forras=minta");
+        expect(res.headers.get("X-Gyakorlo")).toMatch(/^forras=(minta|szemelyek)/);
       }
     }
   });
 
   test("read without field list returns 501 with gyakorlo error body", async () => {
-    const server = createPracticeServer({ dataset: ds, mode: "local" });
-    const res = await server(new Request("http://127.0.0.1:4010/nonce"));
+    const server = createPracticeServer({ dataset: ds, practice, mode: "local" });
+    const res = await server(new Request("http://127.0.0.1:4010/security"));
     expect(res.status).toBe(501);
     const body = (await res.json()) as { gyakorlo: { kod: string; uzenet: string } };
     expect(body.gyakorlo.kod).toBe("nem-ismert");
@@ -78,11 +86,14 @@ describe("createPracticeServer", () => {
   });
 
   test("write without field list returns 200 empty body when called, 501 when not called", async () => {
-    const server = createPracticeServer({ dataset: ds, mode: "local" });
+    const server = createPracticeServer({ dataset: ds, practice, mode: "local" });
 
     // Called write without response: mobile/profil-aktiv (POST)
     const calledRes = await server(
-      new Request("http://127.0.0.1:4010/ellenorzo/v3/profil/aktiv", { method: "POST" }),
+      new Request("http://127.0.0.1:4010/ellenorzo/v3/profil/aktiv", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${annaToken}` },
+      }),
     );
     expect(calledRes.status).toBe(200);
     expect(await calledRes.text()).toBe("");
@@ -90,13 +101,16 @@ describe("createPracticeServer", () => {
 
     // Uncalled write without response: mobile/sajat-hazifeladatok-megoldva (POST)
     const uncalledRes = await server(
-      new Request("http://127.0.0.1:4010/ellenorzo/v3/sajat/HaziFeladatok/Megoldva", { method: "POST" }),
+      new Request("http://127.0.0.1:4010/ellenorzo/v3/sajat/HaziFeladatok/Megoldva", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${annaToken}` },
+      }),
     );
     expect(uncalledRes.status).toBe(501);
   });
 
   test("X-Gyakorlo header orders flags properly including assumed address and old confidence", async () => {
-    const server = createPracticeServer({ dataset: ds, mode: "local" });
+    const server = createPracticeServer({ dataset: ds, practice, mode: "local" });
 
     // global/api-v1-institute-id has address: assumed, response: global.Intezmeny, single/old confidence
     const assumedRes = await server(new Request("http://127.0.0.1:4010/api/v1/institute/1"));
@@ -106,16 +120,25 @@ describe("createPracticeServer", () => {
     );
 
     // mobile/sajat-ertekelesek has multiple sources and confirmed address
-    const multiRes = await server(new Request("http://127.0.0.1:4010/ellenorzo/v3/sajat/Ertekelesek"));
+    const multiRes = await server(
+      new Request("http://127.0.0.1:4010/ellenorzo/v3/sajat/Ertekelesek", {
+        headers: { Authorization: `Bearer ${annaToken}` },
+      }),
+    );
     expect(multiRes.headers.get("X-Gyakorlo")).toBe("forras=minta; bizonyossag=tobb-forras");
 
     // Write with field list: eadmin/ideiglenesfajlok POST -> hatas=nincs
-    const writeRes = await server(new Request("http://127.0.0.1:4010/api/v1/ideiglenesfajlok", { method: "POST" }));
+    const writeRes = await server(
+      new Request("http://127.0.0.1:4010/api/v1/ideiglenesfajlok", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${annaToken}` },
+      }),
+    );
     expect(writeRes.headers.get("X-Gyakorlo")).toMatch(/^forras=minta; bizonyossag=[^;]+; hatas=nincs$/);
   });
 
   test("CORS reflects Origin, allows credentials, exposes X-Gyakorlo, and handles preflight 204", async () => {
-    const server = createPracticeServer({ dataset: ds, mode: "local" });
+    const server = createPracticeServer({ dataset: ds, practice, mode: "local" });
 
     for (const method of ["GET", "POST", "PUT", "PATCH", "DELETE"]) {
       const preflight = await server(
@@ -135,7 +158,7 @@ describe("createPracticeServer", () => {
 
     const getRes = await server(
       new Request("http://127.0.0.1:4010/ellenorzo/v3/sajat/Ertekelesek", {
-        headers: { Origin: "https://a.example" },
+        headers: { Origin: "https://a.example", Authorization: `Bearer ${annaToken}` },
       }),
     );
     expect(getRes.headers.get("Access-Control-Allow-Origin")).toBe("https://a.example");
@@ -147,17 +170,18 @@ describe("createPracticeServer", () => {
     const logs: string[] = [];
     const server = createPracticeServer({
       dataset: ds,
+      practice,
       mode: "local",
       log: (line) => logs.push(line),
     });
     const res = await server(
       new Request("http://127.0.0.1:4010/ellenorzo/v3/sajat/Ertekelesek?datumTol=x", {
-        headers: { Authorization: "Bearer titok-ertek" },
+        headers: { Authorization: `Bearer ${annaToken}` },
       }),
     );
     expect(res.status).toBe(200);
     expect(logs).toEqual(["GET /ellenorzo/v3/sajat/Ertekelesek 200"]);
     expect(logs[0]).not.toContain("x");
-    expect(logs[0]).not.toContain("titok");
+    expect(logs[0]).not.toContain(annaToken.slice(0, 12));
   });
 });

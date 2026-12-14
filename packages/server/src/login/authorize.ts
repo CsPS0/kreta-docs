@@ -1,0 +1,226 @@
+import { randomBytes } from "node:crypto";
+import { practiceError } from "../answer.ts";
+import type { Answerer, Call } from "../handler.ts";
+import type { Account, Practice } from "../practice.ts";
+import { renderLoginPage, renderLogoutPage } from "./page.ts";
+
+export const FIXED_KRETA_REDIRECTS = new Set([
+  "https://mobil.e-kreta.hu/ellenorzo-student/prod/oauthredirect",
+  "https://mobil.e-kreta.hu/ellenorzo-guardian/prod/oauthredirect",
+]);
+
+const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "::1", "[::1]"]);
+const DISALLOWED_SCHEMES = new Set(["http:", "https:", "javascript:", "data:", "vbscript:", "file:"]);
+
+export type AuthCodeEntry = {
+  account: Account;
+  clientId: string;
+  redirectUri: string;
+  codeChallenge: string;
+  codeChallengeMethod: string;
+  scope: string;
+  nonce?: string;
+  expiresAt: number;
+};
+
+export type RefreshEntry = {
+  account: Account;
+  clientId: string;
+  scope: string;
+};
+
+export type LoginState = {
+  sessions: Map<string, Account>;
+  authCodes: Map<string, AuthCodeEntry>;
+  refreshTokens: Map<string, RefreshEntry>;
+};
+
+export function createLoginState(): LoginState {
+  return {
+    sessions: new Map(),
+    authCodes: new Map(),
+    refreshTokens: new Map(),
+  };
+}
+
+export function isAllowedRedirectUri(raw: string | null | undefined): boolean {
+  if (!raw) return false;
+  let parsed: URL;
+  try {
+    parsed = new URL(raw);
+  } catch {
+    return false;
+  }
+  if (FIXED_KRETA_REDIRECTS.has(`${parsed.origin}${parsed.pathname}`)) {
+    return true;
+  }
+  if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+    return LOCAL_HOSTS.has(parsed.hostname.toLowerCase());
+  }
+  return !DISALLOWED_SCHEMES.has(parsed.protocol.toLowerCase());
+}
+
+function readCookies(header: string | null): Map<string, string> {
+  const cookies = new Map<string, string>();
+  if (!header) return cookies;
+  for (const part of header.split(";")) {
+    const idx = part.indexOf("=");
+    if (idx === -1) continue;
+    const key = part.slice(0, idx).trim();
+    const val = part.slice(idx + 1).trim();
+    if (key) cookies.set(key, val);
+  }
+  return cookies;
+}
+
+function safeRelativePath(raw: string | null | undefined): string | undefined {
+  if (!raw) return undefined;
+  const trimmed = raw.trim();
+  if (!trimmed.startsWith("/") || trimmed.startsWith("//") || trimmed.includes("\\")) return undefined;
+  return trimmed;
+}
+
+function clientIdFromReturnUrl(returnUrl: string): string {
+  const safe = safeRelativePath(returnUrl);
+  if (!safe) return "";
+  try {
+    return new URL(safe, "http://127.0.0.1").searchParams.get("client_id") ?? "";
+  } catch {
+    return "";
+  }
+}
+
+function appendQueryParams(rawUri: string, code: string, state: string | null): string {
+  const url = new URL(rawUri);
+  url.searchParams.set("code", code);
+  if (state !== null) url.searchParams.set("state", state);
+  return url.toString();
+}
+
+function htmlResponse(html: string, status = 200, headers?: ConstructorParameters<typeof Headers>[0]): Response {
+  const h = new Headers(headers);
+  h.set("Content-Type", "text/html; charset=utf-8");
+  return new Response(html, { status, headers: h });
+}
+
+export function registerAuthorizeAnswerers(
+  map: Map<string, Answerer>,
+  practice: Practice,
+  state: LoginState,
+  realNow: () => Date,
+): void {
+  map.set("GET idp/connect-authorize", (call: Call) => {
+    const redirectUri = call.query.get("redirect_uri");
+    if (!isAllowedRedirectUri(redirectUri)) {
+      return practiceError(400, "ervenytelen-visszateresi-cim", "A megadott visszatérési cím (redirect_uri) nem engedélyezett.");
+    }
+    const callbackPath = `${call.base}/connect/authorize/callback?${call.query.toString()}`;
+    const location = `${call.base}/Account/Login?ReturnUrl=${encodeURIComponent(callbackPath)}`;
+    return new Response(null, { status: 302, headers: { Location: location } });
+  });
+
+  map.set("GET idp/account-login", (call: Call) => {
+    const returnUrl = call.query.get("ReturnUrl") ?? call.query.get("returnUrl") ?? "";
+    const csrf = randomBytes(16).toString("base64url");
+    const html = renderLoginPage({
+      accounts: practice.accounts,
+      returnUrl,
+      clientId: clientIdFromReturnUrl(returnUrl),
+      csrfToken: csrf,
+      action: `${call.base}/Account/Login`,
+    });
+    return htmlResponse(html, 200, {
+      "Set-Cookie": `__RequestVerificationToken=${csrf}; Path=/; HttpOnly; SameSite=Lax`,
+    });
+  });
+
+  map.set("POST idp/account-login", async (call: Call) => {
+    const rawBody = await call.request.text();
+    const form = new URLSearchParams(rawBody);
+    const userName = form.get("UserName") ?? "";
+    const password = form.get("Password") ?? "";
+    const instituteCode = form.get("InstituteCode") ?? "";
+    const rawReturnUrl = form.get("ReturnUrl") ?? call.query.get("ReturnUrl") ?? call.query.get("returnUrl") ?? "";
+    const clientId = form.get("ClientId") ?? clientIdFromReturnUrl(rawReturnUrl);
+
+    const account = practice.accounts.find(
+      (a) =>
+        a.user === userName &&
+        a.password === password &&
+        (instituteCode === "" || instituteCode.toLowerCase() === "gyakorloiskola"),
+    );
+
+    if (!account) {
+      const csrf = randomBytes(16).toString("base64url");
+      const html = renderLoginPage({
+        accounts: practice.accounts,
+        returnUrl: rawReturnUrl,
+        clientId,
+        csrfToken: csrf,
+        action: `${call.base}/Account/Login`,
+        error: "Hibás felhasználónév, jelszó vagy intézménykód. Csak a gyakorló fiókok használhatók.",
+      });
+      return htmlResponse(html, 200, {
+        "Set-Cookie": `__RequestVerificationToken=${csrf}; Path=/; HttpOnly; SameSite=Lax`,
+      });
+    }
+
+    const sessionId = randomBytes(24).toString("base64url");
+    state.sessions.set(sessionId, account);
+
+    let target = safeRelativePath(rawReturnUrl) ?? `${call.base}/`;
+    if (call.base && !target.startsWith(`${call.base}/`) && target.startsWith("/connect/authorize/callback")) {
+      target = `${call.base}${target}`;
+    }
+
+    return new Response(null, {
+      status: 302,
+      headers: {
+        Location: target,
+        "Set-Cookie": `gyakorlo_session=${sessionId}; Path=/; HttpOnly; SameSite=Lax`,
+      },
+    });
+  });
+
+  map.set("GET idp/connect-authorize-callback", (call: Call) => {
+    const cookies = readCookies(call.request.headers.get("Cookie"));
+    const sessionId = cookies.get("gyakorlo_session");
+    const account = sessionId ? state.sessions.get(sessionId) : undefined;
+    if (!account) {
+      return practiceError(401, "nincs-munkamenet", "A belépési munkamenet hiányzik vagy lejárt.");
+    }
+
+    const redirectUri = call.query.get("redirect_uri");
+    if (!redirectUri || !isAllowedRedirectUri(redirectUri)) {
+      return practiceError(400, "ervenytelen-visszateresi-cim", "A megadott visszatérési cím (redirect_uri) nem engedélyezett.");
+    }
+
+    const code = randomBytes(24).toString("base64url");
+    const nonce = call.query.get("nonce") ?? undefined;
+    state.authCodes.set(code, {
+      account,
+      clientId: call.query.get("client_id") ?? "",
+      redirectUri,
+      codeChallenge: call.query.get("code_challenge") ?? "",
+      codeChallengeMethod: call.query.get("code_challenge_method") ?? "S256",
+      scope: call.query.get("scope") ?? "openid email offline_access kreta-ellenorzo-webapi.public",
+      ...(nonce ? { nonce } : {}),
+      expiresAt: realNow().getTime() + 5 * 60 * 1000,
+    });
+
+    const parsedRedirect = new URL(redirectUri);
+    const isFixedKreta = FIXED_KRETA_REDIRECTS.has(`${parsedRedirect.origin}${parsedRedirect.pathname}`);
+    const baseRedirect = isFixedKreta
+      ? `${call.origin}${call.base}${parsedRedirect.pathname}`
+      : redirectUri;
+    const location = appendQueryParams(baseRedirect, code, call.query.get("state"));
+
+    return new Response(null, { status: 302, headers: { Location: location } });
+  });
+
+  map.set("GET idp/account-logout", () => {
+    return htmlResponse(renderLogoutPage(), 200, {
+      "Set-Cookie": "gyakorlo_session=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax",
+    });
+  });
+}

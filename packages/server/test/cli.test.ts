@@ -31,7 +31,7 @@ describe("practice CLI", () => {
       const match = /^Gyakorlószerver: (http:\/\/127\.0\.0\.1:(\d+))$/.exec(firstLine);
       expect(match).not.toBeNull();
       const url = match![1]!;
-      const res = await fetch(`${url}/ellenorzo/v3/sajat/Ertekelesek`);
+      const res = await fetch(`${url}/.well-known/openid-configuration`);
       expect(res.status).toBe(200);
     } finally {
       proc.kill();

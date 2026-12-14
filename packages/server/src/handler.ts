@@ -1,11 +1,26 @@
+import { join } from "node:path";
 import { confidenceOf, type Dataset, type Endpoint, type Group, type Operation } from "@kreta-docs/schema";
 import { gyakorloHeader, jsonAnswer, practiceError } from "./answer.ts";
 import { ClockError, clockFor, type Clock } from "./clock.ts";
+import { createLoginAnswerers, readToken, renderOauthRedirectPage } from "./login/index.ts";
+import { loadPractice, type Account, type Practice } from "./practice.ts";
 import { PrefixError, readPrefixes } from "./prefix.ts";
 import { findOperation } from "./route.ts";
 
 const COVERED_GROUPS = new Set<Group>(["idp", "mobile", "eadmin", "global", "config"]);
 const DEFAULT_ROOM = "alapertelmezett";
+const OAUTH_LANDING_PATHS = new Set([
+  "/ellenorzo-student/prod/oauthredirect",
+  "/ellenorzo-guardian/prod/oauthredirect",
+]);
+
+let cachedDefaultPractice: Practice | undefined;
+function defaultPractice(): Practice {
+  if (!cachedDefaultPractice) {
+    cachedDefaultPractice = loadPractice(join(import.meta.dir, "..", "..", "..", "data", "practice"));
+  }
+  return cachedDefaultPractice;
+}
 
 export type Call = {
   request: Request;
@@ -15,6 +30,7 @@ export type Call = {
   origin: string;
   room: string;
   clock: Clock;
+  account?: Account;
   endpoint: Endpoint;
   operation: Operation;
   mode: "local" | "hosted";
@@ -24,6 +40,7 @@ export type Answerer = (call: Call) => Response | Promise<Response>;
 
 export type PracticeServerOptions = {
   dataset: Dataset;
+  practice?: Practice;
   mode: "local" | "hosted";
   log?: (line: string) => void;
   realNow?: () => Date;
@@ -104,7 +121,12 @@ function defaultSampleAnswer(
 
 /** Creates the HTTP request handler for the Kréta practice server. */
 export function createPracticeServer(options: PracticeServerOptions): (request: Request) => Promise<Response> {
-  const { dataset, mode, log, answerers, realNow = () => new Date() } = options;
+  const { dataset, mode, log, realNow = () => new Date() } = options;
+  const practice = options.practice ?? defaultPractice();
+  const answerers = createLoginAnswerers(practice, realNow);
+  if (options.answerers) {
+    for (const [key, fn] of options.answerers) answerers.set(key, fn);
+  }
 
   return async (request: Request): Promise<Response> => {
     const url = new URL(request.url);
@@ -131,6 +153,12 @@ export function createPracticeServer(options: PracticeServerOptions): (request: 
         return finish(practiceError(400, "ervenytelen-ido", err.message));
       }
       throw err;
+    }
+
+    const cleanPath = prefixes.path.replace(/\/+$/, "").toLowerCase() || "/";
+    if (request.method.toUpperCase() === "GET" && OAUTH_LANDING_PATHS.has(cleanPath)) {
+      const html = renderOauthRedirectPage(`https://mobil.e-kreta.hu${cleanPath}${url.search}`);
+      return finish(new Response(html, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } }));
     }
 
     const match = findOperation(dataset, request.method, prefixes.path);
@@ -160,8 +188,17 @@ export function createPracticeServer(options: PracticeServerOptions): (request: 
       );
     }
 
+    let account: Account | undefined;
+    if (endpoint.group === "mobile" || endpoint.group === "eadmin") {
+      const auth = readToken(request.headers.get("Authorization"), realNow(), practice);
+      if (typeof auth === "string") {
+        return finish(new Response(null, { status: 401 }));
+      }
+      account = auth;
+    }
+
     const key = `${operation.method.toUpperCase()} ${endpoint.id}`;
-    const custom = answerers?.get(key);
+    const custom = answerers.get(key);
     if (custom) {
       const call: Call = {
         request,
@@ -171,6 +208,7 @@ export function createPracticeServer(options: PracticeServerOptions): (request: 
         origin: url.origin,
         room: prefixes.room ?? DEFAULT_ROOM,
         clock,
+        ...(account ? { account } : {}),
         endpoint,
         operation,
         mode,
