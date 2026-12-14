@@ -2,20 +2,34 @@ id: teacher/v2-ora-tanitasiora-javasoltjelenlet
 group: teacher
 host: school
 path: /Naplo/v2/Ora/TanitasiOra/JavasoltJelenlet
-address: assumed
-quirks: []
+address: confirmed
+quirks:
+  - "A paraméter tömbszerű kulcs: `key[0].TanitasiOraId`. A kliens akkor hívja ezt, ha az óránál nincs órarendi óra azonosító."
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: key[0].TanitasiOraId
+        in: query
+        required: unknown
+    response: teacher.v2.OraJavasoltJelenlet[]
+    responseNote: A válasz nem `Adatcsomag` mezőben jön, hanem közvetlenül lista. A kliens a mintában az órarendi változat mezőit olvassa.
     errors: []
 usage:
   - app: naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: src/app/_services/kreta.service.ts
         line: 314
+      - file: src/app/logging-form/logging-form.page.ts
+        line: 217
+    how: Ha az órának nincs órarendi azonosítója, ezzel kéri a jelenlét-javaslatot.
 sources: []
+title: Jelenlét-javaslat tanítási órához
+summary: A már felvett tanítási órához tanulónként javasolt jelenlét-típusokat adja.
+why:
+  text: "Ugyanaz a szerepe, mint az órarendi óra változatának: előre kitöltött jelenlét a naplózó űrlapon."
+  origin: our-reading

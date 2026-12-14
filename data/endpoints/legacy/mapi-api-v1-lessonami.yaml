@@ -3,35 +3,58 @@ group: legacy
 host: school
 path: /mapi/api/v1/LessonAmi
 address: confirmed
-quirks: []
+quirks:
+  - Régi, `mapi` néven ismert cím az iskola saját szerverén (`<intézménykód>.e-kreta.hu`).
+  - A Radír leírása szerint a régi v1/v2 címeket (`/idp/api/v1/Token`, `/mapi/api/v1/…`) az IdP és az `/ellenorzo/V3/Sajat/` címek váltották fel.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
+    effect: read
+    params:
+      - name: fromDate
+        in: query
+        required: unknown
+      - name: toDate
+        in: query
+        required: unknown
+    response: legacy.Ora[]
     errors: []
 usage:
   - app: atlantisz
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: index.js
         line: 137
       - file: index.js
         line: 255
+    how: A tanári házi útvonalán és a `/kreta/getlessons` útvonalon továbbítja az órákat.
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
     evidence:
+      - file: src/app/_models/user.ts
+        line: 667
       - file: src/app/_services/kreta.service.ts
         line: 331
       - file: src/app/_services/kreta.service.ts
         line: 1063
+      - file: src/app/sub-settings/notification-settings/notification-settings.page.ts
+        line: 127
+    how: A `getLesson` függvény létezik, de egyetlen képernyő, útvonal vagy ütemezett feladat sem hívja. Az egyetlen hívása kikommentezve áll (`notification-settings.page.ts:127`); az órarend a v3 címről tölt, a `getLessonLAB` is a v3 szolgáltatást hívja.
   - app: neo-naplo
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: app/KretaApi.php
         line: 381
+      - file: app/User.php
+        line: 188
+    how: A `timetable` függvény kéri le az órákat.
 sources: []
+title: Órarend (mapi, Ami)
+summary: A tanuló óráit adja dátumok között, mint a `Lesson`, az `Ami` változatban.
+why:
+  text: Az Atlantisz-Proxy és a Neo Napló az órarendet ebből építi. A mai megfelelője a mobil csoport `OrarendElemek` címe.
+  origin: our-reading

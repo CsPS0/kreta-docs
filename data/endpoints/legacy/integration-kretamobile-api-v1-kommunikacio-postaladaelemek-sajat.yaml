@@ -3,48 +3,70 @@ group: legacy
 host: eugyintezes.e-kreta.hu
 path: /integration-kretamobile-api/v1/kommunikacio/postaladaelemek/sajat
 address: confirmed
-quirks: []
+quirks:
+  - Régi e-ügyintézési üzenetcím (`integration-kretamobile-api`). Az Arisztokréta a régi letöltést az e-ügyintézési API miatt elavultnak jelöli (`kreta.service.ts:1095`); az újabb API címe `/api/v1/kommunikacio/…` (`administration.service.ts:49`).
+  - A Tinta Napló Android-értesítője (`KretaSyncWorker.kt:154`) is ezt kérdezi le új üzenetekért. Az Arisztokréta háttér-értesítője (`BackgroundFetchHeadlessTask.java:495`) is ezt hívná, de az ütemezése ki van kapcsolva (`app.component.ts:46-57`).
+  - Az Atlantisz-Proxy a címet záró perjellel hívja (`…/sajat/`).
+  - Az e-kreta-api-docs szerint a lista `uzenet.szoveg` mezője legfeljebb 100 karakter; a teljes szöveghez a `postaladaelemek/{id}` cím kell.
+  - Az e-kreta-api-docs szerint a szerver 500-as hibát ad `An error has occured!` szöveggel, ha a fióknak még nincs üzenete.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
+    response: legacy.Uzenet[]
     errors: []
 usage:
   - app: atlantisz
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: index.js
         line: 186
+    how: A `/kreta/getpostalada` útvonalon továbbítja.
   - app: e-kreta-cli
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: src/messages.js
         line: 21
+    how: "A levelek mentésének első lépése: a lista."
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
     evidence:
+      - file: src/app/_models/user.ts
+        line: 716
       - file: src/app/_services/kreta.service.ts
         line: 795
-      - file: src/assets/bgfetch/BackgroundFetchHeadlessTask.java
-        line: 495
+    how: A `getMessageList` függvény létezik, de egyetlen képernyő, útvonal vagy ütemezett feladat sem hívja. Csak a `getMessageListMobile` hívná (`user.ts:716`), azt pedig semmi nem hívja; az üzenetlista képernyő az e-ügyintézési API-ból tölt.
   - app: szivacs-naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
+      - file: lib/Helpers/MessageHelper.dart
+        line: 15
       - file: lib/Helpers/RequestHelper.dart
         line: 87
+    how: A `getMessages` kéri le az üzenetlistát.
   - app: tinta-naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: android/app/src/main/kotlin/hu/mlnlbrt/tintanaplo/KretaSyncWorker.kt
         line: 154
       - file: kreta_api/lib/src/endpoints.dart
         line: 71
+      - file: lib/screens/more_screen.dart
+        line: 3764
+      - file: lib/services/kreta_client.dart
+        line: 2030
+    how: Az üzenetek szinkronja és az Android értesítő is ezt hívja.
 sources:
   - e-kreta-api-docs
+title: Postaláda listája (régi)
+summary: A felhasználó postaládájának elemeit adja listában, üzenetenként a fő adatokkal.
+why:
+  text: Az Atlantisz-Proxy, az e-kreta-cli, a Szivacs Napló és a Tinta Napló az üzenetlistát és az új üzenetekről szóló értesítést ebből építi.
+  origin: our-reading

@@ -2,20 +2,36 @@ id: teacher/v2-ora-osztalytanuloi
 group: teacher
 host: school
 path: /Naplo/v2/Ora/OsztalyTanuloi
-address: assumed
-quirks: []
+address: confirmed
+quirks:
+  - A kliens három napig tartja a gyorsítótárban.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: osztalyCsoportId
+        in: query
+        required: unknown
+    response: teacher.v2.OsztalyTanuloi
+    responseNote: A v2 válasz egy `Adatcsomag` nevű mezőbe csomagolva érkezik, a kliens ezt bontja ki; a lenti mezők a kicsomagolt tartalomra vonatkoznak.
     errors: []
 usage:
   - app: naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: src/app/_services/kreta.service.ts
         line: 286
+      - file: src/app/evaluation-form/evaluation-form.page.ts
+        line: 65
+      - file: src/app/logging-form/logging-form.page.ts
+        line: 156
+    how: A naplózó és az értékelő űrlap ebből tölti fel a tanulók listáját.
 sources: []
+title: Osztály tanulói (v2)
+summary: Egy osztály vagy csoport tanulóinak listáját adja nevekkel, anyja nevével, születési idővel és tanügyi jelzőkkel.
+why:
+  text: Az értékelő és a naplózó képernyő ebből a listából rajzolja a tanulók sorát.
+  origin: our-reading

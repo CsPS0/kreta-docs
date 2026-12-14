@@ -3,36 +3,120 @@ group: global
 host: kretaglobalmobileapi2.ekreta.hu
 path: /api/v3/Registration
 address: confirmed
-quirks: []
+quirks:
+  - A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értékét itt nem közöljük.
+  - "A Folio a paramétereket lekérdezési paraméterként küldi, nem törzsben: POST-nál `Handle`, `NotificationRole`, `NotificationEnvironment`, `Platform`, `NotificationType`, `NotificationSource`."
+  - A szerepkör 1 a diáknak, 2 a gondviselőnek; a környezet `Tanulo_Native` vagy `Gondviselo_Native`.
+  - Bearer tokent csak a POST kér, a PUT és DELETE a Folio szerint csak az `apiKey` fejléccel megy.
+  - A kreta.js és a Tinta csak felsorolja a három műveletet; egyik sem hívja őket.
 reviewed: false
 verified: null
 operations:
-  - method: DELETE
-    effect: unknown
-    params: []
-    errors: []
   - method: POST
-    effect: unknown
-    params: []
-    errors: []
+    effect: write
+    params:
+      - name: Handle
+        in: query
+        required: unknown
+        note: A telefon FCM azonosítója.
+      - name: NotificationRole
+        in: query
+        required: unknown
+      - name: NotificationEnvironment
+        in: query
+        required: unknown
+      - name: Platform
+        in: query
+        required: unknown
+        note: A Folio `fcmv1`-et küld.
+      - name: NotificationType
+        in: query
+        required: unknown
+      - name: NotificationSource
+        in: query
+        required: unknown
+        note: "`Kreta`."
+      - name: apiKey
+        in: header
+        required: unknown
+        note: A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értékét itt nem közöljük.
+    response: global.Regisztracio
+    responseNote: "A Folio a `registrationId` mezőt olvassa; siker: 200 vagy 201."
+    errors:
+      - A Folio 200 és 201 kivételével hibának veszi.
   - method: PUT
-    effect: unknown
-    params: []
+    effect: write
+    params:
+      - name: RegistrationId
+        in: query
+        required: unknown
+      - name: Handle
+        in: query
+        required: unknown
+        note: Az új FCM azonosító.
+      - name: NotificationRole
+        in: query
+        required: unknown
+      - name: NotificationEnvironment
+        in: query
+        required: unknown
+      - name: NotificationType
+        in: query
+        required: unknown
+      - name: NotificationSource
+        in: query
+        required: unknown
+      - name: apiKey
+        in: header
+        required: unknown
+        note: A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értékét itt nem közöljük.
+    responseNote: A Folio 200 vagy 204 válaszkódot vár; a törzset nem olvassa.
+    errors: []
+  - method: DELETE
+    effect: write
+    params:
+      - name: RegistrationId
+        in: query
+        required: unknown
+      - name: NotificationRole
+        in: query
+        required: unknown
+      - name: NotificationEnvironment
+        in: query
+        required: unknown
+      - name: NotificationType
+        in: query
+        required: unknown
+      - name: NotificationSource
+        in: query
+        required: unknown
+      - name: apiKey
+        in: header
+        required: unknown
+        note: A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értékét itt nem közöljük.
+    responseNote: A Folio nem olvassa a választ.
     errors: []
 usage:
   - app: folio
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
     evidence:
+      - file: folio/lib/api/login.dart
+        line: 129
+      - file: folio/lib/app.dart
+        line: 129
+      - file: folio/lib/helpers/notification_helper.dart
+        line: 116
       - file: folio/lib/helpers/notification_helper.dart
         line: 127
       - file: folio/lib/helpers/notification_helper.dart
         line: 154
       - file: folio/lib/helpers/notification_helper.dart
         line: 199
+    how: A `NotificationHelper.initialize` bejelentkezéskor (`login.dart:129`) és induláskor (`app.dart:129`) feliratkozik (POST), azonosítócserénél módosít (PUT). A leiratkozást (DELETE) az `unsubscribe` függvény végezné, de egyetlen helyen sem hívják.
   - app: kreta-js
     method: unknown
-    state: unchecked
+    state: defined-only
     evidence:
       - file: src/api.ts
         line: 107
@@ -40,10 +124,17 @@ usage:
         line: 108
       - file: src/api.ts
         line: 109
+    how: A címek az `Endpoints.Notification` felsorolásban vannak, de a könyvtár egyik metódusa sem hívja őket.
   - app: tinta
     method: unknown
-    state: unchecked
+    state: defined-only
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 153
+    how: Az `api.dart` kiszámítja a címet, de a kód egyetlen helyen sem használja.
 sources: []
+title: Értesítés-regisztráció (v3)
+summary: A telefon értesítési azonosítóját regisztrálja (POST), cseréli (PUT) vagy törli (DELETE).
+why:
+  text: "A Folio ezzel kapcsolja a Kréta push értesítéseit a telefonhoz: bejelentkezéskor és induláskor feliratkozik, a telefon azonosítójának cseréjekor módosít."
+  origin: our-reading

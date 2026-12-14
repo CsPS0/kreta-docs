@@ -3,19 +3,29 @@ group: legacy
 host: school
 path: /mapi/api/v1/TantargyiAtlagAmi
 address: confirmed
-quirks: []
+quirks:
+  - Régi, `mapi` néven ismert cím az iskola saját szerverén (`<intézménykód>.e-kreta.hu`).
+  - A Radír leírása szerint a régi v1/v2 címeket (`/idp/api/v1/Token`, `/mapi/api/v1/…`) az IdP és az `/ellenorzo/V3/Sajat/` címek váltották fel.
+  - Csak az Atlantisz-Proxy hívja; a többi kliens az átlagokat a `Student` válasz `SubjectAverages` mezőjéből olvassa.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
+    responseNote: A proxy változtatás nélkül továbbadja a választ; a mezők kódból nem ismertek. A `Student` válasz `SubjectAverages` listája (Subject, Value, ClassValue, Difference) valószínű rokona, de ez nincs bizonyítva.
     errors: []
 usage:
   - app: atlantisz
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: index.js
         line: 225
+    how: A `/kreta/atlagok` útvonalon továbbítja az átlagokat.
 sources: []
+title: Tantárgyi átlagok (mapi)
+summary: A tanuló tantárgyi átlagait adja.
+why:
+  text: Az Atlantisz-Proxy ezzel továbbítja az átlagokat a saját kliensének.
+  origin: our-reading

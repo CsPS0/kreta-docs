@@ -3,35 +3,46 @@ group: teacher
 host: school
 path: /naplo/V3/HaziFeladat/{}
 address: confirmed
-quirks: []
+quirks:
+  - A weboldal a házi azonosítóját az órarend `HaziFeladatId` mezőjéből veszi, a törlést pedig azzal ellenőrzi, hogy utána a cím már nem érhető el.
+  - A kreta.js alapból a `hu.ekreta.teacher/1.0.5/Android/0/0` User-Agent fejlécet küldi; hogy a szerver ezt várja-e, nem ismert.
 reviewed: false
 verified: null
 operations:
-  - method: DELETE
-    effect: unknown
-    params:
-      - name: id
-        in: path
-        required: true
-    errors: []
   - method: GET
-    effect: unknown
+    effect: read
     params:
       - name: id
         in: path
         required: true
+    response: teacher.Hazifeladat
     errors: []
   - method: PUT
-    effect: unknown
+    effect: write
     params:
       - name: id
         in: path
         required: true
+      - name: HataridoDatuma
+        in: body
+        required: unknown
+      - name: Szoveg
+        in: body
+        required: unknown
+    responseNote: A kreta.js nem olvassa a választ.
+    errors: []
+  - method: DELETE
+    effect: write
+    params:
+      - name: id
+        in: path
+        required: true
+    responseNote: A kreta.js nem olvassa a választ.
     errors: []
 usage:
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: src/api.ts
         line: 138
@@ -39,9 +50,16 @@ usage:
         line: 142
       - file: src/api.ts
         line: 144
+      - file: src/lib/NaploApiV3.ts
+        line: 85
+      - file: src/lib/NaploApiV3.ts
+        line: 110
+      - file: src/lib/NaploApiV3.ts
+        line: 122
+    how: "Könyvtár: a `getHomework` (GET), a `putHomework` (PUT) és a `deleteHomework` (DELETE) metódus hívja."
   - app: weboldal
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: tanar/kreta_tanar/providers/kreta.py
         line: 250
@@ -49,4 +67,10 @@ usage:
         line: 389
       - file: tanar/kreta_tanar/providers/kreta.py
         line: 436
+    how: GET-tel ellenőrzi, hogy a kiadott házi megvan-e, és hogy a törlés után eltűnt-e; a törlést (DELETE) is innen küldi (`kreta.py:389`).
 sources: []
+title: Házi feladat azonosító szerint
+summary: Egy házi feladatot olvas, módosít vagy töröl az azonosítója alapján.
+why:
+  text: A tanári kliensek a kiadott házi feladat szövegét és határidejét ezzel olvassák vissza, javítják vagy vonják vissza.
+  origin: our-reading
