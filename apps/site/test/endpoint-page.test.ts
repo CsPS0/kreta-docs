@@ -6,6 +6,7 @@ import type { App, Dataset, Endpoint, FieldList, Operation, Source, Usage } from
 import { EndpointPage } from "@/components/EndpointPage";
 import { dataRoot, getData } from "@/lib/data";
 import { endpointMetadata } from "@/lib/endpoint-metadata";
+import { GROUPS, loginOf } from "@/lib/groups";
 import { evidenceUrl } from "@/lib/repo-link";
 import { builtPage, builtRoutes } from "./built";
 import { endpoint, fixture, operation } from "./fixture";
@@ -302,6 +303,30 @@ test("how many sources there are is said only where there is one", () => {
   expect(textOf(x({ usage: [usage("ora", "called")] }), alone)).toContain("egy forrás");
   expect(textOf(x({ sources: ["leiras"] }), alone)).toContain("egy forrás");
   expect(textOf(x({ verified: { date: "2026-12-13", accounts: 1 } }), alone)).toContain("ellenőrzött");
+});
+
+describe("login", () => {
+  test("a group whose clients show it has one sentence, with a way to the login page", () => {
+    const html = htmlOf(x({ operations: [operation("GET", "read"), operation("DELETE", "write")] }));
+    expect(count(read(html), "Authorization: Bearer")).toBe(1);
+    expect(count(html, 'href="/bejelentkezes"')).toBe(1);
+  });
+
+  test("a group where it cannot be shown has none", () => {
+    const html = htmlOf(endpoint("global/x", "/x"));
+    expect(html).not.toContain('href="/bejelentkezes"');
+  });
+
+  test("the endpoints that are left out exist, in the group that leaves them out", () => {
+    const { endpoints } = getData();
+    const without = Object.entries(GROUPS).flatMap(([group, { login }]) => (login?.except ?? []).map((id) => ({ group, id })));
+    expect(without.length).toBeGreaterThan(0);
+    for (const { group, id } of without) {
+      const e = endpoints.find((other) => other.id === id);
+      expect({ id, group: e?.group as string }).toEqual({ id, group });
+      expect(loginOf(e!)).toBeUndefined();
+    }
+  });
 });
 
 test("text from the data appears as text", () => {

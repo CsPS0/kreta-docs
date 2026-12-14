@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Dataset, Endpoint } from "@kreta-docs/schema";
 import { namedPath, shownHost } from "@/lib/address";
 import { headingOf } from "@/lib/endpoint-metadata";
-import { GROUPS } from "@/lib/groups";
+import { GROUPS, loginOf } from "@/lib/groups";
 import { oneStepAway } from "@/lib/related";
 import { buildIndex } from "@/lib/search";
 import { AddressParts } from "./AddressParts";
@@ -23,6 +23,7 @@ export function EndpointPage({ endpoint, data }: { endpoint: Endpoint; data: Dat
   const path = namedPath(endpoint);
   const fullAddress = `https://${shownHost(host)}${path}`;
   const effects = [...new Set(operations.map(({ effect }) => effect))];
+  const login = loginOf(endpoint);
   const relatives = oneStepAway(endpoint, data.endpoints);
   const near = relatives.slice(0, MOST_RELATIVES);
   const entries = new Map(buildIndex({ ...data, endpoints: [endpoint, ...near] }).endpoints.map((entry) => [entry.id, entry]));
@@ -73,6 +74,18 @@ export function EndpointPage({ endpoint, data }: { endpoint: Endpoint; data: Dat
               <div className="mt-4 max-w-[68ch] border-l-4 border-board pl-4 dark:border-chalk-soft"><WhyText why={why} /></div>
             )}
           </section>
+
+          {login && (
+            <section>
+              <h2 className="mb-3">Bejelentkezés</h2>
+              <p className="max-w-[68ch]"><DataText text={login} /></p>
+              <p>
+                <Link href="/bejelentkezes" prefetch={false} className="inline-flex min-h-touch items-center">
+                  A bejelentkezés lépései
+                </Link>
+              </p>
+            </section>
+          )}
 
           {operations.map((operation) => (
             <OperationBlock
