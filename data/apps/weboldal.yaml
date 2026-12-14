@@ -10,6 +10,6 @@ status: working
 statusReason: A v0.1 kiadás 2026-10-22-én jelent meg.
 license: null
 lastActive: "2026-12-13"
-login: Saját űrlapján kéri a nevet és a jelszót, majd ezekkel végigmegy a Kréta belépő oldalán, és PKCE értékkel kap tokent. Kézzel is be lehet lépni a Kréta oldalán, a végén kapott címet kell bemásolni; a tanári és a tanulói rész is megújítja a tokent.
-loginWays: [page, form]
+login: Saját űrlapján kéri a nevet és a jelszót, majd ezekkel végigmegy a Kréta belépő oldalán, és PKCE értékkel kap tokent. Ha az űrlapos belépés nem sikerül, a nevet és a jelszót közvetlenül a /connect/token címre is elküldi. Kézzel is be lehet lépni a Kréta oldalán, a végén kapott címet kell bemásolni; a tanári és a tanulói rész is megújítja a tokent.
+loginWays: [page, form, password]
 summary: PostgreSQL-alapú Python webalkalmazás tanulói és tanári Kréta-felülettel.

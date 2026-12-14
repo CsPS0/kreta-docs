@@ -331,6 +331,7 @@ add:
   - {"app":"study-nest","group":"idp","host":"idp.e-kreta.hu","path":"/Account/Login","method":"GET","file":"lib/services/login.dart","line":70,"baseFile":"lib/services/login.dart","baseLine":29}
   - {"app":"sulihub","group":"idp","host":"idp.e-kreta.hu","path":"/connect/authorize/callback","method":"GET","file":"kreta_api.py","line":72,"baseFile":"kreta_api.py","baseLine":37}
   - {"app":"sulihub","group":"mobile","host":"school","path":"/ellenorzo/v3/sajat/Igazolasok","method":"GET","file":"kreta_api.py","line":658,"baseFile":"kreta_api.py","baseLine":587}
+  - {"app":"tinta","group":"idp","host":"idp.e-kreta.hu","path":"/Account/Login","method":"POST","file":"folio_mobile_ui/lib/screens/login/kreten_login.dart","line":680,"wordsNotChecked":"the hidden web view gets to the page by a redirect, the code never names it"}
   - {"app":"tinta","group":"idp","host":"idp.e-kreta.hu","path":"/account/loginwithtwofactor","method":"POST","file":"folio_mobile_ui/lib/screens/login/kreten_login.dart","line":508}
   - {"app":"tinta","group":"mobile","host":"school","path":"/ellenorzo/v3/sajat/Fogadoorak/{}","method":"GET","file":"folio_kreta_api/lib/client/api.dart","line":62,"baseFile":"folio_kreta_api/lib/client/api.dart","baseLine":183}
   - {"app":"tinta","group":"mobile","host":"school","path":"/ellenorzo/v3/sajat/Fogadoorak/Idopontok/Jelentkezesek/{}","method":"POST","file":"folio_kreta_api/lib/client/api.dart","line":64,"baseFile":"folio_kreta_api/lib/client/api.dart","baseLine":185}

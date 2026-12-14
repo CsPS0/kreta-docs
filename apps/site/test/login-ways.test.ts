@@ -34,5 +34,8 @@ test("the ways in the data fit what the code of the apps calls", () => {
   for (const slug of slugs(ways.page)) expect({ slug, seen: started.has(slug) || opened.has(slug) }).toEqual({ slug, seen: true });
   // rsfilc has no login call of its own, it signs in through ekreta-rs.
   for (const slug of slugs(ways.form).filter((s) => s !== "rsfilc")) expect({ slug, seen: tokens.has(slug) }).toEqual({ slug, seen: true });
-  for (const slug of slugs(ways.password)) expect({ slug, seen: started.has(slug) || opened.has(slug) }).toEqual({ slug, seen: false });
+  // These send the password to the token address when their form fails, so they stand at three ways.
+  const fallback = ["kreta-plusz", "kretaplusz", "weboldal"];
+  for (const way of [ways.page, ways.form, ways.password]) expect(slugs(way)).toEqual(expect.arrayContaining(fallback));
+  for (const slug of slugs(ways.password).filter((s) => !fallback.includes(s))) expect({ slug, seen: started.has(slug) || opened.has(slug) }).toEqual({ slug, seen: false });
 });

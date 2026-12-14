@@ -2,12 +2,12 @@ import type { App } from "@kreta-docs/schema";
 import Link from "next/link";
 import { Fragment } from "react";
 
-/** The names of apps in running text, each leading to its page. */
+/** The names of apps in running text, each leading to its page. The padding makes them easy to hit and leaves the lines alone. */
 export const AppLinks = ({ apps }: { apps: readonly App[] }) =>
   apps.map(({ slug, name }, i) => (
     <Fragment key={slug}>
       {i > 0 && ", "}
-      <Link href={`/alkalmazasok/${slug}`} prefetch={false} className="max-sm:inline-flex max-sm:min-h-touch max-sm:items-center">{name}</Link>
+      <Link href={`/alkalmazasok/${slug}`} prefetch={false} className="max-sm:py-3">{name}</Link>
     </Fragment>
   ));
 

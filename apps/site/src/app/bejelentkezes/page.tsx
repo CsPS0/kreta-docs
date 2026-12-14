@@ -300,7 +300,7 @@ function sections(): Section[] {
       body: (
         <>
           <p>
-            Amelyik projekt két utat is ismer, mindkét helyen szerepel. A részletek az alkalmazások oldalán vannak.
+            Amelyik projekt több utat is ismer, az mindegyiknél szerepel. A részletek az alkalmazások oldalán vannak.
           </p>
           <Way title="A Kréta saját oldalán" apps={ways.page}>
             A felhasználó webnézetben vagy böngészőben, a Kréta oldalán lép be.
