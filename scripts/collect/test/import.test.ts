@@ -602,7 +602,7 @@ describe("the hand-kept file", () => {
     const line = (name: string) => js(`get("${url(`/ellenorzo/v3/Sajat/${name}`)}")`);
     setup({ repos: [{ slug: "alpha", files: { "secret.js": line("Hidden"), "api.js": line("Shown") } },
       { slug: "beta", files: { "secret.js": line("Hidden") } }] });
-    write(dataDir, "excluded-sources.yaml", "- {app: alpha, file: secret.js, reason: Mag�nadat van benne.}\n");
+    write(dataDir, "excluded-sources.yaml", "- {app: alpha, file: secret.js, reason: Magánadat van benne.}\n");
     call(research({
       "{school}/ellenorzo/v3/sajat/hidden": ep({ code: { o_alpha: ["secret.js:1"], o_beta: ["secret.js:1"] } }),
       "{school}/ellenorzo/v3/sajat/shown": ep({ code: { o_alpha: ["api.js:1"] } }),
@@ -732,5 +732,5 @@ describe("command line", () => {
     expect(p.exitCode).toBe(0);
     const count = readdirSync(join(root, "data/endpoints/idp")).filter((f) => f.endsWith(".yaml")).length;
     expect(p.stdout.toString()).toContain(`Végpont: ${count},`);
-  });
+  }, 60_000); // reads every checked-out repository
 });
