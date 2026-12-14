@@ -2,33 +2,46 @@ id: mobile/sajat-tanuloadatlap-tovabbiadatok
 group: mobile
 host: school
 path: /ellenorzo/v3/sajat/TanuloAdatlap/TovabbiAdatok
-address: assumed
-quirks: []
+address: confirmed
+title: Tanuló további adatai
+summary: Az oktatási azonosítót, a jogviszonyokat az osztály és az osztályfőnök nevével, valamint a szakvélemények adatait adja.
+why:
+  text: Az oktatási azonosító és az osztály neve nincs benne a tanuló adatlapjában; a kreta-homeassistant ezért kéri le ezt is.
+  origin: our-reading
+quirks:
+  - Az okos-kreta megjegyzése szerint egyes iskolák 403-as választ adnak rá.
+  - Több jogviszony is lehet; a kreta-homeassistant a legkésőbb kezdődőt veszi érvényesnek.
+  - Különösen érzékeny adatok vannak benne (`SNI`, `BTMN`); csak azt olvasd ki belőle, amire szükség van.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
-    errors: []
+    response: MobilTovabbiAdatok
+    errors:
+      - Bármilyen API-hibánál a kreta-homeassistant csak naplóz, és a profil ezek nélkül készül el.
 usage:
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `GetStudentExtraData` függvénye kéri le.
     evidence:
       - file: MobileApi.cs
         line: 180
   - app: kreta-homeassistant
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az adatlap után kéri le, és az oktatási azonosítót, az osztályt és az osztályfőnököt veszi belőle. Hibánál csak naplóz.
     evidence:
       - file: custom_components/kreta/api/client.py
         line: 170
       - file: custom_components/kreta/api/client.py
         line: 183
   - app: okos-kreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A `tovabbi_adatok` függvény lekérné, de az integráció nem hívja, csak tesztek.
     evidence:
       - file: custom_components/okos_kreta/api.py
         line: 346

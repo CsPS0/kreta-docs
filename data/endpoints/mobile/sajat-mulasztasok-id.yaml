@@ -2,23 +2,34 @@ id: mobile/sajat-mulasztasok-id
 group: mobile
 host: school
 path: /ellenorzo/v3/sajat/Mulasztasok/{}
-address: assumed
-quirks: []
+address: confirmed
+title: Egy mulasztás
+summary: Egyetlen hiányzás vagy késés adatait adja az azonosítója alapján.
+why:
+  text: A vizsgált kliensek közül csak a kreta-js könyvtárban szerepel. Nem ismert, hogy valamelyik alkalmazás használja-e.
+  origin: our-reading
+quirks:
+  - Az `Uid` egy tanórára vonatkozó mulasztást jelöl, nem egy egész napot.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params:
       - name: id
         in: path
         required: true
+        note: A mulasztás `Uid` mezője.
+    response: MobilMulasztas
     errors: []
 usage:
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `getOmission` függvénye kéri le, azonosító alapján.
     evidence:
       - file: src/api.ts
         line: 131
+      - file: src/lib/MobileApiV3.ts
+        line: 432
 sources: []

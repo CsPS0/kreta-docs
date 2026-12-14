@@ -2,20 +2,30 @@ id: mobile/sajat-rendszeruzenetek
 group: mobile
 host: school
 path: /ellenorzo/v3/sajat/Rendszeruzenetek
-address: assumed
-quirks: []
+address: confirmed
+title: Rendszerüzenetek
+summary: A neve szerint a Kréta üzemeltetőjének közleményeit adja.
+why:
+  text: A tinta-naplo az üzenetek között mutatja, hogy ezek se maradjanak ki.
+  origin: our-reading
+quirks:
+  - Csak a tinta-naplo hívja, és a hibát elnyeli, így a kódból nem derül ki, hogy a cím működik-e.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
+    responseNote: Nem ismert. A tinta-naplo többféle mezőnevet is megpróbál, mert ugyanazzal a kóddal dolgozza fel, mint a faliújságot.
     errors: []
 usage:
   - app: tinta-naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az üzenetek listájába keveri a faliújság és a feljegyzések mellé.
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 77
+      - file: lib/services/kreta_client.dart
+        line: 2068
 sources: []

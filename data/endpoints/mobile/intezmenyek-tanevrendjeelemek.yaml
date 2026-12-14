@@ -3,19 +3,29 @@ group: mobile
 host: school
 path: /ellenorzo/v3/Intezmenyek/TanevRendjeElemek
 address: confirmed
-quirks: []
+title: Tanév rendje `sajat` nélkül
+summary: A tanév napjainak beosztását kéri egy olyan címen, amelyből hiányzik a `sajat/` rész.
+why:
+  text: A szerzők nem írják le, miért.
+  origin: our-reading
+quirks:
+  - Csak az e-kreta-hun0r-2-0 hívja így, a többi kliens a `sajat/Intezmenyek/TanevRendjeElemek` címet használja. Nem ismert, hogy ez a cím létezik-e.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    response: MobilTanevRendjeElem[]
     errors: []
 usage:
   - app: e-kreta-hun0r-2-0
     method: GET
-    state: unchecked
+    state: called
+    how: A könyvtár `get_schoolyear_calendar` függvénye kéri le, a `sajat/` előtag nélkül.
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 326
+      - file: src/kreta/mobile/endpoints.py
+        line: 324
 sources: []

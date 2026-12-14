@@ -3,63 +3,95 @@ group: mobile
 host: school
 path: /ellenorzo/v3/Lep/Eloadasok
 address: confirmed
-quirks: []
+title: LEP-előadások listája
+summary: A Lázár Ervin Program tanulónak szóló előadásait adja, helyszínnel, időponttal és a gondviselő döntésével.
+why:
+  text: Innen tudja a gondviselő, melyik előadásról kell döntenie, és itt látszik a korábbi döntés is.
+  origin: our-reading
+quirks:
+  - A tinta csak akkor kérdez, ha az adatlap `Rendszermodulok` listájában a `LEP` modul be van kapcsolva.
+  - Ha a `GondviseloElfogadas` hiányzik vagy üres, még nincs döntés (tinta).
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    response: MobilLepEloadas[]
     errors: []
 usage:
   - app: e-kreta-hun0r
     method: GET
-    state: unchecked
+    state: called
+    how: A könyvtár `getLEPEvents` függvénye kéri le.
     evidence:
       - file: e_kreta/api/kreta_api.py
         line: 183
   - app: e-kreta-hun0r-2-0
     method: GET
-    state: unchecked
+    state: called
+    how: A könyvtár `get_lep_events` függvénye kéri le.
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 227
+      - file: src/kreta/mobile/endpoints.py
+        line: 225
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `GetLEPEvents` függvénye kéri le.
     evidence:
       - file: MobileApi.cs
         line: 110
   - app: kreta-js
     method: GET
-    state: unchecked
+    state: called
+    how: A könyvtár `getLEPEvents` függvénye kéri le.
     evidence:
       - file: src/api.ts
         line: 57
+      - file: src/lib/MobileApiV3.ts
+        line: 333
   - app: kreten-desktop
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Minden szinkronizáláskor lekéri.
     evidence:
       - file: crates/kreten-core/src/sync.rs
         line: 124
+      - file: crates/kreten-core/src/sync.rs
+        line: 173
   - app: micr0softstore-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A LEP-események oldalához tölti le az előadásokat.
     evidence:
       - file: kreta_utils.py
         line: 96
+      - file: kreta_utils.py
+        line: 454
+      - file: app.py
+        line: 308
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Csak akkor kéri le, ha az iskolában be van kapcsolva a LEP modul.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 190
+      - file: folio_kreta_api/lib/providers/program_event_provider.dart
+        line: 76
+      - file: folio_kreta_api/lib/providers/program_event_provider.dart
+        line: 82
   - app: uzenofuzet
     method: GET
-    state: unchecked
+    state: called
+    how: A `kreta_lazar_ervin_events` eszköz adja vissza.
     evidence:
       - file: core/src/mcp/kretaTools.ts
         line: 244
+      - file: core/src/mcp/kretaTools.ts
+        line: 170
 sources:
   - kreten-desktop-docs
   - nzx

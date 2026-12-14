@@ -3,52 +3,76 @@ group: mobile
 host: school
 path: /ellenorzo/v3/sajat/OrarendElem
 address: confirmed
-quirks: []
+title: Egy óra részletei
+summary: Az órarend egyetlen elemét adja vissza az azonosítója alapján.
+why:
+  text: Az uzenofuzet külön eszközként adja, hogy egy óra részleteit a teljes hét nélkül is le lehessen kérni.
+  origin: our-reading
+quirks:
+  - Az azonosító nem a cím része, hanem az `orarendElemUid` paraméter.
+  - Az e-kreta-hun0r-2-0 elírva, `ororendElemUid` néven küldi az azonosítót. Ugyanez a könyvtár a heti órarendet is innen kéri, `datumTol` és `datumIg` paraméterrel; a többi kliens ehhez az OrarendElemek címet hívja.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
+    effect: read
+    params:
+      - name: orarendElemUid
+        in: query
+        required: unknown
+        note: Az óra `Uid` mezője az órarendből.
+    response: MobilOra
     errors: []
 usage:
   - app: e-kreta-hun0r
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `getLesson` függvénye kéri le, `orarendElemUid` paraméterrel.
     evidence:
       - file: e_kreta/api/kreta_api.py
         line: 190
       - file: e_kreta/api/kreta_api.py
         line: 193
   - app: e-kreta-hun0r-2-0
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `get_lesson` függvénye egy órát kér le, a `get_lessons` pedig ugyanitt, dátumhatárokkal kér listát.
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 242
       - file: src/kreta/mobile/endpoints.py
         line: 260
+      - file: src/kreta/mobile/endpoints.py
+        line: 240
+      - file: src/kreta/mobile/endpoints.py
+        line: 258
   - app: kreta
     method: GET
     state: docs-only
+    how: A könyvtár csak egy megjegyzésben említi az óra típusának leírásánál.
     evidence:
       - file: kreta-rs/src/types.rs
         line: 5
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `GetLesson` függvénye kéri le, `orarendElemUid` paraméterrel.
     evidence:
       - file: MobileApi.cs
         line: 115
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `getLesson` függvénye kéri le, `orarendElemUid` paraméterrel.
     evidence:
       - file: src/api.ts
         line: 58
+      - file: src/lib/MobileApiV3.ts
+        line: 344
   - app: uzenofuzet
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az MCP-kiszolgáló egyik eszköze kéri le, `orarendElemUid` paraméterrel.
     evidence:
       - file: core/src/mcp/kretaTools.ts
         line: 288

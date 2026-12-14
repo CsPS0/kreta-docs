@@ -3,56 +3,93 @@ group: mobile
 host: school
 path: /ellenorzo/v3/sajat/Fogadoorak
 address: confirmed
-quirks: []
+title: Fogadóórák listája
+summary: A tanárok fogadóóráit adja tanáronként, a foglalható időpontokkal és a jelentkezés határidejével.
+why:
+  text: A gondviselő ebből látja, kihez mikor mehet, és hol van még szabad időpont.
+  origin: our-reading
+quirks:
+  - Egy kérés legfeljebb háromhetes időszakra szólhat a sulihub és a tinta szerint; mindkettő részekre bontja a hosszabbat.
+  - Gondviselőknek szól. Tanulói fióknál a kreten-desktop 403-as választ, a tinta `permission_denied` szöveget vár JSON helyett.
+  - A sulihub megjegyzése szerint részekre bontott kérésnél egy tanár több válaszban is szerepelhet, ezért össze kell fésülni őket.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
-    errors: []
+    effect: read
+    params:
+      - name: datumTol
+        in: query
+        required: unknown
+        note: A kreten-desktop és a micr0softstore-kreten nem küldi.
+      - name: datumIg
+        in: query
+        required: unknown
+    response: MobilTanarFogadoorai[]
+    errors:
+      - "403: a kreten-desktop tanulói fióknál üres listának veszi."
+      - "`permission_denied` szöveg: a tinta kikapcsoltnak tekinti a fogadóórákat."
 usage:
   - app: e-kreta-hun0r
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `getConsultingHours` függvénye kéri le, dátumhatárokkal.
     evidence:
       - file: e_kreta/api/kreta_api.py
         line: 134
       - file: e_kreta/api/kreta_api.py
         line: 137
   - app: e-kreta-hun0r-2-0
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `get_consulting_hours` függvénye kéri le, dátumhatárokkal. Lista helyett egyetlen objektumot vár.
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 140
+      - file: src/kreta/mobile/endpoints.py
+        line: 138
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `GetConsultingHours` függvénye kéri le, elhagyható dátumhatárokkal.
     evidence:
       - file: MobileApi.cs
         line: 65
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `getConsultingHours` függvénye kéri le, elhagyható dátumhatárokkal.
     evidence:
       - file: src/api.ts
         line: 48
+      - file: src/lib/MobileApiV3.ts
+        line: 205
   - app: kreten-desktop
     method: GET
-    state: unchecked
+    state: called
+    how: Minden szinkronizáláskor lekéri, dátum nélkül. A 403-as választ tanulói fióknál várható esetként kezeli.
     evidence:
       - file: crates/kreten-core/src/sync.rs
         line: 88
+      - file: crates/kreten-core/src/sync.rs
+        line: 173
+      - file: crates/kreten-core/src/sync.rs
+        line: 280
   - app: micr0softstore-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A fogadóórák oldalához kéri le, dátum nélkül.
     evidence:
       - file: kreta_utils.py
         line: 98
+      - file: kreta_utils.py
+        line: 416
+      - file: app.py
+        line: 287
   - app: sulihub
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A naptárához kéri le a fogadóórákat, részletekben.
     evidence:
       - file: kreta_api.py
         line: 676
@@ -60,20 +97,36 @@ usage:
         line: 684
       - file: kreta_api.py
         line: 865
+      - file: kreta_api_sync.py
+        line: 207
+      - file: kreta_playwright.py
+        line: 890
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Csak gondviselői fiókkal kéri le; a hosszabb időszakot legfeljebb háromhetes részekre bontja.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 183
       - file: folio_kreta_api/lib/models/consulting_hour.dart
         line: 2
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 41
+      - file: folio_kreta_api/lib/providers/consulting_provider.dart
+        line: 122
+      - file: folio/lib/api/providers/sync.dart
+        line: 143
+      - file: folio/lib/helpers/update_notifier.dart
+        line: 371
   - app: uzenofuzet
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A `kreta_consulting_hours` eszköz kéri le, alapból a mai naptól 30 napra.
     evidence:
       - file: core/src/mcp/kretaTools.ts
         line: 270
+      - file: core/src/mcp/kretaTools.ts
+        line: 197
 sources:
   - ekreta-api-2023
   - nzx
