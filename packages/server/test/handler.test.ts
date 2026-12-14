@@ -44,9 +44,13 @@ describe("createPracticeServer", () => {
     const server = createPracticeServer({ dataset: ds, practice, mode: "local" });
     for (const ep of ds.endpoints) {
       if (!COVERED.has(ep.group)) continue;
-      const concrete = ep.path.replace(/\{[^}]*\}/g, () =>
-        ep.id === "mobile/sajat-ertekelesek-id" ? "9001001,Ertekeles" : "1",
-      );
+      const concretePath = ep.path.replace(/\{[^}]*\}/g, () => {
+        if (ep.id === "mobile/sajat-ertekelesek-id") return "9001001,Ertekeles";
+        if (ep.id === "mobile/sajat-mulasztasok-id") return "8501001";
+        return "1";
+      });
+      const concrete =
+        ep.id === "mobile/sajat-orarendelem" ? `${concretePath}?orarendElemUid=12026110901,TanitasiOra` : concretePath;
       for (const op of ep.operations) {
         if (op.method === "unknown" || !op.response) continue;
         if (ep.id === "idp/connect-token") continue;
@@ -78,9 +82,13 @@ describe("createPracticeServer", () => {
     for (const group of ["dkt", "dkt-mobil", "dkt-web", "web", "teacher", "legacy", "eadmin-web"]) {
       const ep = ds.endpoints.find((e) => e.group === group)!;
       const op = ep.operations.find((o) => o.method !== "unknown")!;
-      const concrete = ep.path.replace(/\{[^}]*\}/g, () =>
-        ep.id === "mobile/sajat-ertekelesek-id" ? "9001001,Ertekeles" : "1",
-      );
+      const concretePath = ep.path.replace(/\{[^}]*\}/g, () => {
+        if (ep.id === "mobile/sajat-ertekelesek-id") return "9001001,Ertekeles";
+        if (ep.id === "mobile/sajat-mulasztasok-id") return "8501001";
+        return "1";
+      });
+      const concrete =
+        ep.id === "mobile/sajat-orarendelem" ? `${concretePath}?orarendElemUid=12026110901,TanitasiOra` : concretePath;
       const res = await server(new Request(`http://127.0.0.1:4010${concrete}`, { method: op.method }));
       expect(res.status).toBe(501);
       const body = (await res.json()) as { gyakorlo: { kod: string; uzenet: string } };
