@@ -3,21 +3,32 @@ group: legacy
 host: school
 path: /mapi/api/v1/Lesson
 address: confirmed
-quirks: []
+quirks:
+  - Régi, `mapi` néven ismert cím az iskola saját szerverén (`<intézménykód>.e-kreta.hu`).
+  - A Radír leírása szerint a régi v1/v2 címeket (`/idp/api/v1/Token`, `/mapi/api/v1/…`) az IdP és az `/ellenorzo/V3/Sajat/` címek váltották fel.
+  - A kreta-api-python alapértelmezett időszaka a `null` szöveg.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
+    effect: read
+    params:
+      - name: fromDate
+        in: query
+        required: unknown
+      - name: toDate
+        in: query
+        required: unknown
+    response: legacy.Ora[]
     errors: []
 usage:
   - app: e-kreta-cli
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: src/assignments.js
         line: 26
+    how: A házi feladatok listájához kéri le az órákat.
   - app: efilc
     method: unknown
     state: unchecked
@@ -26,15 +37,22 @@ usage:
         line: 492
   - app: kreta-api-python
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: kreta_api.py
         line: 36
+    how: A `get_lessons` kéri le az órákat.
   - app: szivacs-naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: lib/Helpers/RequestHelper.dart
         line: 114
+    how: A `getTimeTable` tölti az órarendet.
 sources:
   - e-kreta-api-docs
+title: Órarend (mapi)
+summary: "A tanuló óráit adja dátumok között: tantárgy, tanár, terem, állapot."
+why:
+  text: A kliensek az órarend képernyőt ebből építik. A mai megfelelője a mobil csoport `OrarendElemek` címe.
+  origin: our-reading

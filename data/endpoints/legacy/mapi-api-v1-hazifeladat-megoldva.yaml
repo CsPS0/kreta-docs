@@ -3,25 +3,43 @@ group: legacy
 host: school
 path: /mapi/api/v1/HaziFeladat/Megoldva
 address: confirmed
-quirks: []
+quirks:
+  - Régi, `mapi` néven ismert cím az iskola saját szerverén (`<intézménykód>.e-kreta.hu`).
+  - A Radír leírása szerint a régi v1/v2 címeket (`/idp/api/v1/Token`, `/mapi/api/v1/…`) az IdP és az `/ellenorzo/V3/Sajat/` címek váltották fel.
+  - "Olvasásnak hangzó helyett itt jelölés történik: az Arisztokréta JSON-törzzsel (nem űrlappal) küldi."
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: POST
+    effect: write
+    params:
+      - name: TanarHaziFeladatId
+        in: body
+        required: unknown
+      - name: IsMegoldva
+        in: body
+        required: unknown
+        note: Igaz vagy hamis.
+    responseNote: Az Arisztokréta és az Atlantisz-Proxy nem olvas a válaszból.
     errors: []
 usage:
   - app: atlantisz
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
     evidence:
       - file: index.js
         line: 288
+    how: A `/kreta/tanarihazifeladat/kesz` útvonalon továbbítja.
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
     evidence:
       - file: src/app/_services/kreta.service.ts
         line: 643
+    how: A házi mellett a Kész jelölés ezt hívja.
 sources: []
+title: Házi megoldottnak jelölése
+summary: Egy tanári házi feladatot megoldottnak vagy nem megoldottnak jelöl a tanulónál.
+why:
+  text: A kliensek ezzel kapcsolják a házi mellett a kész jelölést.
+  origin: our-reading

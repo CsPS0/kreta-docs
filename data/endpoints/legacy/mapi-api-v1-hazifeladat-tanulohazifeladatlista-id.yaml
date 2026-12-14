@@ -3,16 +3,21 @@ group: legacy
 host: school
 path: /mapi/api/v1/HaziFeladat/TanuloHaziFeladatLista/{}
 address: confirmed
-quirks: []
+quirks:
+  - Régi, `mapi` néven ismert cím az iskola saját szerverén (`<intézménykód>.e-kreta.hu`).
+  - A Radír leírása szerint a régi v1/v2 címeket (`/idp/api/v1/Token`, `/mapi/api/v1/…`) az IdP és az `/ellenorzo/V3/Sajat/` címek váltották fel.
+  - Az azonosító az órarendi elem `TeacherHomeworkId` mezője; az Arisztokréta csak azokra az órákra kéri, ahol a tanulói házi engedélyezett (`IsTanuloHaziFeladatEnabled`).
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
       - name: id
         in: path
         required: true
+        note: Az órarendi elem `TeacherHomeworkId` mezője.
+    response: legacy.TanuloHazi[]
     errors: []
 usage:
   - app: efilc
@@ -22,30 +27,39 @@ usage:
       - file: lib.php
         line: 538
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: src/app/_services/kreta.service.ts
         line: 441
       - file: src/app/_services/kreta.service.ts
         line: 485
+    how: A házi feladatok képernyő a diák saját házijait tölti vele.
   - app: kreta-api-python
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: kreta_api.py
         line: 23
+    how: A `get_homework_student` kéri le.
   - app: neo-naplo
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: app/KretaApi.php
         line: 400
+    how: A `getHomeWork` kéri le.
   - app: szivacs-naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: lib/Helpers/RequestHelper.dart
         line: 98
+    how: A `getHomework` kéri le a házi listáját.
 sources:
   - e-kreta-api-docs
+title: Tanulói házik egy órához
+summary: Egy tanári házihoz tartozó, a tanulók által felvett házik listája.
+why:
+  text: A kliensek ezzel mutatják a diák saját házijait a tanári házi mellett.
+  origin: our-reading

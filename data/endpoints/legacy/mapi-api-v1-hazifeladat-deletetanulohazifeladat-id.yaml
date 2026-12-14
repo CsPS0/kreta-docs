@@ -3,29 +3,42 @@ group: legacy
 host: school
 path: /mapi/api/v1/HaziFeladat/DeleteTanuloHaziFeladat/{}
 address: confirmed
-quirks: []
+quirks:
+  - Régi, `mapi` néven ismert cím az iskola saját szerverén (`<intézménykód>.e-kreta.hu`).
+  - A Radír leírása szerint a régi v1/v2 címeket (`/idp/api/v1/Token`, `/mapi/api/v1/…`) az IdP és az `/ellenorzo/V3/Sajat/` címek váltották fel.
+  - Az azonosító nem a tanári házi azonosítója, hanem a tanulói házilistából kapott `Id` (az Arisztokréta jegyzete szerint).
+  - 'Az e-kreta-api-docs példájában a törzs is tartalmaz `{"id": …}` mezőt; az Arisztokréta és a Neo Napló törzs nélkül küldi.'
 reviewed: false
 verified: null
 operations:
   - method: DELETE
-    effect: unknown
+    effect: write
     params:
       - name: id
         in: path
         required: true
+        note: A tanulói házi azonosítója.
+    responseNote: Az Arisztokréta nem olvassa a választ.
     errors: []
 usage:
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: DELETE
+    state: called
     evidence:
       - file: src/app/_services/kreta.service.ts
         line: 946
+    how: A diák saját házijának törlése.
   - app: neo-naplo
     method: DELETE
-    state: unchecked
+    state: called
     evidence:
       - file: app/KretaApi.php
         line: 441
+    how: A `deleteStudentHomework` függvény törli.
 sources:
   - e-kreta-api-docs
+title: Tanulói házi feladat törlése
+summary: A tanuló egy saját házi feladatát törli.
+why:
+  text: A kliensek ezzel vonják vissza a diák felvett házijait.
+  origin: our-reading

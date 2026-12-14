@@ -2,21 +2,40 @@ id: legacy/mapi-api-v1-bejelentettszamonkeres
 group: legacy
 host: school
 path: /mapi/api/v1/BejelentettSzamonkeres
-address: assumed
-quirks: []
+address: confirmed
+quirks:
+  - Régi, `mapi` néven ismert cím az iskola saját szerverén (`<intézménykód>.e-kreta.hu`).
+  - A Radír leírása szerint a régi v1/v2 címeket (`/idp/api/v1/Token`, `/mapi/api/v1/…`) az IdP és az `/ellenorzo/V3/Sajat/` címek váltották fel.
+  - A Szivacs Napló `DatumTol` és `DatumIg` paramétert küld, mindkettőt `null` szöveggel.
+  - A többi régi kliens az `…Ami` végű változatot hívja.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: DatumTol
+        in: query
+        required: unknown
+        note: A Szivacs Napló `null` szöveget küld.
+      - name: DatumIg
+        in: query
+        required: unknown
+        note: A Szivacs Napló `null` szöveget küld.
+    response: legacy.Szamonkeres[]
     errors: []
 usage:
   - app: szivacs-naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: lib/Helpers/RequestHelper.dart
         line: 84
+    how: A `getTests` kéri le a számonkéréseket.
 sources:
   - e-kreta-api-docs
+title: Számonkérések (mapi)
+summary: A tanulónak bejelentett számonkéréseket adja.
+why:
+  text: A Szivacs Napló ezzel tölti a számonkérések lapját. A mai megfelelője a mobil csoport `BejelentettSzamonkeresek` címe.
+  origin: our-reading

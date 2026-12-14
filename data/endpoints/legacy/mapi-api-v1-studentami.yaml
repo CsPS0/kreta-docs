@@ -3,33 +3,51 @@ group: legacy
 host: school
 path: /mapi/api/v1/StudentAmi
 address: confirmed
-quirks: []
+quirks:
+  - Régi, `mapi` néven ismert cím az iskola saját szerverén (`<intézménykód>.e-kreta.hu`).
+  - A Radír leírása szerint a régi v1/v2 címeket (`/idp/api/v1/Token`, `/mapi/api/v1/…`) az IdP és az `/ellenorzo/V3/Sajat/` címek váltották fel.
+  - A háttérben futó értesítő `fromDate=null&toDate=null` értéket küld.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
+    effect: read
+    params:
+      - name: fromDate
+        in: query
+        required: unknown
+      - name: toDate
+        in: query
+        required: unknown
+    response: legacy.Tanulo
     errors: []
 usage:
   - app: atlantisz
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: index.js
         line: 118
+    how: A `/kreta/studentdata` útvonalon továbbítja.
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: src/app/_services/kreta.service.ts
         line: 242
       - file: src/assets/bgfetch/BackgroundFetchHeadlessTask.java
         line: 379
+    how: A jegyek, hiányzások és feljegyzések képernyői ebből töltenek; az Android értesítő is ezt kérdezi.
   - app: neo-naplo
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: app/KretaApi.php
         line: 236
+    how: A `getStudent` tölti a jegyeket és hiányzásokat.
 sources: []
+title: Tanuló adatai (mapi, Ami)
+summary: A tanuló jegyeit, átlagait, mulasztásait és feljegyzéseit adja dátumok szerint szűrve.
+why:
+  text: Az Arisztokréta és a Neo Napló fő adatforrása; a háttérben futó értesítő is ebből látja az új jegyeket. A mai megfelelői a mobil csoport `TanuloAdatlap`, `Ertekelesek`, `Mulasztasok` és `Feljegyzesek` címei.
+  origin: our-reading

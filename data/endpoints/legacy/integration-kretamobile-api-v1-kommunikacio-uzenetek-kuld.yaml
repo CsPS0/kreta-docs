@@ -2,20 +2,44 @@ id: legacy/integration-kretamobile-api-v1-kommunikacio-uzenetek-kuld
 group: legacy
 host: eugyintezes.e-kreta.hu
 path: /integration-kretamobile-api/v1/kommunikacio/uzenetek/kuld
-address: assumed
-quirks: []
+address: confirmed
+quirks:
+  - "A Tinta Napló sikertelenségnél nem jelez hibát: a küldött üzenetet helyben eltárolja, és az újabb `/api/v1/kommunikacio/uzenetek/kuld` címmel is megpróbálja."
+  - Ha a szerver 405-öt ad POST-ra, a kliens PUT-tal ismétli.
+  - "A törzs: `targy`, `szoveg`, `cimzettLista` (tagonként `nev`), `csatolmanyok`. Hogy a szerver a címzettet névből feloldja-e, a kódból nem derül ki."
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: POST
+    effect: write
+    params:
+      - name: targy
+        in: body
+        required: unknown
+      - name: szoveg
+        in: body
+        required: unknown
+      - name: cimzettLista
+        in: body
+        required: unknown
+      - name: csatolmanyok
+        in: body
+        required: unknown
+    responseNote: A Tinta Napló csak az állapotkódot nézi (2xx), a törzset nem olvassa.
     errors: []
 usage:
   - app: tinta-naplo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 104
+      - file: lib/services/kreta_client.dart
+        line: 2381
+    how: Az üzenetküldés ezt próbálja előbb, az újabb címet tartaléknak.
 sources: []
+title: Üzenet küldése (régi)
+summary: Új üzenetet vagy választ küld az e-ügyintézésen át.
+why:
+  text: A Tinta Napló ezzel küldi az üzenetet.
+  origin: our-reading

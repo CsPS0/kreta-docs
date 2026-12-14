@@ -3,31 +3,58 @@ group: legacy
 host: school
 path: /mapi/api/v1/BejelentettSzamonkeresAmi
 address: confirmed
-quirks: []
+quirks:
+  - Régi, `mapi` néven ismert cím az iskola saját szerverén (`<intézménykód>.e-kreta.hu`).
+  - A Radír leírása szerint a régi v1/v2 címeket (`/idp/api/v1/Token`, `/mapi/api/v1/…`) az IdP és az `/ellenorzo/V3/Sajat/` címek váltották fel.
+  - "A paraméter neve kliensenként más: az Arisztokréta és az Atlantisz-Proxy `fromDate` és `toDate`, a Neo Napló `DatumTol` és `DatumIg` nevet küld."
+  - Az `Ami` végződés jelentését a források nem magyarázzák; a névvel és a névtelen változattal a kliensek ugyanazt a feladatot oldják meg.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
+    effect: read
+    params:
+      - name: fromDate
+        in: query
+        required: unknown
+      - name: toDate
+        in: query
+        required: unknown
+      - name: DatumTol
+        in: query
+        required: unknown
+        note: Csak a Neo Napló használja.
+      - name: DatumIg
+        in: query
+        required: unknown
+        note: Csak a Neo Napló használja.
+    response: legacy.Szamonkeres[]
     errors: []
 usage:
   - app: atlantisz
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: index.js
         line: 156
+    how: A `/kreta/getszamonkeresek` útvonalon továbbítja.
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: src/app/_services/kreta.service.ts
         line: 688
+    how: A számonkérések képernyő tölti vele a listát.
   - app: neo-naplo
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: app/KretaApi.php
         line: 513
+    how: A `getExams` kéri le a számonkéréseket.
 sources: []
+title: Számonkérések (mapi, Ami)
+summary: A tanulónak bejelentett számonkéréseket adja dátumszűréssel.
+why:
+  text: A kliensek a számonkérések lapjához és az értesítéshez kérik. A mai megfelelője a mobil csoport `BejelentettSzamonkeresek` címe.
+  origin: our-reading

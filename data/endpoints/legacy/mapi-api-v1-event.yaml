@@ -3,13 +3,26 @@ group: legacy
 host: school
 path: /mapi/api/v1/Event
 address: confirmed
-quirks: []
+quirks:
+  - Régi, `mapi` néven ismert cím az iskola saját szerverén (`<intézménykód>.e-kreta.hu`).
+  - A Radír leírása szerint a régi v1/v2 címeket (`/idp/api/v1/Token`, `/mapi/api/v1/…`) az IdP és az `/ellenorzo/V3/Sajat/` címek váltották fel.
+  - "A kreta-api-python `get_events` függvénye hibásan állítja össze a lekérdezést: a `toDate` után hiányzik az egyenlőségjel."
+  - A Szivacs Napló és az eFilc paraméter nélkül hívja.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
+    effect: read
+    params:
+      - name: fromDate
+        in: query
+        required: unknown
+        note: Csak a kreta-api-python küldi.
+      - name: toDate
+        in: query
+        required: unknown
+        note: Csak a kreta-api-python küldi.
+    response: legacy.Esemeny[]
     errors: []
 usage:
   - app: efilc
@@ -20,14 +33,21 @@ usage:
         line: 209
   - app: kreta-api-python
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: kreta_api.py
         line: 31
+    how: A `get_events` kéri le az eseményeket.
   - app: szivacs-naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: lib/Helpers/RequestHelper.dart
         line: 107
+    how: A `getEvents` tölti az események képernyőt.
 sources: []
+title: Események (mapi)
+summary: "A tanulónak szóló eseményeket adja: cím, szöveg, kezdő és záró nap."
+why:
+  text: A kliensek az események listáját mutatják a képernyőn.
+  origin: our-reading

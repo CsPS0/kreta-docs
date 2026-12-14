@@ -3,22 +3,32 @@ group: legacy
 host: eugyintezes.e-kreta.hu
 path: /integration-kretamobile-api/v1/kommunikacio/uzenetek/{}
 address: confirmed
-quirks: []
+quirks:
+  - "A Neo Napló az üzeneteket a régi `integration-kretamobile-api/v1` ág alatt éri el: a `send('eugyintezes', …)` ezt az alapot teszi a cím elé. Tehát ez a régi cím, nem az újabb `/api/v1` ág `uzenetek/{id}` címe."
+  - A Neo Napló az útvonalat két törtvonallal fűzi össze (`v1//kommunikacio/…`); hogy a szerver ezt elfogadja-e, a kódból nem derül ki.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
       - name: id
         in: path
         required: true
+    response: legacy.Uzenet
+    responseNote: A Neo Napló az üzenetet közvetlenül adja tovább a felületnek; a mezők a `postaladaelemek/{id}` mintájából ismertek.
     errors: []
 usage:
   - app: neo-naplo
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: app/KretaApi.php
         line: 475
+    how: A `getMessage` függvény kéri le az üzenetet.
 sources: []
+title: Üzenet azonosító szerint (uzenetek)
+summary: Egy üzenetet ad az azonosítója alapján az `uzenetek` ág alatt.
+why:
+  text: A Neo Napló ezzel olvassa be egy üzenet adatait.
+  origin: our-reading

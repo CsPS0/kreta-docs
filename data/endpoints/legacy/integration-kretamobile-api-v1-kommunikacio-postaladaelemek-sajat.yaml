@@ -3,48 +3,64 @@ group: legacy
 host: eugyintezes.e-kreta.hu
 path: /integration-kretamobile-api/v1/kommunikacio/postaladaelemek/sajat
 address: confirmed
-quirks: []
+quirks:
+  - Régi e-ügyintézési üzenetcím. Utódja az e-ügyintézés `/api/v1/kommunikacio/postaladaelemek/…` címe.
+  - Az Arisztokréta és a Tinta Napló háttérben futó értesítője is ezt kérdezi le új üzenetekért.
+  - Az Atlantisz-Proxy a címet záró perjellel hívja (`…/sajat/`).
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
+    response: legacy.Uzenet[]
     errors: []
 usage:
   - app: atlantisz
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: index.js
         line: 186
+    how: A `/kreta/getpostalada` útvonalon továbbítja.
   - app: e-kreta-cli
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: src/messages.js
         line: 21
+    how: "A levelek mentésének első lépése: a lista."
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: src/app/_services/kreta.service.ts
         line: 795
       - file: src/assets/bgfetch/BackgroundFetchHeadlessTask.java
         line: 495
+    how: Az üzenetlista képernyő és a háttér-értesítő tölti vele az üzeneteket.
   - app: szivacs-naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: lib/Helpers/RequestHelper.dart
         line: 87
+    how: A `getMessages` kéri le az üzenetlistát.
   - app: tinta-naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: android/app/src/main/kotlin/hu/mlnlbrt/tintanaplo/KretaSyncWorker.kt
         line: 154
       - file: kreta_api/lib/src/endpoints.dart
         line: 71
+      - file: lib/services/kreta_client.dart
+        line: 2030
+    how: Az üzenetek szinkronja és az Android értesítő is ezt hívja.
 sources:
   - e-kreta-api-docs
+title: Postaláda listája (régi)
+summary: A felhasználó postaládájának elemeit adja listában, üzenetenként a fő adatokkal.
+why:
+  text: A kliensek az üzenetlistát és az új üzenetekről szóló értesítést ebből építik.
+  origin: our-reading

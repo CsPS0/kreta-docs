@@ -3,32 +3,82 @@ group: legacy
 host: school
 path: /mapi/api/v1/HaziFeladat/CreateTanuloHaziFeladat
 address: confirmed
-quirks: []
+quirks:
+  - Régi, `mapi` néven ismert cím az iskola saját szerverén (`<intézménykód>.e-kreta.hu`).
+  - A Radír leírása szerint a régi v1/v2 címeket (`/idp/api/v1/Token`, `/mapi/api/v1/…`) az IdP és az `/ellenorzo/V3/Sajat/` címek váltották fel.
+  - A Neo Napló GET kéréssel és lekérdezési paraméterekkel hívja (a `send` segédfüggvény csak törzsnél vált POST-ra), az Arisztokréta és a Szivacs Napló JSON-törzsű POST-ot küld, ahogy az e-kreta-api-docs példája is. Hogy a szerver a GET-et is elfogadja-e, a kódból nem látszik.
+  - Az Arisztokréta a címet záró perjellel hívja.
 reviewed: false
 verified: null
 operations:
+  - method: POST
+    effect: write
+    params:
+      - name: OraId
+        in: body
+        required: unknown
+      - name: OraDate
+        in: body
+        required: unknown
+        note: Az óra napja.
+      - name: OraType
+        in: body
+        required: unknown
+        note: Az óra `CalendarOraType` mezője (például `TanitasiOra`).
+      - name: HataridoUtc
+        in: body
+        required: unknown
+      - name: FeladatSzovege
+        in: body
+        required: unknown
+    response: legacy.HaziValasz
+    errors: []
   - method: GET
     effect: unknown
-    params: []
+    params:
+      - name: OraId
+        in: query
+        required: unknown
+      - name: OraDate
+        in: query
+        required: unknown
+      - name: OraType
+        in: query
+        required: unknown
+      - name: HataridoUtc
+        in: query
+        required: unknown
+      - name: FeladatSzovege
+        in: query
+        required: unknown
+    responseNote: A Neo Napló választ nem olvas belőle mezőként; hogy a szerver ezt a formát elfogadja-e, nem ismert.
     errors: []
 usage:
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
     evidence:
       - file: src/app/_services/kreta.service.ts
         line: 910
+    how: A diák saját házi feladatot vehet fel egy órához.
   - app: neo-naplo
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: app/KretaApi.php
         line: 424
+    how: A `createStudentHomework` függvény küldi.
   - app: szivacs-naplo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
     evidence:
       - file: lib/Helpers/RequestHelper.dart
         line: 152
+    how: Az `uploadHomework` tölti fel a diák saját házi feladatát.
 sources:
   - e-kreta-api-docs
+title: Tanulói házi feladat rögzítése
+summary: A tanuló saját feljegyzett házi feladatot ad hozzá egy órához.
+why:
+  text: A kliensek lehetővé teszik, hogy a diák a saját házijait is felvegye az órához.
+  origin: our-reading

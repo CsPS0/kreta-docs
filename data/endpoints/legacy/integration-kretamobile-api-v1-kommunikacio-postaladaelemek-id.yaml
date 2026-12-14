@@ -3,47 +3,63 @@ group: legacy
 host: eugyintezes.e-kreta.hu
 path: /integration-kretamobile-api/v1/kommunikacio/postaladaelemek/{}
 address: confirmed
-quirks: []
+quirks:
+  - Régi e-ügyintézési üzenetcím. Utódja az e-ügyintézés `/api/v1/kommunikacio/postaladaelemek/…` címe.
+  - A Tinta Napló előbb ezt hívja, és csak akkor próbálja az újabb `/api/v1/…/{id}` címet, ha a válasz nem objektum.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params:
       - name: id
         in: path
         required: true
+        note: Az üzenet azonosítója (a lista `azonosito` mezője).
+    response: legacy.Uzenet
     errors: []
 usage:
   - app: atlantisz
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: index.js
         line: 176
+    how: A `/kreta/getpostalada/:id` útvonalon továbbítja.
   - app: e-kreta-cli
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: src/messages.js
         line: 34
+    how: A levelek mentésekor minden üzenetet külön kér le.
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: src/app/_services/kreta.service.ts
         line: 826
+    how: Az üzenet megnyitásakor tölti be a teljes üzenetet.
   - app: szivacs-naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: lib/Helpers/RequestHelper.dart
         line: 90
+    how: A `getMessageById` kéri le az üzenetet.
   - app: tinta-naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 92
+      - file: lib/services/kreta_client.dart
+        line: 2130
+    how: Az üzenet részleteit ezzel tölti, tartaléknak az újabb címmel.
 sources:
   - e-kreta-api-docs
+title: Üzenet azonosító szerint (régi)
+summary: "Egy postaládaelem teljes adatait adja: feladó, címzettek, szöveg, csatolmányok."
+why:
+  text: A kliensek az üzenet megnyitásakor ezzel töltik be a teljes szöveget.
+  origin: our-reading

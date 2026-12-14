@@ -3,44 +3,69 @@ group: legacy
 host: eugyintezes.e-kreta.hu
 path: /integration-kretamobile-api/v1/kommunikacio/uzenetek/olvasott
 address: confirmed
-quirks: []
+quirks:
+  - "Régi e-ügyintézési üzenetcím (`integration-kretamobile-api`). Utódja az e-ügyintézés `/api/v1/kommunikacio/…` címe: a Tinta Napló mindkét címet használja."
+  - Olvasásnak hangzó, de módosítja az üzenet állapotát a szerveren.
+  - A Szivacs Napló a címet dupla törtvonallal hívja (`https://eugyintezes.e-kreta.hu//integration-kretamobile-api/…`).
+  - "A törzs: `isOlvasott` és `uzenetAzonositoLista`. A Tinta Napló 405-ös válasznál PUT-tal is megpróbálja."
 reviewed: false
 verified: null
 operations:
   - method: POST
-    effect: unknown
-    params: []
+    effect: write
+    params:
+      - name: isOlvasott
+        in: body
+        required: unknown
+        note: Igaz.
+      - name: uzenetAzonositoLista
+        in: body
+        required: unknown
+        note: Az üzenetek azonosítóinak listája.
+    responseNote: Az Arisztokréta és a Szivacs Napló nem olvassa a választ; a Tinta Napló csak az állapotkódot nézi.
     errors: []
 usage:
   - app: atlantisz
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
     evidence:
       - file: index.js
         line: 206
+    how: A `/kreta/postaladaelem/olvasott` útvonalon továbbítja a kérést.
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
     evidence:
       - file: src/app/_services/kreta.service.ts
         line: 857
+    how: Az üzenet megnyitásakor olvasottnak jelöli.
   - app: neo-naplo
     method: POST
-    state: unchecked
+    state: called
     evidence:
       - file: app/KretaApi.php
         line: 499
+    how: A `markAsread` függvény jelöli az üzenetet.
   - app: szivacs-naplo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
     evidence:
       - file: lib/Helpers/RequestHelper.dart
         line: 208
+    how: A `seeMessage` jelöli olvasottnak az üzenetet.
   - app: tinta-naplo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 98
+      - file: lib/services/kreta_client.dart
+        line: 2200
+    how: Az üzenet elolvasásakor küldi, az újabb címet tartaléknak.
 sources:
   - e-kreta-api-docs
+title: Üzenet olvasottnak jelölése (régi)
+summary: Megadott üzeneteket olvasottnak jelöl.
+why:
+  text: A kliensek az üzenet megnyitása után jelzik a szervernek, hogy elolvasták.
+  origin: our-reading

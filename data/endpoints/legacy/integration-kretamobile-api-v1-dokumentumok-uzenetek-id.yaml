@@ -3,40 +3,56 @@ group: legacy
 host: eugyintezes.e-kreta.hu
 path: /integration-kretamobile-api/v1/dokumentumok/uzenetek/{}
 address: confirmed
-quirks: []
+quirks:
+  - "Régi e-ügyintézési üzenetcím (`integration-kretamobile-api`). Utódja az e-ügyintézés `/api/v1/kommunikacio/…` címe: a Tinta Napló mindkét címet használja."
+  - "A válasz a fájl tartalma, nem JSON: az e-kreta-cli bájtként olvassa, az Arisztokréta fájlként tölti le a telefonra."
+  - A Tinta Napló az újabb `/api/v1/dokumentumok/uzenetek/{id}` címet próbálja előbb, ezt a másodikat.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
       - name: id
         in: path
         required: true
+        note: A csatolmány azonosítója (az üzenet `csatolmanyok[].azonosito` mezője).
+    responseNote: A fájl nyers tartalma; a típusát a kliensek az üzenet adataiból (fájlnév) tudják.
     errors: []
 usage:
   - app: e-kreta-cli
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: src/messages.js
         line: 78
+    how: A levelek mentésekor a mellékleteket is letölti.
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: src/app/_services/kreta.service.ts
         line: 1103
+    how: A `getMessageFile` a letöltési mappába menti az üzenet mellékletét.
   - app: neo-naplo
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: app/KretaApi.php
         line: 487
+    how: A `getAttachment` kéri le a mellékletet.
   - app: tinta-naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 113
+      - file: lib/services/kreta_client.dart
+        line: 2305
+    how: A melléklet letöltésénél tartalékként próbálja az újabb cím után.
 sources: []
+title: Üzenet csatolmánya (régi)
+summary: Egy üzenet csatolt fájlját adja az azonosítója alapján.
+why:
+  text: A kliensek ezzel töltik le az üzenet mellékletét.
+  origin: our-reading

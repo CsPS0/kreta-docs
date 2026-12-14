@@ -1,0 +1,498 @@
+- name: legacy.Token
+  fields:
+    - name: access_token
+      type: string
+    - name: token_type
+      type: string
+    - name: expires_in
+      type: integer
+    - name: refresh_token
+      type: string
+  sample:
+    access_token: minta-hozzaferesi-token
+    token_type: Bearer
+    expires_in: 3600
+    refresh_token: minta-frissito-token
+- name: legacy.Ertekeles
+  fields:
+    - name: EvaluationId
+      type: integer
+    - name: Form
+      type: string
+    - name: FormName
+      type: string
+    - name: Type
+      type: string
+    - name: Subject
+      type: string
+    - name: IsAtlagbaBeleszamit
+      type: boolean
+    - name: Mode
+      type: string
+    - name: Weight
+      type: string
+    - name: NumberValue
+      type: integer
+    - name: Teacher
+      type: string
+    - name: Date
+      type: datetime
+    - name: CreatingTime
+      type: datetime
+    - name: Value
+      type: string?
+    - name: Theme
+      type: string?
+    - name: TypeName
+      type: string?
+  sample:
+    EvaluationId: 1
+    Form: Mark
+    FormName: Elvegzett
+    Type: MidYear
+    Subject: Matematika
+    IsAtlagbaBeleszamit: true
+    Mode: Felelet
+    Weight: 100%
+    NumberValue: 5
+    Teacher: Minta Márta
+    Date: 2020-10-05T00:00:00Z
+    CreatingTime: 2020-10-05T08:15:00Z
+    Value: Jeles(5)
+- name: legacy.TantargyiAtlag
+  fields:
+    - name: Subject
+      type: string
+    - name: Value
+      type: number
+    - name: ClassValue
+      type: number
+      note: Az osztály átlaga (a Neo Napló ezt olvassa).
+    - name: Difference
+      type: number
+  sample:
+    Subject: Matematika
+    Value: 4.5
+    ClassValue: 3.9
+    Difference: 0.6
+- name: legacy.Mulasztas
+  fields:
+    - name: AbsenceId
+      type: integer
+    - name: TypeName
+      type: string
+    - name: Type
+      type: string
+    - name: ModeName
+      type: string
+    - name: Subject
+      type: string
+    - name: DelayTimeMinutes
+      type: integer
+    - name: Teacher
+      type: string
+    - name: LessonStartTime
+      type: datetime
+    - name: JustificationState
+      type: string
+      note: "`UnJustified`, `BeJustified` vagy `Justified` (az Arisztokréta jegyzete szerint)."
+    - name: JustificationStateName
+      type: string
+    - name: SeenByTutelaryUTC
+      type: datetime?
+    - name: JustificationType
+      type: string?
+    - name: JustificationTypeName
+      type: string?
+  sample:
+    AbsenceId: 1
+    TypeName: Mulasztás
+    Type: Absence
+    ModeName: Tanóra
+    Subject: Matematika
+    DelayTimeMinutes: 0
+    Teacher: Minta Márta
+    LessonStartTime: 2020-10-05T06:00:00Z
+    JustificationState: UnJustified
+    JustificationStateName: Igazolatlan
+- name: legacy.Feljegyzes
+  fields:
+    - name: NoteId
+      type: integer
+    - name: Type
+      type: string
+    - name: Title
+      type: string
+    - name: Content
+      type: string
+    - name: SeenByTutelaryUTC
+      type: datetime?
+    - name: Teacher
+      type: string
+    - name: Date
+      type: datetime
+    - name: CreatingTime
+      type: datetime
+  sample:
+    NoteId: 1
+    Type: Dicseret
+    Title: Minta cím
+    Content: Minta szöveg
+    Teacher: Minta Márta
+    Date: 2020-10-05T00:00:00Z
+    CreatingTime: 2020-10-05T08:15:00Z
+- name: legacy.Kapcsolat
+  fields:
+    - name: Name
+      type: string
+    - name: Email
+      type: string
+    - name: PhoneNumber
+      type: string
+  sample:
+    Name: Minta Márta
+    Email: minta@example.invalid
+    PhoneNumber: "+36000000000"
+- name: legacy.Tanulo
+  fields:
+    - name: StudentId
+      type: integer
+    - name: Name
+      type: string
+    - name: InstituteName
+      type: string
+    - name: SchoolYearId
+      type: integer?
+      note: A bejelentkezésre és az értesítés-regisztrációra az Arisztokréta ebből veszi.
+    - name: Evaluations
+      type: legacy.Ertekeles[]
+    - name: SubjectAverages
+      type: legacy.TantargyiAtlag[]
+    - name: Absences
+      type: legacy.Mulasztas[]
+    - name: Notes
+      type: legacy.Feljegyzes[]
+    - name: FormTeacher
+      type: legacy.Kapcsolat?
+    - name: Tutelaries
+      type: legacy.Kapcsolat[]
+  sample:
+    StudentId: 1
+    Name: Minta Béla
+    InstituteName: Minta Iskola
+    SchoolYearId: 20
+    Evaluations:
+      - EvaluationId: 1
+        Form: Mark
+        FormName: Elvegzett
+        Type: MidYear
+        Subject: Matematika
+        IsAtlagbaBeleszamit: true
+        Mode: Felelet
+        Weight: 100%
+        NumberValue: 5
+        Teacher: Minta Márta
+        Date: 2020-10-05T00:00:00Z
+        CreatingTime: 2020-10-05T08:15:00Z
+    SubjectAverages:
+      - Subject: Matematika
+        Value: 4.5
+        ClassValue: 3.9
+        Difference: 0.6
+    Absences: []
+    Notes: []
+    Tutelaries: []
+- name: legacy.Ora
+  fields:
+    - name: LessonId
+      type: integer?
+    - name: Subject
+      type: string
+    - name: Count
+      type: integer
+    - name: StartTime
+      type: datetime
+    - name: EndTime
+      type: datetime
+    - name: ClassGroup
+      type: string
+    - name: ClassRoom
+      type: string
+    - name: Teacher
+      type: string
+    - name: DeputyTeacher
+      type: string
+    - name: StateName
+      type: string
+    - name: State
+      type: string
+    - name: DayOfWeek
+      type: integer?
+    - name: IsTanuloHaziFeladatEnabled
+      type: boolean?
+    - name: TeacherHomeworkId
+      type: string?
+    - name: Homework
+      type: string?
+    - name: CalendarOraType
+      type: string?
+    - name: Theme
+      type: string?
+    - name: IsHaziFeladatMegoldva
+      type: boolean
+  sample:
+    LessonId: 1
+    Subject: Matematika
+    Count: 1
+    StartTime: 2020-10-05T06:00:00Z
+    EndTime: 2020-10-05T06:45:00Z
+    ClassGroup: 9.A
+    ClassRoom: "101"
+    Teacher: Minta Márta
+    DeputyTeacher: ""
+    StateName: Megtartott
+    State: Naplozva
+    TeacherHomeworkId: "5501"
+    CalendarOraType: TanitasiOra
+    IsHaziFeladatMegoldva: false
+- name: legacy.Szamonkeres
+  fields:
+    - name: Uid
+      type: integer
+    - name: Id
+      type: integer
+    - name: Datum
+      type: datetime
+    - name: HetNapja
+      type: string
+    - name: Oraszam
+      type: integer
+    - name: Tantargy
+      type: string
+    - name: Tanar
+      type: string
+    - name: SzamonkeresMegnevezese
+      type: string
+    - name: SzamonkeresModja
+      type: string
+    - name: BejelentesDatuma
+      type: datetime
+    - name: OsztalyCsoportUid
+      type: unknown
+  sample:
+    Uid: 1
+    Id: 1
+    Datum: 2020-10-12T00:00:00Z
+    HetNapja: hétfő
+    Oraszam: 2
+    Tantargy: Matematika
+    Tanar: Minta Márta
+    SzamonkeresMegnevezese: Törtek
+    SzamonkeresModja: Írásbeli témazáró dolgozat
+    BejelentesDatuma: 2020-10-05T00:00:00Z
+    OsztalyCsoportUid: 4001
+- name: legacy.Esemeny
+  fields:
+    - name: EventId
+      type: integer
+    - name: Date
+      type: datetime
+    - name: EndDate
+      type: datetime
+    - name: Title
+      type: string
+    - name: Content
+      type: string
+    - name: SeenByTutelaryUTC
+      type: datetime?
+  sample:
+    EventId: 1
+    Date: 2020-10-05T00:00:00Z
+    EndDate: 2020-10-05T00:00:00Z
+    Title: Minta cím
+    Content: Minta szöveg
+- name: legacy.TanuloHazi
+  fields:
+    - name: Id
+      type: integer
+    - name: Uid
+      type: integer
+    - name: FeladasDatuma
+      type: datetime
+    - name: TanuloNev
+      type: string
+    - name: FeladatSzovege
+      type: string
+    - name: RogzitoId
+      type: integer
+    - name: TanuloAltalTorolt
+      type: boolean
+    - name: TanarAltalTorolt
+      type: boolean
+  sample:
+    Id: 1
+    Uid: 1
+    FeladasDatuma: 2020-10-05T00:00:00Z
+    TanuloNev: Minta Béla
+    FeladatSzovege: Minta házi
+    RogzitoId: 1
+    TanuloAltalTorolt: false
+    TanarAltalTorolt: false
+- name: legacy.TanarHazi
+  fields:
+    - name: Id
+      type: integer
+    - name: Uid
+      type: integer
+    - name: FeladasDatuma
+      type: datetime
+    - name: Hatarido
+      type: datetime
+    - name: IsTanarRogzitette
+      type: boolean
+    - name: IsTanuloHazifeldatEnabled
+      type: boolean
+    - name: Oraszam
+      type: integer
+    - name: OsztalyCsoportUid
+      type: string
+    - name: Rogzito
+      type: string
+    - name: Szoveg
+      type: string
+    - name: TanitasiOraid
+      type: integer
+    - name: Tantargy
+      type: string
+    - name: IsMegoldva
+      type: boolean?
+  sample:
+    Id: 5501
+    Uid: 5501
+    FeladasDatuma: 2020-10-05T00:00:00Z
+    Hatarido: 2020-10-12T00:00:00Z
+    IsTanarRogzitette: true
+    IsTanuloHazifeldatEnabled: true
+    Oraszam: 1
+    OsztalyCsoportUid: "4001"
+    Rogzito: Minta Márta
+    Szoveg: Minta házi
+    TanitasiOraid: 50001
+    Tantargy: Matematika
+- name: legacy.HaziValasz
+  fields:
+    - name: TanarHaziFeladatId
+      type: integer
+    - name: HozzaadottTanuloHaziFeladatId
+      type: integer
+    - name: HozzaadottTanuloHaziBejelentesDatuma
+      type: datetime
+  sample:
+    TanarHaziFeladatId: 5501
+    HozzaadottTanuloHaziFeladatId: 8801
+    HozzaadottTanuloHaziBejelentesDatuma: 2020-10-05T08:15:00Z
+- name: legacy.UzenetTipus
+  fields:
+    - name: azonosito
+      type: integer
+    - name: kod
+      type: string
+    - name: leiras
+      type: string
+    - name: nev
+      type: string
+    - name: rovidNev
+      type: string
+  sample:
+    azonosito: 1
+    kod: BEERKEZETT
+    leiras: Beérkezett üzenet
+    nev: Beérkezett
+    rovidNev: Beérk.
+- name: legacy.UzenetCimzett
+  fields:
+    - name: azonosito
+      type: integer
+    - name: kretaAzonosito
+      type: integer
+    - name: nev
+      type: string
+    - name: tipus
+      type: legacy.UzenetTipus
+  sample:
+    azonosito: 1
+    kretaAzonosito: 2
+    nev: Minta Béla
+    tipus:
+      azonosito: 1
+      kod: TANULO
+      leiras: Tanuló
+      nev: Tanuló
+      rovidNev: T
+- name: legacy.UzenetCsatolmany
+  fields:
+    - name: azonosito
+      type: integer
+    - name: fajlNev
+      type: string
+  sample:
+    azonosito: 1
+    fajlNev: minta.pdf
+- name: legacy.UzenetTartalom
+  fields:
+    - name: azonosito
+      type: integer
+    - name: cimzettLista
+      type: legacy.UzenetCimzett[]
+    - name: csatolmanyok
+      type: legacy.UzenetCsatolmany[]
+    - name: feladoNev
+      type: string
+    - name: feladoTitulus
+      type: string
+    - name: kuldesDatum
+      type: datetime
+    - name: szoveg
+      type: string
+    - name: targy
+      type: string
+  sample:
+    azonosito: 1
+    cimzettLista: []
+    csatolmanyok: []
+    feladoNev: Minta Márta
+    feladoTitulus: tanár
+    kuldesDatum: 2020-10-05T08:15:00Z
+    szoveg: Minta szöveg
+    targy: Minta tárgy
+- name: legacy.Uzenet
+  fields:
+    - name: azonosito
+      type: integer
+    - name: isElolvasva
+      type: boolean
+    - name: isToroltElem
+      type: boolean
+    - name: tipus
+      type: legacy.UzenetTipus
+    - name: uzenet
+      type: legacy.UzenetTartalom
+  sample:
+    azonosito: 1
+    isElolvasva: false
+    isToroltElem: false
+    tipus:
+      azonosito: 1
+      kod: BEERKEZETT
+      leiras: Beérkezett üzenet
+      nev: Beérkezett
+      rovidNev: Beérk.
+    uzenet:
+      azonosito: 1
+      cimzettLista: []
+      csatolmanyok: []
+      feladoNev: Minta Márta
+      feladoTitulus: tanár
+      kuldesDatum: 2020-10-05T08:15:00Z
+      szoveg: Minta szöveg
+      targy: Minta tárgy

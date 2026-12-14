@@ -2,20 +2,32 @@ id: legacy/integration-kretamobile-api-v1-kommunikacio-postaladaelemek-elkuldott
 group: legacy
 host: eugyintezes.e-kreta.hu
 path: /integration-kretamobile-api/v1/kommunikacio/postaladaelemek/elkuldott
-address: assumed
-quirks: []
+address: confirmed
+quirks:
+  - Régi e-ügyintézési üzenetcím. Utódja az e-ügyintézés `/api/v1/kommunikacio/postaladaelemek/…` címe.
+  - A Tinta Napló az újabb címmel együtt kéri, és a találatokat elküldöttként jelöli meg.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
+    response: legacy.Uzenet[]
+    responseNote: A mezők az `/sajat` listából ismertek; hogy ez a mappa ugyanazt az alakot adja-e, a kódból nem látszik.
     errors: []
 usage:
   - app: tinta-naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 83
+      - file: lib/services/kreta_client.dart
+        line: 2055
+    how: Az üzenetek szinkronjakor az elküldött mappát kéri le.
 sources: []
+title: Elküldött üzenetek (régi)
+summary: A postaláda elküldött mappájának üzeneteit adja.
+why:
+  text: A Tinta Napló az elküldött üzenetek listáját tölti vele.
+  origin: our-reading
