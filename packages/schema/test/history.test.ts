@@ -58,6 +58,13 @@ describe("history", () => {
     expect(dates("2019-01-01", "2019-01")).toEqual([expect.stringContaining("after")]);
   });
 
+  test("one wrong date is one problem, not one at every later entry", () => {
+    const dates = (...all: string[]) => messages(...all.map((date) => event({ date })));
+    expect(dates("2019", "2030", "2020", "2021")).toEqual([expect.stringContaining("2030 is in the future")]);
+    expect(dates("2018", "2025", "2019", "2020", "2021")).toEqual([expect.stringContaining("2019 stands after 2025")]);
+    expect(dates("2018", "2019", "2015", "2020", "2021")).toEqual([expect.stringContaining("2015 stands after 2019")]);
+  });
+
   test("needs words, and no emoji", () => {
     expect(messages(event({ title: " " }))).toEqual([expect.stringContaining("title is empty")]);
     expect(messages(event({ text: "" }))).toEqual([expect.stringContaining("text is empty")]);

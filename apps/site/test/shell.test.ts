@@ -183,6 +183,17 @@ describe("history page", () => {
     expect(years).toEqual([...new Set(history.map((e) => e.date.slice(0, 4)))]);
   });
 
+  test("says once when the sources were read", () => {
+    const days = new Set(history.flatMap((e) => e.sources.map((s) => s.readOn)));
+    expect(textOf(html, "main > div > p").match(/olvastuk/g)).toHaveLength(1);
+    if (days.size === 1) expect(textOf(html, "main")).not.toContain("olvasva:");
+  });
+
+  test("has a link to every year, without scripts", () => {
+    const targets = tagsOf(html).filter((t) => t.name === "h2").map((t) => `#${t.attributes.id}`);
+    expect(tagsOf(html).filter((t) => t.name === "a" && t.attributes.href?.startsWith("#ev-")).map((t) => t.attributes.href)).toEqual(targets);
+  });
+
   test("stands directly after the endpoints in the menu", () =>
     expect(PAGES.slice(0, 2).map((p) => p.href)).toEqual(["/vegpontok", "/tortenet"]));
 });

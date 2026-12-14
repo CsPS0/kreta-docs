@@ -21,7 +21,7 @@ describe("Label", () => {
     [<Label key="" kind="state" value="unchecked" />, "még nem néztük meg"],
     [<Label key="" kind="history" value="kreta" />, "Kréta"],
     [<Label key="" kind="history" value="api" />, "API"],
-    [<Label key="" kind="history" value="app" />, "Alkalmazások"],
+    [<Label key="" kind="history" value="app" />, "Alkalmazás"],
     [<Label key="" kind="review" value={false} />, "még nem ellenőrizte ember"],
     [<Label key="" kind="method" value="GET" />, "GET"],
     [<Label key="" kind="method" value="DELETE" />, "DELETE"],

@@ -46,8 +46,11 @@ const STATE: Record<Usage["state"], Look> = {
 const HISTORY: Record<HistoryEvent["kind"], Look> = {
   kreta: { text: "Kréta", mark: <span className="size-[13px] rounded-full bg-current" /> },
   api: { text: "API", mark: [0, 1].map((i) => <span key={i} className="h-[15px] w-[3.5px] -skew-x-[20deg] bg-current" />) },
-  app: { text: "Alkalmazások", mark: <span className="h-[17px] w-[11px] rounded-[3px] border-2 border-b-[4px] border-current" /> },
+  app: { text: "Alkalmazás", mark: <span className="h-[17px] w-[11px] rounded-[3px] border-2 border-b-[4px] border-current" /> },
 };
+
+/** The same kinds where they stand for all their entries, as in a filter. */
+export const HISTORY_TOPICS: Record<HistoryEvent["kind"], string> = { kreta: "Kréta", api: "API", app: "Alkalmazások" };
 
 const NOT_REVIEWED: Look = { text: "még nem ellenőrizte ember", tone: "text-soft" };
 

@@ -24,7 +24,7 @@ export function checkHistory(ds: Dataset, today: string): Problem[] {
   const known = new Set([...ds.apps.map((a) => a.slug), ...ds.sources.map((s) => repositoryOf(s.url))]);
   const inFuture = (date: string) => date > today.slice(0, date.length);
   const problems: Problem[] = [];
-  let latest = "";
+  let previous = "";
 
   (ds.history ?? []).forEach((event, i) => {
     const add = (message: string) =>
@@ -34,10 +34,11 @@ export function checkHistory(ds: Dataset, today: string): Problem[] {
 
     if (!isDate(event.date)) add(`"${event.date}" is not a date (YYYY, YYYY-MM or YYYY-MM-DD)`);
     else {
-      if (inFuture(event.date)) add(`${event.date} is in the future`);
       // As text, a year comes before its months and a month before its days.
-      if (event.date < latest) add(`${event.date} stands after ${latest}`);
-      else latest = event.date;
+      if (event.date < previous) add(`${event.date} stands after ${previous}`);
+      // A date that is wrong anyway says nothing about the order of the entries after it.
+      if (inFuture(event.date)) add(`${event.date} is in the future`);
+      else previous = event.date;
     }
 
     for (const slug of event.apps ?? []) if (!known.has(slug)) add(`unknown app "${slug}"`);

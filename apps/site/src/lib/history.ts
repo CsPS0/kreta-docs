@@ -42,3 +42,10 @@ export function byYear(items: readonly HistoryItem[], kinds: readonly Kind[]): {
   }
   return [...years].map(([year, items]) => ({ year, items }));
 }
+
+/** The day on which most sources were read. The page says it once, and a source only says it if its own differs. */
+export function usualReadDay(items: readonly HistoryItem[]): string | undefined {
+  const counts = new Map<string, number>();
+  for (const { readOn } of items.flatMap((item) => item.sources)) counts.set(readOn, (counts.get(readOn) ?? 0) + 1);
+  return [...counts].sort(([, a], [, b]) => b - a)[0]?.[0];
+}

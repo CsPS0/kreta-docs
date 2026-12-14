@@ -9,7 +9,7 @@ import { SourceList } from "./SourceList";
  * One entry of the timeline, as an <li>. Its mark stands on the line that HistoryList draws: the date is
  * above the text on a phone, and left of the line where there is room.
  */
-export function HistoryEntry({ item }: { item: HistoryItem }) {
+export function HistoryEntry({ item, readDay }: { item: HistoryItem; readDay?: string }) {
   const { date, kind, title, text, note, apps, sources } = item;
   return (
     <li className="relative grid gap-x-6 pb-10 pl-9 lg:grid-cols-[11rem_minmax(0,2fr)_minmax(0,1fr)] lg:gap-x-14 lg:pl-0">
@@ -42,7 +42,7 @@ export function HistoryEntry({ item }: { item: HistoryItem }) {
           </p>
         )}
       </div>
-      <SourceList sources={sources} className="mt-2 lg:mt-0" />
+      <SourceList sources={sources} readDay={readDay} className="mt-2 lg:mt-0" />
     </li>
   );
 }
