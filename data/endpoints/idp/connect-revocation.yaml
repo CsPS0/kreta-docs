@@ -3,89 +3,150 @@ group: idp
 host: idp.e-kreta.hu
 path: /connect/revocation
 address: confirmed
-quirks: []
+title: Token visszavonása
+summary: Érvényteleníti a frissítő tokent, így azzal többé nem kérhető új hozzáférési token.
+why:
+  text: "A kijelentkezéshez kell: nélküle egy lemásolt frissítő token a helyi adatok törlése után is használható maradna."
+  origin: our-reading
+quirks:
+  - "A token mező neve nem egységes: a legtöbb kliens token néven küldi, az app-legacy, a folio és a tinta kódjában refresh_token áll, az rm2-vellum-packages mindkettőt elküldi."
+  - A token fajtáját a kreta-tui, a pala, a radir és az uzenofuzet a token_type_hint mezőben, az e-kreta-hun0r és a kreta-js a token_type mezőben adja meg.
+  - "A hívó alkalmazások nem építenek a válaszra: van, amelyik csak az állapotkódot nézi, és van, amelyik meg sem várja."
 reviewed: false
 verified: null
 operations:
   - method: POST
-    effect: unknown
-    params: []
+    effect: write
+    params:
+      - name: token
+        in: body
+        required: unknown
+        note: A visszavonandó frissítő token.
+      - name: client_id
+        in: body
+        required: unknown
+        note: Az alkalmazás kliensneve; minden kliens küldi.
+      - name: token_type_hint
+        in: body
+        required: unknown
+        note: A kliensek refresh_token értékkel küldik.
+    responseNote: A válasz tartalma nem ismert, a források nem írják le. A pala a 200-as és a 204-es állapotkódot is sikernek veszi.
     errors: []
 usage:
   - app: app-legacy
-    method: unknown
-    state: unchecked
+    method: POST
+    state: defined-only
+    how: A kijelentkező függvény megvan, de semmi nem hívja.
     evidence:
       - file: refilc_kreta_api/lib/client/api.dart
         line: 105
+      - file: refilc_kreta_api/lib/client/client.dart
+        line: 354
   - app: e-kreta-hun0r
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A könyvtár külön függvénye küldi el a frissítő tokent, és a válasz szövegét adja vissza.
     evidence:
       - file: e_kreta/api/idp_api.py
         line: 96
   - app: e-kreta-hun0r-2-0
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A token objektum függvénye küldi el a frissítő tokent, majd a helyi értékeket is törli.
     evidence:
       - file: src/kreta/idp/auth_token.py
         line: 202
   - app: folio
-    method: unknown
-    state: unchecked
+    method: POST
+    state: defined-only
+    how: A kijelentkező függvény megvan, de semmi nem hívja.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 118
+      - file: folio_kreta_api/lib/client/client.dart
+        line: 486
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A könyvtár külön függvénye küldi el a frissítő tokent.
     evidence:
       - file: src/api.ts
         line: 39
+      - file: src/lib/IdpApiV1.ts
+        line: 150
   - app: kreta-tui
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Kijelentkezéskor küldi el a frissítő tokent a háttérben; a választ nem várja meg.
     evidence:
       - file: src/api/auth.rs
         line: 371
+      - file: src/app.rs
+        line: 738
   - app: pala
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Kijelentkezéskor küldi el a frissítő tokent; hiba esetén is kijelentkezik.
     evidence:
+      - file: app/lib/state/app_model.dart
+        line: 271
+      - file: extension/shared/kreta_api.js
+        line: 748
       - file: extension/shared/kreta_api.js
         line: 937
       - file: lib/api/api.dart
         line: 136
+      - file: lib/api/client.dart
+        line: 956
   - app: proxy
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A /revoke útvonalon kapott tokent küldi tovább, és a válasz állapotkódját adja vissza.
     evidence:
       - file: src/services/token.ts
         line: 128
+      - file: src/services/token.ts
+        line: 134
   - app: radir
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Kijelentkezéskor küldi el a frissítő tokent a háttérben, tíz másodperces időkorláttal.
     evidence:
+      - file: Radir/App/AppModel.swift
+        line: 125
       - file: RadirKit/Sources/RadirKit/Kreta/AuthClient.swift
         line: 36
+      - file: RadirKit/Sources/RadirKit/Kreta/AuthClient.swift
+        line: 40
   - app: rm2-vellum-packages
     method: POST
-    state: unchecked
+    state: called
+    how: Kijelentkezéskor küldi el a frissítő tokent.
     evidence:
+      - file: tinta/backend/app.go
+        line: 214
       - file: tinta/backend/kreta.go
         line: 152
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: POST
+    state: defined-only
+    how: A kijelentkező függvény megvan, de semmi nem hívja.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 176
+      - file: folio_kreta_api/lib/client/client.dart
+        line: 582
   - app: uzenofuzet
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Egy karbantartó szkript vonja vissza vele a korábban tárolt frissítő tokeneket.
     evidence:
+      - file: core/src/kreta/auth.ts
+        line: 234
       - file: core/src/kreta/constants.ts
         line: 13
+      - file: server/scripts/cleanup-legacy-children.ts
+        line: 86
 sources:
   - ekreta-api-2023
   - nzx

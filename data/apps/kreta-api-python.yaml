@@ -10,4 +10,5 @@ status: retired
 statusReason: Az összes címe régi v1 (mapi/api/v1, idp/api/v1/token és az intézménylista v1 címe), a tároló archivált.
 license: BSD-3-Clause
 lastActive: "2019-02-02"
+login: A régi, iskolánkénti címen, névvel és jelszóval kér tokent. A frissítő tokent eltárolja, de megújítást nem végez.
 summary: "Python könyvtár a régi Kréta API-hoz: tanuló adatai, jegyek és órák."

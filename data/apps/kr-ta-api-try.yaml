@@ -5,9 +5,10 @@ commit: "32ac3e5f7361ad76c21eb015aeaba3b56e660299"
 name: Saját Kréta API
 kind: tool
 family: filc-firka
-familyReason: A leírása szerint a belépési folyamata a Firka megoldását követi, innen ismeri a belépés címeit.
+familyReason: A README szerint a belépési folyamata a Firka nyílt forráskódú kliens megoldását követi.
 status: unknown
 statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik; az utolsó változtatás dátuma önmagában nem bizonyíték.
 license: null
 lastActive: "2026-10-18"
+login: A felhasználó a böngészőben lép be a Kréta oldalán, majd a végén kapott címet bemásolja; a szerver PKCE értékkel váltja be a kódot. A tokent a frissítő tokennel újítja meg.
 summary: Egyfájlos Node.js szerver, amely a saját Kréta-fiók adatait egyszerű REST API-ként adja ki.

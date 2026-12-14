@@ -10,4 +10,5 @@ status: unknown
 statusReason: A tároló archivált, de ez önmagában nem bizonyíték arra, hogy az alkalmazás nem működik; 2026-os kiadás vagy változásnapló nincs.
 license: BSD-3-Clause
 lastActive: "2023-06-07"
+login: Régi, jelszavas belépés egyszer használatos értékkel. Megújítást a meglévő kód nem hív.
 summary: "A Filc Napló archívuma: Flutter alapú, nem hivatalos e-napló alkalmazás; a Kréta-kapcsolata egy hiányzó almodulban van."

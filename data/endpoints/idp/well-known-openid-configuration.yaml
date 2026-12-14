@@ -3,25 +3,39 @@ group: idp
 host: idp.e-kreta.hu
 path: /.well-known/openid-configuration
 address: confirmed
-quirks: []
+title: A belépési szolgáltatás leírása
+summary: "Az OpenID Connect szabvány szerinti leírás: megadja a belépés indításának és a tokenkérésnek a címét."
+why:
+  text: Aki innen olvassa ki a címeket, annak nem kell őket a kódba írnia.
+  origin: our-reading
+quirks:
+  - Belépés nélkül is elérhető, ezért a kreta-recap ezzel ellenőrzi a kapcsolatot.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    response: IdpDiscovery
+    responseNote: A lista csak a kliensek által olvasott mezőket tartalmazza.
     errors: []
 usage:
   - app: kreta-recap
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Egy külön szkript ezzel nézi meg, hogy elérhető-e a Kréta; az issuer mező értékét is ellenőrzi.
     evidence:
       - file: scripts/check-kreta-connection.mjs
         line: 4
+      - file: scripts/check-kreta-connection.mjs
+        line: 7
   - app: webkreta
     method: GET
-    state: unchecked
+    state: called
+    how: DKT-belépéskor innen olvassa ki a belépés és a tokenkérés címét, ha a DKT beállítása nem a közvetítő szervert (bff) jelöli ki.
     evidence:
       - file: src/dkt/endpoints.ts
         line: 11
+      - file: src/dkt/sign-in.ts
+        line: 32
 sources: []

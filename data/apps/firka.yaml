@@ -10,4 +10,5 @@ status: unknown
 statusReason: A tároló egy tükör, a README nem állítja, hogy működik, és 2026-os kiadás vagy változásnapló nincs benne; az utolsó változtatás dátuma önmagában nem bizonyíték.
 license: CC-BY-NC-SA-4.0
 lastActive: "2026-12-13"
+login: Webnézetben nyitja meg a Kréta belépő oldalát, és PKCE értékkel váltja tokenre a kapott kódot. A tokent a frissítő tokennel újítja meg.
 summary: "Közösségi Flutter-alkalmazás tanulóknak: órarend, jegyek és személyre szabható felület a Kréta adataiból."
