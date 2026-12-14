@@ -9,7 +9,7 @@ why:
   text: A kliensek az iskola nevét és az üzenetkezelés elérhetőségét ebből jelenítik meg.
   origin: our-reading
 quirks:
-  - "A mobilkliensek (naplo) Bearer-tokennel hívják ezt a címet; webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
+  - "A mobilkliensek (kreta-api és kreta-js) Bearer-tokennel hívják ezt a címet; webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
   - Az `IsUzenetKezelesElerheto` mező nagy kezdőbetűvel jön.
 reviewed: false
 verified: null
@@ -22,15 +22,15 @@ operations:
 usage:
   - app: kreta-api
     method: GET
-    state: defined-only
-    how: A könyvtár `EAdminApi.getCurrentInstitutionDetails` függvénye; magában a tárban nem hívja semmi.
+    state: called
+    how: "A könyvtár `EAdminApi.getCurrentInstitutionDetails` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: EAdminApi.cs
         line: 128
   - app: kreta-js
     method: GET
-    state: defined-only
-    how: A könyvtár `EAdminApiV1.getCurrentInstitutionDetails` függvénye; magában a tárban nem hívja semmi.
+    state: called
+    how: "A könyvtár `EAdminApiV1.getCurrentInstitutionDetails` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/api.ts
         line: 15
@@ -43,8 +43,8 @@ usage:
         line: 357
   - app: naplo
     method: GET
-    state: called
-    how: Belépéskor lekéri és elmenti az iskola e-ügyintézési adatait (`getInstituteDetails`).
+    state: defined-only
+    how: A szolgáltatás `getInstituteDetails` függvénye; sehonnan sem hívják, az `isMessagingEnabled` az általa elmentendő beállítást olvasná.
     evidence:
       - file: src/app/_services/kreta-eugy.service.ts
         line: 43
@@ -52,8 +52,8 @@ usage:
         line: 253
   - app: webkreta
     method: GET
-    state: defined-only
-    how: A könyvtár `institution` függvénye; magában a tárban nem hívja semmi.
+    state: called
+    how: "A könyvtár `institution` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 8

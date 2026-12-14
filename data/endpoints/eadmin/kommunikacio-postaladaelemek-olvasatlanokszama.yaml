@@ -3,14 +3,14 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kommunikacio/postaladaelemek/olvasatlanokszama
 address: assumed
-addressNote: Csak a két könyvtár és a webkreta definiálja, egyik sem hívja belül; a címet más forrás nem erősíti meg. (A böngészős felület olvasatlan-számlálója a tanulói portál `/Home/EUgyUzenetekRecheck` címét hívja a kreta-student-ios-app dokumentációja szerint.)
+addressNote: Csak a két könyvtár és a webkreta írja le; a címet más forrás nem erősíti meg. (A böngészős felület olvasatlan-számlálója a tanulói portál `/Home/EUgyUzenetekRecheck` címét hívja a kreta-student-ios-app dokumentációja szerint.)
 title: Olvasatlan üzenetek száma
 summary: Az olvasatlan üzenetek számát adja.
 why:
   text: A kliensek a postaláda jelvényének számát innen vehetik.
   origin: our-reading
 quirks:
-  - "webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
+  - "A mobilkliensek (kreta-api és kreta-js) Bearer-tokennel hívják ezt a címet; webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
   - A kreta-api és a kreta-js egyetlen egész számot vár; a webkreta számot vagy olvasatlanokSzama, darabszam, count mezős objektumot is elfogad.
 reviewed: false
 verified: null
@@ -23,22 +23,22 @@ operations:
 usage:
   - app: kreta-api
     method: GET
-    state: defined-only
-    how: A könyvtár `EAdminApi.getUnreadMessagesCount` függvénye; magában a tárban nem hívja semmi.
+    state: called
+    how: "A könyvtár `EAdminApi.getUnreadMessagesCount` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: EAdminApi.cs
         line: 194
   - app: kreta-js
     method: GET
-    state: defined-only
-    how: A könyvtár `EAdminApiV1.getUnreadMessagesCount` függvénye; magában a tárban nem hívja semmi.
+    state: called
+    how: "A könyvtár `EAdminApiV1.getUnreadMessagesCount` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/api.ts
         line: 24
   - app: webkreta
     method: GET
-    state: defined-only
-    how: A könyvtár `unreadCount` függvénye; magában a tárban nem hívja semmi.
+    state: called
+    how: "A könyvtár `unreadCount` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 17

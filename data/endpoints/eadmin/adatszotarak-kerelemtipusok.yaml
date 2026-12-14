@@ -21,15 +21,15 @@ operations:
 usage:
   - app: kreta-api
     method: GET
-    state: defined-only
-    how: A könyvtár `EAdminApi.getCaseTypes` függvénye; magában a tárban nem hívja semmi.
+    state: called
+    how: "A könyvtár `EAdminApi.getCaseTypes` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: EAdminApi.cs
         line: 104
   - app: kreta-js
     method: GET
-    state: defined-only
-    how: A könyvtár `EAdminApiV1.getCaseTypes` függvénye; magában a tárban nem hívja semmi.
+    state: called
+    how: "A könyvtár `EAdminApiV1.getCaseTypes` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/api.ts
         line: 11

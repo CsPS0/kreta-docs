@@ -9,7 +9,7 @@ why:
   text: A kliensek a kuka mappát ebből jelenítik meg, és innen állítható vissza vagy törölhető végleg egy üzenet.
   origin: our-reading
 quirks:
-  - "A mobilkliensek (app-legacy, bru02-kreten, ellenorzo, folio, kreten-desktop, micr0softstore-kreten, naplo, radir és tinta) Bearer-tokennel hívják ezt a címet; firka-extension, folio-extension és webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
+  - "A mobilkliensek (app-legacy, bru02-kreten, ekreta-rs, ellenorzo, folio, kreten-desktop, micr0softstore-kreten, naplo, radir és tinta) Bearer-tokennel hívják ezt a címet; firka-extension, folio-extension és webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
   - A mappa neve a címben `torolt`, a kukába tevő hívásé `kuka`; a két név ugyanazt a kukát jelenti.
 reviewed: false
 verified: null
@@ -40,8 +40,8 @@ usage:
         line: 50
   - app: ekreta-rs
     method: GET
-    state: defined-only
-    how: A könyvtár `fetch_msg_oview_of_kind` függvénye kéri le mappánként; magában a tárban nem hívja semmi.
+    state: called
+    how: "A könyvtár `fetch_msg_oview_of_kind` függvénye kéri le mappánként (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/endpoints/messages.rs
         line: 63
@@ -120,8 +120,8 @@ usage:
         line: 84
   - app: webkreta
     method: GET
-    state: defined-only
-    how: A könyvtár `messages` függvénye (`trash` mappa); magában a tárban nem hívja semmi.
+    state: called
+    how: "A könyvtár `messages` függvénye (`trash` mappa) (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 14

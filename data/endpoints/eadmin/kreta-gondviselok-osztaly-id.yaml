@@ -33,15 +33,15 @@ usage:
         line: 563
   - app: kreta-api
     method: GET
-    state: defined-only
-    how: A könyvtár `EAdminApi.getAddressableGuardiansForClass` függvénye; magában a tárban nem hívja semmi.
+    state: called
+    how: "A könyvtár `EAdminApi.getAddressableGuardiansForClass` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: EAdminApi.cs
         line: 68
   - app: kreta-js
     method: GET
-    state: defined-only
-    how: A könyvtár `EAdminApiV1.getAddressableGuardiansForClass` függvénye; magában a tárban nem hívja semmi.
+    state: called
+    how: "A könyvtár `EAdminApiV1.getAddressableGuardiansForClass` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/api.ts
         line: 115

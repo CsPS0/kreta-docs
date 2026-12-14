@@ -22,15 +22,15 @@ operations:
 usage:
   - app: kreta-api
     method: GET
-    state: defined-only
-    how: A könyvtár `EAdminApi.getChildData` függvénye; magában a tárban nem hívja semmi.
+    state: called
+    how: "A könyvtár `EAdminApi.getChildData` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: EAdminApi.cs
         line: 116
   - app: kreta-js
     method: GET
-    state: defined-only
-    how: A könyvtár `EAdminApiV1.getChildData` függvénye; magában a tárban nem hívja semmi.
+    state: called
+    how: "A könyvtár `EAdminApiV1.getChildData` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/api.ts
         line: 13

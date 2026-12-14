@@ -36,8 +36,8 @@ usage:
         line: 16
   - app: webkreta
     method: GET
-    state: defined-only
-    how: A könyvtár `notices` függvénye; magában a tárban nem hívja semmi.
+    state: called
+    how: "A könyvtár `notices` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 10

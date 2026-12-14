@@ -60,15 +60,15 @@ usage:
         line: 162
   - app: kreta-api
     method: DELETE
-    state: defined-only
-    how: A könyvtár `EAdminApi.deleteMessagePermanently` függvénye; magában a tárban nem hívja semmi.
+    state: called
+    how: "A könyvtár `EAdminApi.deleteMessagePermanently` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: EAdminApi.cs
         line: 46
   - app: kreta-js
     method: DELETE
-    state: defined-only
-    how: A könyvtár `EAdminApiV1.deleteMessagePermanently` függvénye; magában a tárban nem hívja semmi.
+    state: called
+    how: "A könyvtár `EAdminApiV1.deleteMessagePermanently` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/api.ts
         line: 4

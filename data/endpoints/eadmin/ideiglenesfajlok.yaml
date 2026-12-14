@@ -54,15 +54,15 @@ usage:
         line: 756
   - app: kreta-api
     method: POST
-    state: defined-only
-    how: A könyvtár `EAdminApi.createAttachment` függvénye; magában a tárban nem hívja semmi.
+    state: called
+    how: "A könyvtár `EAdminApi.createAttachment` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: EAdminApi.cs
         line: 23
   - app: kreta-js
     method: POST
-    state: defined-only
-    how: A könyvtár `EAdminApiV1.createAttachment` függvénye; magában a tárban nem hívja semmi.
+    state: called
+    how: "A könyvtár `EAdminApiV1.createAttachment` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/api.ts
         line: 2

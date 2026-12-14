@@ -3,7 +3,7 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kommunikacio/adatbekerok/visszajelzesek/{}
 address: assumed
-addressNote: Csak a webkreta definiálja és nem hívja belül; az azonosító jelentése (adatbekérés vagy visszajelzés) a kódból nem derül ki, a webkreta az adatbekérés azonosítóját adja át.
+addressNote: Csak a webkreta írja le; az azonosító jelentése (adatbekérés vagy visszajelzés) a kódból nem derül ki, a webkreta az adatbekérés azonosítóját adja át.
 title: Adatbekérés részletei
 summary: Egy adatbekérés űrlapját és a hozzá adott visszajelzéseket adja.
 why:
@@ -27,8 +27,8 @@ operations:
 usage:
   - app: webkreta
     method: GET
-    state: defined-only
-    how: A könyvtár `dataRequest` függvénye; magában a tárban nem hívja semmi.
+    state: called
+    how: "A könyvtár `dataRequest` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 22

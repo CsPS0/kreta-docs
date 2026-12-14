@@ -9,7 +9,7 @@ why:
   text: A kliensek az igazolások állapotát ebből mutatják, és ezen keresztül küldik be az új igazolást.
   origin: our-reading
 quirks:
-  - "A mobilkliensek (tinta) Bearer-tokennel hívják ezt a címet; webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
+  - "A mobilkliensek (kreta-api, kreta-js és tinta) Bearer-tokennel hívják ezt a címet; webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
   - A GET `isLezartakIs=true` paramétere a lezárt ügyeket is hozza (tinta, kreta-js, webkreta); nélküle csak a nyitottak jönnek.
   - "Beküldés: POST, a kérelem kimegy az iskolának."
   - A tinta jegyzete szerint a mulasztásigazolás (TMGI-ügy) a gondviselői fiók funkciója.
@@ -71,8 +71,8 @@ operations:
 usage:
   - app: kreta-api
     method: GET
-    state: defined-only
-    how: A könyvtár `EAdminApi.getCases` (GET) és `createTmgiCase` (POST) függvénye; magában a tárban nem hívja semmi.
+    state: called
+    how: "A könyvtár `EAdminApi.getCases` (GET) és `createTmgiCase` (POST) függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: EAdminApi.cs
         line: 36
@@ -80,8 +80,8 @@ usage:
         line: 110
   - app: kreta-js
     method: GET
-    state: defined-only
-    how: A könyvtár `EAdminApiV1.getCases` (GET, `isLezartakIs`) és `createTmgiCase` (POST) függvénye; magában a tárban nem hívja semmi.
+    state: called
+    how: "A könyvtár `EAdminApiV1.getCases` (GET, `isLezartakIs`) és `createTmgiCase` (POST) függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/api.ts
         line: 3
@@ -106,8 +106,8 @@ usage:
         line: 174
   - app: webkreta
     method: GET
-    state: defined-only
-    how: A könyvtár `requests` függvénye (`includeClosed`); magában a tárban nem hívja semmi.
+    state: called
+    how: "A könyvtár `requests` függvénye (`includeClosed`) (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 23

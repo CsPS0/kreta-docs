@@ -9,7 +9,7 @@ why:
   text: Az igazolás részletes nézetéhez és a hiánypótlás beküldéséhez kell.
   origin: our-reading
 quirks:
-  - "A mobilkliensek (tinta) Bearer-tokennel hívják ezt a címet; webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
+  - "A mobilkliensek (kreta-api, kreta-js és tinta) Bearer-tokennel hívják ezt a címet; webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
   - "Hiánypótlás: POST, a csatolmányok kimennek az iskolának. A törzs az ügy `azonosito`, `tipus`, `tipusKod`, `statusz` mezőit visszaküldi, és a `csatolmanyok` listát bővíti (tinta)."
   - A tinta az ügy `statusz.kod` értéke szerint dönti el, hogy hiánypótlás kell-e (a kód `HIANYPOTLAS`-sal kezdődik).
 reviewed: false
@@ -52,8 +52,8 @@ operations:
 usage:
   - app: kreta-api
     method: GET
-    state: defined-only
-    how: A könyvtár `EAdminApi.getCase` (GET) és `createRectification` (POST) függvénye; magában a tárban nem hívja semmi.
+    state: called
+    how: "A könyvtár `EAdminApi.getCase` (GET) és `createRectification` (POST) függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: EAdminApi.cs
         line: 30
@@ -61,8 +61,8 @@ usage:
         line: 98
   - app: kreta-js
     method: GET
-    state: defined-only
-    how: A könyvtár `EAdminApiV1.getCase` (GET) és `createRectification` (POST) függvénye; magában a tárban nem hívja semmi.
+    state: called
+    how: "A könyvtár `EAdminApiV1.getCase` (GET) és `createRectification` (POST) függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/api.ts
         line: 114
@@ -85,8 +85,8 @@ usage:
         line: 210
   - app: webkreta
     method: GET
-    state: defined-only
-    how: A könyvtár `request` függvénye; magában a tárban nem hívja semmi.
+    state: called
+    how: "A könyvtár `request` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 24

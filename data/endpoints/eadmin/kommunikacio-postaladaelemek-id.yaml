@@ -9,7 +9,7 @@ why:
   text: A listák nem adják a teljes szöveget és a csatolmányokat, ezért az olvasó nézethez minden üzenetet külön le kell kérni.
   origin: our-reading
 quirks:
-  - "A mobilkliensek (app-legacy, bru02-kreten, ellenorzo, folio, kreten-desktop, micr0softstore-kreten, naplo, pala, radir, sulihub, tinta és tinta-naplo) Bearer-tokennel hívják ezt a címet; firka-extension, folio-extension és webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
+  - "A mobilkliensek (app-legacy, bru02-kreten, ekreta-rs, ellenorzo, folio, kreta-api, kreta-js, kreten-desktop, micr0softstore-kreten, naplo, pala, radir, sulihub, tinta és tinta-naplo) Bearer-tokennel hívják ezt a címet; firka-extension, folio-extension és webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
   - "A kérés olvasottnak jelölheti az üzenetet: a radir kódkommentje szerint megnyitáskor „a KRÉTA ilyenkor olvasottnak jelölheti”, a firka-extension viszont külön `olvasott` hívással jelöli. Hogy a szerver maga is jelöl-e, nem ismert."
   - A kreten-desktop dokumentációja szerint a naplós mobil User-Agent kapcsolatmegszakadást okoz ennél a szolgáltatásnál.
   - Az azonosító a postaládaelem azonosítója (a lista `azonosito` mezője), nem az üzenet `uzenetAzonosito` értéke.
@@ -52,8 +52,8 @@ usage:
         line: 58
   - app: ekreta-rs
     method: GET
-    state: defined-only
-    how: A könyvtár `fetch_full_msg` függvénye; azonosító nélkül a `sajat` címet adja. Magában a tárban nem hívja semmi.
+    state: called
+    how: "A könyvtár `fetch_full_msg` függvénye; azonosító nélkül a `sajat` címet adja (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/endpoints/messages.rs
         line: 25
@@ -93,15 +93,15 @@ usage:
         line: 207
   - app: kreta-api
     method: GET
-    state: defined-only
-    how: A könyvtár `EAdminApi.getMessage` függvénye; magában a tárban nem hívja semmi.
+    state: called
+    how: "A könyvtár `EAdminApi.getMessage` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: EAdminApi.cs
         line: 146
   - app: kreta-js
     method: GET
-    state: defined-only
-    how: A könyvtár `EAdminApiV1.getMessage` függvénye; magában a tárban nem hívja semmi.
+    state: called
+    how: "A könyvtár `EAdminApiV1.getMessage` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/api.ts
         line: 117
@@ -186,8 +186,8 @@ usage:
         line: 2135
   - app: webkreta
     method: GET
-    state: defined-only
-    how: A könyvtár `message` függvénye; magában a tárban nem hívja semmi.
+    state: called
+    how: "A könyvtár `message` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 16

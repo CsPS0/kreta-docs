@@ -33,8 +33,8 @@ usage:
         line: 118
   - app: webkreta
     method: GET
-    state: defined-only
-    how: A könyvtár `capabilities` függvénye (a modulokkal együtt); magában a tárban nem hívja semmi.
+    state: called
+    how: "A könyvtár `capabilities` függvénye (a modulokkal együtt) (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 7
