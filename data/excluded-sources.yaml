@@ -9,3 +9,6 @@
 - app: kreta-api-new
   file: routes/login.js
   reason: A fájl captcha megoldására szolgáló kódot tartalmaz, ezért nem hivatkozunk rá.
+- app: weboldal
+  file: zsirkreta/config.py
+  reason: A fájl magánszemélynek látszó e-mail-címeket és egy hibakövető hozzáférési címet tartalmaz, ezért nem hivatkozunk rá.
