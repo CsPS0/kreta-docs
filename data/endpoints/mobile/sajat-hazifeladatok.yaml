@@ -3,221 +3,347 @@ group: mobile
 host: school
 path: /ellenorzo/v3/sajat/HaziFeladatok
 address: confirmed
-quirks: []
+title: Házi feladatok listája
+summary: A megadott naptól feladott házi feladatokat adja listában, határidővel, szöveggel és a csatolmányok nevével.
+why:
+  text: A kliensek ebből mutatják a feladatokat, és ebből küldenek értesítést az új feladatról vagy a közelgő határidőről.
+  origin: our-reading
+quirks:
+  - "`datumTol` nélkül a pala leírása szerint 500, a kr-ta-api-try megjegyzése szerint 400 vagy 500 a válasz. A `datumIg` elhagyható: több kliens csak kezdő napot küld."
+  - A kreta, az okos-kreta és a micr0softstore-kreten legfeljebb háromhetes részletekben kérdez. A kreten-desktop a tanév kezdetétől is lekéri záró dátum nélkül, és tartalékként 21 napos részleteket is kér. Az ellenorzo kódja három hétnél hosszabb időszakra hibát dob, de ezt az ágát semmi nem hívja.
+  - Több kliens (app-legacy, bru02-kreten, folio, novynaplo, tinta) a lista minden elemét külön is lekéri, mert a listában a szöveg hiányozhat. A radir csak akkor teszi ezt, ha tényleg nincs szöveg.
+  - A `Szoveg` HTML-t tartalmazhat, megjelenítés előtt tisztítani kell.
+  - A válaszban nincs módosítási dátum, ezért a szerkesztett feladatot csak a korábbi szöveggel összevetve lehet észrevenni.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
-    errors: []
+    effect: read
+    params:
+      - name: datumTol
+        in: query
+        required: unknown
+        note: Két forrás szerint nélküle hiba a válasz. Többnyire `yyyy-MM-dd` alakban küldik, a kreta-api időponttal együtt.
+      - name: datumIg
+        in: query
+        required: false
+    response: MobilHaziFeladat[]
+    errors:
+      - "400 vagy 500: a kr-ta-api-try és a pala szerint hiányzó `datumTol` esetén; mindkettő alapértelmezett kezdő napot küld."
 usage:
   - app: app-legacy
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Lekéri a listát egy kezdő naptól, majd minden elemet külön is letölt.
     evidence:
       - file: refilc_kreta_api/lib/client/api.dart
         line: 118
+      - file: refilc_kreta_api/lib/providers/homework_provider.dart
+        line: 91
   - app: bru02-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `HomeworkProvider` osztálya kéri le a listát, majd elemenként a részleteket is.
     evidence:
       - file: lib/client/api.dart
         line: 62
+      - file: lib/providers/homework_provider.dart
+        line: 42
   - app: chalkbot
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A házi feladatokat kiíró parancs és az értesítő kéri le, 7 nappal korábbi kezdettel.
     evidence:
       - file: utils/commonEndpoints.json
         line: 11
+      - file: commands/hazifeladat.js
+        line: 22
+      - file: utils/kretaNotify.js
+        line: 21
   - app: e-kreta-hun0r
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `getHomeworks` függvénye kéri le, kezdő és záró dátummal.
     evidence:
       - file: e_kreta/api/kreta_api.py
         line: 176
       - file: e_kreta/api/kreta_api.py
         line: 179
   - app: e-kreta-hun0r-2-0
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `get_homeworks` függvénye kéri le, szűrhető dátumra.
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 216
+      - file: src/kreta/mobile/endpoints.py
+        line: 214
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: Dátum szerinti listát kérő ág is van a kódban, de az alkalmazás csak azonosító szerint kérdez.
     evidence:
       - file: src/app/_services/kreta-v3.service.ts
         line: 50
   - app: firka
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Szinkronizáláskor kéri le, alapesetben az első tanítási naptól.
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 62
+      - file: firka/lib/api/client/kreta_client.dart
+        line: 696
+      - file: firka/lib/services/notification_diff_service.dart
+        line: 107
   - app: folio
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Lekéri a listát egy kezdő naptól, majd minden elemet külön is letölt.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 132
+      - file: folio_kreta_api/lib/providers/homework_provider.dart
+        line: 90
   - app: grafit
     method: GET
-    state: unchecked
+    state: called
+    how: Az első tanítási naptól kéri le, szinkronizáláskor és az értesítésekhez.
     evidence:
       - file: app/src/main/java/hu/grafit/data/KretaSync.kt
         line: 190
   - app: homie
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az elmúlt 7 nap házi feladatait kéri le, és Todoist-listába írja.
     evidence:
       - file: bin/homie.dart
         line: 317
+      - file: bin/homie.dart
+        line: 316
   - app: kr-ta-api-try
     method: GET
-    state: unchecked
+    state: called
+    how: A saját webes felületének szervere kéri le, dátum nélkül a mai nap körüli időszakra.
     evidence:
       - file: server.js
         line: 239
+      - file: server.js
+        line: 404
   - app: kreta
     method: GET
-    state: unchecked
+    state: called
+    how: A projekt `kreta-combine` könyvtára kéri le, legfeljebb háromhetes részletekben.
     evidence:
       - file: kreta-rs/src/client/homework.rs
         line: 37
       - file: kreta-rs/src/types.rs
         line: 175
+      - file: kreta-combine/src/receive.rs
+        line: 30
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `GetHomeworks` függvénye kéri le, nem kötelező kezdő és záró dátummal.
     evidence:
       - file: MobileApi.cs
         line: 100
   - app: kreta-homeassistant
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Minden frissítéskor lekéri az órarenddel azonos időszakra.
     evidence:
       - file: custom_components/kreta/api/client.py
         line: 344
+      - file: custom_components/kreta/coordinator.py
+        line: 239
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `getHomeworks` függvénye kéri le, alapesetben az utolsó 20 napra.
     evidence:
       - file: src/api.ts
         line: 55
+      - file: src/lib/MobileApiV3.ts
+        line: 316
   - app: kreta-plusz
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kezdőképernyőhöz kéri le a szerver, alapesetben 21 nappal korábbi kezdettel.
     evidence:
       - file: kreta_plusz/config.py
         line: 35
+      - file: kreta_plusz/blueprints/data.py
+        line: 43
   - app: kreta-recap
     method: GET
-    state: unchecked
+    state: called
+    how: Az egész tanév házi feladatait kéri le részletekben az év végi összefoglalóhoz.
     evidence:
       - file: src/lib/kreta/recap.ts
         line: 42
+      - file: src/lib/kreta/recap.ts
+        line: 52
   - app: kreta-tui
     method: GET
-    state: unchecked
+    state: called
+    how: Az elmúlt 14 nap házi feladatait kéri le.
     evidence:
       - file: src/api/client.rs
         line: 94
+      - file: src/app.rs
+        line: 398
   - app: kretaplusz
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: 60 nappal korábbtól 45 nappal későbbig kéri le, részletekben.
     evidence:
       - file: app.py
         line: 43
+      - file: app.py
+        line: 293
+      - file: public/index.html
+        line: 365
   - app: kreten-desktop
     method: GET
-    state: unchecked
+    state: called
+    how: A tanév kezdetétől kéri le, és tartalékként a mai nap körüli 30-30 napot 21 napos részletekben is.
     evidence:
       - file: crates/kreten-core/src/sync.rs
         line: 147
+      - file: crates/kreten-core/src/sync.rs
+        line: 173
   - app: micr0softstore-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: 21 napos, egymást átfedő részletekben kéri le.
     evidence:
       - file: kreta_utils.py
         line: 85
+      - file: app.py
+        line: 175
+      - file: app.py
+        line: 270
   - app: nexus-chat
     method: GET
-    state: unchecked
+    state: called
+    how: A teljes betöltés részeként kéri le, 14 nappal korábbtól 45 nappal későbbig.
     evidence:
       - file: src/lib/kreta/server.ts
         line: 122
+      - file: src/lib/kreta/server.ts
+        line: 131
   - app: novynaplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: 31 nappal korábbi kezdettel kéri le a listát, majd elemenként a részleteket.
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 47
+      - file: lib/API/requestHandler.dart
+        line: 531
   - app: okos-kreta
     method: GET
-    state: unchecked
+    state: called
+    how: 7 nappal korábbtól 14 nappal későbbig kéri le, 14 napos részletekben.
     evidence:
       - file: custom_components/okos_kreta/api.py
         line: 358
+      - file: custom_components/okos_kreta/coordinator.py
+        line: 172
   - app: pala
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Egy kezdő naptól kéri le a házi feladatokat.
     evidence:
       - file: lib/api/api.dart
         line: 152
+      - file: lib/api/client.dart
+        line: 823
+      - file: extension/shared/kreta_api.js
+        line: 1233
   - app: radir
     method: GET
-    state: unchecked
+    state: called
+    how: Az iskolai adatok frissítésekor kéri le, 30 nappal korábbi kezdettel.
     evidence:
       - file: RadirKit/Sources/RadirKit/School/SchoolData.swift
         line: 244
-      - file: marketing/og/og-api.html
-        line: 39
+      - file: Radir/App/SchoolModel.swift
+        line: 40
   - app: rm2-vellum-packages
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Szinkronizáláskor kéri le, 14 nappal korábbi kezdettel.
     evidence:
       - file: tinta/backend/app.go
         line: 124
+      - file: tinta/backend/app.go
+        line: 130
   - app: sulihub
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Dátumszakaszokban kéri le a saját adatbázisába.
     evidence:
       - file: kreta_api.py
         line: 637
+      - file: kreta_api_sync.py
+        line: 180
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Lekéri a listát egy kezdő naptól, majd minden elemet külön is letölt.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 202
+      - file: folio_kreta_api/lib/providers/homework_provider.dart
+        line: 90
+      - file: folio/lib/helpers/update_notifier.dart
+        line: 418
   - app: tinta-naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kezdőképernyő és az órás alkalmazás kéri le; az értesítő 30 nappal korábbtól.
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 63
       - file: shared/kreta_config.json
         line: 17
+      - file: lib/services/kreta_client.dart
+        line: 1565
+      - file: android/app/src/main/kotlin/hu/mlnlbrt/tintanaplo/KretaSyncWorker.kt
+        line: 142
+      - file: wear/src/main/kotlin/hu/mlnlbrt/tintanaplo/wear/data/KretaWearApiClient.kt
+        line: 211
   - app: toll
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kezdőlap és a házi feladatok oldala kéri le, egy kezdő naptól.
     evidence:
       - file: backend/kreta/homework.go
         line: 26
+      - file: app.go
+        line: 272
+      - file: frontend/src/components/HaziFeladatokPage.tsx
+        line: 152
   - app: uzenofuzet
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A házi feladatokat adó eszköz kéri le, alapesetben 7 nappal korábbtól 14 nappal későbbig.
     evidence:
       - file: core/src/mcp/kretaTools.ts
         line: 256
+      - file: core/src/mcp/kretaTools.ts
+        line: 197
   - app: weboldal
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kezdőképernyőhöz kéri le a szerver, alapesetben 21 nappal korábbi kezdettel.
     evidence:
-      - file: zsirkreta/config.py
-        line: 65
+      - file: zsirkreta/kreta.py
+        line: 438
+      - file: zsirkreta/blueprints/data.py
+        line: 68
 sources:
   - ekreta-api-2023
   - ekreta-docs-v3

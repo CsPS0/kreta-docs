@@ -2,19 +2,29 @@ id: mobile/sajat-intezmenyek-tanevrendje
 group: mobile
 host: school
 path: /ellenorzo/V3/Sajat/Intezmenyek/TanevRendje
-address: assumed
-quirks: []
+address: confirmed
+title: Tanév rendje (rövid cím)
+summary: A tanév napjainak naptári típusát kéri egy olyan címen, amelyet más kliens nem használ.
+why:
+  text: Az rm2-vellum-packages e-papíros alkalmazása ebből írná ki az ünnepnapokat és a szüneteket.
+  origin: our-reading
+quirks:
+  - Minden más kliens a `sajat/Intezmenyek/TanevRendjeElemek` címet hívja. Az rm2-vellum-packages elviseli, ha a kérés nem sikerül, így az alkalmazásból nem derül ki, hogy a cím működik-e.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
-    errors: []
+    response: MobilTanevRendjeNap[]
+    responseNote: Csak a két olvasott mező ismert.
+    errors:
+      - Bármilyen hibánál az rm2-vellum-packages a naptár nélkül folytatja; csak a lejárt belépést jelzi.
 usage:
   - app: rm2-vellum-packages
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A tanév rendjének napjait olvasná ki. Ha a kérés nem sikerül, a többi adat nélküle is megjelenik.
     evidence:
       - file: tinta/backend/app.go
         line: 135

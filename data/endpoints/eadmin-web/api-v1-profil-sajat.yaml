@@ -3,19 +3,34 @@ group: eadmin-web
 host: eugyintezes.e-kreta.hu
 path: /api/v1/profil/sajat
 address: confirmed
-quirks: []
+title: Profilbeállítások
+summary: A felhasználó e-ügyintézési profilbeállításai, ezek között az üzenetértesítések be- és kikapcsolása.
+why:
+  text: A kliens a profil értesítési beállításait mutatja belőle.
+  origin: our-reading
+quirks:
+  - "A webkreta a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet küldi; hogy Bearer-tokennel is elérhető-e, nem ismert."
+  - Csak a webkreta ismeri; más forrás nem erősíti meg.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
+    effect: read
+    params:
+      - name: X-CSRF
+        in: header
+        required: unknown
+        note: Értéke 1 (webkreta).
+    response: EadminWebProfil
     errors: []
 usage:
   - app: webkreta
     method: GET
-    state: unchecked
+    state: called
+    how: "A könyvtár `settings` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 9
+      - file: src/eugyintezes/profile.ts
+        line: 18
 sources: []

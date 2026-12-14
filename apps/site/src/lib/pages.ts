@@ -9,5 +9,6 @@ export type Page = { href: `/${string}`; label: string };
  */
 export const PAGES: readonly Page[] = [
   { href: "/vegpontok", label: "Végpontok" },
+  { href: "/tortenet", label: "Történet" },
   { href: "/alkalmazasok", label: "Alkalmazások" },
 ];

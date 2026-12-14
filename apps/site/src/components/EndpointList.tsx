@@ -1,11 +1,11 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import { memo, Suspense, useDeferredValue, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { currentQuery, replaceQuery, subscribeToQuery, tellListeners } from "@/lib/address-bar";
-import { applyFilters, choicesOf, readFilters, writeFilters, type Choices, type Filters } from "@/lib/filters";
+import { memo, useCallback, useDeferredValue, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { currentQuery, replaceQuery, subscribeToQuery } from "@/lib/address-bar";
+import { applyFilters, choicesOf, keepFilters, readFilters, writeFilters, type Choices, type Filters } from "@/lib/filters";
 import { GROUPS, GROUP_ORDER } from "@/lib/groups";
-import { groupOf, LONGEST_QUERY, type SearchEntry, type SearchIndex } from "@/lib/search";
+import { groupOf, LONGEST_INPUT, type SearchEntry, type SearchIndex } from "@/lib/search";
+import { AddressWatch } from "./AddressWatch";
 import { EndpointRow } from "./EndpointRow";
 import { wordsOf } from "./Label";
 
@@ -25,20 +25,24 @@ export function EndpointList({ index }: { index: SearchIndex }) {
   }, [index, choices, shownQuery]);
   const searchField = useRef<HTMLInputElement>(null);
 
-  const change = (part: Partial<Filters>) => replaceQuery(writeFilters({ ...filters, ...part }));
-  const clear = () => {
-    replaceQuery("");
-    searchField.current?.focus();
+  const change = (part: Partial<Filters>) => {
+    const next = { ...filters, ...part };
+    replaceQuery(keepFilters(next), writeFilters(index, next));
   };
+  const clear = useCallback(() => {
+    replaceQuery("", "");
+    searchField.current?.focus();
+  }, []);
 
   const total = index.endpoints.length;
   return (
-    <div className="wrap flex flex-col gap-4 pb-16 pt-8 lg:flex-row lg:items-start lg:gap-10">
-      <Suspense><Navigations /></Suspense>
+    <div className="wrap grid grid-cols-[minmax(0,1fr)] pb-16 pt-8 lg:grid-cols-[auto_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:items-start">
+      <AddressWatch />
+      <h1 className="text-h1 lg:col-start-2">Végpontok</h1>
       <form
         aria-label="Szűrés"
         onSubmit={(e) => e.preventDefault()}
-        className="needs-script grid flex-none grid-cols-2 gap-x-4 gap-y-5 lg:sticky lg:top-4 lg:-m-1.5 lg:max-h-[calc(100vh-2rem)] lg:w-[16.75rem] lg:grid-cols-1 lg:overflow-auto lg:p-1.5"
+        className="needs-script my-5 grid grid-cols-2 gap-x-4 gap-y-5 lg:sticky lg:top-4 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:-m-1.5 lg:mr-[2.125rem] lg:max-h-[calc(100vh-2rem)] lg:w-[16.75rem] lg:grid-cols-1 lg:overflow-auto lg:p-1.5"
       >
         <Field id="kereses" label="Keresés" wide>
           <input
@@ -48,7 +52,7 @@ export function EndpointList({ index }: { index: SearchIndex }) {
             autoComplete="off"
             autoCapitalize="none"
             spellCheck={false}
-            maxLength={LONGEST_QUERY}
+            maxLength={LONGEST_INPUT}
             value={filters.q}
             onChange={(e) => change({ q: e.target.value })}
             onBlur={() => change({})}
@@ -72,22 +76,17 @@ export function EndpointList({ index }: { index: SearchIndex }) {
         </Field>
         <GroupFilter groups={choices.groups} counts={counts} chosen={filters.groups} onChange={(groups) => change({ groups })} />
       </form>
-      <div className="min-w-0 grow">
-        <h1 className="text-h1">Végpontok</h1>
-        <p role="status" className="mt-1 text-soft">
-          {endpoints.length === total ? `Mind a ${total} végpont` : `${endpoints.length} végpont a ${total} közül`}
-        </p>
+      <div className="lg:col-start-2">
+        <div role="status">
+          <p className="mt-1 text-soft">
+            {endpoints.length === total ? `Mind a ${total} végpont` : `${endpoints.length} végpont a ${total} közül`}
+          </p>
+          {endpoints.length === 0 && <p className="mt-8 rounded-t-control bg-sheet px-6 pt-6">Nincs találat ezekkel a szűrőkkel.</p>}
+        </div>
         <Results endpoints={endpoints} q={shown.q} onClear={clear} />
       </div>
     </div>
   );
-}
-
-/** A link of the menu changes only the address when this page is already open. The router tells about that here. */
-function Navigations() {
-  const params = useSearchParams();
-  useEffect(tellListeners, [params]);
-  return null;
 }
 
 const CONTROL = "min-h-touch w-full rounded-control border-[1.5px] border-soft bg-paper px-3";
@@ -120,7 +119,7 @@ function GroupFilter({ groups, counts, chosen, onChange }: {
   const open = opened ?? chosen.length > 0;
   return (
     <fieldset className="col-span-full">
-      <legend className="mb-1.5 font-bold max-lg:sr-only">Csoport</legend>
+      <legend className="mb-1.5 font-bold max-lg:hidden">Csoport</legend>
       <button
         type="button"
         aria-expanded={open}
@@ -149,18 +148,17 @@ function GroupFilter({ groups, counts, chosen, onChange }: {
   );
 }
 
-/** The rows under their groups. In a group they keep the order they come in. */
+/** The rows under their groups, in a group in the order they come in. Without any, the lower half of the message. */
 export const Results = memo(function Results({ endpoints, q, onClear }: {
   endpoints: readonly SearchEntry[]; q: string; onClear: () => void;
 }) {
   if (endpoints.length === 0) {
     return (
-      <div className="mt-8 rounded-control bg-sheet p-6">
-        <p>Nincs találat ezekkel a szűrőkkel.</p>
+      <div className="rounded-b-control bg-sheet px-6 pb-6 pt-4">
         <button
           type="button"
           onClick={onClear}
-          className="mt-4 min-h-touch rounded-control border-[1.5px] border-link px-4 font-bold text-link hover:bg-paper"
+          className="min-h-touch rounded-control border-[1.5px] border-link px-4 font-bold text-link hover:bg-paper"
         >
           Szűrők törlése
         </button>

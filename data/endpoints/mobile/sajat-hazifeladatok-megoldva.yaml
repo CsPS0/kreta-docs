@@ -2,67 +2,99 @@ id: mobile/sajat-hazifeladatok-megoldva
 group: mobile
 host: school
 path: /ellenorzo/V3/Sajat/HaziFeladatok/Megoldva
-address: confirmed
-quirks: []
+address: assumed
+addressNote: Több kliens kódjában szerepel, de egyik sem hívja. Négy projekt megjegyzése szerint a cím kikerült az API-ból, ezért nem ismert, hogy működik-e még.
+title: Házi feladat késznek jelölése
+summary: Egy házi feladatot jelöl késznek, vagy visszavonja a jelölést.
+why:
+  text: Több kliens kódjában ott a cím, de ma egyik sem hívja; az ellenorzo a hozzá tartozó jelölőnégyzetet megjegyzésbe tette.
+  origin: our-reading
+quirks:
+  - Az app-legacy, a bru02-kreten, a folio és a tinta kódjában a cím megjegyzésbe van téve, azzal, hogy kikerült az API-ból.
+  - Egyedül az ellenorzo kódja mutatja a kérés tartalmát, a többi kliensben csak a cím van meg.
 reviewed: false
 verified: null
 operations:
   - method: POST
-    effect: unknown
-    params: []
+    effect: write
+    params:
+      - name: IsMegoldva
+        in: body
+        required: unknown
+        note: Igaz, ha a feladat kész.
+      - name: TanarHaziFeladatUid
+        in: body
+        required: unknown
+        note: A házi feladat azonosítója, szám.
+    responseNote: Nem ismert; egyik kliens sem hívja.
     errors: []
 usage:
   - app: app-legacy
-    method: unknown
+    method: POST
     state: defined-only
+    how: Megjegyzésbe tett sor; a szerzője szerint a cím kikerült az API-ból.
     evidence:
       - file: refilc_kreta_api/lib/client/api.dart
         line: 119
   - app: bru02-kreten
-    method: unknown
+    method: POST
     state: defined-only
+    how: Megjegyzésbe tett sor; a szerzője szerint a cím kikerült az API-ból.
     evidence:
       - file: lib/client/api.dart
         line: 63
   - app: chalkbot
-    method: unknown
-    state: unchecked
+    method: POST
+    state: defined-only
+    how: Csak a címek listájában szerepel, semmi nem hívja.
     evidence:
       - file: utils/commonEndpoints.json
         line: 12
   - app: ellenorzo
     method: POST
-    state: unchecked
+    state: defined-only
+    how: A késznek jelölő négyzet az oldalon megjegyzésbe van téve, így a kérés függvényét semmi nem hívja.
     evidence:
       - file: src/app/_services/kreta-v3.service.ts
         line: 400
+      - file: src/app/_models/user.ts
+        line: 1018
+      - file: src/app/timetable-homeworks/timetable-homeworks.page.ts
+        line: 210
+      - file: src/app/timetable-homeworks/timetable-homeworks.page.html
+        line: 27
   - app: folio
-    method: unknown
+    method: POST
     state: defined-only
+    how: Megjegyzésbe tett sor; a szerzője szerint a cím kikerült az API-ból.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 133
   - app: micr0softstore-kreten
-    method: unknown
-    state: unchecked
+    method: POST
+    state: defined-only
+    how: Csak a cím szerepel a kódban, semmi nem hívja.
     evidence:
       - file: kreta_utils.py
         line: 86
   - app: novynaplo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: defined-only
+    how: Csak a cím szerepel a kódban, semmi nem hívja.
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 50
   - app: radir
-    method: unknown
+    method: POST
     state: docs-only
+    how: Csak a projekt API-leírásában szerepel.
     evidence:
       - file: web/public/kreta-api/index.html
         line: 353
   - app: tinta
-    method: unknown
+    method: POST
     state: defined-only
+    how: Megjegyzésbe tett sor; a szerzője szerint a cím kikerült az API-ból.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 203

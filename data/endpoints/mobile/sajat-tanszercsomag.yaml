@@ -2,19 +2,28 @@ id: mobile/sajat-tanszercsomag
 group: mobile
 host: school
 path: /ellenorzo/v3/Sajat/Tanszercsomag
-address: assumed
-quirks: []
+address: confirmed
+title: Tanszercsomag
+summary: Azt adja meg, hogy a tanulónak igényeltek-e tanszercsomagot, és mikor van a kiosztása.
+why:
+  text: A vizsgált kliensek közül csak a kreta-api könyvtárban szerepel. Nem ismert, hogy valamelyik alkalmazás használja-e.
+  origin: our-reading
+quirks:
+  - A dátumokat a kreta-api szövegként olvassa, a pontos alakjuk nem ismert.
+  - "Érzékeny adat: az `RgykList` a gyermekvédelmi kedvezményről szóló határozatokat sorolja fel."
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    response: MobilTanszercsomag
     errors: []
 usage:
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `GetStudyKit` függvénye kéri le.
     evidence:
       - file: MobileApi.cs
         line: 185

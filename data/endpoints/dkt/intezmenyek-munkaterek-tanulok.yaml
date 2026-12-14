@@ -2,47 +2,68 @@ id: dkt/intezmenyek-munkaterek-tanulok
 group: dkt
 host: school
 path: /dktapi/intezmenyek/munkaterek/tanulok
-address: assumed
-quirks: []
+address: confirmed
+title: Tanuló munkaterei
+summary: "A tanuló digitális munkaterei az iskola saját címén: tantárgyanként és csoportonként egy elem, a tanár nevével és a csoport adataival."
+why:
+  text: A mobilalkalmazások ebből töltik fel a tantárgylistát (Grafit, kreten-desktop; a Firka és a tinta-naplo kódja is tartalmazza).
+  origin: our-reading
+quirks:
+  - A webkreta ugyanezt az útvonalat nem az iskola címén, hanem a bff/url alapcímén kéri (workspaces.ts:16); ez a leírás a mobilalkalmazások címére vonatkozik. A források nem mondják, hogy a két cím ugyanazt adja-e.
+  - "A tipusId 0 értékű elemek a nem törölt munkaterek: a Grafit csak ezeket mutatja."
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
+    response: DktMunkater[]
     errors: []
 usage:
   - app: firka
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A kreta_client.dart getSubjects() függvénye kéri le (799. sor), de az alkalmazásban nem hívja meg semmi; a tantárgyak képernyői a gyorsítótárból olvasnak.
     evidence:
+      - file: firka/lib/api/client/kreta_client.dart
+        line: 799
       - file: kreta_api/lib/src/endpoints.dart
         line: 68
   - app: grafit
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A teljes szinkron 'Tantárgyak' lépése; a választ a subjects gyorsítótár-kulcs alá menti (KretaSync.kt:188), a tipusId 0 elemeket mutatja (Models.kt:64).
     evidence:
       - file: app/src/main/java/hu/grafit/data/KretaSync.kt
         line: 188
       - file: app/src/main/java/hu/grafit/data/KretaSync.kt
         line: 243
+      - file: app/src/main/java/hu/grafit/data/Models.kt
+        line: 64
   - app: kreten-desktop
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A szinkron egyik lekérdezése 'dktSubjects' kulcs alatt (sync.rs:127); a felületen 'Digitális tantárgyak' néven jelenik meg.
     evidence:
       - file: crates/kreten-core/src/sync.rs
         line: 129
+      - file: src/App.tsx
+        line: 81
   - app: tinta-naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A kreta_api könyvtár getDktSubjects() függvénye építi a címet, de az alkalmazásban nem hívja meg semmi.
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 116
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "Nyilvános könyvtári metódus: a munkaterek listája (api.workspaces), de nem az iskola címén, hanem a bff/url alapcímén (workspaces.ts:16); az archivált és a kalkulált munkaterek külön útvonalról érkeznek."
     evidence:
       - file: src/dkt/endpoints.ts
         line: 18
+      - file: src/dkt/workspaces.ts
+        line: 16
 sources:
   - kreten-desktop-docs

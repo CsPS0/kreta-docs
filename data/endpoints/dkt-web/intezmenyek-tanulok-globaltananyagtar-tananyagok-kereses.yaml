@@ -3,19 +3,119 @@ group: dkt-web
 host: kretadktapi.e-kreta.hu
 path: /dktapi/intezmenyek/tanulok/globaltananyagtar/tananyagok/kereses
 address: assumed
-quirks: []
+addressNote: Az /intezmenyek/ kezdetű rész a kódból biztos; a gazdagép és a /dktapi előtag a bff/url válaszától függ (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). Az e-kreta-hun0r-2-0 a https://kretadktapi.e-kreta.hu/dktapi/ címet írja be fixen.
+title: Keresés a globális tárban
+summary: Keresés a globális tananyagtárban, lapozva; a törzs szűrőket és rendezést ad meg.
+why:
+  text: A webkreta ebből listázza a globális tananyagtár elemeit (api.materials, global hatókör).
+  origin: our-reading
+quirks:
+  - "A kérés POST, de olvas: a törzs a keresés feltétele."
+  - A globális tárhoz a webkreta Dkt-1.0 X-version fejlécet küld, az intézményi tárhoz 2.0 értéket.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
-    errors: []
+  - method: POST
+    effect: read
+    params:
+      - name: X-version
+        in: header
+        required: unknown
+        note: A webkreta Dkt-1.0 értékkel küldi.
+      - name: oldalszam
+        in: query
+        required: unknown
+        note: A találati oldal száma; a webkreta 1-től lapoz.
+      - name: cim
+        in: body
+        required: unknown
+        note: A keresett szöveg, vagy null.
+      - name: laponkentiElemekSzama
+        in: body
+        required: unknown
+        note: A webkreta 50-et küld.
+      - name: rendezesMezok
+        in: body
+        required: unknown
+      - name: csakFajllalRendelkezok
+        in: body
+        required: unknown
+        note: A webkreta true értéket küld.
+      - name: nemzetisegiTananyagok
+        in: body
+        required: unknown
+        note: A webkreta false értéket küld.
+      - name: boritokepekLetoltese
+        in: body
+        required: unknown
+        note: A webkreta false értéket küld.
+      - name: kretaEvfolyamok
+        in: body
+        required: unknown
+        note: A webkreta mindig null értékkel küldi (nincs ilyen szűrője).
+      - name: tantargyKategoriak
+        in: body
+        required: unknown
+        note: A webkreta mindig null értékkel küldi (nincs ilyen szűrője).
+      - name: tipusok
+        in: body
+        required: unknown
+        note: A webkreta mindig null értékkel küldi (nincs ilyen szűrője).
+      - name: jellemzok
+        in: body
+        required: unknown
+        note: A webkreta mindig null értékkel küldi (nincs ilyen szűrője).
+      - name: sniTipusok
+        in: body
+        required: unknown
+        note: A webkreta mindig null értékkel küldi (nincs ilyen szűrője).
+      - name: tema
+        in: body
+        required: unknown
+        note: A webkreta mindig null értékkel küldi (nincs ilyen szűrője).
+      - name: temakor
+        in: body
+        required: unknown
+        note: A webkreta mindig null értékkel küldi (nincs ilyen szűrője).
+      - name: szerzo
+        in: body
+        required: unknown
+        note: A webkreta mindig null értékkel küldi (nincs ilyen szűrője).
+      - name: kiadoiKod
+        in: body
+        required: unknown
+        note: A webkreta mindig null értékkel küldi (nincs ilyen szűrője).
+      - name: keszitesEv
+        in: body
+        required: unknown
+        note: A webkreta mindig null értékkel küldi (nincs ilyen szűrője).
+      - name: nehezsegiSzintMinId
+        in: body
+        required: unknown
+        note: A webkreta mindig null értékkel küldi (nincs ilyen szűrője).
+      - name: nehezsegiSzintMaxId
+        in: body
+        required: unknown
+        note: A webkreta mindig null értékkel küldi (nincs ilyen szűrője).
+      - name: feldolgozasIdejePercMin
+        in: body
+        required: unknown
+        note: A webkreta mindig null értékkel küldi (nincs ilyen szűrője).
+      - name: feldolgozasIdejePercMax
+        in: body
+        required: unknown
+        note: A webkreta mindig null értékkel küldi (nincs ilyen szűrője).
+    response: DktTananyagOldal
+    errors:
+      - "401 vagy 498 (lejárt munkamenet): a webkreta eldobja a DKT-munkamenetet, újra belép, és egyszer megismétli a kérést."
 usage:
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: "Nyilvános könyvtári metódus: a globális tananyagok egy oldalának lekérése (materials.query.ts:68)."
     evidence:
       - file: src/dkt/endpoints.ts
         line: 33
+      - file: src/dkt/materials.query.ts
+        line: 68
 sources: []

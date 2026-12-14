@@ -6,7 +6,7 @@ address: confirmed
 title: Belépő oldal és űrlap
 summary: GET kérésre a Kréta belépő oldalát adja, POST kéréssel a kitöltött űrlap küldhető el. Sikeres belépés után a ReturnUrl mezőben megadott cím adja ki a kódot.
 why:
-  text: Minden mai belépés ezen az oldalon megy át. A webnézetet nyitó alkalmazások a felhasználóra hagyják a kitöltést, a saját űrlapot mutatók maguk küldik el az adatokat.
+  text: A kóddal és PKCE értékkel végzett belépések mind ezen az oldalon mennek át. A webnézetet nyitó alkalmazások a felhasználóra hagyják a kitöltést, a saját űrlapot mutatók maguk küldik el az adatokat.
   origin: our-reading
 quirks:
   - Az oldal címe többnyire /Account/Login, az űrlapé /account/login alakban szerepel a kódokban; a források mindkét írásmódot működőként használják.
@@ -57,11 +57,15 @@ operations:
       - name: IsTemporaryLogin
         in: body
         required: unknown
-        note: A kliensek False értéket küldenek.
+        note: A legtöbb kliens False, az rm2-vellum-packages és a proxy false értékkel küldi; a pala nem küldi.
       - name: ClientId
         in: body
         required: unknown
-        note: Csak egyes kliensek küldik, üresen.
+        note: Csak egyes kliensek küldik, többnyire üresen; a kreta-student-ios-app az oldalon kapott értéket adja tovább.
+      - name: button
+        in: body
+        required: unknown
+        note: A pala küldi, login értékkel.
     responseNote: Sikeres belépés után átirányítás a ReturnUrl címre vagy a kétfaktoros oldalra, de több kliens szerint 200-as válasz is jöhet; ilyenkor a ReturnUrl címet külön kell lekérni. Hibás adatnál is 200-as HTML oldal jön, benne az űrlappal.
     errors:
       - "200 a belépő űrlappal: hibás név, jelszó vagy iskolakód. A 200 önmagában nem jelent hibát; a kreta-ical és a kreta-recap az oldal hibaüzenetét keresi meg."
@@ -184,13 +188,6 @@ usage:
         line: 58
       - file: IDP.cs
         line: 59
-  - app: kreta-api-new
-    method: GET
-    state: called
-    how: Egy vezérelt böngészővel nyitja meg az oldalt, és abban tölti ki az űrlapot.
-    evidence:
-      - file: routes/login.js
-        line: 28
   - app: kreta-homeassistant
     method: POST
     state: called

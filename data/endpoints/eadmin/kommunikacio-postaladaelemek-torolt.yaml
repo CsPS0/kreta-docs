@@ -3,91 +3,129 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kommunikacio/postaladaelemek/torolt
 address: confirmed
-quirks: []
+title: Törölt üzenetek
+summary: A kukába tett üzenetek listája, a beérkezett mappával azonos elemalakkal.
+why:
+  text: A kliensek a kuka mappát ebből jelenítik meg, és innen állítható vissza vagy törölhető végleg egy üzenet.
+  origin: our-reading
+quirks:
+  - "A mobilkliensek (app-legacy, bru02-kreten, ekreta-rs, ellenorzo, folio, kreten-desktop, micr0softstore-kreten, naplo, radir és tinta) Bearer-tokennel hívják ezt a címet; firka-extension, folio-extension és webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
+  - "kreten-desktop és micr0softstore-kreten `X-Uzenet-Lokalizacio: hu-HU` fejlécet is küld; hogy a szerver megköveteli-e, nem ismert."
+  - A mappa neve a címben `torolt`, a kukába tevő hívásé `kuka`; a két név ugyanazt a kukát jelenti.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    response: EadminPostaladaelemLista[]
     errors: []
 usage:
   - app: app-legacy
     method: GET
-    state: unchecked
+    state: called
+    how: A Filc régi változata üzenetek képernyője ezt a mappát tölti be listaként, majd az elemeket egyenként lekéri.
     evidence:
       - file: refilc_kreta_api/lib/providers/message_provider.dart
         line: 70
+      - file: refilc_kreta_api/lib/providers/message_provider.dart
+        line: 74
   - app: bru02-kreten
     method: GET
-    state: unchecked
+    state: called
+    how: "Az adattár könyvtár, képernyője nincs: a `MessageProvider` mappánként lekéri a listát, de a repón belül semmi nem használja."
     evidence:
       - file: lib/providers/message_provider.dart
         line: 43
+      - file: lib/providers/message_provider.dart
+        line: 50
   - app: ekreta-rs
     method: GET
-    state: unchecked
+    state: called
+    how: "A könyvtár `fetch_msg_oview_of_kind` függvénye kéri le mappánként (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
-      - file: src/endpoints/messages.rs
-        line: 63
+      - file: src/account.rs
+        line: 124
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A törölt mappa megnyitásakor tölti be (`getMessageList`).
     evidence:
       - file: src/app/_services/administration.service.ts
         line: 53
+      - file: src/app/_services/administration.service.ts
+        line: 217
   - app: firka-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A bővítményes üzenetoldal kuka nézetéhez tölti be (`fetchDeletedMessages`).
     evidence:
       - file: messages/messages.js
         line: 79
   - app: folio
     method: GET
-    state: unchecked
+    state: called
+    how: A Folio üzenetek képernyője ezt a mappát tölti be listaként, majd az elemeket egyenként lekéri.
     evidence:
       - file: folio_kreta_api/lib/providers/message_provider.dart
         line: 70
+      - file: folio_kreta_api/lib/providers/message_provider.dart
+        line: 74
   - app: folio-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A bővítményes üzenetoldal kuka nézetéhez tölti be (`fetchDeletedMessages`).
     evidence:
       - file: messages/messages.js
         line: 79
   - app: kreten-desktop
     method: GET
-    state: unchecked
+    state: called
+    how: Szinkronizáláskor `messagesDeleted` néven kéri le.
     evidence:
       - file: crates/kreten-core/src/sync.rs
         line: 139
   - app: micr0softstore-kreten
     method: GET
-    state: unchecked
+    state: called
+    how: Az üzenetek oldalon a kiválasztott mappa listáját ezzel tölti be (`get_messages`).
     evidence:
       - file: kreta_utils.py
         line: 398
   - app: naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A törölt mappa megnyitásakor tölti be.
     evidence:
       - file: src/app/_services/kreta-eugy.service.ts
         line: 46
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 282
   - app: radir
     method: GET
-    state: unchecked
+    state: called
+    how: Az üzenetek képernyő kuka mappájához tölti be.
     evidence:
       - file: RadirKit/Sources/RadirKit/Messaging/Messaging.swift
         line: 125
+      - file: RadirKit/Sources/RadirKit/Messaging/Messaging.swift
+        line: 126
   - app: tinta
     method: GET
-    state: unchecked
+    state: called
+    how: A Tinta üzenetek képernyője ezt a mappát tölti be listaként, majd az elemeket egyenként lekéri.
     evidence:
       - file: folio_kreta_api/lib/providers/message_provider.dart
         line: 80
+      - file: folio_kreta_api/lib/providers/message_provider.dart
+        line: 84
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "A könyvtár `messages` függvénye (`trash` mappa) (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 14
+      - file: src/eugyintezes/messages.ts
+        line: 23
 sources: []

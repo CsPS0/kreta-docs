@@ -3,28 +3,41 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kreta/tanulok/osztalyok/{}
 address: confirmed
+title: Egy osztály tanulói
+summary: Egy osztály tanulóit adja névvel, oktatási azonosítóval és osztálynévvel. A cím végén az osztály `kretaAzonosito` értéke áll.
+why:
+  text: Egy osztály tanulóinak üzenet küldéséhez.
+  origin: our-reading
 quirks: []
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
       - name: id
         in: path
         required: true
+        note: Az osztály `kretaAzonosito` értéke.
+    response: EadminTanulo[]
     errors: []
 usage:
   - app: ellenorzo
     method: GET
-    state: unchecked
+    state: called
+    how: Egy kiválasztott osztály tanulóit tölti be (`getStudentsOrParents`).
     evidence:
       - file: src/app/_services/administration.service.ts
         line: 73
+      - file: src/app/_services/administration.service.ts
+        line: 563
   - app: naplo
     method: GET
-    state: unchecked
+    state: called
+    how: Egy kiválasztott osztály tanulóit tölti be.
     evidence:
       - file: src/app/_services/kreta-eugy.service.ts
         line: 66
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 470
 sources: []

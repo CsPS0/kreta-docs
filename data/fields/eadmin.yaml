@@ -1,0 +1,497 @@
+- name: EadminTipus
+  fields:
+    - name: azonosito
+      type: integer
+      note: A kreta-js szövegnek írja a típusát, az ellenorzo és az ekreta-rs számnak.
+    - name: kod
+      type: string
+      note: Két külön lista adja a címzett típusokat, eltérő kóddal és azonosítóval; lásd a `kommunikacio/cimezhetotipusok` és az `adatszotarak/cimzetttipusok` végpontot. A minta az utóbbi (TANAR, 9); a postaládaelem `tipus` mezőjében a sulihub a BEERKEZETT kódot ismeri.
+    - name: rovidNev
+      type: string
+    - name: nev
+      type: string
+    - name: leiras
+      type: string
+  sample:
+    azonosito: 9
+    kod: TANAR
+    rovidNev: Tanár
+    nev: Tanár
+    leiras: Tanár
+- name: EadminCimzett
+  fields:
+    - name: azonosito
+      type: integer
+    - name: kretaAzonosito
+      type: integer
+    - name: nev
+      type: string
+    - name: tipus
+      type: EadminTipus
+  sample:
+    azonosito: 5001
+    kretaAzonosito: 1001
+    nev: Minta Márta
+    tipus:
+      azonosito: 9
+      kod: TANAR
+      rovidNev: Tanár
+      nev: Tanár
+      leiras: Tanár
+- name: EadminCsatolmany
+  fields:
+    - name: azonosito
+      type: integer
+      note: Ezzel az azonosítóval tölthető le a fájl a dokumentumok/uzenetek címről.
+    - name: fajlNev
+      type: string
+  sample:
+    azonosito: 9001
+    fajlNev: minta.pdf
+- name: EadminUzenet
+  fields:
+    - name: azonosito
+      type: integer
+    - name: kuldesDatum
+      type: datetime
+    - name: feladoNev
+      type: string
+    - name: feladoTitulus
+      type: string
+    - name: szoveg
+      type: string
+      note: HTML-t is tartalmazhat; a küldő kliensek ilyet küldenek.
+    - name: targy
+      type: string
+    - name: statusz
+      type: EadminTipus
+    - name: cimzettLista
+      type: EadminCimzett[]
+    - name: csatolmanyok
+      type: EadminCsatolmany[]
+    - name: isCimzettekElrejtve
+      type: boolean?
+      note: Csak a webkreta olvassa.
+    - name: hibaCorrellationId
+      type: string?
+      note: Az ellenorzo és a naplo modelljében is szerepel, így írva.
+  sample:
+    azonosito: 7001
+    kuldesDatum: "2026-09-14T08:15:00"
+    feladoNev: Minta Márta
+    feladoTitulus: Tanár
+    szoveg: Sziasztok, holnap témazáró lesz.
+    targy: Témazáró
+    statusz:
+      azonosito: 2
+      kod: ELKULDVE
+      rovidNev: Elküldve
+      nev: Elküldve
+      leiras: Elküldve
+    cimzettLista:
+      - azonosito: 5001
+        kretaAzonosito: 1002
+        nev: Minta Péter
+        tipus:
+          azonosito: 3
+          kod: TANULO
+          rovidNev: Tanuló
+          nev: Tanuló
+          leiras: Tanuló
+    csatolmanyok:
+      - azonosito: 9001
+        fajlNev: minta.pdf
+- name: EadminPostaladaelem
+  fields:
+    - name: azonosito
+      type: integer
+      note: A postaládaelem azonosítója; nem azonos az üzenet azonosítójával.
+    - name: isElolvasva
+      type: boolean
+    - name: isToroltElem
+      type: boolean
+    - name: tipus
+      type: EadminTipus
+    - name: uzenet
+      type: EadminUzenet
+  sample:
+    azonosito: 8001
+    isElolvasva: false
+    isToroltElem: false
+    tipus:
+      azonosito: 1
+      kod: BEERKEZETT
+      rovidNev: Beérkezett
+      nev: Beérkezett
+      leiras: Beérkezett
+    uzenet:
+      azonosito: 7001
+      kuldesDatum: "2026-09-14T08:15:00"
+      feladoNev: Minta Márta
+      feladoTitulus: Tanár
+      szoveg: Sziasztok, holnap témazáró lesz.
+      targy: Témazáró
+      statusz:
+        azonosito: 2
+        kod: ELKULDVE
+        rovidNev: Elküldve
+        nev: Elküldve
+        leiras: Elküldve
+      cimzettLista: []
+      csatolmanyok: []
+- name: EadminPostaladaelemLista
+  fields:
+    - name: azonosito
+      type: integer
+      note: A postaládaelem azonosítója; ezzel kérhető le egyenként.
+    - name: uzenetAzonosito
+      type: integer
+    - name: uzenetKuldesDatum
+      type: datetime
+    - name: uzenetFeladoNev
+      type: string?
+    - name: uzenetFeladoTitulus
+      type: string?
+    - name: uzenetTargy
+      type: string
+    - name: hasCsatolmany
+      type: boolean
+    - name: isElolvasva
+      type: boolean
+    - name: uzenetCimzettLista
+      type: EadminCimzett[]?
+      note: Az ellenorzo és a naplo modelljében is szerepel.
+    - name: uzenetStatusz
+      type: EadminTipus?
+      note: Az ellenorzo szerint a 2-es azonosító jelzi a sikeres elküldést.
+  sample:
+    azonosito: 8001
+    uzenetAzonosito: 7001
+    uzenetKuldesDatum: "2026-09-14T08:15:00"
+    uzenetFeladoNev: Minta Márta
+    uzenetFeladoTitulus: Tanár
+    uzenetTargy: Témazáró
+    hasCsatolmany: false
+    isElolvasva: false
+- name: EadminAlkalmazott
+  fields:
+    - name: kretaAzonosito
+      type: integer
+    - name: nev
+      type: string
+    - name: titulus
+      type: string?
+    - name: oktatasiAzonosito
+      type: string?
+    - name: isAlairo
+      type: boolean?
+    - name: isTanar
+      type: boolean?
+    - name: isOsztalyfonok
+      type: boolean?
+    - name: isOsztalyfonokHelyettes
+      type: boolean?
+    - name: isIgazgato
+      type: boolean?
+    - name: isIgazgatoHelyettes
+      type: boolean?
+    - name: isAdmin
+      type: boolean?
+    - name: isTorolt
+      type: boolean?
+    - name: osztaly
+      type: string?
+    - name: osztalyKretaAzonosito
+      type: integer?
+    - name: osztalyHelyettes
+      type: string?
+    - name: osztalyHelyettesKretaAzonosito
+      type: integer?
+  sample:
+    kretaAzonosito: 1001
+    nev: Minta Márta
+    titulus: Tanár
+    isTanar: true
+- name: EadminCsoport
+  fields:
+    - name: kretaAzonosito
+      type: integer
+    - name: nev
+      type: string
+    - name: oktNevelesiKategoriaKretaAzonosito
+      type: integer?
+    - name: osztalyKretaAzonosito
+      type: integer?
+      note: Az ellenorzo szerint csak a tanórai csoportok kérése adja, az osztályoké nem.
+  sample:
+    kretaAzonosito: 2001
+    nev: 9.A
+- name: EadminGondviselo
+  fields:
+    - name: kretaAzonosito
+      type: integer
+    - name: gondviseloNev
+      type: string
+    - name: tanuloNev
+      type: string
+    - name: tanuloOktatasiAzonosito
+      type: string?
+    - name: tanuloOsztaly
+      type: string?
+    - name: tanuloOsztalyKretaAzonosito
+      type: integer?
+    - name: rokonsagiFok
+      type: string
+    - name: isTorvenyesKepviselo
+      type: boolean
+    - name: emailCim
+      type: string?
+    - name: isSZMK
+      type: boolean?
+    - name: isSZMKHelyettes
+      type: boolean?
+    - name: sZMKOsztalyKretaAzonosito
+      type: integer?
+    - name: sZMKOsztalyHelyettesKretaAzonosito
+      type: integer?
+  sample:
+    kretaAzonosito: 3001
+    gondviseloNev: Minta Anna
+    tanuloNev: Minta Péter
+    rokonsagiFok: Anya
+    isTorvenyesKepviselo: true
+- name: EadminTanulo
+  fields:
+    - name: kretaAzonosito
+      type: integer
+    - name: vezetekNev
+      type: string
+    - name: keresztNev
+      type: string
+    - name: oktatasiAzonosito
+      type: string?
+    - name: szuletesiIdo
+      type: string?
+    - name: osztalyKretaAzonosito
+      type: integer?
+    - name: osztaly
+      type: string?
+    - name: elotag
+      type: string?
+  sample:
+    kretaAzonosito: 4001
+    vezetekNev: Minta
+    keresztNev: Péter
+    osztaly: 9.A
+- name: EadminIntezmenyAdat
+  fields:
+    - name: azonosito
+      type: integer
+    - name: kretaIntezmenyAzonosito
+      type: string
+    - name: omAzonosito
+      type: string
+    - name: nev
+      type: string
+    - name: tankeruletNeve
+      type: string?
+    - name: intezmenyCim
+      type: string?
+    - name: penztarjelentesAzonositoElotag
+      type: string?
+    - name: isAltalanos
+      type: boolean
+    - name: isKozepfoku
+      type: boolean
+    - name: isSzeusz
+      type: boolean?
+    - name: ertesitesiEmailCim
+      type: string?
+    - name: IsUzenetKezelesElerheto
+      type: boolean
+      note: Nagy kezdőbetűvel jön, a többi mezővel ellentétben.
+    - name: tagozatLista
+      type: unknown[]?
+  sample:
+    azonosito: 1
+    kretaIntezmenyAzonosito: klik000000000
+    omAzonosito: "000000"
+    nev: Minta Iskola
+    isAltalanos: false
+    isKozepfoku: true
+    IsUzenetKezelesElerheto: true
+- name: EadminStatus
+  fields:
+    - name: buildNumber
+      type: string
+    - name: buildDateTime
+      type: datetime?
+    - name: enabledFeatures
+      type: string[]
+    - name: idpUrl
+      type: string?
+    - name: trackingId
+      type: string?
+    - name: fileHandlers
+      type: unknown?
+      note: Az ellenorzo modellje szerint FileService és Local kulcs, bennük apiUrl és features.
+    - name: idps
+      type: unknown[]?
+    - name: environment
+      type: string?
+  sample:
+    buildNumber: "1.2.3"
+    enabledFeatures:
+      - Uzenetek
+- name: EadminKuldesiKorlat
+  fields:
+    - name: isCsakEgyCimzettLehet
+      type: boolean
+    - name: isKuldhetoUzenetekSzamaKorlatozvaVan
+      type: boolean
+    - name: kuldhetoUzenetekSzamaMegMa
+      type: integer
+  sample:
+    isCsakEgyCimzettLehet: false
+    isKuldhetoUzenetekSzamaKorlatozvaVan: true
+    kuldhetoUzenetekSzamaMegMa: 10
+- name: EadminIdeiglenesFajl
+  fields:
+    - name: fajlAzonosito
+      type: string
+      note: Ezt kell megadni a csatolmányok között üzenetküldéskor (ideiglenesFajlAzonosito).
+    - name: fajlMeretByteLength
+      type: integer?
+    - name: utvonal
+      type: string?
+  sample:
+    fajlAzonosito: 3f2b8c1e-0000-4000-8000-000000000000
+    fajlMeretByteLength: 20480
+    utvonal: ""
+- name: EadminGyerekAdat
+  fields:
+    - name: vezetekNev
+      type: string
+    - name: keresztNev
+      type: string
+    - name: oktatasiAzonosito
+      type: unknown
+      note: A kreta-js számnak, a többi kliens szövegnek kezeli.
+    - name: osztaly
+      type: string?
+  sample:
+    vezetekNev: Minta
+    keresztNev: Péter
+    oktatasiAzonosito: "70000000000"
+    osztaly: 9.A
+- name: EadminKartyaEsemeny
+  fields:
+    - name: azonosito
+      type: integer
+    - name: idopont
+      type: datetime
+    - name: irany
+      type: string?
+    - name: megjegyzes
+      type: string?
+  sample:
+    azonosito: 1
+    idopont: "2026-09-14T07:45:00"
+    irany: Belépés
+    megjegyzes: ""
+- name: EadminAlairo
+  fields:
+    - name: kretaAzonosito
+      type: integer
+    - name: nev
+      type: string?
+    - name: titulus
+      type: string
+    - name: isAlairo
+      type: boolean?
+    - name: oktatasiAzonosito
+      type: string?
+  sample:
+    kretaAzonosito: 1001
+    nev: Minta Márta
+    titulus: Tanár
+    isAlairo: true
+- name: EadminUgy
+  fields:
+    - name: azonosito
+      type: unknown
+      note: A kreta-js szövegnek írja; a tinta ugyanezt az értéket az ügy címébe fűzi.
+    - name: tipus
+      type: EadminTipus
+    - name: tipusKod
+      type: string?
+    - name: statusz
+      type: EadminTipus
+    - name: bekuldesDatum
+      type: datetime
+    - name: ugyiratszam
+      type: string?
+    - name: iktatoszam
+      type: string?
+    - name: elozmenyUgyiratszam
+      type: string?
+    - name: igazolasTipus
+      type: EadminTipus?
+    - name: igazoltTavolletKezdeteDatum
+      type: datetime?
+    - name: igazoltTavolletVegeDatum
+      type: datetime?
+    - name: indoklas
+      type: string?
+    - name: tanuloCsaladiNev
+      type: string?
+    - name: tanuloKeresztNev
+      type: string?
+    - name: tanuloOsztaly
+      type: string?
+    - name: tanuloOktatasiAzonosito
+      type: string?
+    - name: isDigitalisanBekuldve
+      type: boolean?
+    - name: csatolmanyok
+      type: unknown[]?
+    - name: hatarozatLista
+      type: unknown[]?
+    - name: teendoLista
+      type: unknown[]?
+    - name: teendoEgyebCsatolmanyok
+      type: unknown[]?
+    - name: kerelemKotelezoDokumentumLista
+      type: unknown[]?
+    - name: ugyintezo
+      type: unknown?
+    - name: kerelmezo
+      type: unknown?
+    - name: iktatottKerelem
+      type: unknown?
+    - name: postazasiStatusz
+      type: unknown?
+    - name: belsoHataridoDatum
+      type: datetime?
+    - name: belsoMegjegyzes
+      type: string?
+    - name: utolsoModositasDatum
+      type: datetime?
+  sample:
+    azonosito: 6001
+    tipus:
+      azonosito: 1
+      kod: TMGI
+      rovidNev: Igazolás
+      nev: Mulasztás igazolása
+      leiras: Mulasztás igazolása
+    statusz:
+      azonosito: 2
+      kod: UJ
+      rovidNev: Új
+      nev: Új
+      leiras: Új
+    bekuldesDatum: "2026-09-14T09:00:00"
+    igazoltTavolletKezdeteDatum: "2026-09-10T00:00:00"
+    igazoltTavolletVegeDatum: "2026-09-11T00:00:00"
+    indoklas: Orvosi vizsgálat.

@@ -3,18 +3,38 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kommunikacio/uzenetek/olvasott
 address: assumed
-quirks: []
+addressNote: Csak a tinta-naplo hívja, a régi mobil előtagú címmel együtt, tartaléknak; más kliens vagy dokumentáció nem említi. A régi előtagú változatot (legacy csoport) a neo-naplo is használja.
+title: Olvasottnak jelölés (tartalék)
+summary: Üzeneteket jelöl olvasottnak az üzenet azonosítója alapján, a postaládaelem azonosítója helyett.
+why:
+  text: A tinta-naplo ezzel próbálkozik másodikként, ha a régi mobil előtagú jelölés nem sikerül.
+  origin: our-reading
+quirks:
+  - A törzs `uzenetAzonositoLista` mezőt hordoz; a `postaladaelemek/olvasott` cím `postaladaElemAzonositoLista` mezőt vár.
+  - A tinta-naplo először a legacy csoport megfelelő címét hívja; a hibát csendben nyeli el, az olvasottságot helyben is elmenti. POST-tal próbál, 405-nél PUT-tal.
+  - "Úgy néz ki, mint egy lekérdezés, de változtat: az üzenetek olvasottsági jelzőjét írja."
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
-    errors: []
+  - method: POST
+    effect: write
+    params:
+      - name: isOlvasott
+        in: body
+        required: unknown
+        note: A tinta-naplo mindig true-t küld.
+      - name: uzenetAzonositoLista
+        in: body
+        required: unknown
+        note: Az üzenetek azonosítói (legfeljebb 50 egy kérésben a tinta-naplo szerint).
+    responseNote: A tinta-naplo csak az állapotkódot nézi; hogy a szerver elfogadja-e ezt a címet, nem ismert.
+    errors:
+      - "405: a tinta-naplo PUT-tal ismétli."
 usage:
   - app: tinta-naplo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Egy üzenet vagy egy 50 elemes köteg olvasottnak jelölése tartalék címként (`markMessageAsRead`, `markAllMessagesAsRead`).
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 101
@@ -22,4 +42,8 @@ usage:
         line: 2162
       - file: lib/services/kreta_client.dart
         line: 2220
+      - file: lib/services/kreta_client.dart
+        line: 2206
+      - file: lib/services/kreta_client.dart
+        line: 2281
 sources: []

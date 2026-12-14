@@ -3,81 +3,119 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kommunikacio/postaladaelemek/kuka
 address: confirmed
-quirks: []
+title: Üzenet kukába tétele
+summary: Postaládaelemeket tesz a kukába, vagy visszaállít onnan, a `isKuka` jelző szerint. A törlés nem végleges.
+why:
+  text: A kliensek üzenetet így törölnek, és így hozzák vissza a kukából.
+  origin: our-reading
+quirks:
+  - "A mobilkliensek (ellenorzo, kreta-api, kreta-js, naplo és tinta) Bearer-tokennel hívják ezt a címet; firka-extension és folio-extension a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
+  - A cím neve `kuka`, a kuka tartalmát viszont a `torolt` mappa adja.
+  - A tinta kódkommentje szerint visszaállításkor a KRÉTA az üzenetet az eredeti mappába (beérkezett vagy elküldött) teszi.
+  - "Úgy néz ki, mint egy lekérdezés, de változtat: POST, és a postaláda állapotát módosítja."
+  - "kreta-api, kreta-js és tinta `X-Uzenet-Lokalizacio: hu-HU` fejlécet is küld; hogy a szerver megköveteli-e, nem ismert."
 reviewed: false
 verified: null
 operations:
   - method: POST
-    effect: unknown
-    params: []
+    effect: write
+    params:
+      - name: isKuka
+        in: body
+        required: unknown
+        note: "true: kukába tesz, false: visszaállít."
+      - name: postaladaElemAzonositoLista
+        in: body
+        required: unknown
+        note: A postaládaelemek azonosítói (a lista `azonosito` mezője).
+    responseNote: A kliensek a válasz törzsét nem használják, csak az állapotkódot nézik; a törzs alakja nem ismert.
     errors: []
 usage:
   - app: app-legacy
-    method: unknown
-    state: unchecked
+    method: POST
+    state: defined-only
+    how: Csak definíció (`trashMessage`); a kód nem hívja.
     evidence:
       - file: refilc_kreta_api/lib/client/api.dart
         line: 141
   - app: bru02-kreten
-    method: unknown
-    state: unchecked
+    method: POST
+    state: defined-only
+    how: Csak definíció (`trashMessage`); a kód nem hívja.
     evidence:
       - file: lib/client/api.dart
         line: 78
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Az üzenetek kukába tétele és visszaállítása (`binMessages`).
     evidence:
       - file: src/app/_services/administration.service.ts
         line: 55
+      - file: src/app/_services/administration.service.ts
+        line: 276
   - app: firka-extension
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A bővítményes üzenetoldal törlés és visszaállítás gombja (`moveToTrash`).
     evidence:
       - file: messages/messages.js
         line: 128
   - app: folio
-    method: unknown
-    state: unchecked
+    method: POST
+    state: defined-only
+    how: Csak definíció (`trashMessage`); a kód nem hívja.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 161
   - app: folio-extension
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A bővítményes üzenetoldal törlés és visszaállítás gombja (`moveToTrash`).
     evidence:
       - file: messages/messages.js
         line: 128
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: "A könyvtár `EAdminApi.sendMessageToBin` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: EAdminApi.cs
         line: 213
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: "A könyvtár `EAdminApiV1.sendMessageToBin` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/api.ts
         line: 27
+      - file: src/lib/EAdminApiV1.ts
+        line: 419
   - app: naplo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Az üzenetek kukába tétele és visszaállítása (`binMessages`).
     evidence:
       - file: src/app/_services/kreta-eugy.service.ts
         line: 48
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 338
   - app: novynaplo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: defined-only
+    how: Csak definíció; az `AdminEndpoints` osztályt a kód sehol sem használja.
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 69
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Az üzenetek kukába tétele és visszaállítása (`setTrashed`), utána frissíti a mappákat.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 236
+      - file: folio_kreta_api/lib/providers/message_provider.dart
+        line: 156
 sources:
   - ekreta-docs-v3
   - nzx

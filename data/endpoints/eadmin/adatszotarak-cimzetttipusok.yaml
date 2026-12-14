@@ -2,63 +2,88 @@ id: eadmin/adatszotarak-cimzetttipusok
 group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/adatszotarak/cimzetttipusok
-address: assumed
-quirks: []
+address: confirmed
+title: Címzett típusok szótára
+summary: A címzetti típusok teljes jegyzéke (kód, név, leírás), pl. TANAR és IGAZGATOSAG.
+why:
+  text: A küldő kliensek ebből veszik a címzett `tipus` objektumát, amit az üzenet címzettlistájába kell tenni.
+  origin: our-reading
+quirks:
+  - "Nem ugyanaz a lista, mint a `kommunikacio/cimezhetotipusok`: más kódok és más azonosítók vannak benne. Itt például TANAR (9), OSZTALYFONOK (8), IGAZGATOSAG (7), GONDVISELO (1), TANULO (2), OSZTALY_SZULO (3), OSZTALY_TANULO (4), TANORAICSOPORT_SZULO (5), TANORAICSOPORT_TANULO (6), ADMIN (10), SZMK_KEPVISELO (11) (az ellenorzo és a naplo beépített táblázata szerint); a másik listában TANAROK (1), OSZTALYFONOKOK (2), IGAZGATOSAG (3), GONDVISELOK (4), TANULOK (5), ADMINISZTRATOROK (6), SZMK_KEPVISELOK (7)."
+  - "Üzenet küldésekor a címzett `tipus` mezőjébe ennek a listának az elemét kell tenni, nem a címezhető típusok listájáét: az ellenorzo és a naplo a kettőt egy beépített átváltó táblázattal (1->9, 2->8, 3->7, 4->1, 5->2, 6->10, 7->11) kapcsolja össze. Ez a táblázat a két alkalmazás kódjából való, nem rögzített szerverválasz; hogy a szerver mindenkinek ugyanezt a listát adja-e, nem ismert."
+  - A Filc-rokon kliensek (app-legacy, folio, tinta) és a radir csak a `TANAR` és az `IGAZGATOSAG` kódú típust használják.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
+    response: EadminTipus[]
     errors: []
 usage:
   - app: app-legacy
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A címzettek betöltésénél ebből veszi a tanár és az igazgatóság típusát.
     evidence:
       - file: refilc_kreta_api/lib/client/api.dart
         line: 134
+      - file: refilc_kreta_api/lib/providers/message_provider.dart
+        line: 144
   - app: bru02-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: Csak definíció (`recipientCategories`); a kód nem hívja.
     evidence:
       - file: lib/client/api.dart
         line: 73
   - app: folio
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A címzettek betöltésénél ebből veszi a tanár és az igazgatóság típusát.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 154
+      - file: folio_kreta_api/lib/providers/message_provider.dart
+        line: 139
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "A könyvtár `EAdminApi.getAddresseeType` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: EAdminApi.cs
         line: 86
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "A könyvtár `EAdminApiV1.getAddresseeType` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/api.ts
         line: 9
+      - file: src/lib/EAdminApiV1.ts
+        line: 176
   - app: novynaplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: Csak definíció; az `AdminEndpoints` osztályt a kód sehol sem használja.
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 63
   - app: radir
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A tanár és az igazgatóság címzetti típusát ebből veszi (`MessagingService.recipients`).
     evidence:
       - file: RadirKit/Sources/RadirKit/Messaging/Messaging.swift
         line: 147
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A címzettek betöltésénél ebből veszi a tanár és az igazgatóság típusát.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 224
+      - file: folio_kreta_api/lib/providers/message_provider.dart
+        line: 266
 sources:
   - ekreta-docs-v3

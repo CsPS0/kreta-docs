@@ -1,0 +1,1425 @@
+- name: MobilLeiro
+  fields:
+    - name: Uid
+      type: string
+      note: A szám és a kód vesszővel elválasztva.
+    - name: Nev
+      type: string
+      note: A kód; erre érdemes feltételt írni.
+    - name: Leiras
+      type: string
+      note: A kiírható szöveg.
+  sample:
+    Uid: 1,Osztalyzat
+    Nev: Osztalyzat
+    Leiras: Elégtelen (1) és Jeles (5) között az öt alapértelmezett érték
+- name: MobilUid
+  fields:
+    - name: Uid
+      type: string
+  sample:
+    Uid: "400123"
+- name: MobilUidNev
+  fields:
+    - name: Uid
+      type: string
+    - name: Nev
+      type: string
+  sample:
+    Uid: "400123"
+    Nev: "9.A"
+- name: MobilTantargy
+  fields:
+    - name: Uid
+      type: string
+    - name: Nev
+      type: string
+    - name: Kategoria
+      type: MobilLeiro
+    - name: SortIndex
+      type: integer?
+  sample:
+    Uid: "200045"
+    Nev: matematika
+    Kategoria:
+      Uid: 1010,matematika
+      Nev: matematika
+      Leiras: Matematika
+    SortIndex: 0
+- name: MobilErtekeles
+  fields:
+    - name: Uid
+      type: string
+    - name: RogzitesDatuma
+      type: datetime
+      note: A nap, amelyre a tanár beírta.
+    - name: KeszitesDatuma
+      type: datetime
+      note: A beírás időpontja.
+    - name: LattamozasDatuma
+      type: datetime?
+    - name: Tantargy
+      type: MobilTantargy
+    - name: Tema
+      type: string?
+    - name: Tipus
+      type: MobilLeiro
+      note: Évközi, félévi vagy év végi; a félévi `felevi_jegy_ertekeles`, az év végi `evvegi_jegy_ertekeles`.
+    - name: Mod
+      type: MobilLeiro?
+    - name: ErtekFajta
+      type: MobilLeiro
+      note: "Ebből derül ki, mit jelent a `SzamErtek`: `Osztalyzat`, `Szazalekos` vagy `Szoveges`."
+    - name: ErtekeloTanarNeve
+      type: string?
+    - name: Jelleg
+      type: string
+    - name: SzamErtek
+      type: integer?
+      note: Százalékos értékelésnél a százalék, ami 1 és 5 közé is eshet.
+    - name: SzovegesErtek
+      type: string
+    - name: SulySzazalekErteke
+      type: integer?
+      note: A súly százalékban. A kreta-api és az e-kreta-hun0r-2-0 szövegként olvassa.
+    - name: SzovegesErtekelesRovidNev
+      type: string?
+    - name: OsztalyCsoport
+      type: MobilUid
+    - name: SortIndex
+      type: integer
+  sample:
+    Uid: 9000001,Ertekeles
+    RogzitesDatuma: 2026-10-05T22:00:00Z
+    KeszitesDatuma: 2026-10-06T08:15:00Z
+    Tantargy:
+      Uid: "200045"
+      Nev: matematika
+      Kategoria:
+        Uid: 1010,matematika
+        Nev: matematika
+        Leiras: Matematika
+      SortIndex: 0
+    Tema: Másodfokú egyenletek
+    Tipus:
+      Uid: 1518,evkozi_jegy_ertekeles
+      Nev: evkozi_jegy_ertekeles
+      Leiras: Évközi jegy/értékelés
+    Mod:
+      Uid: 2001,irasbeli_temazaro
+      Nev: irasbeli_temazaro
+      Leiras: Írásbeli témazáró dolgozat
+    ErtekFajta:
+      Uid: 1,Osztalyzat
+      Nev: Osztalyzat
+      Leiras: Osztályzat
+    ErtekeloTanarNeve: Példa Péter
+    Jelleg: Ertekeles
+    SzamErtek: 4
+    SzovegesErtek: Jó(4)
+    SulySzazalekErteke: 100
+    OsztalyCsoport:
+      Uid: "400123"
+    SortIndex: 0
+- name: MobilOsztalyAtlag
+  fields:
+    - name: Uid
+      type: string
+    - name: Tantargy
+      type: MobilTantargy
+    - name: TanuloAtlag
+      type: number?
+      note: A bejelentkezett tanuló átlaga.
+    - name: OsztalyCsoportAtlag
+      type: number?
+    - name: OsztalyCsoportAtlagtolValoElteres
+      type: number?
+  sample:
+    Uid: 200045,TantargyAtlag
+    Tantargy:
+      Uid: "200045"
+      Nev: matematika
+      Kategoria:
+        Uid: 1010,matematika
+        Nev: matematika
+        Leiras: Matematika
+      SortIndex: 0
+    TanuloAtlag: 4.12
+    OsztalyCsoportAtlag: 3.87
+    OsztalyCsoportAtlagtolValoElteres: 0.25
+- name: MobilAtlagPont
+  fields:
+    - name: Atlag
+      type: number
+    - name: Datum
+      type: datetime
+  sample:
+    Atlag: 4.5
+    Datum: 2026-10-05T22:00:00Z
+- name: MobilTantargyiAtlag
+  fields:
+    - name: Uid
+      type: string
+    - name: Tantargy
+      type: MobilTantargy
+    - name: Atlag
+      type: number?
+    - name: AtlagAlakulasaIdoFuggvenyeben
+      type: MobilAtlagPont[]
+      note: Az átlag változása időrendben.
+    - name: SulyozottOsztalyzatOsszege
+      type: number?
+    - name: SulyozottOsztalyzatSzama
+      type: number?
+    - name: SortIndex
+      type: integer?
+  sample:
+    Uid: 200045,TantargyAtlag
+    Tantargy:
+      Uid: "200045"
+      Nev: matematika
+      Kategoria:
+        Uid: 1010,matematika
+        Nev: matematika
+        Leiras: Matematika
+      SortIndex: 0
+    Atlag: 4.12
+    AtlagAlakulasaIdoFuggvenyeben:
+      - Atlag: 4.5
+        Datum: 2026-10-05T22:00:00Z
+    SulyozottOsztalyzatOsszege: 33
+    SulyozottOsztalyzatSzama: 8
+    SortIndex: 0
+- name: MobilCsatolmany
+  fields:
+    - name: Uid
+      type: string
+    - name: Nev
+      type: string
+    - name: Tipus
+      type: string?
+  sample:
+    Uid: "700010"
+    Nev: feladatlap.pdf
+    Tipus: pdf
+- name: MobilOra
+  fields:
+    - name: Uid
+      type: string
+      note: A kliensek szövegként kezelik; nem csak szám.
+    - name: Datum
+      type: datetime
+    - name: KezdetIdopont
+      type: datetime
+    - name: VegIdopont
+      type: datetime
+    - name: Nev
+      type: string
+    - name: Oraszam
+      type: integer?
+    - name: OraEvesSorszama
+      type: integer?
+    - name: OsztalyCsoport
+      type: MobilUidNev?
+    - name: TanarNeve
+      type: string?
+    - name: Tantargy
+      type: MobilTantargy?
+    - name: Tema
+      type: string?
+    - name: TeremNeve
+      type: string?
+    - name: Tipus
+      type: MobilLeiro
+      note: A `TanitasiOra` és az `OrarendiOra` óra, a `TanevRendjeEsemeny` naptári esemény.
+    - name: TanuloJelenlet
+      type: MobilLeiro?
+      note: Hiányzásnál a `Nev` értéke `Hianyzas`.
+    - name: Allapot
+      type: MobilLeiro?
+      note: Elmaradt óránál a `Nev` értéke `Elmaradt`.
+    - name: HelyettesTanarNeve
+      type: string?
+      note: Csak helyettesítésnél van kitöltve.
+    - name: HaziFeladatUid
+      type: string?
+    - name: FeladatGroupUid
+      type: string?
+    - name: NyelviFeladatGroupUid
+      type: string?
+    - name: BejelentettSzamonkeresUid
+      type: string?
+    - name: IsTanuloHaziFeladatEnabled
+      type: boolean
+    - name: IsHaziFeladatMegoldva
+      type: boolean
+    - name: Csatolmanyok
+      type: MobilCsatolmany[]?
+    - name: IsDigitalisOra
+      type: boolean
+    - name: DigitalisEszkozTipus
+      type: string?
+    - name: DigitalisPlatformTipus
+      type: string?
+    - name: DigitalisTamogatoEszkozTipusList
+      type: string[]?
+    - name: Letrehozas
+      type: datetime
+    - name: UtolsoModositas
+      type: datetime
+  sample:
+    Uid: 500100,TanitasiOra
+    Datum: 2026-10-05T22:00:00Z
+    KezdetIdopont: 2026-10-06T06:00:00Z
+    VegIdopont: 2026-10-06T06:45:00Z
+    Nev: matematika
+    Oraszam: 1
+    OraEvesSorszama: 21
+    OsztalyCsoport:
+      Uid: "400123"
+      Nev: "9.A"
+    TanarNeve: Példa Péter
+    Tantargy:
+      Uid: "200045"
+      Nev: matematika
+      Kategoria:
+        Uid: 1010,matematika
+        Nev: matematika
+        Leiras: Matematika
+      SortIndex: 0
+    Tema: Másodfokú egyenletek
+    TeremNeve: 12. terem
+    Tipus:
+      Uid: 1,TanitasiOra
+      Nev: TanitasiOra
+      Leiras: Tanítási óra
+    TanuloJelenlet:
+      Uid: 1,Jelenlet
+      Nev: Jelenlet
+      Leiras: Jelenlét
+    Allapot:
+      Uid: 1,Megtartott
+      Nev: Megtartott
+      Leiras: Megtartott
+    HaziFeladatUid: "600200"
+    IsTanuloHaziFeladatEnabled: false
+    IsHaziFeladatMegoldva: false
+    Csatolmanyok: []
+    IsDigitalisOra: false
+    DigitalisTamogatoEszkozTipusList: []
+    Letrehozas: 2026-08-28T09:00:00
+    UtolsoModositas: 2026-10-06T06:50:00
+- name: MobilHaziFeladat
+  fields:
+    - name: Uid
+      type: string
+    - name: Tantargy
+      type: MobilTantargy?
+    - name: TantargyNeve
+      type: string?
+    - name: RogzitoTanarNeve
+      type: string
+    - name: Szoveg
+      type: string?
+      note: HTML-t tartalmazhat.
+    - name: FeladasDatuma
+      type: datetime
+    - name: HataridoDatuma
+      type: datetime
+    - name: RogzitesIdopontja
+      type: datetime
+    - name: IsTanarRogzitette
+      type: boolean
+    - name: IsTanuloHaziFeladatEnabled
+      type: boolean
+    - name: IsMegoldva
+      type: boolean
+    - name: IsBeadhato
+      type: boolean
+    - name: IsCsatolasEngedelyezes
+      type: boolean
+    - name: Csatolmanyok
+      type: MobilCsatolmany[]?
+    - name: OsztalyCsoport
+      type: MobilUid?
+  sample:
+    Uid: "600200"
+    Tantargy:
+      Uid: "200045"
+      Nev: matematika
+      Kategoria:
+        Uid: 1010,matematika
+        Nev: matematika
+        Leiras: Matematika
+      SortIndex: 0
+    TantargyNeve: matematika
+    RogzitoTanarNeve: Példa Péter
+    Szoveg: <p>Tankönyv 42. oldal, 3. feladat</p>
+    FeladasDatuma: 2026-10-05T22:00:00Z
+    HataridoDatuma: 2026-10-07T22:00:00Z
+    RogzitesIdopontja: 2026-10-06T06:50:00Z
+    IsTanarRogzitette: true
+    IsTanuloHaziFeladatEnabled: false
+    IsMegoldva: false
+    IsBeadhato: false
+    IsCsatolasEngedelyezes: false
+    Csatolmanyok:
+      - Uid: "700010"
+        Nev: feladatlap.pdf
+        Tipus: pdf
+    OsztalyCsoport:
+      Uid: "400123"
+- name: MobilSzamonkeres
+  fields:
+    - name: Uid
+      type: string
+    - name: Datum
+      type: datetime
+      note: A számonkérés napja.
+    - name: BejelentesDatuma
+      type: datetime
+    - name: RogzitoTanarNeve
+      type: string
+    - name: OrarendiOraOraszama
+      type: integer?
+    - name: Tantargy
+      type: MobilTantargy?
+    - name: TantargyNeve
+      type: string?
+    - name: Temaja
+      type: string?
+    - name: Modja
+      type: MobilLeiro
+    - name: OsztalyCsoport
+      type: MobilUid
+  sample:
+    Uid: "800300"
+    Datum: 2026-10-14T22:00:00Z
+    BejelentesDatuma: 2026-10-06T07:00:00Z
+    RogzitoTanarNeve: Példa Péter
+    OrarendiOraOraszama: 1
+    Tantargy:
+      Uid: "200045"
+      Nev: matematika
+      Kategoria:
+        Uid: 1010,matematika
+        Nev: matematika
+        Leiras: Matematika
+      SortIndex: 0
+    TantargyNeve: matematika
+    Temaja: Másodfokú egyenletek
+    Modja:
+      Uid: 2001,irasbeli_temazaro
+      Nev: irasbeli_temazaro
+      Leiras: Írásbeli témazáró dolgozat
+    OsztalyCsoport:
+      Uid: "400123"
+- name: MobilMulasztottOra
+  fields:
+    - name: KezdoDatum
+      type: datetime
+    - name: VegDatum
+      type: datetime
+    - name: Oraszam
+      type: integer?
+  sample:
+    KezdoDatum: 2026-10-06T06:00:00Z
+    VegDatum: 2026-10-06T06:45:00Z
+    Oraszam: 1
+- name: MobilMulasztas
+  fields:
+    - name: Uid
+      type: string
+    - name: Tantargy
+      type: MobilTantargy
+    - name: Ora
+      type: MobilMulasztottOra
+    - name: Datum
+      type: datetime
+      note: A tanítási nap kezdete UTC-ben.
+    - name: RogzitoTanarNeve
+      type: string
+    - name: Tipus
+      type: MobilLeiro
+    - name: Mod
+      type: MobilLeiro
+    - name: KesesPercben
+      type: integer?
+      note: Csak késésnél van kitöltve.
+    - name: KeszitesDatuma
+      type: datetime
+    - name: IgazolasAllapota
+      type: string
+      note: "`Igazolt`, `Igazolatlan` vagy `Igazolando`."
+    - name: IgazolasTipusa
+      type: MobilLeiro?
+    - name: OsztalyCsoport
+      type: MobilUid
+  sample:
+    Uid: "850400"
+    Tantargy:
+      Uid: "200045"
+      Nev: matematika
+      Kategoria:
+        Uid: 1010,matematika
+        Nev: matematika
+        Leiras: Matematika
+      SortIndex: 0
+    Ora:
+      KezdoDatum: 2026-10-06T06:00:00Z
+      VegDatum: 2026-10-06T06:45:00Z
+      Oraszam: 1
+    Datum: 2026-10-05T22:00:00Z
+    RogzitoTanarNeve: Példa Péter
+    Tipus:
+      Uid: 1500,hianyzas
+      Nev: hianyzas
+      Leiras: Hiányzás
+    Mod:
+      Uid: 1,Tanorai_mulasztas
+      Nev: Tanorai_mulasztas
+      Leiras: Tanórai mulasztás
+    KeszitesDatuma: 2026-10-06T06:05:00Z
+    IgazolasAllapota: Igazolt
+    IgazolasTipusa:
+      Uid: 1,Szuloi_igazolas
+      Nev: Szuloi_igazolas
+      Leiras: Szülői igazolás
+    OsztalyCsoport:
+      Uid: "400123"
+- name: MobilFeljegyzes
+  fields:
+    - name: Uid
+      type: string
+    - name: Cim
+      type: string
+    - name: Datum
+      type: datetime
+    - name: KeszitoTanarNeve
+      type: string
+    - name: KeszitesDatuma
+      type: datetime
+    - name: LattamozasDatuma
+      type: datetime?
+    - name: OsztalyCsoport
+      type: MobilUid?
+    - name: Tartalom
+      type: string
+    - name: TartalomFormazott
+      type: string
+      note: Ugyanaz HTML-ként.
+    - name: Tipus
+      type: MobilLeiro
+  sample:
+    Uid: "870500"
+    Cim: Dicséret
+    Datum: 2026-10-05T22:00:00Z
+    KeszitoTanarNeve: Példa Péter
+    KeszitesDatuma: 2026-10-06T09:00:00Z
+    Tartalom: Szép munka az órán.
+    TartalomFormazott: <p>Szép munka az órán.</p>
+    Tipus:
+      Uid: 1,TanuloDicseret
+      Nev: TanuloDicseret
+      Leiras: Dicséret
+- name: MobilFaliujsagElem
+  fields:
+    - name: Uid
+      type: string
+    - name: Cim
+      type: string
+    - name: Tartalom
+      type: string
+      note: HTML-t tartalmazhat.
+    - name: ErvenyessegKezdete
+      type: datetime
+    - name: ErvenyessegVege
+      type: datetime
+    - name: RogzitoNeve
+      type: string
+  sample:
+    Uid: "880600"
+    Cim: Őszi papírgyűjtés
+    Tartalom: <p>Hétfőn kezdődik az udvaron.</p>
+    ErvenyessegKezdete: 2026-10-05T22:00:00Z
+    ErvenyessegVege: 2026-10-12T22:00:00Z
+    RogzitoNeve: Példa Péter
+- name: MobilTagsag
+  fields:
+    - name: BesorolasDatuma
+      type: datetime?
+    - name: KisorolasDatuma
+      type: datetime?
+  sample:
+    BesorolasDatuma: 2026-08-31T22:00:00Z
+- name: MobilOsztalyCsoport
+  fields:
+    - name: Uid
+      type: string
+    - name: Nev
+      type: string
+    - name: Tipus
+      type: string
+      note: Osztálynál `Osztaly`, ezt keresik a kliensek.
+    - name: IsAktiv
+      type: boolean
+    - name: OsztalyFonok
+      type: MobilUid?
+    - name: OsztalyFonokHelyettes
+      type: MobilUid?
+    - name: OktatasNevelesiFeladat
+      type: MobilLeiro
+      note: Az `Uid` kell az átlagok lekéréséhez.
+    - name: OktatasNevelesiKategoria
+      type: MobilLeiro
+    - name: OktatasNevelesiFeladatSortIndex
+      type: integer
+    - name: Tagsagok
+      type: MobilTagsag[]?
+  sample:
+    Uid: "400123"
+    Nev: "9.A"
+    Tipus: Osztaly
+    IsAktiv: true
+    OsztalyFonok:
+      Uid: "300010"
+    OktatasNevelesiFeladat:
+      Uid: 7,Gimnazium
+      Nev: Gimnazium
+      Leiras: Gimnázium
+    OktatasNevelesiKategoria:
+      Uid: 1,Nappali
+      Nev: Nappali
+      Leiras: Nappali
+    OktatasNevelesiFeladatSortIndex: 0
+    Tagsagok:
+      - BesorolasDatuma: 2026-08-31T22:00:00Z
+- name: MobilGondviselo
+  fields:
+    - name: Uid
+      type: string
+    - name: IdpUniqueId
+      type: string
+    - name: Nev
+      type: string
+    - name: EmailCim
+      type: string?
+    - name: Telefonszam
+      type: string?
+    - name: IsTorvenyesKepviselo
+      type: boolean
+    - name: IsNincsFelugyeletiJoga
+      type: boolean
+      note: Igaz, ha a gondviselőnek nincs felügyeleti joga.
+  sample:
+    Uid: "310020"
+    IdpUniqueId: "00000000-0000-4000-8000-000000000002"
+    Nev: Minta Mária
+    EmailCim: minta.maria@example.com
+    Telefonszam: "+36000000000"
+    IsTorvenyesKepviselo: true
+    IsNincsFelugyeletiJoga: false
+- name: MobilBankszamla
+  fields:
+    - name: BankszamlaSzam
+      type: string
+    - name: BankszamlaTulajdonosTipusId
+      type: integer?
+    - name: BankszamlaTulajdonosNeve
+      type: string?
+    - name: IsReadOnly
+      type: boolean
+      note: Ha igaz, a számla nem módosítható.
+  sample:
+    BankszamlaSzam: "00000000-00000000-00000000"
+    BankszamlaTulajdonosTipusId: 1
+    BankszamlaTulajdonosNeve: Minta Mária
+    IsReadOnly: false
+- name: MobilRendszermodul
+  fields:
+    - name: IsAktiv
+      type: boolean
+    - name: Tipus
+      type: string
+      note: Például `Eugyintezes`, `LEP`, `NEP`, `PedterKerdoiv`.
+    - name: Url
+      type: string?
+  sample:
+    IsAktiv: true
+    Tipus: Eugyintezes
+- name: MobilTestreszabas
+  fields:
+    - name: IsDiakRogzithetHaziFeladatot
+      type: boolean
+    - name: IsTanorakTemajaMegtekinthetoEllenorzoben
+      type: boolean
+    - name: IsOsztalyAtlagMegjeleniteseEllenorzoben
+      type: boolean
+      note: Ha hamis, az iskola nem mutatja az osztályátlagot.
+    - name: IsElerhetosegSzerkesztheto
+      type: boolean
+    - name: ErtekelesekMegjelenitesenekKesleltetesenekMerteke
+      type: integer
+    - name: KovetkezoTelepitesDatuma
+      type: datetime?
+  sample:
+    IsDiakRogzithetHaziFeladatot: false
+    IsTanorakTemajaMegtekinthetoEllenorzoben: true
+    IsOsztalyAtlagMegjeleniteseEllenorzoben: true
+    IsElerhetosegSzerkesztheto: true
+    ErtekelesekMegjelenitesenekKesleltetesenekMerteke: 0
+    KovetkezoTelepitesDatuma: 2026-11-01T20:00:00Z
+- name: MobilIntezmenyAdat
+  fields:
+    - name: Uid
+      type: string
+    - name: TeljesNev
+      type: string
+    - name: RovidNev
+      type: string
+    - name: Rendszermodulok
+      type: MobilRendszermodul[]
+    - name: TestreszabasBeallitasok
+      type: MobilTestreszabas
+  sample:
+    Uid: "100001"
+    TeljesNev: Minta Gimnázium
+    RovidNev: Minta Gimn.
+    Rendszermodulok:
+      - IsAktiv: true
+        Tipus: Eugyintezes
+    TestreszabasBeallitasok:
+      IsDiakRogzithetHaziFeladatot: false
+      IsTanorakTemajaMegtekinthetoEllenorzoben: true
+      IsOsztalyAtlagMegjeleniteseEllenorzoben: true
+      IsElerhetosegSzerkesztheto: true
+      ErtekelesekMegjelenitesenekKesleltetesenekMerteke: 0
+      KovetkezoTelepitesDatuma: 2026-11-01T20:00:00Z
+- name: MobilTanuloAdatlap
+  fields:
+    - name: Uid
+      type: string
+    - name: IdpUniqueId
+      type: string
+    - name: TanevUid
+      type: string
+      note: Évente változik. A kreta-api, a kreta-js és az e-kreta-hun0r-2-0 számként írja le.
+    - name: IntezmenyNev
+      type: string
+    - name: IntezmenyAzonosito
+      type: string
+    - name: Nev
+      type: string
+    - name: SzuletesiNev
+      type: string
+    - name: SzuletesiHely
+      type: string
+    - name: AnyjaNeve
+      type: string
+    - name: Telefonszam
+      type: string?
+    - name: EmailCim
+      type: string?
+    - name: Cimek
+      type: string[]
+    - name: SzuletesiDatum
+      type: datetime
+    - name: SzuletesiEv
+      type: integer
+    - name: SzuletesiHonap
+      type: integer
+    - name: SzuletesiNap
+      type: integer
+    - name: Gondviselok
+      type: MobilGondviselo[]
+    - name: Bankszamla
+      type: MobilBankszamla
+    - name: Intezmeny
+      type: MobilIntezmenyAdat
+  sample:
+    Uid: "250001"
+    IdpUniqueId: "00000000-0000-4000-8000-000000000001"
+    TanevUid: "1001"
+    IntezmenyNev: Minta Gimnázium
+    IntezmenyAzonosito: klik000000000
+    Nev: Minta Márta
+    SzuletesiNev: Minta Márta
+    SzuletesiHely: Mintaváros
+    AnyjaNeve: Minta Mária
+    EmailCim: minta.marta@example.com
+    Cimek:
+      - 0000 Mintaváros, Minta utca 1.
+    SzuletesiDatum: 2010-12-31T23:00:00Z
+    SzuletesiEv: 2011
+    SzuletesiHonap: 1
+    SzuletesiNap: 1
+    Gondviselok:
+      - Uid: "310020"
+        IdpUniqueId: "00000000-0000-4000-8000-000000000002"
+        Nev: Minta Mária
+        EmailCim: minta.maria@example.com
+        Telefonszam: "+36000000000"
+        IsTorvenyesKepviselo: true
+        IsNincsFelugyeletiJoga: false
+    Bankszamla:
+      BankszamlaSzam: "00000000-00000000-00000000"
+      BankszamlaTulajdonosTipusId: 1
+      BankszamlaTulajdonosNeve: Minta Mária
+      IsReadOnly: false
+    Intezmeny:
+      Uid: "100001"
+      TeljesNev: Minta Gimnázium
+      RovidNev: Minta Gimn.
+      Rendszermodulok:
+        - IsAktiv: true
+          Tipus: Eugyintezes
+      TestreszabasBeallitasok:
+        IsDiakRogzithetHaziFeladatot: false
+        IsTanorakTemajaMegtekinthetoEllenorzoben: true
+        IsOsztalyAtlagMegjeleniteseEllenorzoben: true
+        IsElerhetosegSzerkesztheto: true
+        ErtekelesekMegjelenitesenekKesleltetesenekMerteke: 0
+        KovetkezoTelepitesDatuma: 2026-11-01T20:00:00Z
+- name: MobilIntezmenyBeallitas
+  fields:
+    - name: IsTanorakTemajaMegtekinthetoEllenorzoben
+      type: boolean
+    - name: IsOsztalyAtlagMegjeleniteseEllenorzoben
+      type: boolean
+      note: Ha hamis, az iskola nem mutatja az osztályátlagot.
+    - name: ErtekelesekMegjelenitesenekKesleltetesenekMerteke
+      type: integer
+    - name: KovetkezoTelepitesDatuma
+      type: datetime?
+  sample:
+    IsTanorakTemajaMegtekinthetoEllenorzoben: true
+    IsOsztalyAtlagMegjeleniteseEllenorzoben: true
+    ErtekelesekMegjelenitesenekKesleltetesenekMerteke: 0
+    KovetkezoTelepitesDatuma: 2026-11-01T20:00:00Z
+- name: MobilIntezmeny
+  fields:
+    - name: Uid
+      type: string
+    - name: RovidNev
+      type: string?
+    - name: Rendszermodulok
+      type: MobilRendszermodul[]
+    - name: TestreszabasBeallitasok
+      type: MobilIntezmenyBeallitas
+  sample:
+    Uid: "100001"
+    RovidNev: Minta Gimn.
+    Rendszermodulok:
+      - IsAktiv: true
+        Tipus: Eugyintezes
+    TestreszabasBeallitasok:
+      IsTanorakTemajaMegtekinthetoEllenorzoben: true
+      IsOsztalyAtlagMegjeleniteseEllenorzoben: true
+      ErtekelesekMegjelenitesenekKesleltetesenekMerteke: 0
+      KovetkezoTelepitesDatuma: 2026-11-01T20:00:00Z
+- name: MobilIdoszak
+  fields:
+    - name: Id
+      type: string?
+    - name: Kezdete
+      type: datetime
+    - name: Vege
+      type: datetime?
+  sample:
+    Id: "1"
+    Kezdete: 2026-01-31T23:00:00Z
+    Vege: 2026-06-14T22:00:00Z
+- name: MobilJogviszony
+  fields:
+    - name: OsztalyNev
+      type: string?
+    - name: OsztalyfonokNev
+      type: string?
+    - name: KoznevelesiAlapfeladat
+      type: string?
+    - name: FeladatEllatasiHelyId
+      type: string?
+    - name: Kezdete
+      type: datetime?
+    - name: VarhatoBefejezese
+      type: datetime?
+    - name: Szunetelesek
+      type: MobilIdoszak[]?
+  sample:
+    OsztalyNev: "9.A"
+    OsztalyfonokNev: Példa Péter
+    KoznevelesiAlapfeladat: gimnáziumi nevelés-oktatás
+    FeladatEllatasiHelyId: "101"
+    Kezdete: 2026-08-31T22:00:00Z
+    Szunetelesek: []
+- name: MobilSzakvelemeny
+  fields:
+    - name: Szakvelemeny
+      type: string?
+    - name: SzakvelemenySzama
+      type: string?
+    - name: KiallitasanakKelte
+      type: string?
+      note: A dátum pontos alakját egyik forrás sem írja le.
+    - name: KiallitoSzakertoiBizottsagNeve
+      type: string?
+    - name: KiallitoSzakertoiBizottsagCime
+      type: string?
+    - name: SzakertoiBizottsagJavaslata
+      type: string?
+    - name: KovetkezoKotelezoFelulvizsgalatIdopontja
+      type: string?
+    - name: FelulvizsgalatIdopontjaTanev
+      type: string?
+    - name: LetszamSuly
+      type: string?
+    - name: FogyatekossagNehanyTipusa
+      type: string?
+      note: Csak az `SNI` alatt szerepel.
+  sample:
+    Szakvelemeny: Minta szakvélemény
+    SzakvelemenySzama: MINTA-1/2026
+    KiallitasanakKelte: 2026-02-01T00:00:00
+    KiallitoSzakertoiBizottsagNeve: Minta Szakértői Bizottság
+    KiallitoSzakertoiBizottsagCime: 0000 Mintaváros, Minta tér 1.
+    FelulvizsgalatIdopontjaTanev: 2027/2028
+- name: MobilTovabbiAdatok
+  fields:
+    - name: OktatasiAzonosito
+      type: string
+    - name: MeresiAzonosito
+      type: string?
+    - name: ElozoIntezmeny
+      type: string?
+    - name: Jogviszonyok
+      type: MobilJogviszony[]
+      note: A kreta-homeassistant a legkésőbb kezdődőt veszi érvényesnek.
+    - name: BTMN
+      type: MobilSzakvelemeny?
+      note: Beilleszkedési, tanulási vagy magatartási nehézség szakvéleménye.
+    - name: SNI
+      type: MobilSzakvelemeny?
+      note: Sajátos nevelési igény szakvéleménye.
+    - name: BiztosKezdetGyerekhaz
+      type: MobilIdoszak?
+  sample:
+    OktatasiAzonosito: "70000000000"
+    MeresiAzonosito: M0000000
+    Jogviszonyok:
+      - OsztalyNev: "9.A"
+        OsztalyfonokNev: Példa Péter
+        KoznevelesiAlapfeladat: gimnáziumi nevelés-oktatás
+        FeladatEllatasiHelyId: "101"
+        Kezdete: 2026-08-31T22:00:00Z
+        Szunetelesek: []
+- name: MobilGondviseloAdatlap
+  fields:
+    - name: Elotag
+      type: string?
+    - name: Vezeteknev
+      type: string?
+    - name: Utonev
+      type: string?
+    - name: SzuletesiVezeteknev
+      type: string?
+    - name: SzuletesiUtonev
+      type: string?
+    - name: SzuletesiHely
+      type: string?
+    - name: SzuletesiDatum
+      type: datetime?
+    - name: AnyjaVezeteknev
+      type: string?
+    - name: AnyjaUtonev
+      type: string?
+  sample:
+    Vezeteknev: Minta
+    Utonev: Mária
+    SzuletesiVezeteknev: Példa
+    SzuletesiUtonev: Mária
+    SzuletesiHely: Mintaváros
+    SzuletesiDatum: 1980-01-01T00:00:00
+    AnyjaVezeteknev: Példa
+    AnyjaUtonev: Anna
+- name: MobilElerhetoseg
+  fields:
+    - name: Email
+      type: string?
+    - name: Telefonszam
+      type: string?
+  sample:
+    Email: minta.marta@example.com
+    Telefonszam: "+36000000000"
+- name: MobilEszkozRegisztracio
+  fields:
+    - name: Id
+      type: string
+    - name: RegisztracioIdopontja
+      type: string
+  sample:
+    Id: "1"
+    RegisztracioIdopontja: 2026-09-10T10:00:00Z
+- name: MobilNapiOsszefoglalo
+  fields:
+    - name: Ertekelesek
+      type: integer
+    - name: Mulasztasok
+      type: integer
+    - name: Feljegyzesek
+      type: integer
+    - name: Bejelentettszamonkeresek
+      type: integer
+    - name: Hazifeladatok
+      type: integer
+    - name: Uzenetek
+      type: integer
+    - name: Orarendvaltozasok
+      type: integer
+  sample:
+    Ertekelesek: 2
+    Mulasztasok: 0
+    Feljegyzesek: 1
+    Bejelentettszamonkeresek: 1
+    Hazifeladatok: 3
+    Uzenetek: 0
+    Orarendvaltozasok: 1
+- name: MobilEmailCim
+  fields:
+    - name: Uid
+      type: string
+    - name: Email
+      type: string
+  sample:
+    Uid: "320001"
+    Email: pelda.peter@example.com
+- name: MobilTelefonszam
+  fields:
+    - name: Uid
+      type: string
+    - name: Telefonszam
+      type: string
+  sample:
+    Uid: "330001"
+    Telefonszam: "+36000000000"
+- name: MobilAlkalmazott
+  fields:
+    - name: Uid
+      type: string
+    - name: Nev
+      type: string
+    - name: Emailek
+      type: MobilEmailCim[]
+    - name: Telefonok
+      type: MobilTelefonszam[]
+  sample:
+    Uid: "300010"
+    Nev: Példa Péter
+    Emailek:
+      - Uid: "320001"
+        Email: pelda.peter@example.com
+    Telefonok:
+      - Uid: "330001"
+        Telefonszam: "+36000000000"
+- name: MobilTanar
+  fields:
+    - name: Uid
+      type: string
+    - name: Alkalmazott
+      type: MobilAlkalmazott
+  sample:
+    Uid: "300010"
+    Alkalmazott:
+      Uid: "300010"
+      Nev: Példa Péter
+      Emailek:
+        - Uid: "320001"
+          Email: pelda.peter@example.com
+      Telefonok:
+        - Uid: "330001"
+          Telefonszam: "+36000000000"
+- name: MobilFonokOsztaly
+  fields:
+    - name: Uid
+      type: string
+    - name: Nev
+      type: string
+    - name: OktatasNevelesiKategoria
+      type: MobilLeiro?
+  sample:
+    Uid: "400123"
+    Nev: "9.A"
+    OktatasNevelesiKategoria:
+      Uid: 1,Nappali
+      Nev: Nappali
+      Leiras: Nappali
+- name: MobilOsztalyfonok
+  fields:
+    - name: Uid
+      type: string
+    - name: Osztalyai
+      type: MobilFonokOsztaly[]
+    - name: Tanar
+      type: MobilTanar
+  sample:
+    Uid: "300010"
+    Osztalyai:
+      - Uid: "400123"
+        Nev: "9.A"
+        OktatasNevelesiKategoria:
+          Uid: 1,Nappali
+          Nev: Nappali
+          Leiras: Nappali
+    Tanar:
+      Uid: "300010"
+      Alkalmazott:
+        Uid: "300010"
+        Nev: Példa Péter
+        Emailek:
+          - Uid: "320001"
+            Email: pelda.peter@example.com
+        Telefonok:
+          - Uid: "330001"
+            Telefonszam: "+36000000000"
+- name: MobilFogadooraIdopont
+  fields:
+    - name: Uid
+      type: string
+    - name: KezdoIdopont
+      type: datetime
+    - name: VegIdopont
+      type: datetime
+    - name: IsJelentkeztem
+      type: boolean
+      note: Igaz, ha a belépett felhasználó foglalta le.
+  sample:
+    Uid: "910001"
+    KezdoIdopont: 2026-11-10T16:00:00Z
+    VegIdopont: 2026-11-10T16:10:00Z
+    IsJelentkeztem: false
+- name: MobilFogadoora
+  fields:
+    - name: Uid
+      type: string
+    - name: KezdoIdopont
+      type: datetime
+    - name: VegIdopont
+      type: datetime
+    - name: JelentkezesHatarido
+      type: datetime?
+    - name: IsJelentkezesFeatureEnabled
+      type: boolean
+      note: Hamis, ha nem lehet időpontot foglalni.
+    - name: Terem
+      type: MobilUidNev?
+    - name: Idopontok
+      type: MobilFogadooraIdopont[]
+  sample:
+    Uid: "900001"
+    KezdoIdopont: 2026-11-10T16:00:00Z
+    VegIdopont: 2026-11-10T17:00:00Z
+    JelentkezesHatarido: 2026-11-09T22:00:00Z
+    IsJelentkezesFeatureEnabled: true
+    Terem:
+      Uid: "450001"
+      Nev: 12. terem
+    Idopontok:
+      - Uid: "910001"
+        KezdoIdopont: 2026-11-10T16:00:00Z
+        VegIdopont: 2026-11-10T16:10:00Z
+        IsJelentkeztem: false
+- name: MobilTanarFogadoorai
+  fields:
+    - name: Tanar
+      type: MobilUidNev
+    - name: Fogadoorak
+      type: MobilFogadoora[]
+  sample:
+    Tanar:
+      Uid: "300010"
+      Nev: Példa Péter
+    Fogadoorak:
+      - Uid: "900001"
+        KezdoIdopont: 2026-11-10T16:00:00Z
+        VegIdopont: 2026-11-10T17:00:00Z
+        JelentkezesHatarido: 2026-11-09T22:00:00Z
+        IsJelentkezesFeatureEnabled: true
+        Terem:
+          Uid: "450001"
+          Nev: 12. terem
+        Idopontok:
+          - Uid: "910001"
+            KezdoIdopont: 2026-11-10T16:00:00Z
+            VegIdopont: 2026-11-10T16:10:00Z
+            IsJelentkeztem: false
+- name: MobilLepEloadas
+  fields:
+    - name: Uid
+      type: string
+      note: Engedélyezésnél ez az `EloadasId`.
+    - name: EloadasNev
+      type: string
+    - name: EloadasKezdete
+      type: datetime
+    - name: EloadasVege
+      type: datetime
+    - name: Helyszin
+      type: string
+    - name: SzervezetNev
+      type: string
+    - name: Datum
+      type: datetime
+      note: A kreta-api a létrehozás idejének nevezi.
+    - name: Megjelent
+      type: boolean
+    - name: GondviseloElfogadas
+      type: boolean?
+      note: Hiányzik, amíg a gondviselő nem döntött.
+  sample:
+    Uid: "950001"
+    EloadasNev: Minta bábelőadás
+    EloadasKezdete: 2026-11-20T09:00:00Z
+    EloadasVege: 2026-11-20T10:30:00Z
+    Helyszin: Minta Színház
+    SzervezetNev: Minta Társulat
+    Datum: 2026-10-20T08:00:00Z
+    Megjelent: false
+- name: MobilNepProgram
+  fields:
+    - name: Id
+      type: integer
+    - name: ProgramNev
+      type: string
+    - name: Kezdete
+      type: datetime
+    - name: Vege
+      type: datetime
+    - name: Helyszin
+      type: string
+    - name: SzervezetNev
+      type: string
+    - name: Datum
+      type: datetime
+      note: A kreta-api a létrehozás idejének nevezi.
+    - name: Megjelent
+      type: boolean
+    - name: GondviseloElfogadas
+      type: boolean?
+      note: Hiányzik, amíg a gondviselő nem döntött.
+  sample:
+    Id: 960001
+    ProgramNev: Minta program
+    Kezdete: 2026-11-25T09:00:00Z
+    Vege: 2026-11-25T12:00:00Z
+    Helyszin: Minta Művelődési Ház
+    SzervezetNev: Minta Egyesület
+    Datum: 2026-10-20T08:00:00Z
+    Megjelent: false
+- name: MobilKerdes
+  fields:
+    - name: Id
+      type: integer
+    - name: Text
+      type: string
+    - name: Tipus
+      type: string
+      note: A tinta szerint `Grade` esetén 1 és 5 közötti szám, `Text` esetén szöveg a válasz.
+  sample:
+    Id: 1
+    Text: Mennyire érthetőek az órák?
+    Tipus: Grade
+- name: MobilKerdoiv
+  fields:
+    - name: Id
+      type: integer
+    - name: BekuldesVege
+      type: datetime?
+    - name: Kerdesek
+      type: MobilKerdes[]
+  sample:
+    Id: 10
+    BekuldesVege: 2026-12-15T22:59:00Z
+    Kerdesek:
+      - Id: 1
+        Text: Mennyire érthetőek az órák?
+        Tipus: Grade
+- name: MobilTanarKerdoiv
+  fields:
+    - name: TanarId
+      type: integer
+    - name: TanarNev
+      type: string
+    - name: TanitottTantargyak
+      type: string
+    - name: Kerdoiv
+      type: MobilKerdoiv
+  sample:
+    TanarId: 300010
+    TanarNev: Példa Péter
+    TanitottTantargyak: matematika
+    Kerdoiv:
+      Id: 10
+      BekuldesVege: 2026-12-15T22:59:00Z
+      Kerdesek:
+        - Id: 1
+          Text: Mennyire érthetőek az órák?
+          Tipus: Grade
+- name: MobilKerdoivek
+  fields:
+    - name: BekuldesKezdete
+      type: datetime?
+    - name: BekuldesVege
+      type: datetime?
+    - name: Kerdoivek
+      type: MobilTanarKerdoiv[]
+  sample:
+    BekuldesKezdete: 2026-11-30T23:00:00Z
+    BekuldesVege: 2026-12-15T22:59:00Z
+    Kerdoivek:
+      - TanarId: 300010
+        TanarNev: Példa Péter
+        TanitottTantargyak: matematika
+        Kerdoiv:
+          Id: 10
+          BekuldesVege: 2026-12-15T22:59:00Z
+          Kerdesek:
+            - Id: 1
+              Text: Mennyire érthetőek az órák?
+              Tipus: Grade
+- name: MobilTanevRendjeElem
+  fields:
+    - name: Uid
+      type: string
+    - name: Datum
+      type: datetime
+    - name: Naptipus
+      type: MobilLeiro
+    - name: OsztalyCsoport
+      type: MobilUid?
+    - name: ElteroOrarendSzerintiTanitasiNap
+      type: MobilLeiro?
+      note: Melyik nap órarendje szerint tanítanak, ha nem a szokásos szerint.
+    - name: OrarendiNapHetirendje
+      type: MobilLeiro?
+      note: Melyik hét órarendje érvényes, például A vagy B hét.
+  sample:
+    Uid: "970001"
+    Datum: 2026-10-22T22:00:00Z
+    Naptipus:
+      Uid: 1,unnepnap
+      Nev: unnepnap
+      Leiras: Ünnepnap
+    OrarendiNapHetirendje:
+      Uid: 1,A_het
+      Nev: A_het
+      Leiras: A hét
+- name: MobilHetirend
+  fields:
+    - name: Uid
+      type: string
+    - name: KezdoNapDatuma
+      type: datetime
+    - name: VegNapDatuma
+      type: datetime
+    - name: HetSorszama
+      type: integer?
+      note: A tanév hányadik hete.
+    - name: Tipus
+      type: MobilLeiro?
+      note: A `Leiras` a kiírható név. A pala szerint `Minden héten`, ha nincs váltakozó hét.
+  sample:
+    Uid: "980001"
+    KezdoNapDatuma: 2026-10-04T22:00:00Z
+    VegNapDatuma: 2026-10-10T22:00:00Z
+    HetSorszama: 6
+    Tipus:
+      Uid: 2,A_het
+      Nev: A_het
+      Leiras: A hét
+- name: MobilDigitalisBizonyitvany
+  fields:
+    - name: Id
+      type: integer
+    - name: Megnevezes
+      type: string?
+    - name: TanevNev
+      type: string?
+    - name: TipusNev
+      type: string?
+    - name: KiallitasDatum
+      type: datetime?
+  sample:
+    Id: 990001
+    Megnevezes: Év végi bizonyítvány
+    TanevNev: 2025/2026
+    TipusNev: Bizonyítvány
+    KiallitasDatum: 2026-06-20T00:00:00
+- name: MobilRgyk
+  fields:
+    - name: Id
+      type: integer
+    - name: Szam
+      type: string
+    - name: ErvKezdete
+      type: string
+    - name: ErvVege
+      type: string
+  sample:
+    Id: 1
+    Szam: MINTA-1/2026
+    ErvKezdete: 2026-08-31T22:00:00Z
+    ErvVege: 2027-08-30T22:00:00Z
+- name: MobilTanszercsomag
+  fields:
+    - name: OsztasKezdete
+      type: string?
+    - name: OsztasVege
+      type: string?
+    - name: Atvetel
+      type: string?
+    - name: IsIgenyelt
+      type: boolean
+    - name: RgykList
+      type: MobilRgyk[]
+      note: Rendszeres gyermekvédelmi kedvezményről szóló határozatok (a kreta-api elnevezése szerint).
+  sample:
+    OsztasKezdete: 2026-08-24T22:00:00Z
+    OsztasVege: 2026-08-30T22:00:00Z
+    IsIgenyelt: false
+    RgykList:
+      - Id: 1
+        Szam: MINTA-1/2026
+        ErvKezdete: 2026-08-31T22:00:00Z
+        ErvVege: 2027-08-30T22:00:00Z
+- name: MobilIgazolas
+  fields:
+    - name: Id
+      type: unknown
+      note: A sulihub szöveggé alakítja; az eredeti típusa nem ismert.
+    - name: Kezdete
+      type: datetime
+    - name: Vege
+      type: datetime
+    - name: Tipusa
+      type: MobilLeiro
+    - name: Megjegyzes
+      type: string?
+  sample:
+    Id: "860001"
+    Kezdete: 2026-10-05T22:00:00Z
+    Vege: 2026-10-07T22:00:00Z
+    Tipusa:
+      Uid: 2,Orvosi_igazolas
+      Nev: Orvosi_igazolas
+      Leiras: Orvosi igazolás
+- name: MobilTanevRendjeNap
+  fields:
+    - name: Datum
+      type: datetime
+    - name: Naptipus
+      type: MobilLeiro
+  sample:
+    Datum: 2026-10-22T22:00:00Z
+    Naptipus:
+      Uid: 1,unnepnap
+      Nev: unnepnap
+      Leiras: Ünnepnap

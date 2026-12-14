@@ -3,35 +3,54 @@ group: mobile
 host: school
 path: /ellenorzo/V3/Sajat/HaziFeladatok/Csatolmanyok/{}
 address: confirmed
+title: Házi feladat csatolmánya (régi cím)
+summary: Egy házi feladathoz feltöltött fájlt tölt le, az azonosító és a típus együttes megadásával.
+why:
+  text: A házi feladat válasza csak a csatolmány nevét és azonosítóját adja, a megnyitáshoz maga a fájl kell.
+  origin: our-reading
 quirks:
-  - Az ellenorzo alkalmazás az azonosító után egy ,Csatolmany végződést is fűz a címhez.
+  - "Az azonosító után vessző és a típus áll: az ellenorzo mindig `{id},Csatolmany` alakot küld, a novynaplo a csatolmány `Tipus` mezőjét."
+  - A folio, a tinta és az app-legacy ugyanerre a `sajat/Csatolmany/{id}` címet használja. Nem ismert, hogy ez a régebbi cím működik-e még.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
       - name: id
         in: path
         required: true
+        note: A csatolmány azonosítója, vesszővel utána a típusa.
+    responseNote: A fájl tartalma, nem JSON.
     errors: []
 usage:
   - app: bru02-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A címet összeállító függvény megvan, de semmi nem hívja.
     evidence:
       - file: lib/client/api.dart
         line: 65
   - app: ellenorzo
     method: GET
-    state: unchecked
+    state: called
+    how: A házi feladat csatolmányát tölti le; az azonosító után a `,Csatolmany` szöveget fűzi.
     evidence:
       - file: src/app/_services/kreta-v3.service.ts
         line: 480
+      - file: src/app/_models/user.ts
+        line: 806
+      - file: src/app/timetable-homeworks/timetable-homeworks.page.ts
+        line: 106
   - app: novynaplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A házi feladat csatolmányát tölti le; az azonosító után vesszővel a típust is elküldi.
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 53
+      - file: lib/API/requestHandler.dart
+        line: 991
+      - file: lib/ui/screens/homework_detail_tab.dart
+        line: 234
 sources: []

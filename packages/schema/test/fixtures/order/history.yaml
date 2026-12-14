@@ -1,0 +1,19 @@
+- date: 2022-11
+  kind: api
+  title: Második
+  text: Szöveg.
+  apps:
+    - demo-app
+  sources:
+    - title: Forrás
+      url: https://example.invalid/b
+      readOn: 2026-01-01
+  note: Megjegyzés.
+- date: "2022"
+  kind: kreta
+  title: Első
+  text: Szöveg.
+  sources:
+    - title: Forrás
+      url: https://example.invalid/a
+      readOn: 2026-01-01

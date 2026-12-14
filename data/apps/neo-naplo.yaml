@@ -10,5 +10,5 @@ status: unknown
 statusReason: A tároló archivált, és a README szerint fejlesztés alatt állt; az archivált állapot nem bizonyíték, és a webes végpontokat is használta.
 license: null
 lastActive: "2021-06-04"
-login: A régi, iskolánkénti címen, névvel és jelszóval kér tokent. A tokent a frissítő tokennel újítja meg.
+login: Az iskola saját címén (/idp/api/v1/Token), névvel és jelszóval kér tokent. A tokent a frissítő tokennel újítja meg.
 summary: Laravel és Vue alapú webes Kréta-kliens statisztikákkal, kártyákkal és sötét móddal.

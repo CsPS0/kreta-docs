@@ -3,40 +3,89 @@ group: mobile
 host: school
 path: /ellenorzo/v3/TargyiEszkoz/Regisztracio
 address: confirmed
-quirks: []
+title: Eszközigénylés adatai
+summary: A gondviselő tárgyieszköz-igénylését küldi el, vagy a meglévő igénylés azonosítóját és időpontját adja vissza.
+why:
+  text: A könyvtárak a mobilalkalmazás API-ját képezik le, ezért ez is benne van. A vizsgált alkalmazások közül egyik sem hívja.
+  origin: our-reading
+quirks:
+  - Küldéskor a törzs ugyanaz, mint a gondviselő adatlapjának módosításánál.
+  - A kreta-api és a kreta-js JSON-ban, az e-kreta-hun0r-2-0 űrlapként küldi. Nem ismert, hogy a szerver mindkettőt elfogadja-e.
 reviewed: false
 verified: null
 operations:
   - method: POST
-    effect: unknown
-    params: []
+    effect: write
+    params:
+      - name: Elotag
+        in: body
+        required: unknown
+      - name: Vezeteknev
+        in: body
+        required: unknown
+      - name: Utonev
+        in: body
+        required: unknown
+      - name: SzuletesiVezeteknev
+        in: body
+        required: unknown
+      - name: SzuletesiUtonev
+        in: body
+        required: unknown
+      - name: SzuletesiHely
+        in: body
+        required: unknown
+      - name: SzuletesiDatum
+        in: body
+        required: unknown
+      - name: AnyjaVezeteknev
+        in: body
+        required: unknown
+      - name: AnyjaUtonev
+        in: body
+        required: unknown
+      - name: IsElfogadottAszf
+        in: body
+        required: unknown
+        note: Igaz, ha a gondviselő elfogadta a feltételeket.
+    responseNote: Nem ismert; egyik kliens sem olvas ki belőle adatot.
     errors: []
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    response: MobilEszkozRegisztracio
     errors: []
 usage:
   - app: e-kreta-hun0r-2-0
     method: POST
-    state: unchecked
+    state: called
+    how: A könyvtár `post_teszek_registration` függvénye küldi el a gondviselő adatait űrlapként.
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 456
+      - file: src/kreta/mobile/endpoints.py
+        line: 454
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A könyvtár `postTeszekRegistration` függvénye küldi el a gondviselő adatait JSON-ban, a `getTeszekRegistration` pedig GET kéréssel kéri le a meglévő regisztrációt.
     evidence:
       - file: MobileApi.cs
         line: 190
       - file: MobileApi.cs
         line: 240
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A könyvtár `postTeszekRegistration` függvénye küldi el a gondviselő adatait JSON-ban, a `getTeszekRegistration` pedig GET kéréssel kéri le a meglévő regisztrációt.
     evidence:
       - file: src/api.ts
         line: 68
       - file: src/api.ts
         line: 73
+      - file: src/lib/MobileApiV3.ts
+        line: 492
+      - file: src/lib/MobileApiV3.ts
+        line: 602
 sources:
   - nzx

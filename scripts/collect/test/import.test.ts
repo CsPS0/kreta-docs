@@ -1,5 +1,5 @@
 import { afterAll, beforeEach, describe, expect, test } from "bun:test";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
 import { loadDataset } from "@kreta-docs/schema";
@@ -598,6 +598,44 @@ describe("the hand-kept file", () => {
     expect(read("mobile/sajat-other").usage).toEqual([]);
   });
 
+  test("an excluded file gives no evidence, not even a line the research names", () => {
+    const line = (name: string) => js(`get("${url(`/ellenorzo/v3/Sajat/${name}`)}")`);
+    setup({ repos: [{ slug: "alpha", files: { "secret.js": line("Hidden"), "api.js": line("Shown") } },
+      { slug: "beta", files: { "secret.js": line("Hidden") } }] });
+    write(dataDir, "excluded-sources.yaml", "- {app: alpha, file: secret.js, reason: Magánadat van benne.}\n");
+    call(research({
+      "{school}/ellenorzo/v3/sajat/hidden": ep({ code: { o_alpha: ["secret.js:1"], o_beta: ["secret.js:1"] } }),
+      "{school}/ellenorzo/v3/sajat/shown": ep({ code: { o_alpha: ["api.js:1"] } }),
+    }));
+    expect(read("mobile/sajat-hidden").usage.map((u: { app: string }) => u.app)).toEqual(["beta"]);
+    expect(read("mobile/sajat-shown").usage[0].evidence).toEqual([{ file: "api.js", line: 1 }]);
+  });
+
+  test("an excluded file of an app that is not checked out gets no research evidence either", () => {
+    setup({ repos: [{ slug: "alpha" }, { slug: "ekreta-rs", repo: "o/ekreta" }] });
+    write(dataDir, "excluded-sources.yaml", "- {app: alpha, file: secret.js, reason: r}\n- {app: ekreta-rs, file: src/endpoints/messages.rs, reason: r}\n");
+    call(research({
+      "{school}/ellenorzo/v3/sajat/x": ep({ code: { o_alpha: ["secret.js:1", "api.js:2"] }, docs: { o_ekreta: ["ekreta-0.4.5/src/endpoints/messages.rs:5", "ekreta-0.4.5/src/endpoints/other.rs:6"] } }),
+    }));
+    const usage = read("mobile/sajat-x").usage;
+    expect(usage.find((u: { app: string }) => u.app === "alpha").evidence).toEqual([{ file: "api.js", line: 2 }]);
+    expect(JSON.stringify(usage)).not.toContain("messages.rs");
+    expect(JSON.stringify(usage)).toContain("other.rs");
+  });
+
+  test("an excluded file is never opened by a line the research names", () => {
+    setup({ repos: [{ slug: "alpha", files: { "api.js": js(`get("${url("/ellenorzo/v3/Sajat/Shown")}")`) } }] });
+    mkdirSync(join(repoDir, "alpha", "Secret.js"));
+    write(dataDir, "excluded-sources.yaml", "- {app: alpha, file: secret.js, reason: r}\n");
+    expect(() => call(research({ "{school}/ellenorzo/v3/sajat/hidden": ep({ code: { o_alpha: ["Secret.js:1"] } }) }))).not.toThrow();
+  });
+
+  test("a research line with a non-canonical file path is refused", () => {
+    setup({ repos: [{ slug: "alpha", files: { "api.js": base } }] });
+    for (const bad of ["./api.js:1", "/api.js:1", "a//api.js:1", "../api.js:1"])
+      expect(() => call(research({ "{school}/ellenorzo/v3/sajat/x": ep({ code: { o_alpha: [bad] } }) }))).toThrow(/non-canonical/);
+  });
+
   test("an app file of an unknown app is refused", () => {
     setup({ repos: [{ slug: "alpha", files: { "api.js": base } }] });
     manual("appFiles:\n  - {app: nope, file: tests_app.py, reason: r}\n");
@@ -705,6 +743,7 @@ describe("command line", () => {
     if (!existsSync(join(cache, "repos"))) return;
     const p = Bun.spawnSync(["bun", "run", join(root, "scripts/collect/src/import.ts"), "evidence", "--group", "idp"], { env: { ...process.env, KRETA_DOCS_CACHE: cache } });
     expect(p.exitCode).toBe(0);
-    expect(p.stdout.toString()).toMatch(/Végpont: 12,/);
-  });
+    const count = readdirSync(join(root, "data/endpoints/idp")).filter((f) => f.endsWith(".yaml")).length;
+    expect(p.stdout.toString()).toContain(`Végpont: ${count},`);
+  }, 60_000); // reads every checked-out repository
 });

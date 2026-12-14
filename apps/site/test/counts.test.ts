@@ -16,7 +16,7 @@ const source: Source = {
 };
 const ds: Dataset = {
   endpoints: [endpoint("web", "a"), endpoint("mobile", "a", "b"), endpoint("web"), endpoint("web", "a", "a")],
-  apps: [app("a"), app("b"), app("never-used")], sources: [source], fields: [], leftOut: [],
+  apps: [app("a"), app("b"), app("never-used")], sources: [source], fields: [], leftOut: [], excluded: [], manualFiles: [],
 };
 
 test("a project counts once, and only when it uses an endpoint", () =>

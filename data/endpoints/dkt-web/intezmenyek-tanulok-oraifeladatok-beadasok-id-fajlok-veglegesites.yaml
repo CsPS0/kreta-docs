@@ -2,23 +2,61 @@ id: dkt-web/intezmenyek-tanulok-oraifeladatok-beadasok-id-fajlok-veglegesites
 group: dkt-web
 host: kretadktapi.e-kreta.hu
 path: /dktapi/intezmenyek/tanulok/oraifeladatok/beadasok/{}/fajlok/veglegesites
-address: confirmed
-quirks: []
+address: assumed
+addressNote: Az /intezmenyek/ kezdetű rész a kódból biztos; a gazdagép és a /dktapi előtag a bff/url válaszától függ (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). Az e-kreta-hun0r-2-0 a https://kretadktapi.e-kreta.hu/dktapi/ címet írja be fixen.
+title: Órai feladat fájlcsatolása
+summary: "Az ideiglenes tárba feltöltött fájlt véglegesen az órai feladat beadásához csatolja: fájlazonosítóval, névvel és mérettel."
+why:
+  text: A fájl feltöltése után ezzel lesz a csatolmány a beadás része.
+  origin: our-reading
+quirks:
+  - "A fájl tartalmát nem ez a kérés viszi: előbb az ideiglenes feltöltés kell, a fajlId annak a válaszából való."
+  - A radir leírása szerint minden DKT-kéréshez el kell küldeni az IntezmenyId és a TanevId fejlécet (index.html:405).
 reviewed: false
 verified: null
 operations:
   - method: POST
-    effect: unknown
+    effect: write
     params:
-      - name: id
+      - name: IntezmenyId
+        in: header
+        required: unknown
+        note: A kreta-tui a legtöbb DKT-kéréshez elküldi (a felhasznalo/tanulo válaszából).
+      - name: TanevId
+        in: header
+        required: unknown
+        note: A kreta-tui a legtöbb DKT-kéréshez elküldi (a felhasznalo/tanulo válaszából).
+      - name: beadas
         in: path
         required: true
-    errors: []
+      - name: fajlId
+        in: body
+        required: unknown
+        note: Az ideiglenes feltöltés fajlId értéke.
+      - name: teljesFajlNev
+        in: body
+        required: unknown
+      - name: meretInBytes
+        in: body
+        required: unknown
+        note: Az ideiglenes feltöltés fajlMeretByteLength értéke.
+    responseNote: A kreta-tui nem olvassa a választ.
+    errors:
+      - "401: a kreta-tui új tokent kér, és egyszer megismétli a kérést; más hibánál a lekérdezés hibával áll meg."
 usage:
   - app: kreta-tui
     method: POST
-    state: unchecked
+    state: called
+    how: Fájlcsatoláskor a feltöltés után ez a második lépés (client.rs:187, app.rs:1026).
     evidence:
       - file: src/api/client.rs
         line: 187
+      - file: src/app.rs
+        line: 1026
+  - app: radir
+    method: POST
+    state: docs-only
+    evidence:
+      - file: web/public/kreta-api/index.html
+        line: 427
 sources: []

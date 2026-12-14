@@ -3,25 +3,61 @@ group: teacher
 host: school
 path: /naplo/V3/Igazolas
 address: confirmed
-quirks: []
+quirks:
+  - Csak a kreta.js ismeri; nincs olyan alkalmazás a gyűjteményben, ami meghívja.
+  - A kreta.js a lekérdezés válaszát egyetlen igazolásként olvassa (`NaploApiV3.ts:144-153`), a címe viszont a többes számú gyűjteményé; hogy a szerver valóban egyetlen elemet ad-e, a kódból nem látszik, a forrást követjük.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
+    effect: read
+    params:
+      - name: tanuloId
+        in: query
+        required: unknown
+    response: teacher.Igazolas
+    responseNote: A kreta.js egyetlen objektumként olvassa; a cím többes száma miatt lehet, hogy a szerver listát ad, de ezt nem bizonyítja semmi.
     errors: []
   - method: POST
-    effect: unknown
-    params: []
+    effect: write
+    params:
+      - name: TanuloId
+        in: body
+        required: unknown
+      - name: OsztalyCsoportId
+        in: body
+        required: unknown
+      - name: IgazolasKezdete
+        in: body
+        required: unknown
+      - name: IgazolasVege
+        in: body
+        required: unknown
+      - name: IgazolasTipus
+        in: body
+        required: unknown
+      - name: IgazolasMegjegyzes
+        in: body
+        required: unknown
+    responseNote: A kreta.js nem olvassa a választ.
     errors: []
 usage:
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: src/api.ts
         line: 84
       - file: src/api.ts
         line: 101
+      - file: src/lib/NaploApiV3.ts
+        line: 146
+      - file: src/lib/NaploApiV3.ts
+        line: 162
+    how: "Könyvtár: a `getJustification` (GET) és a `postJustification` (POST) metódus hívja."
 sources: []
+title: Igazolások
+summary: Egy tanuló igazolásait listázza, vagy új igazolást rögzít.
+why:
+  text: A szerzők nem írják le, miért.
+  origin: our-reading

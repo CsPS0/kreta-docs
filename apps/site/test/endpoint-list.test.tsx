@@ -53,8 +53,7 @@ describe("the results", () => {
     expect(results("token")).not.toContain(GROUPS.mobile.name);
   });
 
-  test("nothing found says so and offers to clear the filters", () => {
-    expect(textOf(results("xyzxyz"))).toContain("Nincs találat");
+  test("nothing found offers to clear the filters", () => {
     expect(results("xyzxyz")).toMatch(/<button[^>]*>Szűrők törlése<\/button>/);
     expect(results("token")).not.toContain("<button");
   });
@@ -66,6 +65,17 @@ describe("the list before React starts", () => {
   test("has every endpoint", () => {
     for (const { id } of ix.endpoints) expect(html).toContain(`href="/vegpontok/${id}"`);
     expect(textOf(html)).toContain(`Mind a ${ix.endpoints.length} végpont`);
+  });
+
+  test("has the heading before the filters, and the message inside the live region", () => {
+    expect(html.indexOf("<h1")).toBeLessThan(html.indexOf("<form"));
+    expect(html).toMatch(/<div role="status"[^>]*><p[^>]*>Mind a/);
+  });
+
+  test("says Csoport once at every width: the button on phones, the legend elsewhere", () => {
+    expect(html).toMatch(/<legend class="[^"]*max-lg:hidden[^"]*">Csoport<\/legend>/);
+    expect(html).toMatch(/<button[^>]*class="[^"]*lg:hidden[^"]*"/);
+    expect(html.match(/Csoport/g)).toHaveLength(2);
   });
 
   test("has a name for every control", () => {

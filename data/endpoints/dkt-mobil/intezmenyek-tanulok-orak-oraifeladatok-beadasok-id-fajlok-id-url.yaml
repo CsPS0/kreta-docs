@@ -2,25 +2,40 @@ id: dkt-mobil/intezmenyek-tanulok-orak-oraifeladatok-beadasok-id-fajlok-id-url
 group: dkt-mobil
 host: school
 path: /dktapi/mobil/intezmenyek/tanulok/orak/oraifeladatok/beadasok/{}/fajlok/{}/url
-address: assumed
+address: confirmed
+title: Órai beadott fájl linkje
+summary: Letöltési linket ad az órai feladat beadásához csatolt fájlhoz.
+why:
+  text: A kliens ezzel a linkkel tölti le a fájlt.
+  origin: our-reading
 quirks: []
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
-      - name: id
+      - name: apiKey
+        in: header
+        required: unknown
+        note: A kreta-api könyvtár alapértelmezetten küldi; az értéke a DktApi konstruktorának paramétere.
+      - name: Accept-Language
+        in: header
+        required: unknown
+        note: A könyvtár alapértelmezése hu-HU.
+      - name: beadas
         in: path
         required: true
-      - name: id2
+      - name: fajl
         in: path
         required: true
+    responseNote: A választ a könyvtár nyers szövegként adja; a link formátumát a kód nem mutatja.
     errors: []
 usage:
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "Nyilvános könyvtári metódus: a kreta-api DktApi.getClassworkSolutionAttachmentUrl metódusa küldi (DktApi.cs:63); a hívó adja meg a kérés azonosítóit."
     evidence:
       - file: DktApi.cs
         line: 65

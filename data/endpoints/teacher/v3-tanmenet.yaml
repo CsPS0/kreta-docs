@@ -3,19 +3,38 @@ group: teacher
 host: school
 path: /naplo/V3/Tanmenet
 address: confirmed
-quirks: []
+quirks:
+  - Csak a kreta.js ismeri; nincs olyan alkalmazás a gyűjteményben, ami meghívja.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
+    effect: read
+    params:
+      - name: tantargyId
+        in: query
+        required: unknown
+      - name: osztalyCsoportId
+        in: query
+        required: unknown
+      - name: tanarUid
+        in: query
+        required: unknown
+    response: teacher.TanmenetElemV3[]
     errors: []
 usage:
   - app: kreta-js
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: src/api.ts
         line: 94
+      - file: src/lib/NaploApiV3.ts
+        line: 541
+    how: "Könyvtár: a `getSyllabus` metódus hívja."
 sources: []
+title: Tanmenet (v3)
+summary: Egy tanár tanmenetének tételeit adja egy tantárgyhoz és osztályhoz.
+why:
+  text: A szerzők nem írják le, miért.
+  origin: our-reading

@@ -6,10 +6,10 @@ address: confirmed
 title: Kétfaktoros belépés
 summary: Ha a fiókhoz kétfaktoros belépés tartozik, a belépő űrlap után ez az oldal kéri be a hitelesítő alkalmazás hatjegyű kódját.
 why:
-  text: A saját belépő űrlapot küldő kliensek csak így tudják a kétfaktoros belépést bekapcsoló felhasználókat is kiszolgálni.
+  text: Aki bekapcsolta a kétfaktoros belépést, ezen a lépésen át jut be. A saját űrlapot használó kliensek vagy bekérik tőle a kódot, vagy a Kréta oldalára küldik.
   origin: our-reading
 quirks:
-  - A hat számjegy hat külön, azonos nevű VerificationValue mezőben megy.
+  - A folio-extension, a kreta-api és a webkreta a hat számjegyet hat külön, azonos nevű VerificationValue mezőben küldi. A firka-extension ehelyett egyetlen VerificationCode mezőt és egy IsRecoveryCode mezőt küld.
   - "A többi, űrlapot küldő kliens ezt a lépést nem végzi el: a kreta-recap hibát ad, a pala és a kreta-student-ios-app a Kréta saját oldalára küldi a felhasználót."
 reviewed: false
 verified: null
@@ -26,21 +26,29 @@ operations:
         in: body
         required: unknown
         note: Hatszor szerepel, mindegyikben egy számjegy.
+      - name: VerificationCode
+        in: body
+        required: unknown
+        note: Csak a firka-extension küldi, benne az egész kóddal.
+      - name: IsRecoveryCode
+        in: body
+        required: unknown
+        note: "Csak a firka-extension küldi: az oldalon kapott értéket, ennek hiányában False értéket."
       - name: VerificationType
         in: body
         required: unknown
-        note: Totp
+        note: Értéke Totp. A firka-extension nem küldi.
       - name: PredefinedVerificationValue
         in: body
         required: unknown
-        note: A kreta-api üresen küldi.
+        note: A kreta-api üresen, a folio-extension az oldalon kapott értékkel küldi.
       - name: RememberLogin
         in: body
         required: unknown
       - name: TrustDevice
         in: body
         required: unknown
-        note: Csak a webkreta küldi.
+        note: "A felhasználó döntése arról, hogy az eszköz megbízható-e: true vagy false. A két bővítmény és a webkreta küldi."
       - name: ReturnUrl
         in: body
         required: unknown

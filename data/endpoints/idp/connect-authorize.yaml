@@ -10,11 +10,12 @@ why:
   origin: our-reading
 quirks:
   - A tanulói belépésnél a kliensnév kreta-ellenorzo-student-mobile-ios vagy kreta-ellenorzo-student-mobile-android, a visszatérési cím pedig https://mobil.e-kreta.hu/ellenorzo-student/prod/oauthredirect. Az alkalmazások ezt a címet figyelik, és abból olvassák ki a kódot.
-  - A Tinta a szülői belépéshez kreta-ellenorzo-guardian-mobile-android kliensnevet és saját visszatérési címet használ.
-  - A webes felület ugyanitt kreta-web és kreta-eugyintezes-js-web néven lép be, és a választ űrlapként (response_mode=form_post) kéri.
+  - "A Tinta a szülői belépéshez alapértelmezésben a hivatalos szülői alkalmazás értékeit használja: a kliensnév kreta-ellenorzo-guardian-mobile-android, a visszatérési cím https://mobil.e-kreta.hu/ellenorzo-guardian/prod/oauthredirect. Mindkettő átállítható az alkalmazás fordításakor."
+  - Az iskola webes felülete ugyanitt kreta-web, az e-ügyintézésé kreta-eugyintezes-js-web néven lép be. A kreta-web a választ űrlapként (response_mode=form_post) kéri, az e-ügyintézés viszont átirányításban, a cím paramétereként kapja a kódot.
   - Több alkalmazás kihagyja ezt a lépést, és rögtön a belépő oldalt nyitja meg, benne a visszatérő útvonallal.
   - Több alkalmazás minden belépésnél ugyanazt a beépített nonce és code_challenge értéket küldi, mások belépésenként újat képeznek.
-  - A kreta-api szerint az elutasított kérés a belépő oldal helyett hibaoldalra irányít.
+  - A kreta-api kódja szerint az elutasított kérés a belépő oldal helyett a /home/error címre irányít.
+  - A webkreta a DKT-belépéshez a szolgáltatás leírásából (/.well-known/openid-configuration) olvassa ki ezt a címet, ezért az a kódjában nem szerepel.
 reviewed: false
 verified: null
 operations:
@@ -64,7 +65,7 @@ operations:
       - name: institute_code
         in: query
         required: unknown
-        note: A pala küldi, ha az iskola már ismert.
+        note: A pala küldi, ha az iskolát már megadták; a kreta-web kérésében is szerepel.
       - name: acr_values
         in: query
         required: unknown
@@ -72,7 +73,7 @@ operations:
       - name: response_mode
         in: query
         required: unknown
-        note: A webes felület form_post értékkel kéri.
+        note: A kreta-web kliensnévnél form_post.
     responseNote: Átirányítás a belépő oldalra. Ha a kérés hibás, a kreta-api kódja szerint egy hibaoldalra.
     errors: []
 usage:
@@ -237,7 +238,7 @@ usage:
   - app: uzenofuzet
     method: GET
     state: called
-    how: Elindítja a belépést, és az átirányítást követve a belépő oldalig jut, és minden lépésnél ellenőrzi, hogy a belépési szolgáltatás saját címén maradt-e.
+    how: Elindítja a belépést, és az átirányítást követve a belépő oldalig jut. Minden lépésnél ellenőrzi, hogy a belépési szolgáltatás saját címén maradt-e.
     evidence:
       - file: core/src/kreta/auth.ts
         line: 131
@@ -245,15 +246,6 @@ usage:
         line: 11
       - file: core/src/kreta/session.ts
         line: 5
-  - app: webkreta
-    method: GET
-    state: called
-    how: DKT-belépéskor a szolgáltatás leírásából kapott címre küldi a kérést. Mivel a felhasználó már belépett, rögtön a DKT visszatérési címére jut.
-    evidence:
-      - file: src/dkt/sign-in.ts
-        line: 43
-      - file: src/dkt/sign-in.ts
-        line: 54
   - app: weboldal
     method: GET
     state: called
@@ -263,12 +255,9 @@ usage:
         line: 78
       - file: tanar/kreta_tanar/kreta_client.py
         line: 115
-      - file: zsirkreta/config.py
-        line: 54
       - file: zsirkreta/kreta.py
         line: 51
       - file: zsirkreta/kreta.py
         line: 107
 sources:
   - kreta-student-ios-docs
-  - kreten-desktop-docs

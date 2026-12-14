@@ -1,0 +1,49 @@
+- name: DktMunkater
+  fields:
+    - name: tantargyId
+      type: integer
+    - name: tantargyNev
+      type: string
+    - name: alkalmazottNev
+      type: string
+      note: A tanár neve.
+    - name: csoportId
+      type: integer?
+      note: Üres, ha a munkatér az egész osztályé (a Firka megjegyzése).
+    - name: osztalyCsoportNev
+      type: string
+      note: A csoport neve; ha nincs csoport, az osztályé.
+    - name: tipusId
+      type: integer
+      note: "0: nem törölt munkatér (a Firka megjegyzése)."
+    - name: nyelvId
+      type: string?
+      note: ISO 639-1 nyelvkód; üres, ha nem nyelvi tantárgy (a Firka megjegyzése).
+    - name: alkalmazottId
+      type: unknown?
+      note: Csak a webkreta olvassa.
+    - name: osztalyId
+      type: unknown?
+      note: Csak a webkreta olvassa.
+    - name: uzenoFalId
+      type: unknown?
+      note: "Csak a webkreta olvassa: a munkatér üzenőfala."
+    - name: tipusNev
+      type: string?
+      note: Csak a webkreta olvassa.
+    - name: id
+      type: unknown?
+      note: Csak a webkreta olvassa; ha nincs, az uzenoFalId-t vagy a tanár-tantárgy-csoport hármast használja azonosítónak.
+  sample:
+    tantargyId: 101
+    tantargyNev: Angol nyelv
+    alkalmazottNev: Minta Márta
+    csoportId: 2001
+    osztalyCsoportNev: 9.a angol
+    tipusId: 0
+    nyelvId: en
+    alkalmazottId: 301
+    osztalyId: null
+    uzenoFalId: 5001
+    tipusNev: Csoport
+    id: null

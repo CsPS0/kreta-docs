@@ -2,20 +2,44 @@ id: teacher/v2-enum-naploenum
 group: teacher
 host: school
 path: /Naplo/v2/Enum/NaploEnum
-address: assumed
-quirks: []
+address: confirmed
+quirks:
+  - A szótár neve az `engedelyezettEnumName` paraméterben megy; a `hash` mezőt a kliens üresen küldi.
+  - A Napló+ bejelentkezéskor mind az öt szótárat előre lekéri, hogy a gyorsítótárban legyenek.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: hash
+        in: query
+        required: unknown
+        note: A kliens üresen küldi.
+      - name: engedelyezettEnumName
+        in: query
+        required: unknown
+        note: "A szótár neve: MulasztasTipusEnum, EsemenyTipusEnum, ErtekelesModEnum, ErtekelesTipusEnum vagy OsztalyzatTipusEnum."
+    response: teacher.v2.EnumLista[]
+    responseNote: A v2 válasz egy `Adatcsomag` nevű mezőbe csomagolva érkezik, a kliens ezt bontja ki; a lenti mezők a kicsomagolt tartalomra vonatkoznak.
     errors: []
 usage:
   - app: naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
+      - file: src/app/_components/evaluation/evaluation.component.ts
+        line: 62
+      - file: src/app/_services/kreta.service.ts
+        line: 130
       - file: src/app/_services/kreta.service.ts
         line: 270
+      - file: src/app/logging-form/logging-form.page.ts
+        line: 259
+    how: Bejelentkezéskor és az értékelő, naplózó képernyő megnyitásakor lekéri a mulasztás-, esemény- és értékelési szótárakat.
 sources: []
+title: Napló szótárak (v2)
+summary: "Egy megnevezett szótár elemeit adja vissza: mulasztás-, esemény-, értékelési mód-, értékelési típus- és osztályzattípus-azonosítókat."
+why:
+  text: A kliens a naplózáskor és az értékelésnél ezekből a szótárakból választ típust, és a küldött kérésben az azonosítót használja.
+  origin: our-reading

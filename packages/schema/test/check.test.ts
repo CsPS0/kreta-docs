@@ -232,3 +232,55 @@ test("only the eight named groups are relaxed; every other group is strict", () 
     expect([group, found]).toEqual([group, !relaxed.includes(group)]);
   }
 });
+
+describe("excluded sources", () => {
+  const withUsage = (evidence: Endpoint["usage"][number]["evidence"], appSlug = "a") =>
+    endpoint({ usage: [usage(appSlug, { evidence })] });
+  const base = (over: Partial<Dataset>) =>
+    dataset({ apps: [app("a", "f"), app("ekreta-rs", "f")], excluded: [{ app: "a", file: "x/secret.js", reason: "r" }], ...over });
+
+  test("evidence of the same app in an excluded file is a problem that names endpoint and app", () => {
+    const ds = base({ endpoints: [withUsage([{ file: "x/secret.js", line: 4 }])] });
+    expect(checkDataset(ds)).toEqual([{ file: "endpoints/mobile/a.yaml", message: "usage[0] (a): evidence[0] points to an excluded source" }]);
+  });
+  test("the same file of another app, and other files, are fine", () => {
+    const ds = base({ endpoints: [endpoint({ usage: [usage("ekreta-rs", { evidence: [{ file: "x/secret.js", line: 1 }] }), usage("a", { evidence: [{ file: "x/other.js", line: 1 }] })] })] });
+    expect(checkDataset(ds)).toEqual([]);
+  });
+  test("a docs.rs link to an excluded file of the ekreta crate is found", () => {
+    const ds = base({
+      excluded: [{ app: "ekreta-rs", file: "src/endpoints/messages.rs", reason: "r" }],
+      endpoints: [withUsage([{ url: "https://docs.rs/ekreta/0.4.5/src/ekreta/endpoints/messages.rs.html#12", readOn: "2026-01-01" }], "ekreta-rs")],
+    });
+    expect(checkDataset(ds).map((p) => p.message)).toEqual(["usage[0].evidence[0].url: links to an excluded source of ekreta-rs"]);
+  });
+  test("the file name is compared without regard to case", () => {
+    const ds = base({ endpoints: [withUsage([{ file: "X/Secret.JS", line: 4 }])] });
+    expect(checkDataset(ds).map((p) => p.message)).toEqual(["usage[0] (a): evidence[0] points to an excluded source"]);
+  });
+  test("any text with the repository and the excluded path is a link, also percent-encoded and in another case", () => {
+    const link = "https://github.com/X/A/blob/main/x%2FSECRET.js#L3";
+    const ds = base({
+      apps: [{ ...app("a", "f"), repo: "x/a" }, app("ekreta-rs", "f")],
+      endpoints: [endpoint({ quirks: [`see ${link}`], why: { text: "t", origin: "our-reading", link } })],
+    });
+    expect(checkDataset(ds).map((p) => p.message)).toEqual([
+      "quirks[0]: links to an excluded source of a", "why.link: links to an excluded source of a",
+    ]);
+  });
+  test("the same path of another repository, or the repository alone, is no link", () => {
+    const ds = base({
+      apps: [{ ...app("a", "f"), repo: "x/a" }, app("ekreta-rs", "f")],
+      endpoints: [endpoint({ quirks: ["https://github.com/y/b/blob/main/x/secret.js", "https://github.com/x/a"] })],
+    });
+    expect(checkDataset(ds)).toEqual([]);
+  });
+  test("an excluded entry names a known app", () => {
+    const ds = base({ excluded: [{ app: "ghost", file: "a.js", reason: "r" }] });
+    expect(checkDataset(ds)).toEqual([{ file: "excluded-sources.yaml", message: 'excluded[0]: unknown app "ghost"' }]);
+  });
+  test("manual entries of an excluded file are problems", () => {
+    const ds = base({ manualFiles: [{ app: "a", file: "x/secret.js", where: "ignoreFiles[2]" }, { app: "a", file: "x/ok.js", where: "add[0]" }] });
+    expect(checkDataset(ds)).toEqual([{ file: "manual.yaml", message: "ignoreFiles[2] (a): points to an excluded source" }]);
+  });
+});

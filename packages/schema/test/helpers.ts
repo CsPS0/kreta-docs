@@ -20,7 +20,7 @@ export const usage = (appSlug: string, over: Partial<Usage> = {}): Usage => ({
 });
 
 export const dataset = (over: Partial<Dataset> = {}): Dataset => ({
-  endpoints: [], apps: [], sources: [], fields: [], leftOut: [], ...over,
+  endpoints: [], apps: [], sources: [], fields: [], leftOut: [], excluded: [], manualFiles: [], ...over,
 });
 
 export const fieldList = (name: string, fields: FieldList["fields"], sample: unknown): FieldList => ({

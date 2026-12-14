@@ -3,19 +3,142 @@ group: dkt-web
 host: kretadktapi.e-kreta.hu
 path: /dktapi/intezmenyek/tanulok/tananyagok/kereses
 address: assumed
-quirks: []
+addressNote: Az /intezmenyek/ kezdetű rész a kódból biztos; a gazdagép és a /dktapi előtag a bff/url válaszától függ (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). Az e-kreta-hun0r-2-0 a https://kretadktapi.e-kreta.hu/dktapi/ címet írja be fixen.
+title: Keresés a tananyagtárban
+summary: Keresés a saját vagy az intézményi tananyagtárban, lapozva; a törzs szűrőket és rendezést ad meg.
+why:
+  text: A webkreta ebből listázza az intézményi és a saját tananyagokat (api.materials).
+  origin: our-reading
+quirks:
+  - "A kérés POST, de olvas: a törzs a keresés feltétele."
+  - A saját és az intézményi tananyagtár ugyanezt a címet használja; a törzs sajatTananyagTar és intezmenyiTananyagTar mezője választ közöttük.
+  - A lapszám a lekérdezésben (oldalszam) és a törzsben is szerepel.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
-    errors: []
+  - method: POST
+    effect: read
+    params:
+      - name: X-version
+        in: header
+        required: unknown
+        note: A webkreta 2.0 értékkel küldi.
+      - name: oldalszam
+        in: query
+        required: unknown
+        note: A találati oldal száma; a webkreta 1-től lapoz.
+      - name: cim
+        in: body
+        required: unknown
+        note: A keresett szöveg, vagy null.
+      - name: sajatTananyagTar
+        in: body
+        required: unknown
+      - name: intezmenyiTananyagTar
+        in: body
+        required: unknown
+      - name: oldalszam
+        in: body
+        required: unknown
+      - name: laponkentiElemekSzama
+        in: body
+        required: unknown
+        note: A webkreta 50-et küld.
+      - name: rendezesMezok
+        in: body
+        required: unknown
+        note: A webkreta a LetrehozasIdeje mező szerint csökkenően rendez.
+      - name: tartalomMentes
+        in: body
+        required: unknown
+        note: A webkreta true értéket küld.
+      - name: tanevMentes
+        in: body
+        required: unknown
+        note: A webkreta true értéket küld.
+      - name: isForrasKapcsolat
+        in: body
+        required: unknown
+        note: Az intézményi tárnál true, egyébként null.
+      - name: munkaterhezKapcsolodo
+        in: body
+        required: unknown
+        note: A webkreta false értéket küld.
+      - name: linkNev
+        in: body
+        required: unknown
+        note: A webkreta mindig null értékkel küldi (nincs ilyen szűrője).
+      - name: leiras
+        in: body
+        required: unknown
+        note: A webkreta mindig null értékkel küldi (nincs ilyen szűrője).
+      - name: tipusId
+        in: body
+        required: unknown
+        note: A webkreta mindig null értékkel küldi (nincs ilyen szűrője).
+      - name: alkalmazottId
+        in: body
+        required: unknown
+        note: A webkreta mindig null értékkel küldi (nincs ilyen szűrője).
+      - name: csoportId
+        in: body
+        required: unknown
+        note: A webkreta mindig null értékkel küldi (nincs ilyen szűrője).
+      - name: kretaEvfolyamId
+        in: body
+        required: unknown
+        note: A webkreta mindig null értékkel küldi (nincs ilyen szűrője).
+      - name: egyebJellemzoId
+        in: body
+        required: unknown
+        note: A webkreta mindig null értékkel küldi (nincs ilyen szűrője).
+      - name: osztalyId
+        in: body
+        required: unknown
+        note: A webkreta mindig null értékkel küldi (nincs ilyen szűrője).
+      - name: sniTipusId
+        in: body
+        required: unknown
+        note: A webkreta mindig null értékkel küldi (nincs ilyen szűrője).
+      - name: tantargyId
+        in: body
+        required: unknown
+        note: A webkreta mindig null értékkel küldi (nincs ilyen szűrője).
+      - name: tantargyKategoriaId
+        in: body
+        required: unknown
+        note: A webkreta mindig null értékkel küldi (nincs ilyen szűrője).
+      - name: szerzo
+        in: body
+        required: unknown
+        note: A webkreta mindig null értékkel küldi (nincs ilyen szűrője).
+      - name: kapcsolatTipusId
+        in: body
+        required: unknown
+        note: A webkreta mindig null értékkel küldi (nincs ilyen szűrője).
+      - name: fajlKapcsolatId
+        in: body
+        required: unknown
+        note: A webkreta mindig null értékkel küldi (nincs ilyen szűrője).
+      - name: tananyagId
+        in: body
+        required: unknown
+        note: A webkreta mindig null értékkel küldi (nincs ilyen szűrője).
+      - name: feltoltoTipusId
+        in: body
+        required: unknown
+        note: A webkreta mindig null értékkel küldi (nincs ilyen szűrője).
+    response: DktTananyagOldal
+    errors:
+      - "401 vagy 498 (lejárt munkamenet): a webkreta eldobja a DKT-munkamenetet, újra belép, és egyszer megismétli a kérést."
 usage:
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: "Nyilvános könyvtári metódus: a tananyagok egy oldalának lekérése; a webkreta addig lapoz, amíg a kért darabszám megvan (materials.query.ts:68)."
     evidence:
       - file: src/dkt/endpoints.ts
         line: 32
+      - file: src/dkt/materials.query.ts
+        line: 68
 sources: []
