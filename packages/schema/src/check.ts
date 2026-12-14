@@ -83,6 +83,33 @@ function checkValue(
   if (inner) checkSample(v, inner, lists, path, out);
 }
 
+/** Validates a response value against a field list or primitive type expression (e.g. "MobilErtekeles[]"). */
+export function checkAnswer(value: unknown, type: string, ds: Dataset): string[] {
+  const parsed = parseType(type);
+  if (!parsed) return [`type "${type}" cannot be parsed`];
+  const lists = new Map(ds.fields.map((f) => [f.name, f]));
+  if (!BUILTIN_TYPES.has(parsed.base) && !lists.has(parsed.base)) {
+    return [`unknown field list "${parsed.base}"`];
+  }
+  const out: string[] = [];
+  if (value === undefined || value === null) {
+    if (!parsed.optional && !(value === null && parsed.base === "unknown" && !parsed.list)) {
+      out.push(`$: missing, but type "${type}" is not optional`);
+    }
+    return out;
+  }
+  if (parsed.list) {
+    if (!Array.isArray(value)) {
+      out.push(`$: expected a list for type "${type}"`);
+      return out;
+    }
+    value.forEach((item, i) => checkValue(item, parsed.base, type, lists, `$[${i}]`, out));
+    return out;
+  }
+  checkValue(value, parsed.base, type, lists, "$", out);
+  return out;
+}
+
 function checkFieldLists(ds: Dataset): Problem[] {
   const problems: Problem[] = [];
   const lists = new Map(ds.fields.map((f) => [f.name, f]));
