@@ -16,7 +16,8 @@ const REPOSITORY_VARS = [
 ];
 
 const gitEnv = (): NodeJS.ProcessEnv => {
-  const env: NodeJS.ProcessEnv = { ...process.env, GIT_TERMINAL_PROMPT: "0", GIT_LFS_SKIP_SMUDGE: "1", GIT_ALLOW_PROTOCOL: "file:https" };
+  // LC_ALL: the messages read below stay English on every machine
+  const env: NodeJS.ProcessEnv = { ...process.env, LC_ALL: "C", GIT_TERMINAL_PROMPT: "0", GIT_LFS_SKIP_SMUDGE: "1", GIT_ALLOW_PROTOCOL: "file:https" };
   for (const name of REPOSITORY_VARS) delete env[name];
   return env;
 };
@@ -79,7 +80,7 @@ const gitReason = (e: unknown): string => {
 };
 
 /** True when a run that was cut off left a lock file behind, so that git refuses to work in the folder. */
-const isLocked = (e: unknown): boolean => /Unable to create '.*\.lock'/.test((e as { stderr?: string }).stderr ?? "");
+const isLocked = (e: unknown): boolean => /^(?:fatal|error): Unable to create '.*\.lock': File exists/m.test((e as { stderr?: string }).stderr ?? "");
 
 /** The longest time for one git command. */
 const TIMEOUT_MS = 5 * 60 * 1000;
