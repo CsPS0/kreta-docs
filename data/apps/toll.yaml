@@ -10,4 +10,5 @@ status: unknown
 statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik; az utolsó változtatás dátuma önmagában nem bizonyíték.
 license: AGPL-3.0
 lastActive: "2026-09-21"
+login: Saját űrlapján kéri a nevet és a jelszót, majd ezekkel végigmegy a Kréta belépő oldalán, és PKCE értékkel kap tokent. A tokent a frissítő tokennel újítja meg.
 summary: Go és Wails alapú asztali Kréta-kliens Windowsra, Linuxra és macOS-re.

@@ -3,61 +3,134 @@ group: idp
 host: idp.e-kreta.hu
 path: /connect/authorize/callback
 address: confirmed
-quirks: []
+title: Visszatérés a belépésből
+summary: A sikeres belépés után ide irányít a belépő oldal, és innen jut a böngésző a kóddal az alkalmazás visszatérési címére.
+why:
+  text: Az egyszer használható kódot ez a lépés adja ki. A saját űrlapot küldő alkalmazások ezért maguk kérik le, a webnézetben futóknál a böngésző teszi meg.
+  origin: our-reading
+quirks:
+  - Csak a belépéskor kapott sütikkel ad kódot.
+  - Ugyanazokat a paramétereket várja, mint a /connect/authorize; az útvonal és a paraméterek együtt a belépő oldal ReturnUrl értékét adják.
+  - A mobil kliensneveknél átirányít, a kreta-web névnél viszont egy magától elküldődő űrlapot ad vissza code, scope, state és session_state mezővel.
+  - Néhány oldal átirányítás helyett csak hivatkozást tartalmaz erre a címre, ezt a kreta-tui és a pala külön keresi meg.
+  - A micr0softstore-kreten megjegyzése szerint a paraméterek szóközeit %20 alakban érdemes küldeni, mert a + jelet a szerver helyenként másképp kezeli.
+  - A kreta könyvtár is lekéri ezt a címet, de a belépő oldal ReturnUrl mezőjéből veszi, ezért a kódjában csak a mező neve szerepel.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
-    errors: []
+    effect: write
+    params:
+      - name: client_id
+        in: query
+        required: unknown
+      - name: redirect_uri
+        in: query
+        required: unknown
+      - name: response_type
+        in: query
+        required: unknown
+        note: Mindenhol code.
+      - name: scope
+        in: query
+        required: unknown
+      - name: state
+        in: query
+        required: unknown
+        note: A válaszban változatlanul visszajön.
+      - name: nonce
+        in: query
+        required: unknown
+      - name: prompt
+        in: query
+        required: unknown
+      - name: code_challenge
+        in: query
+        required: unknown
+      - name: code_challenge_method
+        in: query
+        required: unknown
+        note: Mindenhol S256.
+      - name: suppressed_prompt
+        in: query
+        required: unknown
+        note: Több kliens login értékkel küldi.
+      - name: login_hint
+        in: query
+        required: unknown
+        note: A felhasználónév. A firka, a kreta-ora, a kreten-desktop, a study-nest és a tinta-naplo adja meg, ha már ismert.
+      - name: institute_code
+        in: query
+        required: unknown
+        note: Az iskola kódja. Ugyanezek a kliensek és a kretenkreta adják meg.
+    responseNote: Átirányítás a visszatérési címre code és state paraméterrel. A kreta-web kliensnévnél 200-as HTML oldal jön, benne egy űrlappal.
+    errors:
+      - "Kód nélküli válasz: a belépés nem sikerült, vagy még egy lépés hiányzik. A kliensek ilyenkor hibát jeleznek."
 usage:
   - app: e-kreta-hun0r
     method: GET
-    state: unchecked
+    state: called
+    how: A belépő űrlap elküldése után ezt kéri le, és a válasz átirányítási címéből veszi ki a kódot.
     evidence:
       - file: e_kreta/api/idp_api.py
         line: 63
+      - file: e_kreta/api/idp_api.py
+        line: 64
   - app: e-kreta-hun0r-2-0
     method: GET
-    state: unchecked
+    state: called
+    how: A belépő űrlap elküldése után ezt kéri le, és a válasz átirányítási címéből veszi ki a kódot.
     evidence:
       - file: src/kreta/idp/login.py
         line: 47
   - app: ekreta-rs
     method: GET
-    state: unchecked
+    state: called
+    how: A belépő űrlap elküldése után ezt kéri le, és a válasz átirányítási címéből veszi ki a kódot.
     evidence:
       - file: src/account.rs
         line: 249
   - app: kreta-api
     method: GET
-    state: unchecked
+    state: called
+    how: A belépés vagy a kétfaktoros lépés után kapott címet kéri le, és a kód mellett a state értékét is ellenőrzi.
     evidence:
       - file: IDP.cs
         line: 88
   - app: kreta-homeassistant
     method: GET
-    state: unchecked
+    state: called
+    how: A belépő űrlap elküldése után ezt kéri le, és a válasz átirányítási címéből veszi ki a kódot; csak a 302-es és a 303-as választ fogadja el.
     evidence:
       - file: custom_components/kreta/api/client.py
         line: 87
+      - file: custom_components/kreta/api/client.py
+        line: 602
   - app: kreta-ical
     method: GET
-    state: unchecked
+    state: called
+    how: A belépő űrlap elküldése után ezt kéri le, és a válasz átirányítási címéből veszi ki a kódot.
     evidence:
       - file: tests_ical.py
         line: 64
   - app: kreta-recap
     method: GET
-    state: unchecked
+    state: called
+    how: Az átirányításokat legfeljebb nyolc lépésig követi, amíg a visszatérési címhez ér; ha a belépés nem irányít tovább, ezt a címet kéri le. A state értékét is ellenőrzi.
     evidence:
       - file: src/lib/kreta/api.ts
         line: 113
   - app: kreta-student-ios-app
-    method: unknown
-    state: docs-only
+    method: GET
+    state: called
+    how: A belépés utáni átirányítást követve jut ide, majd a kapott űrlapot az iskola webes felületének küldi el.
     evidence:
+      - file: KretaStudent/App/Authentication/OIDCAuthenticator.swift
+        line: 180
+      - file: KretaStudent/App/Authentication/OIDCAuthenticator.swift
+        line: 186
+      - file: KretaStudent/App/Authentication/OIDCAuthenticator.swift
+        line: 206
       - file: api-docs/authentication.md
         line: 48
       - file: api-docs/authentication.md
@@ -66,66 +139,109 @@ usage:
         line: 29
   - app: kreta-tui
     method: GET
-    state: unchecked
+    state: called
+    how: A belépés átirányításait követi; ha a válasz csak egy erre mutató hivatkozást tartalmaz, azt külön lekéri.
     evidence:
       - file: src/api/auth.rs
         line: 272
   - app: kretasync
     method: GET
-    state: unchecked
+    state: called
+    how: A belépő űrlap elküldése után ezt kéri le, és a válasz átirányítási címéből veszi ki a kódot.
     evidence:
       - file: src/kreta/client.ts
         line: 122
       - file: src/kreta/client.ts
         line: 141
   - app: kreten-desktop
-    method: unknown
+    method: GET
     state: docs-only
+    how: A dokumentáció a belépő oldal ReturnUrl értékeként írja le; a kérést a beágyazott böngésző küldi el.
     evidence:
       - file: docs/UPSTREAM.md
         line: 25
   - app: micr0softstore-kreten
     method: GET
-    state: unchecked
+    state: called
+    how: A belépés átirányításait követi, és csak a belépési szolgáltatás saját címén halad tovább.
     evidence:
       - file: kreta_utils.py
         line: 136
+      - file: kreta_utils.py
+        line: 216
+  - app: nexus-chat
+    method: GET
+    state: called
+    how: A belépés átirányításait követi legfeljebb öt lépésig, amíg a kódot tartalmazó címhez ér.
+    evidence:
+      - file: src/lib/kreta/login.ts
+        line: 7
+      - file: src/lib/kreta/server.ts
+        line: 98
   - app: okos-kreta
     method: GET
-    state: unchecked
+    state: called
+    how: Az átirányítást követve, vagy annak hiányában közvetlenül kéri le; a state értékét is ellenőrzi.
     evidence:
       - file: custom_components/okos_kreta/api.py
         line: 208
+      - file: custom_components/okos_kreta/api.py
+        line: 248
   - app: pala
     method: GET
-    state: unchecked
+    state: called
+    how: A belépés átirányítását követi; ha a válasz csak egy erre mutató hivatkozást tartalmaz, azt kéri le.
     evidence:
+      - file: lib/api/client.dart
+        line: 239
       - file: lib/api/client.dart
         line: 254
   - app: proxy
     method: GET
-    state: unchecked
+    state: called
+    how: A belépő űrlap elküldése után ezt kéri le, és a válasz átirányítási címéből veszi ki a kódot.
     evidence:
       - file: src/services/token.ts
         line: 88
   - app: radir
-    method: unknown
+    method: GET
     state: docs-only
+    how: A dokumentáció a belépő oldal ReturnUrl értékeként írja le; a kérést a webnézet küldi el.
     evidence:
       - file: web/public/kreta-api/index.html
         line: 151
+  - app: rm2-vellum-packages
+    method: GET
+    state: called
+    how: Ha a belépés válasza nem tartalmaz kódot, a belépő oldalból kiolvasott visszatérő útvonalat kéri le.
+    evidence:
+      - file: tinta/backend/login.go
+        line: 103
   - app: sulihub
     method: GET
-    state: unchecked
+    state: called
+    how: A belépő űrlap elküldése után ezt kéri le, és a válasz átirányítási címéből veszi ki a kódot.
     evidence:
       - file: kreta_api.py
         line: 72
+      - file: kreta_api.py
+        line: 451
   - app: uzenofuzet
     method: GET
-    state: unchecked
+    state: called
+    how: Ha a belépés válasza nem tartalmaz kódot, a belépő oldalból kiolvasott visszatérő útvonalat kéri le.
     evidence:
       - file: core/src/kreta/auth.ts
         line: 182
+  - app: webkreta
+    method: GET
+    state: called
+    how: A belépés utáni átirányítást követve jut ide, majd a kapott űrlapot az iskola webes felületének küldi el.
+    evidence:
+      - file: src/auth/login.ts
+        line: 36
+      - file: src/auth/login.ts
+        line: 69
 sources:
   - kreta-student-ios-docs
   - kreten-desktop-docs

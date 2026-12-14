@@ -3,83 +3,112 @@ group: idp
 host: idp.e-kreta.hu
 path: /nonce
 address: confirmed
-quirks: []
+title: Egyszer használatos érték
+summary: A jelszavas tokenkéréshez ad egy egyszer használatos szöveget, amelyet a kérés fejlécében kell visszaküldeni.
+why:
+  text: Egyes jelszóval belépő kliensek ebből képzik a tokenkérés fejléceit. A kóddal és PKCE értékkel belépő kliensek nem használják.
+  origin: our-reading
+quirks:
+  - A Radír dokumentációja a jelszavas belépéssel együtt elavultnak írja le. Az ezt hívó alkalmazásokat 2021 és 2024 között módosították utoljára; a később is módosítottak közül csak a tinta-naplo egyik külön tesztszkriptje kéri le.
+  - A kapott szöveg az X-AuthorizationPolicy-Nonce fejlécbe kerül a tokenkérésnél.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    responseNote: "Egyszerű szöveg, nem JSON: maga az egyszer használatos érték."
     errors: []
 usage:
   - app: app-legacy
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A jelszavas belépés használja, de az azt hívó képernyőt már semmi nem nyitja meg; máshol csak a cím összehasonlítására szolgál.
     evidence:
+      - file: refilc/lib/api/login.dart
+        line: 124
       - file: refilc/lib/api/providers/status_provider.dart
         line: 93
       - file: refilc_kreta_api/lib/client/api.dart
         line: 106
   - app: bru02-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A jelszavas belépés előtt kéri le az egyszer használatos értéket; a token megújítása is ugyanígy megy.
     evidence:
       - file: lib/client/api.dart
         line: 52
+      - file: lib/client/client.dart
+        line: 134
   - app: chalkbot
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A jelszavas belépés előtt kéri le az egyszer használatos értéket.
     evidence:
       - file: utils/getToken.js
         line: 5
   - app: e-kreta-hun0r
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár külön függvénye kéri le, de a saját belépése nem használja.
     evidence:
       - file: e_kreta/api/idp_api.py
         line: 34
   - app: folio
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A lekérése csak megjegyzésben maradt meg, a cím összehasonlításra szolgál.
     evidence:
       - file: folio/lib/api/providers/status_provider.dart
         line: 96
       - file: folio_kreta_api/lib/client/api.dart
         line: 119
+      - file: folio_mobile_ui/lib/screens/login/kreten_login.dart
+        line: 228
   - app: kreta-js
     method: GET
-    state: unchecked
+    state: called
+    how: A jelszavas belépés előtt kéri le az egyszer használatos értéket.
     evidence:
       - file: src/api.ts
         line: 37
+      - file: src/lib/IdpApiV1.ts
+        line: 44
   - app: novynaplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A lekérő függvény megvan, de csak a megjegyzésbe tett jelszavas belépés hívta.
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 30
+      - file: lib/API/requestHandler.dart
+        line: 98
   - app: pala
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: Csak a címek között szerepel, semmi nem hívja.
     evidence:
       - file: lib/api/api.dart
         line: 137
   - app: radir
-    method: unknown
+    method: GET
     state: docs-only
+    how: A dokumentáció az elavult belépési módoknál említi.
     evidence:
       - file: web/public/kreta-api/index.html
         line: 440
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A lekérése csak megjegyzésben maradt meg, a cím összehasonlításra szolgál.
     evidence:
       - file: folio/lib/api/providers/status_provider.dart
         line: 115
       - file: folio_kreta_api/lib/client/api.dart
         line: 177
+      - file: folio_mobile_ui/lib/screens/login/kreten_login.dart
+        line: 273
 sources:
   - ekreta-api-2023
   - ekreta-docs-v3
-  - kreten-desktop-docs
   - nzx

@@ -10,4 +10,5 @@ status: unknown
 statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik vagy hogy megszűnt; a régi utolsó változtatás dátuma önmagában nem bizonyíték.
 license: null
 lastActive: "2020-09-28"
+login: Jelszavas belépés a beállításfájlban tárolt adatokkal. Megújítás nincs, minden futáskor új tokent kér.
 summary: Parancssoros Dart program, amely a Google Classroom és a Kréta feladatait Todoist feladatlistába szinkronizálja.

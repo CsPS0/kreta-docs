@@ -10,4 +10,5 @@ status: unknown
 statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik; az utolsó változtatás dátuma önmagában nem bizonyíték.
 license: LicenseRef-Non-Sellable
 lastActive: "2026-12-07"
+login: Saját Chrome-profilban lép be az iskola webes felületére, tokent nem kér. Lejárt munkamenetnél kitölti az űrlapot; ha a Kréta captchát mutat, a felhasználónak kell kézzel belépnie.
 summary: Python szkript, amely letölti a Kréta heti órarendjét, és CalDAV naptárba tölti.

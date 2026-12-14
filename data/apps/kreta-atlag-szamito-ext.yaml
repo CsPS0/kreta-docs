@@ -10,4 +10,5 @@ status: unknown
 statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik vagy hogy megszűnt; a régi utolsó változtatás dátuma önmagában nem bizonyíték.
 license: null
 lastActive: "2024-05-31"
+login: "Nincs saját belépése: a felhasználó böngészőben megnyitott Kréta-oldalán dolgozik."
 summary: Böngészőbővítmény, amely az e-Kréta jegyoldalán kiszámolja az összesített átlagot; saját kérést nem küld, a megnyitott oldal tartalmát olvassa, ezért a végpontoknál nem szerepel.

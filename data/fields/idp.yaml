@@ -1,0 +1,56 @@
+- name: IdpToken
+  fields:
+    - name: access_token
+      type: string
+      note: Hozzáférési token (JWT). Az alkalmazások ebből olvassák ki az intézmény kódját (kreta:institute_code), a felhasználónevet (kreta:user_name) és a szerepkört (role).
+    - name: refresh_token
+      type: string?
+      note: Frissítő token. Megújításkor más érték is jöhet, ezért mindig a legutóbbit kell menteni.
+    - name: expires_in
+      type: integer
+      note: A hozzáférési token élettartama másodpercben.
+    - name: token_type
+      type: string?
+      note: A lekérdezések fejlécébe kerülő előtag, a kliensek Bearer értékkel számolnak.
+    - name: scope
+      type: string?
+    - name: id_token
+      type: string?
+      note: Azonosító token (JWT). Több kliens, például a firka, a grafit és a kreta-ora ebből olvassa ki a belépett felhasználó adatait.
+  sample:
+    access_token: pelda.hozzaferesi.token
+    refresh_token: PELDA-FRISSITO-TOKEN
+    expires_in: 1800
+    token_type: Bearer
+    scope: openid email offline_access kreta-ellenorzo-webapi.public
+    id_token: pelda.azonosito.token
+- name: IdpDiscovery
+  fields:
+    - name: issuer
+      type: string
+      note: A belépési szolgáltatás saját címe, a kliensek ezt ellenőrzik.
+    - name: authorization_endpoint
+      type: string
+    - name: token_endpoint
+      type: string
+  sample:
+    issuer: https://idp.e-kreta.hu
+    authorization_endpoint: https://idp.e-kreta.hu/connect/authorize
+    token_endpoint: https://idp.e-kreta.hu/connect/token
+- name: IdpPasswordCheck
+  fields:
+    - name: warnings
+      type: unknown[]
+      note: A leírásban üres lista.
+    - name: hasWarning
+      type: boolean
+    - name: succeeded
+      type: boolean
+    - name: errors
+      type: unknown[]
+      note: A leírásban üres lista.
+  sample:
+    warnings: []
+    hasWarning: false
+    succeeded: true
+    errors: []

@@ -1,5 +1,5 @@
 import { afterAll, beforeEach, describe, expect, test } from "bun:test";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
 import { loadDataset } from "@kreta-docs/schema";
@@ -730,6 +730,7 @@ describe("command line", () => {
     if (!existsSync(join(cache, "repos"))) return;
     const p = Bun.spawnSync(["bun", "run", join(root, "scripts/collect/src/import.ts"), "evidence", "--group", "idp"], { env: { ...process.env, KRETA_DOCS_CACHE: cache } });
     expect(p.exitCode).toBe(0);
-    expect(p.stdout.toString()).toMatch(/Végpont: 12,/);
+    const count = readdirSync(join(root, "data/endpoints/idp")).filter((f) => f.endsWith(".yaml")).length;
+    expect(p.stdout.toString()).toContain(`Végpont: ${count},`);
   });
 });

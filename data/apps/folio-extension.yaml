@@ -10,4 +10,5 @@ status: working
 statusReason: Az 1.6.0 kiadás 2026-10-20-án jelent meg.
 license: AGPL-3.0
 lastActive: "2026-11-17"
+login: A felhasználó a böngészőben lép be; a bővítmény csak a belépő és a kétfaktoros oldal kinézetét cseréli le. Tokent nem kezel.
 summary: Böngészőbővítmény, amely modernebb, testre szabható felületet ad az e-Kréta webes felületének.
