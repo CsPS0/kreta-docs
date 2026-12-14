@@ -3,7 +3,7 @@ import { huDate } from "@/lib/dates";
 import { DataText } from "./DataText";
 
 /** Written descriptions, as opposed to code, that something on the site rests on. */
-export function SourceList({ slugs, sources }: { slugs: readonly string[]; sources: readonly Source[] }) {
+export function EndpointSources({ slugs, sources }: { slugs: readonly string[]; sources: readonly Source[] }) {
   return (
     <ul className="space-y-3">
       {slugs.map((slug) => {

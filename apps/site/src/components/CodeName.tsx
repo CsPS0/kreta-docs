@@ -1,12 +1,10 @@
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 
-/** A field, parameter or file name. In a narrow column it wraps after a separator or before a capital letter. */
-export function CodeName({ name }: { name: string }) {
-  return (
-    <span className="font-mono text-small">
-      {name.split(/(?<=[._/-])|(?<=\p{Ll})(?=\p{Lu})/u).map((part, i) => (
-        <Fragment key={i}>{i > 0 && <wbr />}{part}</Fragment>
-      ))}
-    </span>
-  );
-}
+/** Code that wraps, where it has to, after a separator or before a capital letter. */
+export const withBreaks = (code: string): ReactNode =>
+  code.split(/(?<=[._/-])|(?<=\p{Ll})(?=\p{Lu})/u).map((part, i) => (
+    <Fragment key={i}>{i > 0 && <wbr />}{part}</Fragment>
+  ));
+
+/** A field, parameter or file name. */
+export const CodeName = ({ name }: { name: string }) => <span className="font-mono text-small">{withBreaks(name)}</span>;

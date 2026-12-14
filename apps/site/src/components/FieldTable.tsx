@@ -25,5 +25,5 @@ export function FieldTable({ list, idOf }: { list: FieldList; idOf: (name: strin
 function TypeName({ type, idOf }: { type: string; idOf: (name: string) => string }) {
   const { base, list, optional } = typeOf(type);
   const name = TYPES[base] ?? <a href={`#${idOf(base)}`}><CodeName name={base} /></a>;
-  return <>{list ? <>lista ({name})</> : name}{optional && ", lehet üres"}</>;
+  return <>{list ? <>lista ({name})</> : name}{optional && ", lehet\u00a0üres"}</>;
 }

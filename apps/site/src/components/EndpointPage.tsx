@@ -11,7 +11,7 @@ import { DataText } from "./DataText";
 import { EndpointRow } from "./EndpointRow";
 import { Label } from "./Label";
 import { OperationBlock } from "./OperationBlock";
-import { SourceList } from "./SourceList";
+import { EndpointSources } from "./EndpointSources";
 import { UsageTable } from "./UsageTable";
 import { WhyText } from "./WhyText";
 
@@ -96,7 +96,7 @@ export function EndpointPage({ endpoint, data }: { endpoint: Endpoint; data: Dat
           {sources.length > 0 && (
             <section>
               <h2 className="mb-3">Források</h2>
-              <SourceList slugs={sources} sources={data.sources} />
+              <EndpointSources slugs={sources} sources={data.sources} />
             </section>
           )}
 

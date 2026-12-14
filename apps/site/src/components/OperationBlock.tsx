@@ -35,7 +35,9 @@ export function OperationBlock({ operation, fields, withEffect, called }: Props)
       {method === "unknown" && <><h3 className={HEADING}>Módszer</h3><NotKnown /></>}
 
       <h3 className={HEADING}>Paraméterek</h3>
-      {params.length > 0 ? <ParamTable params={params} fields={fields} prefix={`${method.toLowerCase()}-param`} /> : called ? <p>Nincs ismert paramétere.</p> : <NotKnown />}
+      {params.length > 0
+        ? <ParamTable params={params} fields={fields} prefix={`${method.toLowerCase()}-param`} />
+        : called ? <p>Nincs ismert paramétere.</p> : <NotKnown />}
 
       {response === undefined ? (
         <>
