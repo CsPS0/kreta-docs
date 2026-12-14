@@ -22,7 +22,7 @@ const endpoint = (evidence: Evidence[], over: Partial<Endpoint> = {}): Endpoint 
   address: "confirmed", quirks: [], reviewed: false, verified: null, operations: [], sources: [],
   usage: [{ app: "alpha", method: "unknown", state: "unchecked", evidence }], ...over,
 });
-const ds = (e: Endpoint): Dataset => ({ endpoints: [e], apps: [], sources: [], fields: [], leftOut: [] });
+const ds = (e: Endpoint): Dataset => ({ endpoints: [e], apps: [], sources: [], fields: [], leftOut: [], excluded: [], manualFiles: [] });
 const check = (evidence: Evidence[], over: Partial<Endpoint> = {}) =>
   checkEvidence(ds(endpoint(evidence, over)), repoDir, [{ slug: "alpha", repo: "o/alpha", commit: "a".repeat(40) }])
     .map((p) => p.message).filter((m) => !m.includes("commit"));
@@ -153,7 +153,7 @@ describe("hand-added entries", () => {
       path: "/ellenorzo/v3/Sajat/Hazifeladatok",
       usage: [{ app: "gamma", method: "GET", state, evidence: [{ file: "api.js", line: 2 }] }],
     })],
-    apps: [], sources: [], fields: [], leftOut: [],
+    apps: [], sources: [], fields: [], leftOut: [], excluded: [], manualFiles: [],
   });
   const run = (manual: Manual, d = dataset()) =>
     checkEvidence(d, repoDir, pins, manual).map((p) => p.message).filter((m) => !m.includes("commit"));

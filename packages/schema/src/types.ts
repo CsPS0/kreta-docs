@@ -98,6 +98,13 @@ export const FieldListSchema = obj({
 
 export const LeftOutSchema = obj({ path: z.string(), reason: z.string() });
 
+/** A file of an app that is never linked or used as evidence: it holds private data or code that must not be spread. */
+export const ExcludedSourceSchema = obj({
+  app: z.string().min(1),
+  file: z.string().min(1).refine((f) => !/[*?[\]{}]/.test(f), "no wildcard: name one file"),
+  reason: z.string().trim().min(1),
+});
+
 export type Group = z.infer<typeof GroupSchema>;
 export type Method = z.infer<typeof MethodSchema>;
 export type Evidence = z.infer<typeof EvidenceSchema>;
@@ -110,6 +117,9 @@ export type App = z.infer<typeof AppSchema>;
 export type Source = z.infer<typeof SourceSchema>;
 export type FieldList = z.infer<typeof FieldListSchema>;
 export type LeftOut = z.infer<typeof LeftOutSchema>;
+export type ExcludedSource = z.infer<typeof ExcludedSourceSchema>;
+/** A file that an entry of data/manual.yaml names; `where` is the entry, e.g. "add[3]". */
+export type ManualFile = { app: string; file: string; where: string };
 export type Dataset = {
   endpoints: Endpoint[];
   apps: App[];
@@ -118,4 +128,6 @@ export type Dataset = {
   /** field list name -> the file it was read from, e.g. "fields/web.yaml" */
   fieldFiles?: Record<string, string>;
   leftOut: LeftOut[];
+  excluded: ExcludedSource[];
+  manualFiles: ManualFile[];
 };

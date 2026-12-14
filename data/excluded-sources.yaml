@@ -1,0 +1,11 @@
+# Files of the checked-out apps that the site never links and the import never uses as evidence.
+# Each entry names one file (no wildcards) and says in plain words why, without quoting any value.
+- app: neo-naplo
+  file: resources/views/skeleton.blade.php
+  reason: A fájl belépési adatokat tartalmaz, ezért nem hivatkozunk rá.
+- app: ekreta-rs
+  file: src/endpoints/messages.rs
+  reason: A tesztadatok egy valódi személy üzenetének látszanak, ezért nem hivatkozunk rájuk.
+- app: kreta-api-new
+  file: routes/login.js
+  reason: A fájl captcha megoldására szolgáló kódot tartalmaz, ezért nem hivatkozunk rá.

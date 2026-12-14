@@ -30,7 +30,7 @@ test("unknown keys are errors and name the key", () => {
 
 test("a missing folder is an empty dataset", () => {
   const ds = loadDataset(fixture("does-not-exist"));
-  expect(ds).toEqual({ endpoints: [], apps: [], sources: [], fields: [], fieldFiles: {}, leftOut: [] });
+  expect(ds).toEqual({ endpoints: [], apps: [], sources: [], fields: [], fieldFiles: {}, leftOut: [], excluded: [], manualFiles: [] });
 });
 
 test("the group must match the folder", () => {
@@ -75,4 +75,18 @@ test("a field list name used in two files is an error naming both files", () => 
   expect(() => loadDataset(fixture("dup-fields"))).toThrow(
     /fields\/mobile\.yaml: Same.*fields\/legacy\.yaml/,
   );
+});
+
+test("an excluded source with a wildcard is refused", () => {
+  expect(() => loadDataset(join(import.meta.dir, "fixtures", "excluded-wild"))).toThrow(/excluded-sources\.yaml: 0\.file/);
+});
+
+test("excluded sources and the files manual.yaml names are loaded", () => {
+  const ds = loadDataset(join(import.meta.dir, "fixtures", "excluded"));
+  expect(ds.excluded).toEqual([{ app: "alpha", file: "src/secret.js", reason: "A fájl valakinek a belépési adatait tartalmazza." }]);
+  expect(ds.manualFiles).toEqual([
+    { app: "alpha", file: "src/secret.js", where: "add[0]" },
+    { app: "alpha", file: "src/other.js", where: "ignore[0]" },
+    { app: "alpha", file: "src/secret.js", where: "appFiles[0]" },
+  ]);
 });

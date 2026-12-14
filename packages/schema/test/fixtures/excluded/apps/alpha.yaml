@@ -1,0 +1,12 @@
+slug: alpha
+repo: x/alpha
+url: https://example.invalid
+commit: "0"
+name: alpha
+kind: app
+family: alpha
+familyReason: test
+status: working
+statusReason: test
+license: null
+lastActive: "2026-01-01"

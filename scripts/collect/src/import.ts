@@ -1,14 +1,14 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import {
-  AppSchema, DataError, GroupSchema, LeftOutSchema, MethodSchema,
+  AppSchema, DataError, GroupSchema, LeftOutSchema, MethodSchema, readExcludedSources,
   type Evidence, type Group, type Method, type Usage,
 } from "@kreta-docs/schema";
 import { Document, parse, parseDocument, visit } from "yaml";
 import { z } from "zod";
 import { canonical, type Candidate } from "./canonical.ts";
 import { extract, extractRepo, isTestPath, type Hit } from "./extract.ts";
-import { appFilesOf, loadManual } from "./manual.ts";
+import { appFilesOf, excludedFilesOf, loadManual } from "./manual.ts";
 import { fetchAll, loadRepos, type RepoEntry } from "./repos.ts";
 
 const ResearchEndpointSchema = z.object({
@@ -129,9 +129,9 @@ function addHit(index: Index, repo: string, hit: Hit, skip: Skip) {
   index.set(id, list);
 }
 
-function buildIndex(dir: string, repo: string, skip: Skip, appFiles: Set<string>): Index {
+function buildIndex(dir: string, repo: string, skip: Skip, appFiles: Set<string>, excluded: Set<string>): Index {
   const index: Index = new Map();
-  for (const hit of extractRepo(dir, appFiles)) addHit(index, repo, hit, skip);
+  for (const hit of extractRepo(dir, appFiles, excluded)) addHit(index, repo, hit, skip);
   return index;
 }
 
@@ -226,12 +226,16 @@ export function importEndpoints(
   const leftOut = readLeftOut(dataDir);
   const corrections = loadCorrections(dataDir);
   const manual = loadManual(dataDir);
+  const excluded = readExcludedSources(dataDir);
+  const excludedOf = (slug: string) => excludedFilesOf(excluded, slug);
+  for (const x of excluded) if (!bySlug.has(x.app)) throw new DataError([`excluded-sources.yaml: unknown app "${x.app}"`]);
   const retired = readRetired(dataDir);
   const ignored = new Set(manual.ignore.map((i) => `${i.app}\0${i.file}\0${i.line}`));
   const mocks = new Set(manual.ignoreFiles.map((f) => `${f.app}\0${f.file}`));
   const docs = new Set(manual.docFiles.map((f) => `${f.app}\0${f.file}`));
   const isText = (slug: string, file: string) => isMarkdown(file) || docs.has(`${slug}\0${file}`);
-  const skipFor = (slug: string): Skip => (file, line) => ignored.has(`${slug}\0${file}\0${line}`) || mocks.has(`${slug}\0${file}`);
+  const skipFor = (slug: string): Skip => (file, line) =>
+    ignored.has(`${slug}\0${file}\0${line}`) || mocks.has(`${slug}\0${file}`) || excludedOf(slug).has(file);
   for (const a of manual.add) if (!bySlug.has(a.app)) throw new DataError([`manual.yaml: unknown app "${a.app}"`]);
   for (const f of [...manual.ignoreFiles, ...manual.docFiles, ...manual.appFiles]) if (!bySlug.has(f.app)) throw new DataError([`manual.yaml: unknown app "${f.app}"`]);
   for (const i of manual.ignore) if (!bySlug.has(i.app)) throw new DataError([`manual.yaml: unknown app "${i.app}"`]);
@@ -270,7 +274,7 @@ export function importEndpoints(
   for (const repo of repos) {
     const dir = join(repoDir, repo.slug);
     if (!existsSync(dir)) continue;
-    indexes.set(repo.slug, buildIndex(dir, repo.repo, skipFor(repo.slug), appFilesOf(manual, repo.slug)));
+    indexes.set(repo.slug, buildIndex(dir, repo.repo, skipFor(repo.slug), appFilesOf(manual, repo.slug), excludedOf(repo.slug)));
   }
   for (const e of Object.values(research.endpoints)) {
     for (const kind of ["code", "docs"] as const) {
@@ -415,10 +419,12 @@ export function importEndpoints(
           if (DOCS_SOURCES[slug] && kind === "docs") sources.add(DOCS_SOURCES[slug]!);
           if (index && slug !== "ekreta-rs") continue; // checked out, and the code shows nothing of it
           if (!index) missing.add(slug);
-          const evidence = lines.filter((l) => l !== "").map((l): Evidence => {
+          const evidence = lines.filter((l) => l !== "").flatMap((l): Evidence[] => {
             const [file, n] = fileLine(slug, l);
-            return slug === "ekreta-rs" ? docsRs(file, n) : { file, line: n };
+            if (excludedOf(slug).has(file)) return [];
+            return [slug === "ekreta-rs" ? docsRs(file, n) : { file, line: n }];
           });
+          if (evidence.length === 0 && lines.some((l) => l !== "")) continue; // every line was in an excluded file
           usages.push({ app: slug, method: "unknown", state: kind === "code" ? "unchecked" : "docs-only", evidence: sortEvidence(evidence) });
         }
       }

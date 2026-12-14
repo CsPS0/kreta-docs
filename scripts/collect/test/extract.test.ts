@@ -151,6 +151,11 @@ describe("test files and folders are skipped, whatever the case", () => {
   test("a listed app file is read although its name or folder looks like a test", () => {
     expect(walked(new Set(["tests_ical.py", "Test/C.kt"]))).toEqual(["Test/C.kt", "latest.js", "src/api.ts", "src/endpoints/announced_tests.rs", "tests_ical.py"]);
   });
+  test("an excluded file is never read, not even when it is also a listed app file", () => {
+    const excluded = new Set(["src/api.ts", "tests_ical.py"]);
+    expect([...new Set(extractRepo(dir, new Set(["tests_ical.py"]), excluded).map((h) => h.file))].sort())
+      .toEqual(["latest.js", "src/endpoints/announced_tests.rs"]);
+  });
   test("a listed app file the walk reads anyway gives its hits once", () => {
     expect(extractRepo(dir, new Set(["src/api.ts"])).filter((h) => h.file === "src/api.ts")).toHaveLength(1);
   });

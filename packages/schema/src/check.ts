@@ -1,4 +1,4 @@
-import type { Dataset, Endpoint, FieldList, Group, Why } from "./types.ts";
+import type { Dataset, Endpoint, Evidence, FieldList, Group, Why } from "./types.ts";
 
 export type Problem = { file: string; message: string };
 
@@ -105,6 +105,33 @@ function checkWhy(why: Why | undefined, hasEvidence: boolean, at: string, file: 
   return [{ file, message: `${at}: why.origin is "author" but there is no link${at === "why" ? "" : " or evidence"}` }];
 }
 
+/** The file of the ekreta crate that a docs.rs source link shows, written as in the repository. */
+const DOCS_RS_SOURCE = /^https:\/\/docs\.rs\/ekreta\/[^/]+\/src\/ekreta\/(.+)\.html(#\d+)?$/;
+const evidenceFile = (app: string, e: Evidence): string | undefined => {
+  if ("file" in e) return e.file;
+  const m = app === "ekreta-rs" ? DOCS_RS_SOURCE.exec(e.url) : null;
+  return m ? `src/${m[1]}` : undefined;
+};
+
+function checkExcluded(ds: Dataset, apps: Set<string>): Problem[] {
+  const problems: Problem[] = [];
+  const excluded = new Set(ds.excluded.map((x) => `${x.app}\0${x.file}`));
+  ds.excluded.forEach((x, i) => {
+    if (!apps.has(x.app)) problems.push({ file: "excluded-sources.yaml", message: `excluded[${i}]: unknown app "${x.app}"` });
+  });
+  for (const e of ds.endpoints)
+    e.usage.forEach((u, i) =>
+      u.evidence.forEach((ev, j) => {
+        const file = evidenceFile(u.app, ev);
+        if (file !== undefined && excluded.has(`${u.app}\0${file}`))
+          problems.push({ file: fileOf(e), message: `usage[${i}] (${u.app}): evidence[${j}] points to an excluded source` });
+      }));
+  for (const m of ds.manualFiles)
+    if (excluded.has(`${m.app}\0${m.file}`))
+      problems.push({ file: "manual.yaml", message: `${m.where} (${m.app}): points to an excluded source` });
+  return problems;
+}
+
 export function checkDataset(ds: Dataset): Problem[] {
   const problems: Problem[] = [];
   const apps = new Set(ds.apps.map((a) => a.slug));
@@ -149,6 +176,7 @@ export function checkDataset(ds: Dataset): Problem[] {
   }
 
   problems.push(...checkFieldLists(ds));
+  problems.push(...checkExcluded(ds, apps));
 
   const emoji = (file: string, value: unknown) =>
     forEachText(value, "", (text, path) => {

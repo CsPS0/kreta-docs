@@ -74,3 +74,12 @@ test("--complete prints how many endpoints are done", () => {
   const m = run("--data", fixture("check-complete"), "--complete", "--group", "mobile");
   expect(m.out).toMatch(/Végpont: 0 \/ \d+ kész\./);
 });
+test("evidence and manual entries that point to an excluded file fail, naming endpoint and app but no file", () => {
+  const r = run("--data", fixture("excluded"));
+  expect(r.code).toBe(1);
+  expect(r.err.trim().split("\n")).toEqual([
+    "endpoints/mobile/a.yaml: usage[0] (alpha): evidence[1] points to an excluded source",
+    "manual.yaml: add[0] (alpha): points to an excluded source",
+    "manual.yaml: appFiles[0] (alpha): points to an excluded source",
+  ]);
+});
