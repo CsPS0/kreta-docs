@@ -47,10 +47,15 @@ describe("createPracticeServer", () => {
       const concretePath = ep.path.replace(/\{[^}]*\}/g, () => {
         if (ep.id === "mobile/sajat-ertekelesek-id") return "9001001,Ertekeles";
         if (ep.id === "mobile/sajat-mulasztasok-id") return "8501001";
+        if (ep.id === "mobile/sajat-hazifeladatok-id") return "600101";
+        if (ep.id === "mobile/sajat-bejelentettszamonkeresek-id") return "700101";
+        if (ep.id === "mobile/sajat-feljegyzesek-id") return "800101";
+        if (ep.id === "mobile/sajat-fogadoorak-id") return "950101";
         return "1";
       });
-      const concrete =
-        ep.id === "mobile/sajat-orarendelem" ? `${concretePath}?orarendElemUid=12026110901,TanitasiOra` : concretePath;
+      let concrete = concretePath;
+      if (ep.id === "mobile/sajat-orarendelem") concrete = `${concretePath}?orarendElemUid=12026110901,TanitasiOra`;
+      else if (ep.id === "mobile/sajat-hazifeladatok") concrete = `${concretePath}?datumTol=2026-09-01`;
       for (const op of ep.operations) {
         if (op.method === "unknown" || !op.response) continue;
         if (ep.id === "idp/connect-token") continue;
@@ -85,10 +90,15 @@ describe("createPracticeServer", () => {
       const concretePath = ep.path.replace(/\{[^}]*\}/g, () => {
         if (ep.id === "mobile/sajat-ertekelesek-id") return "9001001,Ertekeles";
         if (ep.id === "mobile/sajat-mulasztasok-id") return "8501001";
+        if (ep.id === "mobile/sajat-hazifeladatok-id") return "600101";
+        if (ep.id === "mobile/sajat-bejelentettszamonkeresek-id") return "700101";
+        if (ep.id === "mobile/sajat-feljegyzesek-id") return "800101";
+        if (ep.id === "mobile/sajat-fogadoorak-id") return "950101";
         return "1";
       });
-      const concrete =
-        ep.id === "mobile/sajat-orarendelem" ? `${concretePath}?orarendElemUid=12026110901,TanitasiOra` : concretePath;
+      let concrete = concretePath;
+      if (ep.id === "mobile/sajat-orarendelem") concrete = `${concretePath}?orarendElemUid=12026110901,TanitasiOra`;
+      else if (ep.id === "mobile/sajat-hazifeladatok") concrete = `${concretePath}?datumTol=2026-09-01`;
       const res = await server(new Request(`http://127.0.0.1:4010${concrete}`, { method: op.method }));
       expect(res.status).toBe(501);
       const body = (await res.json()) as { gyakorlo: { kod: string; uzenet: string } };

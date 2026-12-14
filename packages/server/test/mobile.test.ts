@@ -245,3 +245,139 @@ describe("mobile API — timetable and absences", () => {
     }
   });
 });
+
+describe("mobile API — homework, notes, student, receptions, school-year, and files", () => {
+  test("homework without datumTol gives 500, and with datumTol answers from people", async () => {
+    const server = createPracticeServer({ dataset: ds, practice, mode: "local" });
+    const missingFrom = await server(
+      new Request("http://127.0.0.1:4010/ellenorzo/v3/sajat/HaziFeladatok", {
+        headers: auth("minta.anna"),
+      }),
+    );
+    expect(missingFrom.status).toBe(500);
+
+    const okRes = await server(
+      new Request("http://127.0.0.1:4010/ellenorzo/v3/sajat/HaziFeladatok?datumTol=2026-11-01", {
+        headers: auth("minta.anna"),
+      }),
+    );
+    expect(okRes.status).toBe(200);
+    expect(okRes.headers.get("X-Gyakorlo")).toContain("forras=szemelyek");
+    const hws = (await okRes.json()) as Array<{ Uid: string }>;
+    expect(checkAnswer(hws, "MobilHaziFeladat[]", ds)).toEqual([]);
+    expect(hws).toHaveLength(2);
+
+    const single = await server(
+      new Request(`http://127.0.0.1:4010/ellenorzo/v3/sajat/HaziFeladatok/${hws[0]!.Uid}`, {
+        headers: auth("minta.anna"),
+      }),
+    );
+    expect(single.status).toBe(200);
+    expect(await single.json()).toEqual(hws[0]);
+  });
+
+  test("Ede gets empty lists for all remaining lists and no optional fields on student page", async () => {
+    const server = createPracticeServer({ dataset: ds, practice, mode: "local" });
+    for (const path of [
+      "/ellenorzo/v3/sajat/HaziFeladatok?datumTol=2026-09-01",
+      "/ellenorzo/v3/sajat/BejelentettSzamonkeresek",
+      "/ellenorzo/v3/sajat/Feljegyzesek",
+      "/ellenorzo/v3/sajat/FaliujsagElemek",
+      "/ellenorzo/v3/sajat/Fogadoorak",
+    ]) {
+      const res = await server(new Request(`http://127.0.0.1:4010${path}`, { headers: auth("ures.ede") }));
+      expect(res.status).toBe(200);
+      expect(await res.json()).toEqual([]);
+      expect(res.headers.get("X-Gyakorlo")).toContain("forras=szemelyek");
+    }
+
+    const studentRes = await server(
+      new Request("http://127.0.0.1:4010/ellenorzo/v3/sajat/TanuloAdatlap", {
+        headers: auth("ures.ede"),
+      }),
+    );
+    expect(studentRes.status).toBe(200);
+    expect(studentRes.headers.get("X-Gyakorlo")).toContain("forras=szemelyek");
+    const student = (await studentRes.json()) as Record<string, unknown>;
+    expect(checkAnswer(student, "MobilTanuloAdatlap", ds)).toEqual([]);
+    expect(student.Nev).toBe("Üres Ede");
+    expect(student.Telefonszam).toBeUndefined();
+    expect(student.EmailCim).toBeUndefined();
+    expect(student.Gondviselok).toEqual([]);
+    const bank = student.Bankszamla as Record<string, unknown>;
+    expect(bank.BankszamlaTulajdonosNeve).toBeUndefined();
+    expect(bank.BankszamlaTulajdonosTipusId).toBeUndefined();
+  });
+
+  test("attachments and certificates return a small PDF with application/pdf", async () => {
+    const server = createPracticeServer({ dataset: ds, practice, mode: "local" });
+    for (const path of [
+      "/ellenorzo/v3/sajat/Csatolmany/1",
+      "/ellenorzo/V3/Sajat/HaziFeladatok/Csatolmanyok/1",
+      "/ellenorzo/V3/documents/digitalisbizonyitvanyok/1/file",
+      "/api/v1/dokumentumok/hatarozatok/1",
+      "/api/v1/dokumentumok/kerelmek/1",
+      "/api/v1/dokumentumok/uzenetek/1",
+    ]) {
+      const res = await server(new Request(`http://127.0.0.1:4010${path}`, { headers: auth("minta.anna") }));
+      expect(res.status).toBe(200);
+      expect(res.headers.get("Content-Type")).toBe("application/pdf");
+      const bytes = await res.arrayBuffer();
+      const head = new TextDecoder().decode(bytes.slice(0, 5));
+      expect(head).toBe("%PDF-");
+    }
+  });
+
+  test("hand-coded non-field-list reads return expected values", async () => {
+    const server = createPracticeServer({ dataset: ds, practice, mode: "local" });
+
+    const studentLegal = await server(
+      new Request("http://127.0.0.1:4010/ellenorzo/v3/Gondviselo/IsTorvenyesKepviselo", {
+        headers: auth("minta.anna"),
+      }),
+    );
+    expect(studentLegal.status).toBe(200);
+    expect(await studentLegal.json()).toBe(false);
+
+    const guardianLegal = await server(
+      new Request("http://127.0.0.1:4010/ellenorzo/v3/Gondviselo/IsTorvenyesKepviselo", {
+        headers: auth("szulo.minta.anna"),
+      }),
+    );
+    expect(guardianLegal.status).toBe(200);
+    expect(await guardianLegal.json()).toBe(true);
+
+    for (const path of [
+      "/ellenorzo/v3/TargyiEszkoz/IsEszkozKiosztva",
+      "/ellenorzo/v3/TargyiEszkoz/IsRegisztracioEngedelyezett",
+    ]) {
+      const res = await server(new Request(`http://127.0.0.1:4010${path}`, { headers: auth("minta.anna") }));
+      expect(res.status).toBe(200);
+      expect(await res.json()).toBe(false);
+    }
+
+    const enabledRes = await server(
+      new Request("http://127.0.0.1:4010/FelhasznaloStatusz/IsEnabledInKretaSzuloiMobilApp"),
+    );
+    expect(enabledRes.status).toBe(200);
+    expect(await enabledRes.text()).toBe("true");
+
+    const modRes = await server(
+      new Request("http://127.0.0.1:4010/api/v1/intezmenyek/sajat/modulok", { headers: auth("minta.anna") }),
+    );
+    expect(modRes.status).toBe(200);
+    const modules = (await modRes.json()) as unknown[];
+    expect(Array.isArray(modules)).toBe(true);
+    expect(modules.every((m) => typeof m === "string")).toBe(true);
+
+    const redirectRes = await server(
+      new Request("http://127.0.0.1:4010/account/redirecttoinstitute", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: "InstituteCode=gyakorloiskola",
+      }),
+    );
+    expect(redirectRes.status).toBe(302);
+    expect(redirectRes.headers.get("Location")).toStartWith("http://127.0.0.1:4010");
+  });
+});
