@@ -5,10 +5,10 @@ commit: "8f6997c5197a46cc1c85a7f7535850e64329d6ad"
 name: (ÚJ) Kréta API
 kind: tool
 family: b3ni15
-familyReason: Ugyanaz a készítő (B3ni15), mint a Radír alkalmazásé; a README három dokumentációt sorol fel (boapps, nzx.hu, ekreta-docs-v3), ezek közül egyik családjához sem soroltuk külön.
+familyReason: A készítője (B3ni15) a Radírt is írta, de ennek a projektnek a README-je három dokumentációt nevez meg (boapps, nzx.hu, ekreta-docs-v3), a Filcet és a Firkát nem említi.
 status: unknown
 statusReason: Az utolsó kiadása 2025-02-13-án volt, 2026-ból nincs kiadás vagy változásnapló; az utolsó változtatás dátuma önmagában nem bizonyíték.
 license: null
 lastActive: "2025-11-03"
-login: Egy vezérelt böngészőben tölti ki a Kréta belépő űrlapját a kapott névvel és jelszóval, majd tokenre váltja a kódot. A megújításhoz külön útvonala van.
+login: A belépést a saját szervere végzi; ennek módját itt nem írjuk le. A megújításhoz külön útvonala van.
 summary: Node.js szerver, amely böngészőt utánozva szerez hozzáférési tokent a Kréta bejelentkezésből.
