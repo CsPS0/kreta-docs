@@ -255,8 +255,6 @@ usage:
         line: 78
       - file: tanar/kreta_tanar/kreta_client.py
         line: 115
-      - file: zsirkreta/config.py
-        line: 54
       - file: zsirkreta/kreta.py
         line: 51
       - file: zsirkreta/kreta.py
