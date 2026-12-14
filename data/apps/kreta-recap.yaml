@@ -10,4 +10,5 @@ status: unknown
 statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik; az utolsó változtatás dátuma önmagában nem bizonyíték.
 license: MIT
 lastActive: "2026-11-05"
+login: "Saját űrlapján kéri a nevet és a jelszót, majd ezekkel végigmegy a Kréta belépő oldalán, és PKCE értékkel kap tokent. Megújítás nincs: minden összefoglalóhoz újra be kell lépni."
 summary: Webalkalmazás, amely a tanév jegyeiből és dolgozataiból lapozható, megosztható összefoglalót készít.

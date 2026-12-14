@@ -3,30 +3,50 @@ group: idp
 host: idp.e-kreta.hu
 path: /logininstituteselector
 address: confirmed
-quirks: []
+title: Iskolakereső a belépéshez
+summary: A beírt szövegre illő intézményeket adja vissza, kódjukkal együtt. Ugyanez a kereső tölti ki a belépő oldal iskolaválasztó mezőjét.
+why:
+  text: A belépő űrlaphoz az intézmény kódja kell, a felhasználó viszont többnyire csak az iskola nevét tudja.
+  origin: our-reading
+quirks:
+  - Legalább három karakter kell hozzá; OM-azonosítóra, névrészletre és intézménykódra is keres.
+  - Belépés nélkül is válaszol.
+  - A Radír dokumentációja böngészős user agentet ajánl hozzá, a kreta-tui is ilyet küld.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
+    effect: read
+    params:
+      - name: searchValue
+        in: query
+        required: unknown
+        note: A keresett szöveg, legalább három karakter; minden kliens küldi.
+    responseNote: "HTML részlet, nem JSON. Minden találat egy hivatkozás: a data-val attribútum az intézmény kódja, a szövege az iskola neve."
     errors: []
 usage:
   - app: kreta-recap
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A saját szervere kéri le, és a találatokat listaként adja tovább a belépő űrlapnak; három karakter alatt nem keres.
     evidence:
       - file: src/lib/kreta/institutions.ts
         line: 20
   - app: kreta-tui
     method: GET
-    state: unchecked
+    state: called
+    how: A belépő képernyő iskolakeresője és egy külön parancs is ezt hívja.
     evidence:
       - file: src/api/auth.rs
         line: 43
+      - file: src/app.rs
+        line: 342
+      - file: src/main.rs
+        line: 133
   - app: radir
-    method: unknown
+    method: GET
     state: docs-only
+    how: A dokumentáció 2026-11-13-i próbája alapján írja le a kérést és a választ.
     evidence:
       - file: web/public/kreta-api/index.html
         line: 116

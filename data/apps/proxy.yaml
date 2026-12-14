@@ -10,4 +10,5 @@ status: unknown
 statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik; az utolsó változtatás dátuma önmagában nem bizonyíték.
 license: null
 lastActive: "2025-12-11"
+login: A kérésben kapott névvel és jelszóval megy végig a Kréta belépő oldalán, PKCE értékkel. A megújításnak és a visszavonásnak külön útvonala van.
 summary: Elysia (Bun) alapú közvetítő szerver, amely a Kréta-bejelentkezést és a tanulói adatokat OpenAPI-leírt végpontokon adja tovább.

@@ -3,24 +3,36 @@ group: idp
 host: idp.e-kreta.hu
 path: /security
 address: confirmed
+title: Biztonsági beállítások oldala
+summary: A belépéshez tartozó biztonsági beállítások weboldala. A returnUrl cím mutatja, hová lehet onnan visszatérni.
+why:
+  text: A bővítmények saját profiloldalt rajzolnak, a biztonsági beállításokat viszont a Kréta oldalán hagyják.
+  origin: our-reading
 quirks: []
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
+    effect: read
+    params:
+      - name: returnUrl
+        in: query
+        required: unknown
+        note: A bővítmények az iskola /Adminisztracio/Profil oldalát adják meg.
+    responseNote: "Weboldal, a tartalma nem ismert: a bővítmények csak megnyitják."
     errors: []
 usage:
   - app: firka-extension
     method: GET
-    state: unchecked
+    state: called
+    how: A profiloldal biztonsági gombja nyitja meg, a visszatérési cím az iskola profiloldala.
     evidence:
       - file: profile/profile.js
         line: 461
   - app: folio-extension
     method: GET
-    state: unchecked
+    state: called
+    how: A profiloldal biztonsági gombja nyitja meg, a visszatérési cím az iskola profiloldala.
     evidence:
       - file: profile/profile.js
         line: 461

@@ -10,4 +10,5 @@ status: working
 statusReason: A 2026.09.16.4 kiadás 2026-09-16-án jelent meg.
 license: MIT
 lastActive: "2026-09-16"
+login: A beállításkor megadott névvel és jelszóval megy végig a Kréta belépő oldalán. Utána a mentett frissítő tokennel újít meg.
 summary: Home Assistant integráció, amely az órarendet és a bejelentett számonkéréseket naptárként és szenzorként mutatja.

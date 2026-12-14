@@ -3,22 +3,74 @@ group: idp
 host: idp.e-kreta.hu
 path: /Account/Login
 address: confirmed
-quirks: []
+title: Belépő oldal és űrlap
+summary: GET kérésre a Kréta belépő oldalát adja, POST kéréssel a kitöltött űrlap küldhető el. Sikeres belépés után a ReturnUrl mezőben megadott címre irányít tovább.
+why:
+  text: Minden mai belépés ezen az oldalon megy át. A webnézetet nyitó alkalmazások a felhasználóra hagyják a kitöltést, a saját űrlapot mutatók maguk küldik el az adatokat.
+  origin: our-reading
+quirks:
+  - Az oldal címe többnyire /Account/Login, az űrlapé /account/login alakban szerepel a kódokban; a források mindkét írásmódot működőként használják.
+  - A ReturnUrl értéke a /connect/authorize/callback útvonal a belépés összes paraméterével, kódolva. Több alkalmazás ezt maga állítja össze, és kihagyja a /connect/authorize lépést.
+  - Az űrlap csak a GET kérésnél kapott sütikkel és a hozzájuk tartozó __RequestVerificationToken értékkel együtt küldhető el.
+  - A POST válaszát nem egyformán kezelik. Az e-kreta-hun0r-2-0 és a proxy csak a 200-as választ fogadja el, a kretasync és a nexus-chat viszont csak az átirányítást. A kreta-recap, az okos-kreta és a toll mindkettőre felkészült.
+  - Ha a Kréta további lépést kér (kétfaktoros belépés vagy captcha), az űrlapot kitöltő kliensek egy része a felhasználót a Kréta saját oldalára küldi.
+  - A webes felület kreta-web kliensnévvel használja ugyanezt az oldalt; a school-dash tanári hivatkozása és a kreta-student-ios-app is így jut ide.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
+    effect: read
+    params:
+      - name: ReturnUrl
+        in: query
+        required: unknown
+        note: A belépés utáni cím; a kódokban mindig szerepel.
+    responseNote: HTML oldal a belépő űrlappal. A kliensek a rejtett __RequestVerificationToken és ReturnUrl mezőt olvassák ki belőle.
     errors: []
   - method: POST
-    effect: unknown
-    params: []
-    errors: []
+    effect: write
+    params:
+      - name: UserName
+        in: body
+        required: unknown
+        note: Felhasználónév; minden kliens küldi.
+      - name: Password
+        in: body
+        required: unknown
+        note: Jelszó; minden kliens küldi.
+      - name: InstituteCode
+        in: body
+        required: unknown
+        note: Az intézmény kódja.
+      - name: loginType
+        in: body
+        required: unknown
+        note: A kliensek InstituteLogin értéket küldenek.
+      - name: ReturnUrl
+        in: body
+        required: unknown
+        note: A belépés utáni cím, a pala a címsorban is elküldi.
+      - name: __RequestVerificationToken
+        in: body
+        required: unknown
+        note: A belépő oldalból kiolvasott ellenőrző érték.
+      - name: IsTemporaryLogin
+        in: body
+        required: unknown
+        note: A kliensek False értéket küldenek.
+      - name: ClientId
+        in: body
+        required: unknown
+        note: Csak egyes kliensek küldik, üresen.
+    responseNote: Sikeres belépéskor átirányítás a ReturnUrl címre vagy a kétfaktoros oldalra; hibás adatnál újra az űrlap jön HTML-ben.
+    errors:
+      - "200 a belépő űrlappal: a kliensek többsége hibás névnek, jelszónak vagy iskolakódnak veszi. A kreta-ical és a kreta-recap az oldal hibaüzenetét keresi meg."
+      - "429: túl sok kérés, a nexus-chat ilyenkor várakozást kér."
 usage:
   - app: e-kreta-hun0r
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Lekéri a belépő oldalt, kiolvassa belőle az ellenőrző értéket, majd elküldi az űrlapot.
     evidence:
       - file: e_kreta/api/idp_api.py
         line: 41
@@ -27,16 +79,25 @@ usage:
       - file: e_kreta/api/idp_api.py
         line: 59
   - app: e-kreta-hun0r-2-0
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Lekéri a belépő oldalt, kiolvassa belőle az ellenőrző értéket, majd elküldi az űrlapot; csak a 200-as választ fogadja el.
     evidence:
       - file: src/kreta/idp/login.py
         line: 12
       - file: src/kreta/idp/login.py
         line: 31
+  - app: ekreta-caldav
+    method: GET
+    state: called
+    how: Saját Chrome-profilban nyitja meg az iskola oldalát. Ha a Kréta ide irányítja, kitölti a belépő űrlapot; captcha esetén leáll.
+    evidence:
+      - file: sync.py
+        line: 136
   - app: ekreta-rs
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Lekéri a belépő oldalt, kiolvassa belőle az ellenőrző értéket, majd elküldi az űrlapot.
     evidence:
       - file: src/account.rs
         line: 206
@@ -44,25 +105,53 @@ usage:
         line: 235
   - app: firka
     method: GET
-    state: unchecked
+    state: called
+    how: Webnézetben nyitja meg. A nevet és a jelszót a felhasználó írja be, a kód a visszatérési címből derül ki. Újrabelépéskor a felhasználónevet és az iskolát is átadja.
     evidence:
+      - file: firka/lib/ui/phone/widgets/login_webview.dart
+        line: 78
       - file: firka_common/lib/core/consts.dart
         line: 61
-  - app: grafit
-    method: unknown
-    state: unchecked
+  - app: firka-extension
+    method: POST
+    state: called
+    how: A belépő oldal helyére saját kinézetű űrlapot tesz, és azt küldi el az eredeti címre. A nevet és a jelszót a felhasználó írja be.
     evidence:
+      - file: login/login.js
+        line: 203
+      - file: manifest.json
+        line: 87
+  - app: folio-extension
+    method: POST
+    state: called
+    how: A belépő oldal helyére saját kinézetű űrlapot tesz, és azt küldi el az eredeti címre. A nevet és a jelszót a felhasználó írja be.
+    evidence:
+      - file: login/login.js
+        line: 203
+      - file: manifest.json
+        line: 87
+  - app: grafit
+    method: GET
+    state: called
+    how: Webnézetben nyitja meg, belépésenként új PKCE értékkel. A nevet és a jelszót a felhasználó írja be, a kód a visszatérési címből derül ki.
+    evidence:
+      - file: app/src/main/java/hu/grafit/KretaLoginActivity.kt
+        line: 198
       - file: app/src/main/java/hu/grafit/data/KretaApi.kt
         line: 25
   - app: kr-ta-api-try
     method: GET
-    state: unchecked
+    state: called
+    how: Összeállítja a címet és átirányítja rá a böngészőt; a belépés végén kapott címet a felhasználó másolja vissza.
     evidence:
       - file: server.js
         line: 77
+      - file: server.js
+        line: 354
   - app: kreta
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A /connect/authorize oldaláról kapott űrlapot küldi el névvel, jelszóval és iskolakóddal.
     evidence:
       - file: kreta-rs/src/login/login_flow.rs
         line: 128
@@ -71,30 +160,38 @@ usage:
       - file: thanks.py
         line: 39
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Lekéri a belépő oldalt, kiolvassa belőle az ellenőrző értéket, majd elküldi az űrlapot. Átirányítás nélkül az oldal hibaüzenetét adja tovább.
     evidence:
       - file: IDP.cs
         line: 58
       - file: IDP.cs
         line: 59
   - app: kreta-api-new
-    method: POST
-    state: unchecked
+    method: GET
+    state: called
+    how: Egy vezérelt böngészővel nyitja meg az oldalt, és abban tölti ki az űrlapot.
     evidence:
       - file: routes/login.js
         line: 28
   - app: kreta-homeassistant
-    method: GET
-    state: unchecked
+    method: POST
+    state: called
+    how: Lekéri a belépő oldalt, kiolvassa belőle az ellenőrző értéket, majd elküldi az űrlapot.
     evidence:
       - file: custom_components/kreta/api/client.py
         line: 54
       - file: custom_components/kreta/api/client.py
         line: 88
+      - file: custom_components/kreta/api/client.py
+        line: 543
+      - file: custom_components/kreta/api/client.py
+        line: 565
   - app: kreta-ical
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Lekéri a belépő oldalt, kiolvassa belőle az ellenőrző értéket, majd elküldi az űrlapot.
     evidence:
       - file: tests_ical.py
         line: 33
@@ -102,23 +199,37 @@ usage:
         line: 54
   - app: kreta-ora
     method: GET
-    state: unchecked
+    state: called
+    how: Az Android- és az iOS-alkalmazás is webnézetben nyitja meg. A nevet és a jelszót a felhasználó írja be, a kód a visszatérési címből derül ki.
     evidence:
+      - file: android/app/src/main/kotlin/hu/kretaora/ui/login/LoginWebScreen.kt
+        line: 127
       - file: android/core/src/main/kotlin/hu/kretaora/core/auth/LoginAttempt.kt
         line: 103
       - file: apple/KretaKit/Sources/KretaKit/Auth/LoginAttempt.swift
         line: 67
+      - file: apple/KretaOra/Login/LoginWebView.swift
+        line: 28
+  - app: kreta-plusz
+    method: POST
+    state: called
+    how: A belépő oldalon kikeresi a jelszómezős űrlapot, kitölti, és a benne megadott címre küldi el.
+    evidence:
+      - file: kreta_plusz/kreta.py
+        line: 125
   - app: kreta-recap
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Lekéri a belépő oldalt, kiolvassa belőle az ellenőrző értéket, majd elküldi az űrlapot a rajta lévő gombban vagy űrlapban megadott címre.
     evidence:
       - file: src/lib/kreta/api.ts
         line: 86
       - file: src/lib/kreta/api.ts
         line: 99
   - app: kreta-student-ios-app
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Az iskola webes felülete irányítja ide; az űrlapot a benne megadott címre küldi el, ennek hiányában erre.
     evidence:
       - file: KretaStudent/App/Authentication/OIDCAuthenticator.swift
         line: 83
@@ -126,13 +237,22 @@ usage:
         line: 151
   - app: kreta-tui
     method: POST
-    state: unchecked
+    state: called
+    how: A /connect/authorize által megnyitott belépő oldal után küldi el az űrlapot.
     evidence:
       - file: src/api/auth.rs
         line: 253
+  - app: kretaplusz
+    method: POST
+    state: called
+    how: A belépő oldalon kikeresi a jelszómezős űrlapot, kitölti, és a benne megadott címre küldi el.
+    evidence:
+      - file: app.py
+        line: 145
   - app: kretasync
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Lekéri a belépő oldalt, kiolvassa belőle az ellenőrző értéket, majd elküldi az űrlapot. Külön kéréssel azt is megnézi, hogy elérhető-e az oldal.
     evidence:
       - file: src/kreta/client.ts
         line: 124
@@ -142,69 +262,93 @@ usage:
         line: 200
   - app: kreten-desktop
     method: GET
-    state: unchecked
+    state: called
+    how: Külön ablakban nyitja meg. A nevet és a jelszót a felhasználó írja be, a kód a visszatérési címből derül ki.
     evidence:
       - file: crates/kreten-core/src/auth.rs
         line: 94
+      - file: src-tauri/src/lib.rs
+        line: 203
   - app: kretenkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Beágyazott böngészőben nyitja meg. A nevet és a jelszót a felhasználó írja be, a kód a visszatérési címből derül ki.
     evidence:
       - file: kreten - kreta/Form1.cs
         line: 47
+      - file: kreten - kreta/Form1.cs
+        line: 59
   - app: micr0softstore-kreten
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Lekéri a belépő oldalt, kiolvassa belőle az ellenőrző értéket, majd elküldi az űrlapot.
     evidence:
       - file: kreta_utils.py
         line: 142
       - file: kreta_utils.py
         line: 150
   - app: nexus-chat
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Lekéri a belépő oldalt, kiolvassa belőle az ellenőrző értéket, majd elküldi az űrlapot.
     evidence:
       - file: src/lib/kreta/login.ts
         line: 5
       - file: src/lib/kreta/login.ts
         line: 6
+      - file: src/lib/kreta/server.ts
+        line: 81
+      - file: src/lib/kreta/server.ts
+        line: 85
   - app: okos-kreta
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Lekéri a belépő oldalt, kiolvassa belőle az ellenőrző értéket, majd elküldi az űrlapot.
     evidence:
       - file: custom_components/okos_kreta/api.py
         line: 30
       - file: custom_components/okos_kreta/api.py
         line: 209
+      - file: custom_components/okos_kreta/api.py
+        line: 215
+      - file: custom_components/okos_kreta/api.py
+        line: 229
   - app: pala
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A /connect/authorize által megnyitott belépő oldal űrlapját küldi el; a bővítmény és a terminálos változat is így tesz.
     evidence:
+      - file: extension/shared/kreta_api.js
+        line: 1074
       - file: lib/api/client.dart
         line: 203
   - app: proxy
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Lekéri a belépő oldalt, kiolvassa belőle az ellenőrző értéket, majd elküldi az űrlapot.
     evidence:
       - file: src/services/token.ts
         line: 48
       - file: src/services/token.ts
         line: 62
   - app: radir
-    method: unknown
+    method: GET
     state: docs-only
+    how: A dokumentáció leírja, hogy a belépés ezen az oldalon történik; az alkalmazás webnézete a /connect/authorize címről jut ide.
     evidence:
       - file: web/public/kreta-api/index.html
         line: 150
   - app: rm2-vellum-packages
     method: POST
-    state: unchecked
+    state: called
+    how: A /connect/authorize által megnyitott belépő oldal rejtett mezőit kiegészíti a belépési adatokkal, és elküldi.
     evidence:
       - file: tinta/backend/login.go
         line: 95
   - app: school-dash
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "Egyszerű hivatkozás az oldalon: a tanárokat a Kréta webes belépésére viszi."
     evidence:
       - file: index.html
         line: 153
@@ -212,30 +356,73 @@ usage:
         line: 339
   - app: study-nest
     method: GET
-    state: unchecked
+    state: called
+    how: Webnézetben nyitja meg. A nevet és a jelszót a felhasználó írja be, a kód a visszatérési címből derül ki.
     evidence:
+      - file: lib/services/login.dart
+        line: 66
       - file: lib/services/login.dart
         line: 70
   - app: sulihub
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Lekéri a belépő oldalt, kiolvassa belőle az ellenőrző értéket, majd elküldi az űrlapot.
     evidence:
       - file: kreta_api.py
         line: 56
+      - file: kreta_api.py
+        line: 84
+      - file: kreta_api.py
+        line: 417
+      - file: kreta_api.py
+        line: 430
   - app: tinta-naplo
     method: GET
-    state: unchecked
+    state: called
+    how: Webnézetben nyitja meg, belépésenként új PKCE értékkel. A nevet és a jelszót a felhasználó írja be, a kód a visszatérési címből derül ki.
     evidence:
       - file: lib/core/kreta_auth_config.dart
         line: 54
+      - file: lib/core/kreta_auth_config.dart
+        line: 116
+      - file: lib/screens/webview_login_screen.dart
+        line: 100
       - file: shared/kreta_config.json
         line: 4
   - app: toll
     method: POST
-    state: unchecked
+    state: called
+    how: A /connect/authorize által megnyitott belépő oldal után küldi el az űrlapot.
     evidence:
       - file: backend/kreta/auth.go
         line: 136
+  - app: uzenofuzet
+    method: POST
+    state: called
+    how: A belépő oldal űrlapját a benne megadott címre küldi el, de csak akkor, ha az a belépési szolgáltatás saját címe.
+    evidence:
+      - file: core/src/kreta/auth.ts
+        line: 156
+      - file: core/src/kreta/auth.ts
+        line: 159
+  - app: webkreta
+    method: POST
+    state: called
+    how: Az iskola webes felülete irányítja ide; az űrlapot a benne megadott címre küldi el.
+    evidence:
+      - file: src/auth/login.ts
+        line: 12
+      - file: src/auth/login.ts
+        line: 27
+  - app: weboldal
+    method: POST
+    state: called
+    how: A belépő oldalon kikeresi a jelszómezős űrlapot, kitölti, és a benne megadott címre küldi el.
+    evidence:
+      - file: tanar/kreta_tanar/kreta_client.py
+        line: 132
+      - file: zsirkreta/kreta.py
+        line: 130
 sources:
   - kreta-student-ios-docs
   - kreten-desktop-docs

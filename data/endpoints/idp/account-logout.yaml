@@ -3,34 +3,44 @@ group: idp
 host: idp.e-kreta.hu
 path: /Account/Logout
 address: confirmed
-quirks: []
+title: Kijelentkezés a belépési oldalról
+summary: A belépési szolgáltatás saját munkamenetét zárja le a böngészőben.
+why:
+  text: Az iskola webes felületéről kilépve a belépési szolgáltatás munkamenete külön él tovább, ezért azt is le kell zárni.
+  origin: our-reading
+quirks:
+  - A neo-naplo csupa kisbetűvel, /account/logout alakban írja.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: write
     params: []
+    responseNote: "A válasz nem ismert: a bővítmények csak megnyitják az oldalt, a tartalmát nem olvassák."
     errors: []
 usage:
   - app: firka-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kijelentkezés gombja előbb az iskola webes felületén léptet ki, majd a böngészőt erre a címre viszi.
     evidence:
       - file: roleselect/roleselect.js
         line: 194
       - file: roleselect/roleselect.js
         line: 196
   - app: folio-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kijelentkezés gombja előbb az iskola webes felületén léptet ki, majd a böngészőt erre a címre viszi.
     evidence:
       - file: roleselect/roleselect.js
         line: 194
       - file: roleselect/roleselect.js
         line: 196
   - app: neo-naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: Egy próbaoldal kérné le a webes belépés után, de arra az oldalra semmi nem hivatkozik.
     evidence:
       - file: resources/views/skeleton.blade.php
         line: 27

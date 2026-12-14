@@ -10,4 +10,5 @@ status: unknown
 statusReason: A README szerint a fejlesztés átkerült a folio-extensionbe, és a tároló archivált; a 2026-03-28-i utolsó kiadás nem mutatja, hogy ma is működik.
 license: AGPL-3.0
 lastActive: "2026-10-20"
+login: A felhasználó a böngészőben lép be; a bővítmény csak a belépő és a kétfaktoros oldal kinézetét cseréli le. Tokent nem kezel.
 summary: Böngészőbővítmény, amely modernebb, testre szabható felületet ad az e-Kréta webes felületének.
