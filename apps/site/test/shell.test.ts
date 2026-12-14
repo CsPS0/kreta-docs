@@ -7,8 +7,14 @@ import { THEME_SCRIPT } from "@/lib/theme";
 import { builtFiles, builtPage, builtRoutes, isBuilt } from "./built";
 import { isOtherHost, requestsInCss, requestsInHtml, requestsInJs } from "./requests";
 
-/** Task 8 builds these pages and removes this exception from the link test. */
 const ENDPOINT_PAGES = new Set(getData().endpoints.map((e) => `/vegpontok/${e.id}`));
+
+/** Task 10 builds this page and removes this exception from the link test. */
+const LOGIN_PAGE = "/bejelentkezes";
+
+/** Pages of one type share their layout, so the first of each stands for the rest. */
+const typeOf = (route: string): string => (ENDPOINT_PAGES.has(route) ? "endpoint" : route);
+const ONE_OF_EACH_TYPE = [...new Map(builtRoutes().reverse().map((route) => [typeOf(route), route])).values()];
 
 const FOOTER = "Nem hivatalos oldal. Nincs kapcsolatban a KRÉTA üzemeltetőivel.";
 
@@ -28,7 +34,7 @@ function textOf(html: string, selector: string): string {
   return text.replace(/\s+/g, " ").trim();
 }
 
-describe.each(builtRoutes())("built page %s", (route) => {
+describe.each(ONE_OF_EACH_TYPE)("layout of %s", (route) => {
   const html = builtPage(route);
   const tags = tagsOf(html);
 
@@ -36,13 +42,6 @@ describe.each(builtRoutes())("built page %s", (route) => {
     expect(tags.find((t) => t.name === "html")?.attributes.lang).toBe("hu"));
 
   test("has the footer sentence", () => expect(textOf(html, "footer")).toContain(FOOTER));
-
-  test("has exactly one h1, inside main", () => {
-    expect(tags.filter((t) => t.name === "h1")).toHaveLength(1);
-    expect(textOf(html, "main h1")).not.toBe("");
-  });
-
-  test("asks nothing from another host", () => expect(requestsInHtml(html)).toEqual([]));
 
   test("sets the stored theme before anything is drawn", () => {
     const inHead = tagsOf(html.slice(0, html.indexOf("<body"))).filter((t) => t.name === "script");
@@ -58,18 +57,36 @@ describe.each(builtRoutes())("built page %s", (route) => {
     expect(isBuilt(icon)).toBe(true);
   });
 
-  test("links out without a referrer, and inside only to pages that exist", () => {
-    for (const { attributes } of tags.filter((t) => t.name === "a")) {
-      const href = attributes.href ?? "";
-      if (isOtherHost(href)) expect(attributes.rel).toContain("noreferrer");
-      else if (href.startsWith("/") && !ENDPOINT_PAGES.has(href)) expect(builtPage(href.replace(/[?#].*$/, ""))).not.toBe("");
-    }
-  });
-
   test("has a skip link that leads to main", () => {
     expect(tags.find((t) => t.name === "a")?.attributes.href).toBe("#main");
     expect(tags.find((t) => t.name === "main")?.attributes.id).toBe("main");
   });
+});
+
+describe.each(builtRoutes())("built page %s", (route) => {
+  const html = builtPage(route);
+  const tags = tagsOf(html);
+
+  test("has exactly one h1, inside main", () => {
+    expect(tags.filter((t) => t.name === "h1")).toHaveLength(1);
+    expect(textOf(html, "main h1")).not.toBe("");
+  });
+
+  test("asks nothing from another host", () => expect(requestsInHtml(html)).toEqual([]));
+
+  test("links out without a referrer, and inside only to pages that exist", () => {
+    for (const { attributes } of tags.filter((t) => t.name === "a")) {
+      const href = attributes.href ?? "";
+      if (isOtherHost(href)) expect(attributes.rel).toContain("noreferrer");
+      else if (href.startsWith("/") && href !== LOGIN_PAGE)
+        expect({ href, built: isBuilt(href) }).toEqual({ href, built: true });
+    }
+  });
+});
+
+test("a folder or a page that is not there does not count as built", () => {
+  expect(["/", "/vegpontok", "/vegpontok?csoport=web", "/icon.svg"].filter((a) => !isBuilt(a))).toEqual([]);
+  expect(["/vegpontok/mobile", "/nincs-ilyen", "/vegpontok/mobile/"].filter(isBuilt)).toEqual([]);
 });
 
 test("stylesheets and scripts ask nothing from another host", () => {
