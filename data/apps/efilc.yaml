@@ -11,4 +11,5 @@ statusReason: Az összes címe régi v1 (mapi/api/v1, idp/api/v1/token, az inté
 license: MIT
 lastActive: "2019-09-18"
 login: Az iskola saját címén (/idp/api/v1/Token), névvel és jelszóval kér tokent. A munkamenet alatt a frissítő tokennel újítja meg.
+loginWays: [password]
 summary: Webes Kréta kliens diákoknak, a GitHub-leírás szerint progresszív webalkalmazás.

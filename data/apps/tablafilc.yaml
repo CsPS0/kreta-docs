@@ -11,4 +11,5 @@ statusReason: A README szerint az API, amire épült, megszűnt, az oldal leáll
 license: MIT
 lastActive: "2021-06-17"
 login: "Jelszavas belépés: az oldalon megadott névvel és jelszóval kér tokent. Megújítás nincs benne."
+loginWays: [password]
 summary: Webes jegyátlag-számító Kréta-kliens, amelynek üzemeltetése megszűnt.

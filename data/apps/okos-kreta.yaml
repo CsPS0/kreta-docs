@@ -11,4 +11,5 @@ statusReason: A v1.1.0 kiadás 2026-12-01-én jelent meg.
 license: MIT
 lastActive: "2026-12-01"
 login: A beállításkor megadott névvel és jelszóval megy végig a Kréta belépő oldalán, PKCE értékkel. A tokent a frissítő tokennel újítja meg.
+loginWays: [form]
 summary: Home Assistant integráció, amely gyerekenként szenzorokat és push értesítéseket ad a Kréta eseményeiből.

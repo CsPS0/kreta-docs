@@ -11,4 +11,5 @@ statusReason: A tároló archivált, és a README szerint fejlesztés alatt áll
 license: null
 lastActive: "2021-06-04"
 login: Az iskola saját címén (/idp/api/v1/Token), névvel és jelszóval kér tokent. A tokent a frissítő tokennel újítja meg.
+loginWays: [password]
 summary: Laravel és Vue alapú webes Kréta-kliens statisztikákkal, kártyákkal és sötét móddal.

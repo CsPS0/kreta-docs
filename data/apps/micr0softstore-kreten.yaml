@@ -11,4 +11,5 @@ statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem áll
 license: null
 lastActive: "2026-10-09"
 login: Saját űrlapján kéri a nevet és a jelszót, majd ezekkel végigmegy a Kréta belépő oldalán, és PKCE értékkel kap tokent. A tokent a frissítő tokennel újítja meg.
+loginWays: [form]
 summary: Magyar nyelvű, mobilbarát Flask webkliens a Kréta jegyeihez, órarendjéhez és házi feladataihoz.
