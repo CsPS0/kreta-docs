@@ -2,19 +2,42 @@ id: web/tanulohazifeladatapi-gettanulothazifeladatgrid
 group: web
 host: school
 path: /api/TanuloHaziFeladatApi/GetTanulotHaziFeladatGrid
-address: assumed
-quirks: []
+address: confirmed
+title: Házi feladatok rács
+summary: "A tanuló házi feladatait adja rácsban: tantárgy, tanár, szöveg, rögzítés és határidő."
+why:
+  text: A házi feladat képernyők ebből készítik a listát.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és az iOS app; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
+  - Az iOS app dokumentációja a mintát üres válasszal rögzítette; a mezők az oldal rácsából és a webkreta olvasásából származnak.
+  - A webkreta a `data` mezőben a `RegiHaziFeladatokElrejtese` értékét alapból true-ra teszi; a lejárt feladatokhoz false kell.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: WebRacsKerdes
+        in: query
+        required: unknown
+        note: "Közös rácsparaméterek: sort, page, pageSize, group, filter, data és _ (időbélyeg a gyorsítótár ellen); lásd a WebRacsKerdes mezőlistát."
+      - name: sort
+        in: query
+        required: unknown
+        note: HaziFeladatHatarido-asc
+      - name: data
+        in: query
+        required: unknown
+        note: '{"RegiHaziFeladatokElrejtese": true|false}: a lejárt feladatok elrejtése.'
     errors: []
+    response: WebHazifeladatRacs
 usage:
   - app: kreta-student-ios-app
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A házi feladat képernyő tölti be, a lejárt feladatok elrejtésével.
     evidence:
       - file: KretaStudent/App/Models/HomeworkModels.swift
         line: 4
@@ -23,8 +46,9 @@ usage:
       - file: api-tester/kreta_tester/client.py
         line: 292
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "A `homework` rács: lekéri a feladatokat, az órához kötött `EventId`-vel együtt."
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 10

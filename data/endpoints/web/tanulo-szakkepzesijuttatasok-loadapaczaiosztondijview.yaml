@@ -2,19 +2,32 @@ id: web/tanulo-szakkepzesijuttatasok-loadapaczaiosztondijview
 group: web
 host: school
 path: /Tanulo/SzakkepzesiJuttatasok/LoadApaczaiOsztondijView
-address: assumed
-quirks: []
+address: confirmed
+title: Apáczai ösztöndíj nézet
+summary: "A juttatás adatlapjának HTML-nézete: mezők és táblázatok."
+why:
+  text: Az Apáczai-ösztöndíj adatainak lekérése.
+  origin: our-reading
+quirks:
+  - POST, de csak olvas. Üres űrlappal küldi a webkreta.
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: POST
+    effect: read
+    params:
+      - name: Content-Type
+        in: header
+        required: unknown
+        note: application/x-www-form-urlencoded, üres törzzsel.
+    responseNote: HTML-részlet. A webkreta a `displayfor` attribútumú elemekből, az űrlapmezőkből és a táblázatokból olvas; a mezőnevek nem ismertek.
     errors: []
 usage:
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A `benefits.view('apaczai')` hívás kéri le.
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 35

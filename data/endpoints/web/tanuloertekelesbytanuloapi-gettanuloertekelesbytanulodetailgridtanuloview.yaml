@@ -2,19 +2,50 @@ id: web/tanuloertekelesbytanuloapi-gettanuloertekelesbytanulodetailgridtanulovie
 group: web
 host: school
 path: /api/TanuloErtekelesByTanuloApi/GetTanuloErtekelesByTanuloDetailGridTanuloView
-address: assumed
-quirks: []
+address: confirmed
+title: Egy tantárgy jegyei
+summary: "Egy tantárgy egyes jegyeit adja részletesen: dátum, érték, mód, téma, százalék, súly és az értékelő neve."
+why:
+  text: Az egyes jegyek témája, súlya és időpontja csak innen olvasható, a tantárgyi rács csak jelvényeket ad.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és az iOS app; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
+  - A `Suly` a súly százalékban (például 100 vagy 200). Az `ErtekelesSzazalek` szám vagy üres.
+  - "Az iOS app és a webkreta eltérő paraméterekkel hívja: az iOS app a `TanuloCsoportId`-t is küldi."
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: WebRacsKerdes
+        in: query
+        required: unknown
+        note: "Közös rácsparaméterek: sort, page, pageSize, group, filter, data és _ (időbélyeg a gyorsítótár ellen); lásd a WebRacsKerdes mezőlistát."
+      - name: TantargyId
+        in: query
+        required: unknown
+        note: A tantárgy azonosítója.
+      - name: OktatasiNevelesiFeladatId
+        in: query
+        required: unknown
+        note: A jegyek oldalból kiolvasott azonosító.
+      - name: TanuloCsoportId
+        in: query
+        required: unknown
+        note: Az iOS app küldi (a jegyek oldalból); a webkreta nem.
+      - name: data
+        in: query
+        required: unknown
+        note: "{} (üres JSON-objektum)"
     errors: []
+    response: WebJegyRacs
 usage:
   - app: kreta-student-ios-app
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Egy tantárgy jegyeit tölti be a részletező képernyőre.
     evidence:
       - file: KretaStudent/App/Models/GradeModels.swift
         line: 83
@@ -23,8 +54,9 @@ usage:
       - file: api-tester/kreta_tester/client.py
         line: 261
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A `grades.bySubject` és a `details` hívás egy tantárgy jegyeit kéri le, a jegyjelvényekkel összevetve.
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 4

@@ -2,22 +2,41 @@ id: web/tanuloapi-getigazolasokgrid-id
 group: web
 host: school
 path: /api/TanuloApi/GetIgazolasokGrid/{}
-address: assumed
-quirks: []
+address: confirmed
+title: Tanuló igazolásai (tanári)
+summary: Egy tanuló igazolásait adja rácsban a tanári fióknak.
+why:
+  text: A tanári fiók egy kiválasztott tanuló igazolásait olvassa vele.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - Tanári fiókhoz tartozik, a webkreta tanári kliense használja.
+  - A tanuló azonosítója az útvonal utolsó szakasza.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params:
+      - name: WebRacsKerdes
+        in: query
+        required: unknown
+        note: "Közös rácsparaméterek: sort, page, pageSize, group, filter, data és _ (időbélyeg a gyorsítótár ellen); lásd a WebRacsKerdes mezőlistát."
       - name: id
         in: path
-        required: true
+        required: unknown
+        note: A tanuló azonosítója.
+      - name: data
+        in: query
+        required: unknown
+        note: "{} (üres JSON-objektum)"
     errors: []
+    responseNote: Kendo-rács. A webkreta nyers sorokat ad vissza, a mezőneveket a kód nem mutatja.
 usage:
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A `studentCertificates` hívás kéri le egy tanulóra.
     evidence:
       - file: src/gradebook/teacher/endpoints.ts
         line: 14

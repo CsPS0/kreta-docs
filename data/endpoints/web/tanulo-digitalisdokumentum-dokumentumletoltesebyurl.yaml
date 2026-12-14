@@ -2,19 +2,40 @@ id: web/tanulo-digitalisdokumentum-dokumentumletoltesebyurl
 group: web
 host: school
 path: /Tanulo/DigitalisDokumentum/DokumentumLetolteseByUrl
-address: assumed
-quirks: []
+address: confirmed
+title: Digitális dokumentum letöltése
+summary: Egy digitális dokumentum (például bizonyítvány) fájlját adja vissza a letöltési hivatkozás alapján.
+why:
+  text: A digitális bizonyítványok letöltése.
+  origin: our-reading
+quirks:
+  - "POST, de csak olvas: a kérés űrlapot küld, a válasz fájl."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: POST
+    effect: read
+    params:
+      - name: url
+        in: body
+        required: unknown
+        note: A dokumentum `LetoltesiLink` mezője a rácsból.
+      - name: bizonyitvanyId
+        in: body
+        required: unknown
+        note: A dokumentum `BizonyitvanyId` azonosítója.
+      - name: Content-Type
+        in: header
+        required: unknown
+        note: application/x-www-form-urlencoded
+    responseNote: A fájl tartalma (letöltés); a webkreta a válasz fejléceiből és törzséből olvassa a nevet és a típust.
     errors: []
 usage:
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A `documents.downloadDigital` hívás küldi az űrlapot.
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 25
