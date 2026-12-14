@@ -7,9 +7,9 @@ kind: app
 family: filc-firka
 familyReason: Ugyanaz a készítő (bru02), mint a bru02-kreten, amely közös kódot használ a Filc családdal.
 status: unknown
-statusReason: A tároló archivált, és a README szerint fejlesztés alatt állt; az archivált állapot nem bizonyíték, és a webes végpontokat is használta.
-license: null
+statusReason: A tároló archivált, és a README szerint fejlesztés alatt állt; az archivált állapot még nem jelenti, hogy nem működik, és a webes végpontokat is használta.
+license: MIT
 lastActive: "2021-06-04"
 login: Az iskola saját címén (/idp/api/v1/Token), névvel és jelszóval kér tokent. A tokent a frissítő tokennel újítja meg.
 loginWays: [password]
-summary: Laravel és Vue alapú webes Kréta-kliens statisztikákkal, kártyákkal és sötét móddal.
+summary: Laravel és Vue alapú webes Kréta-kliens statisztikákkal, kártyákkal és sötét móddal. A licenc a composer.json-ból való (licencfájl nincs).

@@ -7,7 +7,7 @@ kind: app
 family: filc-firka
 familyReason: Ugyanaz a készítő (bczsalba) írta, mint az ekreta-docs-v3 dokumentációt.
 status: unknown
-statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik vagy hogy megszűnt; a régi utolsó változtatás dátuma önmagában nem bizonyíték.
+statusReason: Nem találtunk 2026-os kiadást vagy változásnaplót, és a README sem írja, hogy működik-e.
 license: GPL-3.0
 lastActive: "2021-03-26"
 login: "Jelszavas belépés: névvel és jelszóval kér tokent. Nem újítja meg, minden indításkor új tokent kér."

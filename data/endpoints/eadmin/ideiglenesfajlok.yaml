@@ -40,16 +40,23 @@ usage:
   - app: ellenorzo
     method: POST
     state: called
-    how: Csatolmány feltöltése üzenetíráskor (`addAttachment`), és a feltöltött fájl visszavonása DELETE-tel (`removeAttachment`).
+    how: Csatolmány feltöltése üzenetíráskor (`addAttachment`).
+    evidence:
+      - file: src/app/_services/administration.service.ts
+        line: 77
+      - file: src/app/_services/administration.service.ts
+        line: 600
+      - file: src/app/_services/administration.service.ts
+        line: 689
+  - app: ellenorzo
+    method: DELETE
+    state: called
+    how: A feltöltött fájl visszavonása (`removeAttachment`).
     evidence:
       - file: src/app/_services/administration.service.ts
         line: 77
       - file: src/app/_services/administration.service.ts
         line: 755
-      - file: src/app/_services/administration.service.ts
-        line: 600
-      - file: src/app/_services/administration.service.ts
-        line: 689
       - file: src/app/_services/administration.service.ts
         line: 756
   - app: kreta-api
@@ -71,14 +78,21 @@ usage:
   - app: naplo
     method: POST
     state: called
-    how: Csatolmány feltöltése üzenetíráskor, és a feltöltött fájl visszavonása DELETE-tel (`removeAttachment`).
+    how: Csatolmány feltöltése üzenetíráskor.
+    evidence:
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 70
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 504
+  - app: naplo
+    method: DELETE
+    state: called
+    how: A feltöltött fájl visszavonása (`removeAttachment`).
     evidence:
       - file: src/app/_services/kreta-eugy.service.ts
         line: 70
       - file: src/app/_services/kreta-eugy.service.ts
         line: 554
-      - file: src/app/_services/kreta-eugy.service.ts
-        line: 504
   - app: tinta
     method: POST
     state: called

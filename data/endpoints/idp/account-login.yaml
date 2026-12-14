@@ -76,14 +76,19 @@ operations:
       - "429: túl sok kérés, a nexus-chat ilyenkor várakozást kér."
 usage:
   - app: e-kreta-hun0r
-    method: POST
+    method: GET
     state: called
-    how: Lekéri a belépő oldalt, kiolvassa belőle az ellenőrző értéket, majd elküldi az űrlapot.
+    how: Lekéri a belépő oldalt, és kiolvassa belőle az ellenőrző értéket.
     evidence:
       - file: e_kreta/api/idp_api.py
         line: 41
       - file: e_kreta/api/idp_api.py
         line: 42
+  - app: e-kreta-hun0r
+    method: POST
+    state: called
+    how: Elküldi a kitöltött belépési űrlapot.
+    evidence:
       - file: e_kreta/api/idp_api.py
         line: 47
       - file: e_kreta/api/idp_api.py
@@ -91,14 +96,19 @@ usage:
       - file: e_kreta/api/idp_api.py
         line: 60
   - app: e-kreta-hun0r-2-0
-    method: POST
+    method: GET
     state: called
-    how: Lekéri a belépő oldalt, kiolvassa belőle az ellenőrző értéket, majd elküldi az űrlapot; csak a 200-as választ fogadja el.
+    how: Lekéri a belépő oldalt, és kiolvassa belőle az ellenőrző értéket.
     evidence:
       - file: src/kreta/idp/login.py
         line: 12
       - file: src/kreta/idp/login.py
         line: 14
+  - app: e-kreta-hun0r-2-0
+    method: POST
+    state: called
+    how: Elküldi a kitöltött belépési űrlapot; csak a 200-as választ fogadja el.
+    evidence:
       - file: src/kreta/idp/login.py
         line: 31
       - file: src/kreta/idp/login.py
@@ -115,14 +125,19 @@ usage:
       - file: sync.py
         line: 230
   - app: ekreta-rs
-    method: POST
+    method: GET
     state: called
-    how: Lekéri a belépő oldalt, kiolvassa belőle az ellenőrző értéket, majd elküldi az űrlapot.
+    how: Lekéri a belépő oldalt, és kiolvassa belőle az ellenőrző értéket.
     evidence:
       - file: src/account.rs
         line: 206
       - file: src/account.rs
         line: 210
+  - app: ekreta-rs
+    method: POST
+    state: called
+    how: Elküldi a kitöltött belépési űrlapot.
+    evidence:
       - file: src/account.rs
         line: 235
       - file: src/account.rs
@@ -193,34 +208,49 @@ usage:
       - file: thanks.py
         line: 39
   - app: kreta-api
-    method: POST
+    method: GET
     state: called
-    how: Lekéri a belépő oldalt, kiolvassa belőle az ellenőrző értéket, majd elküldi az űrlapot. Átirányítás nélkül az oldal hibaüzenetét adja tovább.
+    how: Lekéri a belépő oldalt, és kiolvassa belőle az ellenőrző értéket.
     evidence:
       - file: IDP.cs
         line: 58
+  - app: kreta-api
+    method: POST
+    state: called
+    how: Elküldi a kitöltött belépési űrlapot. Átirányítás nélkül az oldal hibaüzenetét adja tovább.
+    evidence:
       - file: IDP.cs
         line: 59
   - app: kreta-homeassistant
-    method: POST
+    method: GET
     state: called
-    how: Lekéri a belépő oldalt, kiolvassa belőle az ellenőrző értéket, majd elküldi az űrlapot.
+    how: Lekéri a belépő oldalt, és kiolvassa belőle az ellenőrző értéket.
     evidence:
       - file: custom_components/kreta/api/client.py
         line: 54
       - file: custom_components/kreta/api/client.py
-        line: 88
-      - file: custom_components/kreta/api/client.py
         line: 543
+  - app: kreta-homeassistant
+    method: POST
+    state: called
+    how: Elküldi a kitöltött belépési űrlapot.
+    evidence:
+      - file: custom_components/kreta/api/client.py
+        line: 88
       - file: custom_components/kreta/api/client.py
         line: 565
   - app: kreta-ical
-    method: POST
+    method: GET
     state: called
-    how: Lekéri a belépő oldalt, kiolvassa belőle az ellenőrző értéket, majd elküldi az űrlapot.
+    how: Lekéri a belépő oldalt, és kiolvassa belőle az ellenőrző értéket.
     evidence:
       - file: tests_ical.py
         line: 33
+  - app: kreta-ical
+    method: POST
+    state: called
+    how: Elküldi a kitöltött belépési űrlapot.
+    evidence:
       - file: tests_ical.py
         line: 54
   - app: kreta-ora
@@ -244,23 +274,33 @@ usage:
       - file: kreta_plusz/kreta.py
         line: 125
   - app: kreta-recap
-    method: POST
+    method: GET
     state: called
-    how: Lekéri a belépő oldalt, kiolvassa belőle az ellenőrző értéket, majd elküldi az űrlapot a rajta lévő gombban vagy űrlapban megadott címre.
+    how: Lekéri a belépő oldalt, és kiolvassa belőle az ellenőrző értéket.
     evidence:
       - file: src/lib/kreta/api.ts
         line: 86
+  - app: kreta-recap
+    method: POST
+    state: called
+    how: Elküldi az űrlapot a rajta lévő gombban vagy űrlapban megadott címre.
+    evidence:
       - file: src/lib/kreta/api.ts
         line: 99
   - app: kreta-student-ios-app
-    method: POST
+    method: GET
     state: called
-    how: Az iskola webes felülete irányítja ide; az űrlapot a benne megadott címre küldi el, ennek hiányában erre.
+    how: Az iskola webes felülete irányítja ide; az átirányítások követése után kapott belépő oldalt tölti be.
     evidence:
       - file: KretaStudent/App/Authentication/OIDCAuthenticator.swift
         line: 83
       - file: KretaStudent/App/Authentication/OIDCAuthenticator.swift
         line: 84
+  - app: kreta-student-ios-app
+    method: POST
+    state: called
+    how: Az űrlapot a benne megadott címre küldi el, ennek hiányában erre.
+    evidence:
       - file: KretaStudent/App/Authentication/OIDCAuthenticator.swift
         line: 151
       - file: KretaStudent/App/Authentication/OIDCAuthenticator.swift
@@ -280,16 +320,21 @@ usage:
       - file: app.py
         line: 145
   - app: kretasync
-    method: POST
+    method: GET
     state: called
-    how: Lekéri a belépő oldalt, kiolvassa belőle az ellenőrző értéket, majd elküldi az űrlapot. Külön kéréssel azt is megnézi, hogy elérhető-e az oldal.
+    how: Lekéri a belépő oldalt, és kiolvassa belőle az ellenőrző értéket. Külön kéréssel azt is megnézi, hogy elérhető-e az oldal (`client.ts:200`).
     evidence:
       - file: src/kreta/client.ts
         line: 124
       - file: src/kreta/client.ts
-        line: 134
-      - file: src/kreta/client.ts
         line: 200
+  - app: kretasync
+    method: POST
+    state: called
+    how: Elküldi a kitöltött belépési űrlapot.
+    evidence:
+      - file: src/kreta/client.ts
+        line: 134
   - app: kreten-desktop
     method: GET
     state: called
@@ -309,38 +354,53 @@ usage:
       - file: kreten - kreta/Form1.cs
         line: 59
   - app: micr0softstore-kreten
-    method: POST
+    method: GET
     state: called
-    how: Lekéri a belépő oldalt, kiolvassa belőle az ellenőrző értéket, majd elküldi az űrlapot.
+    how: Lekéri a belépő oldalt, és kiolvassa belőle az ellenőrző értéket.
     evidence:
       - file: kreta_utils.py
         line: 142
+  - app: micr0softstore-kreten
+    method: POST
+    state: called
+    how: Elküldi a kitöltött belépési űrlapot.
+    evidence:
       - file: kreta_utils.py
         line: 150
   - app: nexus-chat
-    method: POST
+    method: GET
     state: called
-    how: Lekéri a belépő oldalt, kiolvassa belőle az ellenőrző értéket, majd elküldi az űrlapot.
+    how: Lekéri a belépő oldalt, és kiolvassa belőle az ellenőrző értéket.
     evidence:
       - file: src/lib/kreta/login.ts
         line: 5
+      - file: src/lib/kreta/server.ts
+        line: 81
+  - app: nexus-chat
+    method: POST
+    state: called
+    how: Elküldi a kitöltött belépési űrlapot.
+    evidence:
       - file: src/lib/kreta/login.ts
         line: 6
       - file: src/lib/kreta/server.ts
-        line: 81
-      - file: src/lib/kreta/server.ts
         line: 85
   - app: okos-kreta
-    method: POST
+    method: GET
     state: called
-    how: Lekéri a belépő oldalt, kiolvassa belőle az ellenőrző értéket, majd elküldi az űrlapot.
+    how: Lekéri a belépő oldalt, és kiolvassa belőle az ellenőrző értéket.
     evidence:
-      - file: custom_components/okos_kreta/api.py
-        line: 30
       - file: custom_components/okos_kreta/api.py
         line: 209
       - file: custom_components/okos_kreta/api.py
         line: 215
+  - app: okos-kreta
+    method: POST
+    state: called
+    how: Elküldi a kitöltött belépési űrlapot.
+    evidence:
+      - file: custom_components/okos_kreta/api.py
+        line: 30
       - file: custom_components/okos_kreta/api.py
         line: 229
   - app: pala
@@ -357,18 +417,23 @@ usage:
       - file: lib/api/client.dart
         line: 219
   - app: proxy
-    method: POST
+    method: GET
     state: called
-    how: Lekéri a belépő oldalt, kiolvassa belőle az ellenőrző értéket, majd elküldi az űrlapot.
+    how: Lekéri a belépő oldalt, és kiolvassa belőle az ellenőrző értéket.
     evidence:
       - file: src/services/token.ts
         line: 48
+  - app: proxy
+    method: POST
+    state: called
+    how: Elküldi a kitöltött belépési űrlapot.
+    evidence:
       - file: src/services/token.ts
         line: 62
   - app: radir
-    method: GET
+    method: POST
     state: docs-only
-    how: A dokumentáció leírja, hogy a belépés ezen az oldalon történik; az alkalmazás webnézete a /connect/authorize címről jut ide.
+    how: A dokumentáció a webnézet nélküli belépésnél leírja, hogy a kitöltött űrlapot form-kódolva erre a címre kell küldeni; a leírás szerint ezt a kreta-tui használja, a Radír nem tesztelte.
     evidence:
       - file: web/public/kreta-api/index.html
         line: 150
@@ -398,16 +463,21 @@ usage:
       - file: lib/services/login.dart
         line: 70
   - app: sulihub
-    method: POST
+    method: GET
     state: called
-    how: Lekéri a belépő oldalt, kiolvassa belőle az ellenőrző értéket, majd elküldi az űrlapot.
+    how: Lekéri a belépő oldalt, és kiolvassa belőle az ellenőrző értéket.
     evidence:
       - file: kreta_api.py
         line: 56
       - file: kreta_api.py
-        line: 84
-      - file: kreta_api.py
         line: 417
+  - app: sulihub
+    method: POST
+    state: called
+    how: Elküldi a kitöltött belépési űrlapot.
+    evidence:
+      - file: kreta_api.py
+        line: 84
       - file: kreta_api.py
         line: 430
   - app: tinta

@@ -7,7 +7,7 @@ kind: tool
 family: proxy
 familyReason: Nem találtunk közös eredetre utaló jelet.
 status: unknown
-statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik; az utolsó változtatás dátuma önmagában nem bizonyíték.
+statusReason: Nem találtunk 2026-os kiadást vagy változásnaplót, és a README sem írja, hogy működik-e.
 license: null
 lastActive: "2025-12-11"
 login: A kérésben kapott névvel és jelszóval megy végig a Kréta belépő oldalán, PKCE értékkel. A megújításnak és a visszavonásnak külön útvonala van.

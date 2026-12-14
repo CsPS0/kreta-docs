@@ -95,6 +95,12 @@ describe("checkEvidence: state against the lines", () => {
   const live: Evidence = { file: "live.js", line: 1 };
   const dead: Evidence = { file: "dead.js", line: 1 };
 
+  test("one app may have a usage for each method, each with its own evidence", () => {
+    const e = endpoint([live]);
+    e.usage.push({ app: "alpha", method: "POST", state: "called", evidence: [live] });
+    expect(checkEvidence(ds(e), repoDir, [{ slug: "alpha", repo: "o/alpha", commit: "a".repeat(40) }]).filter((p) => !p.message.includes("commit"))).toEqual([]);
+  });
+
   test("a code state with no evidence", () => {
     expect(withState("unchecked", [])).toEqual([expect.stringContaining("evidence is empty")]);
     expect(withState("defined-only", [])).toEqual([expect.stringContaining("evidence is empty")]);
@@ -188,6 +194,15 @@ describe("hand-added entries", () => {
   test("checkManual: an app file that is gone is reported", () => {
     const manual: Manual = { add: [], ignore: [], ignoreFiles: [], docFiles: [], appFiles: [{ app: "gamma", file: "tests_gone.py", reason: "r" }] };
     expect(checkManual(dataset(), manual, repoDir).map((p) => p.message)).toEqual([expect.stringContaining("tests_gone.py: the file does not exist")]);
+  });
+
+  test("checkManual: the line may be evidence of any usage of the app, one per method", () => {
+    const d = dataset();
+    d.endpoints[0]!.usage = [
+      { app: "gamma", method: "GET", state: "called", evidence: [{ file: "api.js", line: 1 }] },
+      { app: "gamma", method: "POST", state: "called", evidence: [{ file: "api.js", line: 2 }] },
+    ];
+    expect(checkManual(d, { add: [added()], ignore: [], ignoreFiles: [], docFiles: [], appFiles: [] }, repoDir)).toEqual([]);
   });
 
   test("checkManual: an entry with no endpoint or no evidence, and an ignored line that is gone", () => {

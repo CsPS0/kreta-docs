@@ -178,8 +178,7 @@ export function checkManual(ds: Dataset, manual: Manual, repoDir: string): Probl
       problems.push({ file: "manual.yaml", message: `${at}: there is no such endpoint` });
       continue;
     }
-    const u = e.usage.find((x) => x.app === a.app);
-    if (!u?.evidence.some((ev) => "file" in ev && ev.file === a.file && ev.line === a.line)) {
+    if (!e.usage.some((u) => u.app === a.app && u.evidence.some((ev) => "file" in ev && ev.file === a.file && ev.line === a.line))) {
       problems.push({ file: "manual.yaml", message: `${at}: the line is not evidence of ${e.id}` });
     }
   }

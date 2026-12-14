@@ -97,12 +97,17 @@ usage:
       - file: manifest.json
         line: 99
   - app: kreta-api
-    method: POST
+    method: GET
     state: called
-    how: Ha a belépés ide irányít, lekéri az oldalt, és elküldi a hívó által megadott hatjegyű kódot.
+    how: Ha a belépés ide irányít, lekéri az oldalt.
     evidence:
       - file: IDP.cs
         line: 125
+  - app: kreta-api
+    method: POST
+    state: called
+    how: Elküldi a hívó által megadott hatjegyű kódot.
+    evidence:
       - file: IDP.cs
         line: 139
   - app: tinta

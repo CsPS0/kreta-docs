@@ -45,18 +45,28 @@ usage:
     state: called
     evidence:
       - file: src/api.ts
-        line: 138
-      - file: src/api.ts
         line: 142
+      - file: src/lib/NaploApiV3.ts
+        line: 85
+    how: A könyvtár `getHomework` metódusa hívja.
+  - app: kreta-js
+    method: PUT
+    state: called
+    evidence:
       - file: src/api.ts
         line: 144
       - file: src/lib/NaploApiV3.ts
-        line: 85
-      - file: src/lib/NaploApiV3.ts
         line: 110
+    how: A könyvtár `putHomework` metódusa hívja.
+  - app: kreta-js
+    method: DELETE
+    state: called
+    evidence:
+      - file: src/api.ts
+        line: 138
       - file: src/lib/NaploApiV3.ts
         line: 122
-    how: "Könyvtár: a `getHomework` (GET), a `putHomework` (PUT) és a `deleteHomework` (DELETE) metódus hívja."
+    how: A könyvtár `deleteHomework` metódusa hívja.
   - app: weboldal
     method: GET
     state: called
@@ -64,10 +74,17 @@ usage:
       - file: tanar/kreta_tanar/providers/kreta.py
         line: 250
       - file: tanar/kreta_tanar/providers/kreta.py
-        line: 389
-      - file: tanar/kreta_tanar/providers/kreta.py
         line: 436
-    how: GET-tel ellenőrzi, hogy a kiadott házi megvan-e, és hogy a törlés után eltűnt-e; a törlést (DELETE) is innen küldi (`kreta.py:389`).
+      - file: tanar/kreta_tanar/providers/kreta.py
+        line: 440
+    how: A házi feladatok listájához olvassa a szöveget és a határidőt (`kreta.py:250`); kiadás és törlés után GET-tel ellenőrzi, hogy a házi megvan-e (`kreta.py:436`, `:440`).
+  - app: weboldal
+    method: DELETE
+    state: called
+    evidence:
+      - file: tanar/kreta_tanar/providers/kreta.py
+        line: 389
+    how: A házi törlését küldi (`kreta.py:389`).
 sources: []
 title: Házi feladat azonosító szerint
 summary: Egy házi feladatot olvas, módosít vagy töröl az azonosítója alapján.

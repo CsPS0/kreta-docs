@@ -7,7 +7,7 @@ kind: app
 family: kreta-api
 familyReason: "A leírása szerint innen ismeri a címeket: a DEVELOPMENT.md az nzx.hu oldalait és az ekreta crate-et nevezi meg; az adatlekérdezéseknél az nzx.hu a megnevezett forrás, ezért ide soroltuk."
 status: unknown
-statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik; az utolsó változtatás dátuma önmagában nem bizonyíték.
+statusReason: Nem találtunk 2026-os kiadást vagy változásnaplót, és a README sem írja, hogy működik-e.
 license: MIT
 lastActive: "2026-11-05"
 login: Saját űrlapján kéri a nevet és a jelszót, majd ezekkel végigmegy a Kréta belépő oldalán, és PKCE értékkel kap tokent. Megújítás nincs benne.

@@ -7,7 +7,7 @@ kind: app
 family: kreta-js-plusz
 familyReason: Közös kód a kretaplusz és a weboldal tárolóval (azonos hosszú sorok a Kréta-kliens modulban); a weboldal tanári része a kreta.js-ből is ismeri a címeket, ezért az is ide tartozik.
 status: unknown
-statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik; az utolsó változtatás dátuma önmagában nem bizonyíték.
+statusReason: Nem találtunk 2026-os kiadást vagy változásnaplót, és a README sem írja, hogy működik-e.
 license: null
 lastActive: "2026-10-22"
 login: Saját űrlapján kéri a nevet és a jelszót, majd ezekkel végigmegy a Kréta belépő oldalán, és PKCE értékkel kap tokent. Ha az űrlapos belépés nem sikerül, a nevet és a jelszót közvetlenül a /connect/token címre is elküldi. Kézzel is be lehet lépni a Kréta oldalán, a végén kapott címet kell bemásolni; a tokent megújítja.

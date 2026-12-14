@@ -62,22 +62,32 @@ usage:
     evidence:
       - file: src/api.ts
         line: 90
+      - file: src/lib/NaploApiV3.ts
+        line: 359
+    how: A könyvtár `getStudentEvaluations` metódusa hívja.
+  - app: kreta-js
+    method: POST
+    state: called
+    evidence:
       - file: src/api.ts
         line: 99
       - file: src/lib/NaploApiV3.ts
-        line: 359
-      - file: src/lib/NaploApiV3.ts
         line: 378
-    how: "Könyvtár: a `getStudentEvaluations` (GET) és a `postClassGroupEvaluations` (POST) metódus hívja."
+    how: A könyvtár `postClassGroupEvaluations` metódusa hívja.
   - app: weboldal
     method: GET
     state: called
     evidence:
       - file: tanar/kreta_tanar/providers/kreta.py
         line: 220
+    how: GET-tel veszi az osztály tanulónkénti átlagát és jegyszámát (`kreta.py:220`).
+  - app: weboldal
+    method: POST
+    state: called
+    evidence:
       - file: tanar/kreta_tanar/providers/kreta.py
         line: 363
-    how: GET-tel veszi az osztály tanulónkénti átlagát és jegyszámát (`kreta.py:220`); az új jegyet POST-tal ide küldi (`kreta.py:363`).
+    how: Az új jegyet ide küldi (`kreta.py:363`).
 sources: []
 title: Osztály értékelései
 summary: Olvasáskor tanulónként összegzi az értékeléseket (átlag, darabszám, utolsó jegy); íráskor új értékeléseket rögzít egy osztálynak.

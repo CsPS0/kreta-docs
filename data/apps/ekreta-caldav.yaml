@@ -7,7 +7,7 @@ kind: tool
 family: ekreta-caldav
 familyReason: Nem találtunk közös eredetre utaló jelet.
 status: unknown
-statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik; az utolsó változtatás dátuma önmagában nem bizonyíték.
+statusReason: Nem találtunk 2026-os kiadást vagy változásnaplót, és a README sem írja, hogy működik-e.
 license: LicenseRef-Non-Sellable
 lastActive: "2026-12-07"
 login: Saját Chrome-profilban lép be az iskola webes felületére, tokent nem kér. Lejárt munkamenetnél kitölti az űrlapot; ha a Kréta captchát mutat, a felhasználónak kell kézzel belépnie.

@@ -53,40 +53,57 @@ usage:
   - app: kreta-api
     method: GET
     state: called
-    how: "A könyvtár `EAdminApi.getCase` (GET) és `createRectification` (POST) függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `EAdminApi.getCase` függvénye kéri le az ügy részleteit.
+    evidence:
+      - file: EAdminApi.cs
+        line: 98
+  - app: kreta-api
+    method: POST
+    state: called
+    how: 'A könyvtár `EAdminApi.createRectification` függvénye hiánypótlást küld be az ügyhöz (könyvtár: a nyilvános függvény elküldi a kérést).'
     evidence:
       - file: EAdminApi.cs
         line: 30
-      - file: EAdminApi.cs
-        line: 98
   - app: kreta-js
     method: GET
     state: called
-    how: "A könyvtár `EAdminApiV1.getCase` (GET) és `EAdminApiV1.createRectification` (POST) függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `EAdminApiV1.getCase` függvénye kéri le az ügy részleteit.
     evidence:
-      - file: src/api.ts
-        line: 114
       - file: src/api.ts
         line: 116
       - file: src/lib/EAdminApiV1.ts
         line: 199
+  - app: kreta-js
+    method: POST
+    state: called
+    how: 'A könyvtár `EAdminApiV1.createRectification` függvénye hiánypótlást küld be az ügyhöz (könyvtár: a nyilvános függvény elküldi a kérést).'
+    evidence:
+      - file: src/api.ts
+        line: 114
       - file: src/lib/EAdminApiV1.ts
         line: 74
   - app: tinta
     method: GET
     state: called
-    how: Az igazolás részletes nézetéhez kéri le, és ide POST-tal küldi a hiánypótlást (`loadDetail`, `submitRectification`).
+    how: Az igazolás részletes nézetéhez kéri le (`loadDetail`).
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 133
       - file: folio_kreta_api/lib/models/justification.dart
         line: 299
+      - file: folio_kreta_api/lib/providers/case_provider.dart
+        line: 210
+  - app: tinta
+    method: POST
+    state: called
+    how: A hiánypótlást küldi be (`submitRectification`).
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 133
       - file: folio_kreta_api/lib/models/justification.dart
         line: 354
       - file: folio_kreta_api/lib/providers/case_provider.dart
         line: 226
-      - file: folio_kreta_api/lib/providers/case_provider.dart
-        line: 210
   - app: webkreta
     method: GET
     state: called
