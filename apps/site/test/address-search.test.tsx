@@ -1,0 +1,49 @@
+import { describe, expect, test } from "bun:test";
+import { renderToStaticMarkup } from "react-dom/server";
+import { AddressSearch, Found } from "@/components/AddressSearch";
+import { buildIndex } from "@/lib/search";
+import { endpoint, fixture } from "./fixture";
+
+const ix = buildIndex(fixture);
+const textOf = (html: string) => html.replace(/<wbr\/?>/g, "").replace(/<[^>]*>/g, "|").replace(/\|+/g, "|");
+const linksOf = (html: string) => [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]!.replaceAll("&amp;", "&"));
+const found = (q: string, index = ix) => renderToStaticMarkup(<Found index={index} example={index.endpoints[0]} q={q} />);
+
+describe("what is found", () => {
+  test("without a question is the example", () => {
+    expect(textOf(found(""))).toContain("Így áll össze egy cím:");
+    expect(linksOf(found(""))).toEqual(["/vegpontok/mobile/lista-id", "/vegpontok"]);
+  });
+
+  test("without a question or an example says nothing", () =>
+    expect(textOf(renderToStaticMarkup(<Found index={ix} q=" / " />))).toBe(`|Mind a ${ix.endpoints.length} végpont|`));
+
+  test("is the best hit, taken apart, with a link to its page", () => {
+    const html = found("https://idp.e-kreta.hu/connect/token?x=1");
+    expect(textOf(html)).toContain("1 találat:");
+    expect(html).toMatch(/<dl.*connect.*Belépő token.*<\/dl>/s);
+    expect(linksOf(html)[0]).toBe("/vegpontok/idp/connect-token");
+  });
+
+  test("has at most four more hits, and a link to all of them", () => {
+    const many = buildIndex({ ...fixture, endpoints: Array.from({ length: 9 }, (_, i) => endpoint(`web/x${i}`, `/x/${i}/elem`)) });
+    expect(textOf(found("elem", many))).toContain("9 találat, a legjobb:");
+    expect(linksOf(found("elem", many))).toHaveLength(6);
+    expect(linksOf(found("elem", many)).at(-1)).toBe("/vegpontok?q=elem");
+    expect(linksOf(found("x/ elem", many)).at(-1)).toBe("/vegpontok?q=x%2F+elem");
+  });
+
+  test("nothing found says so and leads to the list", () => {
+    expect(textOf(found("xyzxyz"))).toContain("Nincs találat");
+    expect(linksOf(found("xyzxyz"))).toEqual(["/vegpontok"]);
+  });
+});
+
+test("the field has a label, works as a plain form and is hidden where scripts do not run", () => {
+  const html = renderToStaticMarkup(<AddressSearch index={ix} example={ix.endpoints[0]} />);
+  const id = /<input[^>]* id="([^"]+)"/.exec(html)?.[1];
+  expect(html).toContain(`for="${id}"`);
+  expect(html).toMatch(/<form[^>]*class="[^"]*needs-script/);
+  expect(html).toMatch(/<form[^>]*action="\/vegpontok"/);
+  expect(html).toMatch(/<input[^>]*name="q"/);
+});

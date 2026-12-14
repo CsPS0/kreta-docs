@@ -52,6 +52,9 @@ function lookOf(props: Exclude<Props, { kind: "method" }>): Look {
   }
 }
 
+/** The words of a label alone, for places that hold only text, such as an <option>. */
+export const wordsOf = (props: Exclude<Props, { kind: "method" }>): string => lookOf(props).text;
+
 /** The only place where values from the data become Hungarian words. Group names are in lib/groups.ts. */
 export function Label(props: Props) {
   if (props.kind === "method") return <MethodBox method={props.value} />;

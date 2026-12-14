@@ -7,4 +7,6 @@ export type Page = { href: `/${string}`; label: string };
  * The menu, used by the header and the footer. A page is added here by the task that builds it, in this order:
  * Végpontok, Történet, Alkalmazások, Bejelentkezés, Szabályok, Források.
  */
-export const PAGES: readonly Page[] = [];
+export const PAGES: readonly Page[] = [
+  { href: "/vegpontok", label: "Végpontok" },
+];

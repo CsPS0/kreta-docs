@@ -7,6 +7,9 @@ import { THEME_SCRIPT } from "@/lib/theme";
 import { builtFiles, builtPage, builtRoutes, isBuilt } from "./built";
 import { isOtherHost, requestsInCss, requestsInHtml, requestsInJs } from "./requests";
 
+/** Task 8 builds these pages and removes this exception from the link test. */
+const ENDPOINT_PAGES = new Set(getData().endpoints.map((e) => `/vegpontok/${e.id}`));
+
 const FOOTER = "Nem hivatalos oldal. Nincs kapcsolatban a KRÉTA üzemeltetőivel.";
 
 type Tag = { name: string; attributes: Record<string, string> };
@@ -59,7 +62,7 @@ describe.each(builtRoutes())("built page %s", (route) => {
     for (const { attributes } of tags.filter((t) => t.name === "a")) {
       const href = attributes.href ?? "";
       if (isOtherHost(href)) expect(attributes.rel).toContain("noreferrer");
-      else if (href.startsWith("/")) expect(builtPage(href.replace(/[?#].*$/, ""))).not.toBe("");
+      else if (href.startsWith("/") && !ENDPOINT_PAGES.has(href)) expect(builtPage(href.replace(/[?#].*$/, ""))).not.toBe("");
     }
   });
 
@@ -88,7 +91,8 @@ test("every page in the menu was built", () => {
 });
 
 describe("home page", () => {
-  const main = textOf(builtPage("/"), "main");
+  const html = builtPage("/");
+  const main = textOf(html, "main");
 
   test("is named after the site", () => expect(textOf(builtPage("/"), "title")).toBe(SITE_NAME));
 
@@ -113,6 +117,45 @@ describe("home page", () => {
     expect(textOf(builtPage("/"), "main dl")).toContain("/Ertekelesek");
   });
 
-  test("shows no control that does nothing yet", () =>
-    expect(tagsOf(builtPage("/")).filter((t) => ["input", "select", "form"].includes(t.name))).toEqual([]));
+  test("keeps the fixed example and hides the field where scripts do not run", () => {
+    expect(main).toContain("Így áll össze egy cím:");
+    expect(tagsOf(html).filter((t) => t.name === "input")).toHaveLength(1);
+    expect(tagsOf(html).filter((t) => t.name === "form").map((t) => t.attributes.class)).toEqual([
+      expect.stringContaining("needs-script"),
+    ]);
+  });
+
+  test("leads to the list, to every group and to the example", () => {
+    const links = tagsOf(html).filter((t) => t.name === "a").map((t) => t.attributes.href);
+    for (const { group } of groupCounts(getData())) expect(links).toContain(`/vegpontok?csoport=${group}`);
+    expect(links).toContain("/vegpontok");
+    expect(links).toContain("/vegpontok/mobile/sajat-ertekelesek");
+  });
+});
+
+describe("endpoint list", () => {
+  const html = builtPage("/vegpontok");
+
+  test("holds every endpoint once, without scripts", () => {
+    const links = tagsOf(html).filter((t) => t.name === "a").map((t) => t.attributes.href ?? "");
+    expect(links.filter((href) => href.startsWith("/vegpontok/")).sort()).toEqual([...ENDPOINT_PAGES].sort());
+  });
+
+  test("has its groups in the site's order", () => {
+    const headings: string[] = [];
+    new HTMLRewriter().on("main h2", { element: () => void headings.push(""), text: (t) => void (headings[headings.length - 1] += t.text) })
+      .transform(html);
+    expect(headings).toEqual(groupCounts(getData()).map(({ group }) => GROUPS[group].name));
+  });
+
+  test("is marked in the menu, and only there", () => {
+    const current = (route: string) => tagsOf(builtPage(route)).filter((t) => t.name === "a" && "aria-current" in t.attributes)
+      .map((t) => [t.attributes.href, t.attributes["aria-current"]]);
+    expect(current("/vegpontok")).toEqual([["/vegpontok", "page"], ["/vegpontok", "page"]]);
+    expect(current("/")).toEqual([]);
+  });
+
+  test("does not bring the data loader to the browser", () => {
+    for (const { file, text } of builtFiles(".js")) expect({ file, loader: text.includes("data problem(s)") }).toEqual({ file, loader: false });
+  });
 });

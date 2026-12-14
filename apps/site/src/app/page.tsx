@@ -1,7 +1,9 @@
-import { AddressParts } from "@/components/AddressParts";
+import Link from "next/link";
+import { AddressSearch } from "@/components/AddressSearch";
 import { GROUPS } from "@/lib/groups";
 import { groupCounts, siteCounts } from "@/lib/counts";
 import { getData } from "@/lib/data";
+import { buildIndex } from "@/lib/search";
 
 /** The example that is taken apart in the hero: the grades, the address most readers know. */
 const EXAMPLE = "mobile/sajat-ertekelesek";
@@ -9,7 +11,8 @@ const EXAMPLE = "mobile/sajat-ertekelesek";
 export default function Home() {
   const data = getData();
   const { endpoints, projects, sources } = siteCounts(data);
-  const example = data.endpoints.find((e) => e.id === EXAMPLE);
+  const index = buildIndex(data);
+  const example = index.endpoints.find((e) => e.id === EXAMPLE);
 
   return (
     <>
@@ -22,12 +25,7 @@ export default function Home() {
             Nem hivatalos leírás fejlesztőknek: {endpoints}&nbsp;végpont, {projects}&nbsp;nyilvános projekt kódjából
             és {sources}&nbsp;leírásból összegyűjtve.
           </p>
-          {example && (
-            <div className="mt-8">
-              <p className="mb-7">Így áll össze egy cím:</p>
-              <AddressParts host={example.host} path={example.path} group={example.group} title={example.title} />
-            </div>
-          )}
+          <AddressSearch index={index} example={example} />
         </div>
       </section>
 
@@ -35,13 +33,16 @@ export default function Home() {
         <h2>Végpontok csoportonként</h2>
         <ul className="mt-5">
           {groupCounts(data).map(({ group, count }) => (
-            <li
-              key={group}
-              className="grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-0.5 border-t border-line py-3.5 sm:grid-cols-[15rem_1fr_auto]"
-            >
-              <strong>{GROUPS[group].name}</strong>
-              <span className="col-span-full row-start-2 sm:col-span-1 sm:row-start-auto">{GROUPS[group].about}</span>
-              <span className="min-w-[3ch] text-right tabular-nums">{count}</span>
+            <li key={group}>
+              <Link
+                href={`/vegpontok?csoport=${group}`}
+                prefetch={false}
+                className="group grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-0.5 border-t border-line py-3.5 text-inherit no-underline sm:grid-cols-[15rem_1fr_auto]"
+              >
+                <strong className="text-link group-hover:underline">{GROUPS[group].name}</strong>
+                <span className="col-span-full row-start-2 sm:col-span-1 sm:row-start-auto">{GROUPS[group].about}</span>
+                <span className="min-w-[3ch] text-right tabular-nums">{count}</span>
+              </Link>
             </li>
           ))}
         </ul>
