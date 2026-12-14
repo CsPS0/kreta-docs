@@ -122,7 +122,7 @@ const LEGEND: [State, string][] = [
   ["defined-only", "a cím megvan a kódjában, de semmi nem használja"],
   ["unchecked", "a cím megvan a kódjában, de még nem tudjuk, hívja-e"],
   ["docs-only", "a projekt leírja, a kódja nem használja"],
-  [null, "az olvasott változatban nem szerepel a cím"],
+  [null, "az olvasott változatban nem bukkantunk a címre"],
 ];
 
 /** What the signs in the table mean. */
