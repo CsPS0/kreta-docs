@@ -6,6 +6,7 @@ import { AppPage } from "@/components/AppPage";
 import { CompareTable } from "@/components/CompareTable";
 import { Comparison } from "@/components/Comparison";
 import { appList, countsOf, countText, filterApps, readAppFilters, relativesOf, writeAppFilters } from "@/lib/apps";
+import { articleOf } from "@/lib/article";
 import { compareData } from "@/lib/compare";
 import { getData } from "@/lib/data";
 import { huDate } from "@/lib/dates";
@@ -77,6 +78,19 @@ test("an endpoint counts once for an app, whatever methods it uses, and as calle
   expect(countText({ endpoints: 0, called: 0, unchecked: 0 })).toBe("0 végpont");
 });
 
+test("a number or a name gets the article it is spoken with", () => {
+  expect([1, 5, 59, 512, 1360, "Arisztokréta", "Óra", "efilc"].map(articleOf)).toEqual(Array(8).fill("az"));
+  expect([4, 10, 15, 43, 100, 376, "Pala", "RozsdásFilc"].map(articleOf)).toEqual(Array(8).fill("a"));
+});
+
+test("says who writes Pala, and only there", () => {
+  const own = { ...ora, slug: "pala", name: "Pala" };
+  const said = "A Palát ennek az oldalnak a készítője írja.";
+  expect(renderToStaticMarkup(<AppPage ds={{ ...ds, apps: [own] }} app={own} />)).toContain(said);
+  expect(page("ora")).not.toContain(said);
+  expect(renderToStaticMarkup(<AppList apps={appList({ ...ds, apps: [own, ora] })} />).split(said)).toHaveLength(2);
+});
+
 test("dates are in Hungarian form, as exact as they are known", () => {
   expect(huDate("2022")).toBe("2022");
   expect(huDate("2022-11")).toBe("2022. november");
@@ -113,7 +127,7 @@ describe("the app list", () => {
     expect(text).toContain("nincs megadva");
     expect(text).toContain("3 végpont");
     expect(text).toMatch(/friss kiadása van[^a-zá-ű]*A 2\.0 kiadás 2026-11-05-én jelent meg\./);
-    expect(text).toMatch(/már nem működik[^a-zá-ű]*A README szerint megszűnt\./);
+    expect(text).toMatch(/valószínűleg már nem működik[^a-zá-ű]*A README szerint megszűnt\./);
   });
 
   test("says why an app has no endpoint", () => {
@@ -247,9 +261,31 @@ describe("the comparison", () => {
 
   test("says so when nothing is left to show", () => {
     expect(textOf(table([]))).toContain("Válassz");
-    expect(textOf(table(["never-used"]))).toContain("Nem találtunk");
+    expect(textOf(table(["never-used"]))).toContain("Nincs mit összehasonlítani.");
     const same = compareData({ ...ds, endpoints: [ds.endpoints[2]!] });
-    expect(textOf(renderToStaticMarkup(<CompareTable data={same} apps={["ora", "kek"]} onlyDifferent />))).toContain("egyezik");
+    expect(textOf(renderToStaticMarkup(<CompareTable data={same} apps={["ora", "kek"]} onlyDifferent />))).toContain("minden sorban ugyanaz áll mindegyiknél");
+  });
+
+  test("does not let a missing note look like a missing feature", () => {
+    const warning = "A vonal nem azt jelenti, hogy az alkalmazás nem tudja az adott dolgot";
+    expect(textOf(table(["ora", "kek"]))).toContain(warning);
+    expect(textOf(table(["ora", "kek"]))).toContain("ennél az alkalmazásnál nem jegyeztük fel ezt a címet");
+    expect(textOf(table(["ora"]))).not.toContain(warning);
+    expect(textOf(table(["ora", "kek"]))).toContain("5 végpontot jegyeztünk fel legalább az egyiknél; 2 sorban nem ugyanaz áll mindegyiknél.");
+    expect(textOf(table(["ora", "kek"], true))).toContain("2 eltérő sor az 5 közül.");
+  });
+
+  test("names the apps without endpoints, with the page that says why", () => {
+    const html = table(["ora", "never-used"]);
+    expect(textOf(html)).toContain("A Senkié kódjában nem találtunk végpontot; az okát |az oldala|írja le.");
+    expect(textOf(table(["ora", "kek"]))).not.toContain("nem találtunk végpontot");
+  });
+
+  test("says everything about a cell and a column once", () => {
+    expect(table(["ora", "kek"])).not.toContain("title=");
+    const html = table(["ora"]);
+    expect(html).toMatch(/<caption[^>]*>[^<]*Kréta Óra: 4 végpont \(hívja: 1, még nem néztük meg: 3\)/);
+    expect(html).toMatch(/<span aria-hidden="true"[^>]*>4 végpont/);
   });
 
   test("keeps the hidden words inside the box that scrolls, or else they make the page itself wider than a phone", () => {
@@ -261,8 +297,13 @@ describe("the comparison", () => {
   test("refuses a seventh app with a message instead of a table", () => {
     const many = { ...data, apps: "abcdefg".split("").map((slug) => ({ slug, name: slug, repo: slug, endpoints: 0, called: 0, unchecked: 0 })) };
     const html = renderToStaticMarkup(<CompareTable data={many} apps={"abcdefg".split("")} onlyDifferent={false} />);
-    expect(html).toContain("Legfeljebb 6 alkalmazás hasonlítható össze");
+    expect(html).toContain("Legfeljebb 6 alkalmazás hasonlítható össze. Vegyél ki belőlük.");
     expect(html).not.toContain("<table");
+  });
+
+  test("offers the apps with their repositories, because some names are alike", () => {
+    const named = { ...data, apps: data.apps.map((a) => ({ ...a, repo: `valaki/${a.slug}` })) };
+    expect(renderToStaticMarkup(<Comparison data={named} />)).toContain(">Kréta Óra (valaki/ora)</option>");
   });
 
   test("offers no control where scripts do not run", () => {
@@ -296,6 +337,7 @@ describe("the built pages", () => {
   });
 
   test("the comparison starts with Firka, Folio and Pala without scripts", () => {
+    expect(builtPage("/alkalmazasok/osszehasonlitas")).toContain("a Palát ennek az oldalnak a készítője írja");
     const columns = [...builtPage("/alkalmazasok/osszehasonlitas").matchAll(/<th scope="col"[^>]*>(.*?)<\/th>/g)].map((m) => textOf(m[1]!));
     expect(columns.map((c) => c.split("|")[1] ?? c)).toEqual(["Végpont", "Firka", "Folio", "Pala"]);
   });

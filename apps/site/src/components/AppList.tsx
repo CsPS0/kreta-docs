@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useRef, useSyncExternalStore } from "react";
 import { currentQuery, replaceQuery, subscribeToQuery } from "@/lib/address-bar";
-import { countText, filterApps, kindsOf, readAppFilters, statusesOf, writeAppFilters, type AppEntry, type AppFilters } from "@/lib/apps";
+import { articleOf } from "@/lib/article";
+import { countText, filterApps, kindsOf, OWN_APP, readAppFilters, statusesOf, writeAppFilters, type AppEntry, type AppFilters } from "@/lib/apps";
 import { licenseName } from "@/lib/license";
 import { AddressWatch } from "./AddressWatch";
 import { Choice, Field } from "./EndpointList";
@@ -28,7 +29,7 @@ export function AppList({ apps }: { apps: readonly AppEntry[] }) {
         ref={form}
         aria-label="Szűrés"
         onSubmit={(e) => e.preventDefault()}
-        className="needs-script mt-6 grid max-w-[34rem] grid-cols-2 gap-x-4"
+        className="needs-script mt-6 grid max-w-[34rem] gap-x-4 sm:grid-cols-2"
       >
         <Field id="fajta" label="Fajta">
           <Choice id="fajta" value={filters.kind} onChange={(kind) => change({ kind })}>
@@ -42,7 +43,9 @@ export function AppList({ apps }: { apps: readonly AppEntry[] }) {
         </Field>
       </form>
       <p role="status" className="mt-6 text-soft">
-        {shown.length === apps.length ? `Mind a ${apps.length} projekt` : `${shown.length} projekt a ${apps.length} közül`}
+        {shown.length === apps.length
+          ? `Mind ${articleOf(apps.length)} ${apps.length} projekt`
+          : `${shown.length} projekt ${articleOf(apps.length)} ${apps.length} közül`}
       </p>
       {shown.length > 0 ? (
         <ul className="mt-2 border-t border-line">{shown.map((app) => <AppRow key={app.slug} app={app} />)}</ul>
@@ -77,6 +80,7 @@ function AppRow({ app }: { app: AppEntry }) {
       </div>
       <div className="max-lg:mt-2 lg:pt-0.5">
         {app.summary !== undefined && <p className="max-w-[68ch]">{app.summary}</p>}
+        {app.slug === OWN_APP && <p className="max-w-[68ch]">A Palát ennek az oldalnak a készítője írja.</p>}
         <p className="mt-1 text-small text-soft">
           <Label kind="app-kind" value={app.kind} />, licenc: {licenseName(app.license)}
         </p>

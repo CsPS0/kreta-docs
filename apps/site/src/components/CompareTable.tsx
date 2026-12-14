@@ -2,6 +2,7 @@ import type { Usage } from "@kreta-docs/schema";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { countText } from "@/lib/apps";
+import { articleOf } from "@/lib/article";
 import { agree, compare, MOST_APPS, TOO_MANY, type CompareData, type CompareRow, type Use } from "@/lib/compare";
 import { GROUPS, GROUP_ORDER } from "@/lib/groups";
 import { EndpointName } from "./EndpointName";
@@ -17,11 +18,18 @@ export function CompareTable({ data, apps, onlyDifferent }: Props) {
   const different = all.filter((row) => !agree(row));
   const narrowed = onlyDifferent && apps.length > 1;
   const rows = narrowed ? different : all;
+  const without = refused ? [] : data.apps.filter((app) => app.endpoints === 0 && apps.includes(app.slug));
   return (
     <>
       {all.length > 0 && <Legend rows={all} />}
+      {without.map(({ slug, name }) => (
+        <p key={slug} className="mt-3 max-w-[76ch]">
+          {`${articleOf(name) === "az" ? "Az" : "A"} ${name} kódjában nem találtunk végpontot; az okát `}
+          <Link href={`/alkalmazasok/${slug}`} prefetch={false}>az oldala</Link> írja le.
+        </p>
+      ))}
       <p role="status" className={`mt-6 ${refused ? "font-bold" : ""}`}>
-        {refused ? `${TOO_MANY}. Vegyél ki közülük.` : summaryOf(apps.length, all.length, different.length, narrowed)}
+        {refused ? `${TOO_MANY}. Vegyél ki belőlük.` : summaryOf(apps.length, all.length, different.length, narrowed)}
       </p>
       {rows.length > 0 && <Table data={data} apps={apps} rows={rows} />}
     </>
@@ -30,12 +38,11 @@ export function CompareTable({ data, apps, onlyDifferent }: Props) {
 
 function summaryOf(apps: number, all: number, different: number, narrowed: boolean): string {
   if (apps === 0) return "Válassz legalább egy alkalmazást.";
-  if (all === 0) return "Nem találtunk végpontot a kódjukban.";
+  if (all === 0) return "Nincs mit összehasonlítani.";
   if (apps === 1) return `${all} végpont. Az összehasonlításhoz válassz még egy alkalmazást.`;
-  if (different === 0) return `${all} végpont szerepel legalább az egyiknél, és az állapotuk mindenhol egyezik.`;
-  return narrowed
-    ? `${different} eltérő végpont a ${all} közül.`
-    : `${all} végpont szerepel legalább az egyiknél, ebből ${different} helyen van eltérés.`;
+  if (narrowed && different > 0) return `${different} eltérő sor ${articleOf(all)} ${all} közül.`;
+  return `${all} végpontot jegyeztünk fel legalább az egyiknél; ${
+    different === 0 ? "minden sorban ugyanaz áll mindegyiknél" : `${different} sorban nem ugyanaz áll mindegyiknél`}.`;
 }
 
 const CELL = "border-b border-line px-2 py-1.5 sm:px-3";
@@ -43,6 +50,7 @@ const CELL = "border-b border-line px-2 py-1.5 sm:px-3";
 /** Scrolls inside its own box, so that the names of the apps and of the endpoints stay in sight. */
 function Table({ data, apps, rows }: { data: CompareData; apps: string[]; rows: CompareRow[] }) {
   const entries = new Map(data.endpoints.map((e) => [e.id, e]));
+  const columns = apps.map((slug) => data.apps.find((app) => app.slug === slug)!);
   return (
     <div
       role="region"
@@ -54,7 +62,9 @@ function Table({ data, apps, rows }: { data: CompareData; apps: string[]; rows: 
         style={{ "--apps": apps.length } as CSSProperties}
         className="w-full min-w-[calc(10rem+var(--apps)*6rem)] table-fixed border-separate border-spacing-0 text-left sm:min-w-[calc(19rem+var(--apps)*7.5rem)]"
       >
-        <caption className="sr-only">Melyik végpont melyik alkalmazásban szerepel</caption>
+        <caption className="sr-only">
+          {`Melyik végpont melyik alkalmazásban szerepel. ${columns.map((app) => `${app.name}: ${countText(app)}`).join("; ")}.`}
+        </caption>
         <colgroup>
           <col />
           {apps.map((slug) => <col key={slug} className="w-[6rem] sm:w-[7.5rem]" />)}
@@ -62,17 +72,15 @@ function Table({ data, apps, rows }: { data: CompareData; apps: string[]; rows: 
         <thead>
           <tr>
             <th scope="col" className={`${CELL} sticky left-0 top-0 z-3 bg-paper align-bottom`}>Végpont</th>
-            {apps.map((slug) => {
-              const app = data.apps.find((a) => a.slug === slug)!;
-              return (
-                <th key={slug} scope="col" className={`${CELL} sticky top-0 z-2 bg-paper align-bottom`}>
-                  <Link href={`/alkalmazasok/${slug}`} prefetch={false} className="inline-flex min-h-touch items-end leading-tight max-sm:text-small">
-                    {app.name}
-                  </Link>
-                  <span className="block text-small font-normal tabular-nums text-soft">{countText(app)}</span>
-                </th>
-              );
-            })}
+            {columns.map((app) => (
+              <th key={app.slug} scope="col" className={`${CELL} sticky top-0 z-2 bg-paper align-bottom`}>
+                <Link href={`/alkalmazasok/${app.slug}`} prefetch={false} className="inline-flex min-h-touch items-end leading-tight max-sm:text-small">
+                  {app.name}
+                </Link>
+                {/* Said in the caption: a screen reader would read it again in every cell. */}
+                <span aria-hidden="true" className="block text-small font-normal tabular-nums text-soft">{countText(app)}</span>
+              </th>
+            ))}
           </tr>
         </thead>
         {GROUP_ORDER.map((group) => {
@@ -134,7 +142,7 @@ const LEGEND: [State, string][] = [
   ["defined-only", "a cím megvan a kódjában, de semmi nem használja"],
   ["unchecked", "a cím megvan a kódjában, de még nem tudjuk, hívja-e"],
   ["docs-only", "a projekt leírja, a kódja nem használja"],
-  [null, "az olvasott változatban nem bukkantunk a címre"],
+  [null, "ennél az alkalmazásnál nem jegyeztük fel ezt a címet"],
 ];
 
 /** What the cells mean, only what the chosen apps have. */
@@ -156,6 +164,12 @@ function Legend({ rows }: { rows: CompareRow[] }) {
           </div>
         ))}
       </dl>
+      {states.has(null) && (
+        <p className="mt-3 max-w-[76ch]">
+          A vonal nem azt jelenti, hogy az alkalmazás nem tudja az adott dolgot: ugyanazt az adatot más végponton vagy egy
+          másik programkönyvtáron át is lekérheti, és mi is átsiklhattunk a cím fölött.
+        </p>
+      )}
       {uses.some((use) => use.method) && (
         <p className="mt-3 max-w-[76ch] text-small">
           Ahol egy címnek több módszere is van, a jel mellett az áll, amelyiket az alkalmazásnál feljegyeztük.

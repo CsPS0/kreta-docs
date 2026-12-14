@@ -14,6 +14,9 @@ export default function Compare() {
     <div className="wrap pb-16 pt-6">
       <p><Link href="/alkalmazasok" className="inline-flex min-h-touch items-center">Alkalmazások</Link></p>
       <h1 className="mt-1 text-h1">Alkalmazások összehasonlítása</h1>
+      <p className="mt-3 max-w-[68ch]">
+        Az induló három alkalmazás közül a Palát ennek az oldalnak a készítője írja.
+      </p>
       <Comparison data={compareData(getData())} />
     </div>
   );

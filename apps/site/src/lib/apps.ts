@@ -1,5 +1,8 @@
 import type { App, Dataset, Source } from "@kreta-docs/schema";
 
+/** The app by the author of this site. Its readers are told so. */
+export const OWN_APP = "pala";
+
 /** How many endpoints an app has, how many of them it calls, and for how many that is not known yet. */
 export type Counts = { endpoints: number; called: number; unchecked: number };
 

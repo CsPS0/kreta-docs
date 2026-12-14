@@ -1,7 +1,7 @@
 import type { App, Dataset, Usage } from "@kreta-docs/schema";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { countsOf, countText, relativesOf } from "@/lib/apps";
+import { countsOf, countText, OWN_APP, relativesOf } from "@/lib/apps";
 import { inUseOrder } from "@/lib/compare";
 import { huDate } from "@/lib/dates";
 import { GROUPS, GROUP_ORDER } from "@/lib/groups";
@@ -26,6 +26,7 @@ export function AppPage({ ds, app }: { ds: Dataset; app: App }) {
       <p><Link href="/alkalmazasok" className="inline-flex min-h-touch items-center">Alkalmazások</Link></p>
       <h1 className="mt-1 text-h1">{app.name}</h1>
       {app.summary !== undefined && <p className="mt-3 max-w-[60ch] text-lead">{app.summary}</p>}
+      {app.slug === OWN_APP && <p className="mt-3 max-w-[68ch]">A Palát ennek az oldalnak a készítője írja.</p>}
 
       <dl className="mt-6 border-t border-line">
         <Fact name="Fajta">{wordsOf({ kind: "app-kind", value: app.kind })}</Fact>

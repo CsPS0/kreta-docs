@@ -54,8 +54,8 @@ const APP_KIND: Record<App["kind"], Look> = {
 
 const STATUS: Record<App["status"], Look> = {
   working: { text: "friss kiadása van" },
-  retired: { text: "már nem működik" },
-  unknown: { text: "nem tudjuk" },
+  retired: { text: "valószínűleg már nem működik" },
+  unknown: { text: "nem tudjuk, működik-e" },
 };
 
 /** A piece of chalk's round end, the two slashes of an address, a phone. */

@@ -61,7 +61,7 @@ export function Comparison({ data }: { data: CompareData }) {
               className="min-h-touch w-full rounded-control border-[1.5px] border-soft bg-paper px-3"
             >
               <option value="">Válassz</option>
-              {offered.map(({ slug, name }) => <option key={slug} value={slug}>{name}</option>)}
+              {offered.map(({ slug, name, repo }) => <option key={slug} value={slug}>{`${name} (${repo})`}</option>)}
             </select>
           </div>
           <button type="submit" className="min-h-touch rounded-control border-[1.5px] border-link px-4 font-bold text-link hover:bg-sheet">
@@ -77,7 +77,7 @@ export function Comparison({ data }: { data: CompareData }) {
             onChange={(e) => change({ onlyDifferent: e.target.checked })}
             className="size-[1.1rem] flex-none accent-link"
           />
-          Csak azok a sorok, ahol eltérnek
+          Csak az eltérő sorok
         </label>
       </div>
       <CompareTable data={data} {...choice} />

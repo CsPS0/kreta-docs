@@ -15,7 +15,8 @@ export default function Apps() {
       <h1 className="text-h1">Alkalmazások</h1>
       <p className="mt-3 max-w-[68ch]">
         Nem hivatalos projektek, amelyeknek a kódjából a végpontokat gyűjtöttük. Egyiket sem próbáltuk ki: az állapotuk a
-        kiadásaikból és a leírásukból derül ki, és nem jelenti azt, hogy ma működnek.
+        kiadásaikból és a leírásukból derül ki, és nem jelenti azt, hogy ma működnek. A „friss kiadása van” azt jelenti, hogy 2026-ban jelent meg kiadása, és nem
+        találtunk arra utaló jelet, hogy ne működne.
       </p>
       <p className="mt-2">
         <Link href="/alkalmazasok/osszehasonlitas" className="inline-flex min-h-touch items-center font-bold">
