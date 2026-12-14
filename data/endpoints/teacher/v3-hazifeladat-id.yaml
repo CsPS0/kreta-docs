@@ -75,7 +75,9 @@ usage:
         line: 250
       - file: tanar/kreta_tanar/providers/kreta.py
         line: 436
-    how: GET-tel ellenőrzi, hogy a kiadott házi megvan-e, és hogy a törlés után eltűnt-e.
+      - file: tanar/kreta_tanar/providers/kreta.py
+        line: 440
+    how: A házi feladatok listájához olvassa a szöveget és a határidőt (`kreta.py:250`); kiadás és törlés után GET-tel ellenőrzi, hogy a házi megvan-e (`kreta.py:436`, `:440`).
   - app: weboldal
     method: DELETE
     state: called

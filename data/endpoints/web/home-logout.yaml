@@ -43,7 +43,7 @@ usage:
   - app: firka-extension
     method: POST
     state: called
-    how: A szerepválasztón a kijelentkezés kéréssel is elküldi.
+    how: A szerepválasztó kijelentkezés kártyája ide is küld egy kérést (`/Home/LogOut`, nagy L-lel), mielőtt az idp kijelentkezésére lép.
     evidence:
       - file: roleselect/roleselect.js
         line: 192
@@ -65,7 +65,7 @@ usage:
   - app: folio-extension
     method: POST
     state: called
-    how: A szerepválasztón a kijelentkezés kéréssel is elküldi.
+    how: A szerepválasztó kijelentkezés kártyája ide is küld egy kérést (`/Home/LogOut`, nagy L-lel), mielőtt az idp kijelentkezésére lép.
     evidence:
       - file: roleselect/roleselect.js
         line: 192

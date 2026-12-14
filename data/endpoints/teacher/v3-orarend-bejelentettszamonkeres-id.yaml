@@ -50,7 +50,9 @@ usage:
     evidence:
       - file: tanar/kreta_tanar/providers/kreta.py
         line: 438
-    how: A kiadás és a törlés ellenőrzésére használja (`kreta.py:438`).
+      - file: tanar/kreta_tanar/providers/kreta.py
+        line: 440
+    how: A kiadás és a törlés ellenőrzésére használja (`kreta.py:438`, `:440`).
   - app: weboldal
     method: DELETE
     state: called

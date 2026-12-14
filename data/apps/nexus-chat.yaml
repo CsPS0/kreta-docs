@@ -12,4 +12,4 @@ license: MIT
 lastActive: "2026-12-13"
 login: Saját űrlapján kéri a nevet és a jelszót, majd ezekkel végigmegy a Kréta belépő oldalán, és PKCE értékkel kap tokent. A tokent a frissítő tokennel újítja meg.
 loginWays: [form]
-summary: "Csevegő- és médiamunkaterület, amelybe egy Kréta-modul is tartozik. A licenc a gyökér package.json-ból való (licencfájl nincs); a desktop almappák manifestjei UNLICENSED-et írnak."
+summary: "Csevegő- és médiamunkaterület, amelybe egy Kréta-modul is tartozik. A licenc a gyökér package.json-ból való (a gyökérben nincs licencfájl); a desktop almappák manifestjei UNLICENSED-et írnak."
