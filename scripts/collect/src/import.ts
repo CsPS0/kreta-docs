@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import {
   DataError, GroupSchema, LeftOutSchema, MethodSchema,
@@ -155,6 +155,18 @@ function readLeftOut(dataDir: string): Set<string> {
   return new Set(result.data.map((l) => l.path.toLowerCase()));
 }
 
+/** The slugs of the apps whose file says status "retired"; no apps folder means none. */
+function readRetired(dataDir: string): Set<string> {
+  const dir = join(dataDir, "apps");
+  if (!existsSync(dir)) return new Set();
+  const retired = new Set<string>();
+  for (const name of readdirSync(dir).filter((f) => f.endsWith(".yaml"))) {
+    const app = parse(readFileSync(join(dir, name), "utf8")) as { slug?: string; status?: string } | null;
+    if (app?.status === "retired") retired.add(name.slice(0, -".yaml".length));
+  }
+  return retired;
+}
+
 type Candidate2 = {
   key: string;
   group: Group;
@@ -175,6 +187,7 @@ export function importEndpoints(research: Research, repoDir: string, dataDir: st
   const leftOut = readLeftOut(dataDir);
   const corrections = loadCorrections(dataDir);
   const manual = loadManual(dataDir);
+  const retired = readRetired(dataDir);
   const ignored = new Set(manual.ignore.map((i) => `${i.app}\0${i.file}\0${i.line}`));
   const mocks = new Set(manual.ignoreFiles.map((f) => `${f.app}\0${f.file}`));
   const docs = new Set(manual.docFiles.map((f) => `${f.app}\0${f.file}`));
@@ -365,8 +378,10 @@ export function importEndpoints(research: Research, repoDir: string, dataDir: st
     }
     usages.sort((a, b) => byCode(a.app, b.app));
 
-    const found = counted.filter((x) => !x.hit.manual);
-    const forSpelling = found.some((x) => !isText(x.app, x.hit.file)) ? found.filter((x) => !isText(x.app, x.hit.file)) : found.length > 0 ? found : counted;
+    // the spelling comes from apps that are not retired; if every app is, all of them count
+    const voters = counted.some((x) => !retired.has(x.app)) ? counted.filter((x) => !retired.has(x.app)) : counted;
+    const found = voters.filter((x) => !x.hit.manual);
+    const forSpelling = found.some((x) => !isText(x.app, x.hit.file)) ? found.filter((x) => !isText(x.app, x.hit.file)) : found.length > 0 ? found : voters;
     const chosen = spelling(forSpelling);
     const path = chosen?.path ?? splitKey(c.key).path;
     if (chosen?.tie) summary.ties.push({ id: c.id, spellings: chosen.tied });

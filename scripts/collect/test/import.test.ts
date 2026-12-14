@@ -118,6 +118,58 @@ describe("importEndpoints", () => {
     expect(summary.ties).toEqual([{ id: "mobile/sajat-ertekelesek", spellings: [PATH, "/ellenorzo/v3/sajat/ertekelesek"] }]);
   });
 
+  describe("the spelling of an endpoint comes from apps that are not retired", () => {
+    const lower = url("/ellenorzo/v3/sajat/ertekelesek");
+    const upper = url(PATH);
+    const retire = (...slugs: string[]) => {
+      for (const slug of slugs) write(dataDir, `apps/${slug}.yaml`, stringify({ slug, status: "retired" }));
+    };
+    const twoApps = () => {
+      setup({
+        repos: [
+          { slug: "old", files: { "x.js": js(`get("${lower}");`, `get("${lower}");`) } },
+          { slug: "new", files: { "x.js": js(`get("${upper}");`) } },
+        ],
+      });
+    };
+    const research2 = () => research({ [KEY]: ep({ code: { o_old: ["x.js:1", "x.js:2"], o_new: ["x.js:1"] } }) });
+
+    test("a retired app's lines do not count, even when it has more of them", () => {
+      twoApps();
+      retire("old");
+      const summary = call(research2());
+      expect(read("mobile/sajat-ertekelesek").path).toBe(PATH);
+      expect(summary.ties).toEqual([]);
+    });
+
+    test("without an app file nobody is retired", () => {
+      twoApps();
+      call(research2());
+      expect(read("mobile/sajat-ertekelesek").path).toBe("/ellenorzo/v3/sajat/ertekelesek");
+    });
+
+    test("an app that is working or unknown counts", () => {
+      twoApps();
+      write(dataDir, "apps/old.yaml", stringify({ slug: "old", status: "unknown" }));
+      call(research2());
+      expect(read("mobile/sajat-ertekelesek").path).toBe("/ellenorzo/v3/sajat/ertekelesek");
+    });
+
+    test("when every app is retired, all of their lines count", () => {
+      twoApps();
+      retire("old", "new");
+      call(research2());
+      expect(read("mobile/sajat-ertekelesek").path).toBe("/ellenorzo/v3/sajat/ertekelesek");
+    });
+
+    test("a retired app's usage is still listed", () => {
+      twoApps();
+      retire("old");
+      call(research2());
+      expect(read("mobile/sajat-ertekelesek").usage.map((u: { app: string }) => u.app)).toEqual(["new", "old"]);
+    });
+  });
+
   test("a tie in lines and apps goes alphabetical", () => {
     const a = url("/ellenorzo/v3/sajat/ertekelesek");
     setup({

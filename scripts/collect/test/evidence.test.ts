@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import type { Dataset, Endpoint, Evidence } from "@kreta-docs/schema";
-import { checkAccounted, checkEvidence, checkManual } from "../src/evidence.ts";
+import { checkAccounted, checkApps, checkEvidence, checkManual } from "../src/evidence.ts";
 import type { Manual } from "../src/manual.ts";
 
 const work = mkdtempSync(join(tmpdir(), "collect-evidence-"));
@@ -192,4 +192,23 @@ describe("hand-added entries", () => {
     expect(messages[1]).toContain("there is no such endpoint");
     expect(messages[2]).toContain("does not exist");
   });
+});
+
+describe("checkApps", () => {
+  const entry = { slug: "alpha", repo: "o/alpha", url: "https://github.com/o/alpha", commit: "a".repeat(40) };
+  const app = { slug: "alpha", repo: "o/alpha", url: "https://github.com/o/alpha", commit: "a".repeat(40) };
+  const run = (apps: object[], repos = [entry]) => checkApps({ ...ds(endpoint([])), apps: apps as never }, repos).map((p) => p.message);
+
+  test("an app that matches the repository list is fine", () => expect(run([app])).toEqual([]));
+
+  test("a differing repo, url or commit is reported by name", () => {
+    expect(run([{ ...app, repo: "o/other" }])).toEqual([expect.stringContaining("repo")]);
+    expect(run([{ ...app, url: "https://github.com/o/other" }])).toEqual([expect.stringContaining("url")]);
+    expect(run([{ ...app, commit: "b".repeat(40) }])).toEqual([expect.stringContaining("commit")]);
+  });
+
+  test("an app that is not in the repository list is reported", () =>
+    expect(run([{ ...app, slug: "ghost" }])).toEqual([expect.stringContaining("ghost")]));
+
+  test("a repository with no app file is fine", () => expect(run([])).toEqual([]));
 });

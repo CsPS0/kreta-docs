@@ -6,7 +6,7 @@ import { canonical } from "./canonical.ts";
 import { extract, repoText, type Hit } from "./extract.ts";
 import { keyOf, loadCorrections, type Correction } from "./import.ts";
 import { appFilesOf, checkAdd, loadManual, type Manual } from "./manual.ts";
-import { loadRepos } from "./repos.ts";
+import { loadRepos, type RepoEntry } from "./repos.ts";
 
 type Pin = { slug: string; repo: string; commit: string };
 
@@ -120,6 +120,24 @@ export function checkEvidence(ds: Dataset, repoDir: string, pins: Pin[] = ds.app
   return problems;
 }
 
+/** The repo, url and commit of every app must be those of data/repos.yaml. */
+export function checkApps(ds: Dataset, repos: RepoEntry[]): Problem[] {
+  const problems: Problem[] = [];
+  const pinOf = new Map(repos.map((r) => [r.slug, r]));
+  for (const a of ds.apps) {
+    const file = `apps/${a.slug}.yaml`;
+    const pin = pinOf.get(a.slug);
+    if (!pin) {
+      problems.push({ file, message: `"${a.slug}" is not in repos.yaml` });
+      continue;
+    }
+    for (const key of ["repo", "url", "commit"] as const) {
+      if (a[key] !== pin[key]) problems.push({ file, message: `${key} is "${a[key]}", repos.yaml has "${pin[key]}"` });
+    }
+  }
+  return problems;
+}
+
 /** Every research address must be an endpoint, a left-out entry or a correction; every correction must point at endpoints. */
 export function checkAccounted(ds: Dataset, researchKeys: string[], corrections: Correction[]): Problem[] {
   const problems: Problem[] = [];
@@ -179,6 +197,7 @@ export function runEvidence(args: { data: string; cache: string }) {
   const keys = JSON.parse(readFileSync(join(import.meta.dir, "..", "research-keys.json"), "utf8")) as string[];
   const manual = loadManual(args.data);
   const problems = [
+    ...checkApps(ds, pins),
     ...checkEvidence(ds, args.cache, pins, manual),
     ...checkManual(ds, manual, args.cache),
     ...checkAccounted(ds, keys, loadCorrections(args.data)),

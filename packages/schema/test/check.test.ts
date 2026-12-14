@@ -19,6 +19,9 @@ describe("checkDataset", () => {
   test("a clean dataset has no problems", () =>
     expect(checkDataset(base({ endpoints: [ep({ usage: [usage("folio")], sources: ["nzx"] })] }))).toEqual([]));
 
+  test("an app or source that no endpoint uses is fine", () =>
+    expect(checkDataset(base({ endpoints: [ep()], apps: [app("folio", "folio"), app("idle", "idle")], sources: [source("nzx", "nzx"), source("idle", "idle")] }))).toEqual([]));
+
   test("unknown app", () => {
     const p = checkDataset(base({ endpoints: [ep({ usage: [usage("ghost")] })] }));
     expect(p).toEqual([{ file: "endpoints/mobile/a.yaml", message: expect.stringContaining('unknown app "ghost"') }]);
