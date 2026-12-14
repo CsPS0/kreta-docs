@@ -31,7 +31,7 @@ bun run collect evidence                 # a bizonyíték-sorok ellenőrzése
 bun run collect report --only <tároló>   # mi változott a tárolók legújabb kódjában
 ```
 
-A `report` parancs csak kiír: új címeket, már nem található címeket és elmozdult sorokat. Az `data/` mappához nem nyúl, és a rögzített letöltésekhez sem (a legújabb kód a `.cache/newest` mappába kerül).
+A `report` parancs csak kiír: új címeket, már nem található címeket és elmozdult sorokat. A `data/` mappához nem nyúl, és a rögzített letöltésekhez sem (a legújabb kód a `.cache/newest` mappába kerül).
 
 ## Hol vannak az adatok
 
@@ -48,7 +48,7 @@ Az oldal ebből épül, az `apps/site` mappában.
 
 ## Hiba jelentése
 
-Ha valami téves vagy hiányzik, nyiss hibajegyet, vagy javítsd közvetlenül a megfelelő YAML fájlt, és küldj módosítási kérést. A teendőket a [CONTRIBUTING.md](CONTRIBUTING.md) írja le. Valódi személyes adatot ne írj sehová: se hibajegybe, se fájlba.
+Ha valami téves vagy hiányzik, nyiss hibajegyet a tároló hibajegykezelőjében, vagy javítsd közvetlenül a megfelelő YAML fájlt, és küldj módosítási kérést. A teendőket a [CONTRIBUTING.md](CONTRIBUTING.md) írja le. Valódi személyes adatot ne írj sehová: se hibajegybe, se fájlba.
 
 ## Licenc
 
