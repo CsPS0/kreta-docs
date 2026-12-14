@@ -58,6 +58,13 @@ describe("the real data", () => {
     for (const name of ["accept", "authorization", "content-type"]) expect(names).not.toContain(name);
   });
 
+  test("no parameter is the name of a field list", () => {
+    const lists = new Set(ds.fields.map((list) => list.name));
+    const params = operationsOf(doc).flatMap(({ op }) => (op.parameters ?? []) as Json[]);
+    expect(params.filter((p) => lists.has(p.name))).toEqual([]);
+    expect(params.filter((p) => p.name === "pageSize").length).toBeGreaterThanOrEqual(28);
+  });
+
   test("the token request is a form", () => {
     expect(Object.keys(doc.paths["/connect/token"].post.requestBody.content)).toEqual(["application/x-www-form-urlencoded"]);
   });
@@ -130,6 +137,19 @@ test("equal paths on two hosts never overwrite each other", async () => {
 
   const clash = { endpoints: ["a", "b"].map((h) => endpoint({ id: `mobile/${h}`, path: "/x", host: `${h}.test`, operations: [op()] })) };
   expect(() => output(clash)).toThrow("mobile/b");
+});
+
+test("a parameter that has the name of a field list stands for the fields of that list", () => {
+  const param = (name: string, note: string) => ({ name, in: "query" as const, required: "unknown" as const, note });
+  const doc = output({
+    fields: [fieldList("Racs", [{ name: "page", type: "integer?", note: "A lap sorszáma." }, { name: "data", type: "string?" }], {})],
+    endpoints: [endpoint({ operations: [op({ params: [param("Racs", "Lásd a listát."), param("data", "A tanuló azonosítója.")] })] })],
+  });
+  const unsure = "Nem ismert, hogy kötelező-e.";
+  expect(doc.paths["/a"].get.parameters).toEqual([
+    { name: "page", in: "query", description: `A lap sorszáma. ${unsure}`, schema: { type: "integer" } },
+    { name: "data", in: "query", description: `A tanuló azonosítója. ${unsure}`, schema: {} },
+  ]);
 });
 
 test("nameless blanks get names, and every blank is a required path parameter", async () => {
