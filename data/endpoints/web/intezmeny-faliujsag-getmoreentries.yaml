@@ -10,7 +10,7 @@ why:
   origin: our-reading
 quirks:
   - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
-  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és az iOS app; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
+  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és a KRÉTA Student; az utóbbi dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
   - A lapozást `startindex` és `range` adja, nem a rácsok `page` és `pageSize` mezői.
 reviewed: false
 verified: null
@@ -44,6 +44,8 @@ usage:
     evidence:
       - file: dashboard/dashboard.js
         line: 226
+      - file: dashboard/dashboard.js
+        line: 228
   - app: folio-extension
     method: GET
     state: called
@@ -51,6 +53,8 @@ usage:
     evidence:
       - file: dashboard/dashboard.js
         line: 410
+      - file: dashboard/dashboard.js
+        line: 115
   - app: kreta-student-ios-app
     method: GET
     state: called

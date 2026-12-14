@@ -6,11 +6,11 @@ address: confirmed
 title: Kitöltött kérdőív beküldése
 summary: Egy tanárról szóló kérdőív válaszait küldi be.
 why:
-  text: A tinta ezzel teszi lehetővé, hogy a kérdőívet az alkalmazásban is ki lehessen tölteni.
+  text: A Tinta ezzel teszi lehetővé, hogy a kérdőívet az alkalmazásban is ki lehessen tölteni.
   origin: our-reading
 quirks:
   - A válasz mindig szöveg, az 1 és 5 közötti pontszám is.
-  - A tinta csak teljesen kitöltött kérdőívet enged beküldeni.
+  - A Tinta csak teljesen kitöltött kérdőívet enged beküldeni.
 reviewed: false
 verified: null
 operations:

@@ -4,7 +4,7 @@ host: school
 path: /naplo/V3/OsztalyCsoport
 address: confirmed
 quirks:
-  - "A weboldal nem ezt hívja: a csoportokat a tantárgyfelosztásból és az órarendből állítja össze."
+  - "A Fecnify nem ezt hívja: a csoportokat a tantárgyfelosztásból és az órarendből állítja össze."
 reviewed: false
 verified: null
 operations:
@@ -27,5 +27,5 @@ sources: []
 title: Osztályok és csoportok
 summary: A tanárhoz tartozó osztályok és csoportok listáját adja, jelezve, melyiket tanítja.
 why:
-  text: A szerzők nem írják le, miért.
+  text: Nem ismert, mire használják.
   origin: our-reading

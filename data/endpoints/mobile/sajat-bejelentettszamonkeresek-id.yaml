@@ -6,7 +6,7 @@ address: confirmed
 title: Egy bejelentett számonkérés
 summary: Egyetlen számonkérés adatait adja az azonosítója alapján.
 why:
-  text: A vizsgált kliensek közül csak a kreta-js könyvtárban szerepel. Nem ismert, hogy valamelyik alkalmazás használja-e.
+  text: A vizsgált kliensek közül csak a kreta.js könyvtárban szerepel. Nem ismert, hogy valamelyik alkalmazás használja-e.
   origin: our-reading
 quirks:
   - Több számonkérést a lista `Uids` paraméterével is le lehet kérni.

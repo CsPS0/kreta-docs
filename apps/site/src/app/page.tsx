@@ -22,14 +22,18 @@ export default function Home() {
             Melyik Kréta-cím mire való, és melyik alkalmazás használja
           </h1>
           <p className="mt-4 max-w-[60ch] text-lead text-chalk-soft">
-            Nem hivatalos leírás fejlesztőknek: {endpoints}&nbsp;végpont, {projects}&nbsp;nyilvános projekt kódjából
-            és {sources}&nbsp;leírásból összegyűjtve.
+            Nem hivatalos leírás fejlesztőknek: {endpoints}&nbsp;végpont, {projects}&nbsp;nyilvános projekt
+            és {sources}&nbsp;leírás átnézésével összegyűjtve.
           </p>
           <AddressSearch index={index} example={example} />
         </div>
       </section>
 
       <section className="wrap py-section">
+        <p className="mb-8 max-w-[68ch]">
+          Első klienst írsz? Kezdd a <Link href="/bejelentkezes" prefetch={false}>Bejelentkezés</Link> oldallal, aztán
+          nézd meg a <Link href={`/vegpontok/${EXAMPLE}`} prefetch={false}>Jegyek és értékelések</Link> végpontot.
+        </p>
         <h2>Végpontok csoportonként</h2>
         <ul className="mt-5">
           {groupCounts(data).map(({ group, count }) => (

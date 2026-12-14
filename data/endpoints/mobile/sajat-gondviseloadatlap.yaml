@@ -6,12 +6,12 @@ address: confirmed
 title: Gondviselő adatlapja
 summary: A bejelentkezett gondviselő nevét, születési adatait és anyja nevét adja vagy módosítja.
 why:
-  text: A könyvtárak a tárgyi eszköz igénylésénél ugyanezeket az adatokat küldik, ezért valószínűleg ahhoz kell. Az uzenofuzet a gondviselő adatait mutatja meg belőle.
+  text: A könyvtárak a tárgyi eszköz igénylésénél ugyanezeket az adatokat küldik, ezért valószínűleg ahhoz kell. Az Üzenőfüzet a gondviselő adatait mutatja meg belőle.
   origin: our-reading
 quirks:
-  - Tanulói fiókkal a kreten-desktop 403-as választ vár.
+  - Tanulói fiókkal a KRETÉN Desktop 403-as választ vár.
   - Módosításkor a törzsben az `IsElfogadottAszf` mező is szerepel, ez a lekérdezés válaszában nincs.
-  - A módosítást a kreta-api és a kreta-js JSON-ban, az e-kreta-hun0r-2-0 űrlapként küldi.
+  - A módosítást a Kréta API könyvtár és a kreta.js JSON-ban, az e-kreta-hun0r-2.0 űrlapként küldi.
   - A válasz személyes adat; naplóba ne kerüljön.
 reviewed: false
 verified: null
@@ -21,7 +21,7 @@ operations:
     params: []
     response: MobilGondviseloAdatlap
     errors:
-      - "403: a kreten-desktop tanulói fióknál üres adatnak veszi."
+      - "403: a KRETÉN Desktop tanulói fióknál üres adatnak veszi."
   - method: PUT
     effect: write
     params:

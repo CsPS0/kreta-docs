@@ -6,7 +6,7 @@ address: confirmed
 title: Elrendezési információ
 summary: "A portál fejlécének adatait adja: intézmény neve, kezdőlap címe, felhasználó neve, üzenet- és eseményszám."
 why:
-  text: Az iOS app ebből veszi a felhasználó és az intézmény nevét a profil képernyőre.
+  text: A KRÉTA Student ebből veszi a felhasználó és az intézmény nevét a profil képernyőre.
   origin: our-reading
 quirks:
   - POST, bár csak olvas.

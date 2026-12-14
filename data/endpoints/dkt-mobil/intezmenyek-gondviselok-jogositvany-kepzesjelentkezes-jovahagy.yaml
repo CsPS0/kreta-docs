@@ -18,7 +18,7 @@ operations:
       - name: apiKey
         in: header
         required: unknown
-        note: A kreta-api könyvtár alapértelmezetten küldi; az értéke a DktApi konstruktorának paramétere.
+        note: A Kréta API könyvtár alapértelmezetten küldi; az értéke a DktApi konstruktorának paramétere.
       - name: Accept-Language
         in: header
         required: unknown
@@ -29,7 +29,7 @@ usage:
   - app: kreta-api
     method: POST
     state: called
-    how: "Nyilvános könyvtári metódus: a kreta-api DktApi.postGuardianApproval metódusa küldi (DktApi.cs:146); a metódus nem vár paramétert."
+    how: A könyvtár nyilvános `DktApi.postGuardianApproval` metódusa küldi (DktApi.cs:146); a metódus nem vár paramétert.
     evidence:
       - file: DktApi.cs
         line: 148

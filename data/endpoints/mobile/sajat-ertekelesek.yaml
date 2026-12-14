@@ -9,12 +9,12 @@ why:
   text: A kliensek ebből mutatják a jegyeket, és a legtöbb saját átlagot is számol belőle.
   origin: our-reading
 quirks:
-  - Az okos-kreta megjegyzése szerint egy kérés legfeljebb egy hónapot fedhet le, ezért 28 napos részletekben kérdez. Más kliensek dátum nélkül kérik le az egész listát.
-  - "A `SzamErtek` nem mindig osztályzat. Százalékos értékelésnél a százalék áll benne, és ez 1 és 5 közé is eshet (a pala leírása szerint „4%” mellett `4`). Az `ErtekFajta` mondja meg, mit jelent a szám: csak `Osztalyzat` esetén számít jegynek."
-  - Ha a `SulySzazalekErteke` hiányzik, az ekreta-rs, a pala, az ellenorzo és a proxy 100%-nak veszi. Az app-legacy, a bru02-kreten, a folio és a tinta 0-nak olvassa. A 0%-os súlyú jegyet a pala kihagyja az átlagból.
+  - Az Okos Kréta megjegyzése szerint egy kérés legfeljebb egy hónapot fedhet le, ezért 28 napos részletekben kérdez. Más kliensek dátum nélkül kérik le az egész listát.
+  - "A `SzamErtek` nem mindig osztályzat. Százalékos értékelésnél a százalék áll benne, és ez 1 és 5 közé is eshet (a Pala leírása szerint „4%” mellett `4`). Az `ErtekFajta` mondja meg, mit jelent a szám: csak `Osztalyzat` esetén számít jegynek."
+  - Ha a `SulySzazalekErteke` hiányzik, az ekreta-rs, a Pala, az Arisztokréta és a webkreten proxy 100%-nak veszi. A Firka - reFilc legacy, a kreten, a Folio és a Tinta 0-nak olvassa. A 0%-os súlyú jegyet a Pala kihagyja az átlagból.
   - A félévi, év végi és negyedéves értékelések ugyanebben a listában jönnek; a `Tipus.Nev` különbözteti meg őket, például `felevi_jegy_ertekeles` és `evvegi_jegy_ertekeles`.
   - Az időpontok UTC-ben vannak, ezért a magyar nap az előző este 22 vagy 23 óraként jelenik meg.
-  - Az ellenorzo a magatartást és a szorgalmat az `ErtekFajta.Nev` `MagatartasErtek` és `SzorgalomErtek` értékéről ismeri fel.
+  - Az Arisztokréta a magatartást és a szorgalmat az `ErtekFajta.Nev` `MagatartasErtek` és `SzorgalomErtek` értékéről ismeri fel.
 reviewed: false
 verified: null
 operations:
@@ -24,7 +24,7 @@ operations:
       - name: datumTol
         in: query
         required: false
-        note: Sok kliens nem küldi, és így is megkapja a listát. Aki küldi, többnyire `yyyy-MM-dd` alakban teszi, a kreta-api időponttal együtt.
+        note: Sok kliens nem küldi, és így is megkapja a listát. Aki küldi, többnyire `yyyy-MM-dd` alakban teszi, a Kréta API könyvtár időponttal együtt.
       - name: datumIg
         in: query
         required: false
@@ -109,6 +109,8 @@ usage:
         line: 60
       - file: src/app/statistics/statistics.page.ts
         line: 114
+      - file: src/app/_services/kreta-v3.service.ts
+        line: 299
   - app: firka
     method: GET
     state: called
@@ -179,6 +181,8 @@ usage:
         line: 32
       - file: kreta_plusz/blueprints/data.py
         line: 43
+      - file: kreta_plusz/kreta.py
+        line: 309
   - app: kreta-recap
     method: GET
     state: called

@@ -10,11 +10,11 @@ why:
   origin: our-reading
 quirks:
   - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
-  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és az iOS app; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
+  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és a KRÉTA Student; az utóbbi dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
   - "A `title` mező háromsoros szöveg: tantárgy és csoport, tanár, terem; a kliensek ezt bontják fel."
   - Ha nincs `end`, a webkreta a `start` utáni napot használja zárónak.
-  - A válaszban a törölt eseményeket `Torolt` jelzi; az iOS app kiszűri őket.
-  - "Az `oraType` értéke: 1 tervezett, 2 megtartott, 6 elmaradt (iOS app); az 5-öt a bővítmények különleges napként kezelik. Az iOS app és a bővítmények a 6-os típust és az `isElmaradt` jelzőt is elmaradásnak veszik, a webkreta csak az `isElmaradt` jelzőt."
+  - A válaszban a törölt eseményeket `Torolt` jelzi; a KRÉTA Student kiszűri őket.
+  - "Az `oraType` értéke: 1 tervezett, 2 megtartott, 6 elmaradt (KRÉTA Student); az 5-öt a bővítmények különleges napként kezelik. A KRÉTA Student és a bővítmények a 6-os típust és az `isElmaradt` jelzőt is elmaradásnak veszik, a webkreta csak az `isElmaradt` jelzőt."
 reviewed: false
 verified: null
 operations:
@@ -91,6 +91,8 @@ usage:
     evidence:
       - file: timetable/timetable.js
         line: 293
+      - file: timetable/timetable.js
+        line: 295
   - app: folio-extension
     method: GET
     state: called
@@ -100,6 +102,8 @@ usage:
         line: 253
       - file: timetable/timetable.js
         line: 293
+      - file: timetable/timetable.js
+        line: 295
   - app: kreta-student-ios-app
     method: GET
     state: called

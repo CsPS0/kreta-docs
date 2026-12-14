@@ -3,15 +3,15 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kommunikacio/uzenetek/olvasott
 address: assumed
-addressNote: Csak a tinta-naplo hívja, a régi mobil előtagú címmel együtt, tartaléknak; más kliens vagy dokumentáció nem említi. A régi előtagú változatot (legacy csoport) a neo-naplo is használja.
+addressNote: Csak a Tinta Napló hívja, a régi mobil előtagú címmel együtt, tartaléknak; más kliens vagy dokumentáció nem említi. A régi előtagú változatot (Régi API csoport) a Neo Napló is használja.
 title: Olvasottnak jelölés (tartalék)
 summary: Üzeneteket jelöl olvasottnak az üzenet azonosítója alapján, a postaládaelem azonosítója helyett.
 why:
-  text: A tinta-naplo ezzel próbálkozik másodikként, ha a régi mobil előtagú jelölés nem sikerül.
+  text: A Tinta Napló ezzel próbálkozik másodikként, ha a régi mobil előtagú jelölés nem sikerül.
   origin: our-reading
 quirks:
   - A törzs `uzenetAzonositoLista` mezőt hordoz; a `postaladaelemek/olvasott` cím `postaladaElemAzonositoLista` mezőt vár.
-  - A tinta-naplo először a legacy csoport megfelelő címét hívja; a hibát csendben nyeli el, az olvasottságot helyben is elmenti. POST-tal próbál, 405-nél PUT-tal.
+  - A Tinta Napló először a Régi API csoport megfelelő címét hívja; a hibát csendben nyeli el, az olvasottságot helyben is elmenti. POST-tal próbál, 405-nél PUT-tal.
   - "Úgy néz ki, mint egy lekérdezés, de változtat: az üzenetek olvasottsági jelzőjét írja."
 reviewed: false
 verified: null
@@ -22,14 +22,14 @@ operations:
       - name: isOlvasott
         in: body
         required: unknown
-        note: A tinta-naplo mindig true-t küld.
+        note: A Tinta Napló mindig true-t küld.
       - name: uzenetAzonositoLista
         in: body
         required: unknown
-        note: Az üzenetek azonosítói (legfeljebb 50 egy kérésben a tinta-naplo szerint).
-    responseNote: A tinta-naplo csak az állapotkódot nézi; hogy a szerver elfogadja-e ezt a címet, nem ismert.
+        note: Az üzenetek azonosítói (legfeljebb 50 egy kérésben a Tinta Napló szerint).
+    responseNote: A Tinta Napló csak az állapotkódot nézi; hogy a szerver elfogadja-e ezt a címet, nem ismert.
     errors:
-      - "405: a tinta-naplo PUT-tal ismétli."
+      - "405: a Tinta Napló PUT-tal ismétli."
 usage:
   - app: tinta-naplo
     method: POST

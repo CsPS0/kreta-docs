@@ -12,8 +12,8 @@ quirks:
   - Csak a belépéskor kapott sütikkel ad kódot.
   - Ugyanazokat a paramétereket várja, mint a /connect/authorize; az útvonal és a paraméterek együtt a belépő oldal ReturnUrl értékét adják.
   - A mobil kliensneveknél átirányít, a kreta-web névnél viszont egy magától elküldődő űrlapot ad vissza code, scope, state és session_state mezővel.
-  - Néhány oldal átirányítás helyett csak hivatkozást tartalmaz erre a címre, ezt a kreta-tui és a pala külön keresi meg.
-  - A micr0softstore-kreten megjegyzése szerint a paraméterek szóközeit %20 alakban érdemes küldeni, mert a + jelet a szerver helyenként másképp kezeli.
+  - Néhány oldal átirányítás helyett csak hivatkozást tartalmaz erre a címre, ezt a kreta-tui és a Pala külön keresi meg.
+  - A KRETÉN megjegyzése szerint a paraméterek szóközeit %20 alakban érdemes küldeni, mert a + jelet a szerver helyenként másképp kezeli.
   - A kreta könyvtár is lekéri ezt a címet, de a belépő oldal ReturnUrl mezőjéből veszi, ezért a kódjában csak a mező neve szerepel.
 reviewed: false
 verified: null
@@ -58,11 +58,11 @@ operations:
       - name: login_hint
         in: query
         required: unknown
-        note: A felhasználónév. A firka, a kreta-ora, a kreten-desktop, a study-nest és a tinta-naplo adja meg, ha már ismert.
+        note: A felhasználónév. A Firka, a Kréta Óra, a KRETÉN Desktop, a study_nest és a Tinta Napló adja meg, ha már ismert.
       - name: institute_code
         in: query
         required: unknown
-        note: Az iskola kódja. Ugyanezek a kliensek és a kretenkreta adják meg.
+        note: Az iskola kódja. Ugyanezek a kliensek és a kreten - kreta adják meg.
     responseNote: Átirányítás a visszatérési címre code és state paraméterrel. A kreta-web kliensnévnél 200-as HTML oldal jön, benne egy űrlappal.
     errors:
       - "Kód nélküli válasz: a belépés nem sikerült, vagy még egy lépés hiányzik. A kliensek ilyenkor hibát jeleznek."

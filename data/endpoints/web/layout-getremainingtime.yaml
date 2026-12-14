@@ -9,8 +9,8 @@ why:
   text: A kliensek ebből tudják, mikor kell újra bejelentkezniük, és mutatják a hátralévő időt.
   origin: our-reading
 quirks:
-  - "A válasz szöveg, nem JSON: az iOS app kivételt tesz ennél az útvonalnál abban az ellenőrzésben, amely HTML-választ lejárt munkamenetnek vesz."
-  - Minden hitelesített kérés meghosszabbítja a munkamenetet (az iOS app dokumentációja szerint).
+  - "A válasz szöveg, nem JSON: a KRÉTA Student kivételt tesz ennél az útvonalnál abban az ellenőrzésben, amely HTML-választ lejárt munkamenetnek vesz."
+  - Minden hitelesített kérés meghosszabbítja a munkamenetet (a KRÉTA Student dokumentációja szerint).
   - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
 reviewed: false
 verified: null

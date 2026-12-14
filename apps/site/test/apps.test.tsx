@@ -153,7 +153,7 @@ describe("the app list", () => {
 describe("the page of an app", () => {
   test("has the facts, with the link to the version that was read and the date of its last change", () => {
     const text = textOf(page("ora"));
-    for (const fact of ["Órarend terminálban.", "alkalmazás", "MIT", "2026. november 19.", "0123456"]) expect(text).toContain(fact);
+    for (const fact of ["Órarend terminálban.", "alkalmazás", "MIT", "az olvasott változat kelte: 2026. november 19.", "0123456"]) expect(text).toContain(fact);
     expect(text).toMatch(/friss kiadása van[^a-zá-ű]*A 2\.0 kiadás/);
     expect(hrefsOf(page("ora"))).toContain("https://github.com/a/ora/tree/0123456789abcdef");
   });

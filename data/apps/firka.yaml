@@ -5,7 +5,7 @@ commit: "08568d074c43f553ef532125d1ffc98904cdf4fd"
 name: Firka
 kind: app
 family: filc-firka
-familyReason: Ugyanaz a szervezet (QwIT-Development) készítette, mint az app-legacy és a firka-extension tárolót; a tinta-naplo, a grafit és a kreten-desktop a leírása szerint innen ismeri a címeket.
+familyReason: Ugyanaz a szervezet (QwIT-Development) készítette, mint a Firka - reFilc legacy alkalmazást és a firka-extension bővítményt; a Tinta Napló, a Grafit és a KRETÉN Desktop a leírása szerint innen ismeri a címeket.
 status: unknown
 statusReason: A tároló egy tükör; a README sem írja, hogy működik-e, és 2026-os kiadást vagy változásnaplót nem találtunk benne.
 license: CC-BY-NC-SA-4.0

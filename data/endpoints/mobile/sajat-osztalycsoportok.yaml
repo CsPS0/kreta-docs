@@ -9,7 +9,7 @@ why:
   text: Az átlagok lekéréséhez kell az itt szereplő `OktatasNevelesiFeladat.Uid`; a legtöbb kliens csak ezért hívja.
   origin: our-reading
 quirks:
-  - Nem ismert, hogy a lista sorrendje állandó-e. A legtöbb kliens az első elemet veszi, a pala az `Osztaly` típusút keresi, a kreten-desktop pedig az aktív osztályt teszi előre.
+  - Nem ismert, hogy a lista sorrendje állandó-e. A legtöbb kliens az első elemet veszi, a Pala az `Osztaly` típusút keresi, a KRETÉN Desktop pedig az aktív osztályt teszi előre.
   - Az `OktatasNevelesiFeladat.Uid` alakja `szám,Név`; hogy az átlagoknál levágva vagy egészben kell-e, lásd az OsztalyAtlagok megjegyzéseit.
   - Az `OsztalyFonok` csak azonosítót ad, nevet nem; a nevet és az elérhetőséget az Osztalyfonokok cím adja meg.
 reviewed: false

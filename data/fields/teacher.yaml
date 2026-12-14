@@ -144,7 +144,7 @@
       type: datetime
     - name: ErtekelesOsztalyzatId
       type: integer?
-      note: A weboldal szerint 1501 és 1505 között az osztályzat 1-től 5-ig (az azonosító mínusz 1500).
+      note: A Fecnify szerint 1501 és 1505 között az osztályzat 1-től 5-ig (az azonosító mínusz 1500).
     - name: ErtekelesOsztalyzatNev
       type: string?
     - name: ErtekelesId
@@ -177,7 +177,7 @@
       type: integer
     - name: ErtekelesSuly
       type: number?
-      note: A weboldal szerint a súly 10 alatt szorzó (például 1,0), felette százalék.
+      note: A Fecnify szerint a súly 10 alatt szorzó (például 1,0), felette százalék.
   sample:
     OsztalyCsoportId: 4001
     Ertekeles: "5"
@@ -255,7 +255,7 @@
       type: datetime?
     - name: Szoveg
       type: string?
-      note: A weboldal HTML-jelöléseket vág ki belőle, tehát lehet benne HTML.
+      note: A Fecnify HTML-jelöléseket vág ki belőle, tehát lehet benne HTML.
   sample:
     Id: 5501
     HataridoDatuma: 2026-10-12T00:00:00Z
@@ -339,10 +339,10 @@
       type: integer
     - name: Allapot
       type: integer
-      note: A weboldal szerint 1 naplózott, 2 nem naplózott, 3 elmaradt, 4 a tanév rendjének eseménye.
+      note: A Fecnify szerint 1 naplózott, 2 nem naplózott, 3 elmaradt, 4 a tanév rendjének eseménye.
     - name: Naplozart
       type: boolean
-      note: A weboldal szerint nem az óra állapotát jelenti, hanem azt, hogy a napló le van zárva.
+      note: A Fecnify szerint nem az óra állapotát jelenti, hanem azt, hogy a napló le van zárva.
     - name: EvesOraSorszam
       type: integer
     - name: Oraszam
@@ -369,7 +369,7 @@
       type: integer?
     - name: BejelenetettSzamonkeresId
       type: integer?
-      note: Így, elírva szerepel a kreta.js leírásában; a weboldal a helyesen írt BejelentettSzamonkeresId nevet is megnézi.
+      note: Így, elírva szerepel a kreta.js leírásában; a Fecnify a helyesen írt BejelentettSzamonkeresId nevet is megnézi.
     - name: BejelentettSzamonkeresMod
       type: string?
     - name: BejelentettSzamonkeresTema
@@ -422,7 +422,7 @@
       type: integer
     - name: MulasztasTipus
       type: integer
-      note: A weboldal szerint 1498 jelen, 1499 késés (ezt következtetéssel vette), 1500 hiányzás.
+      note: A Fecnify szerint 1498 jelen, 1499 késés (ezt következtetéssel vette), 1500 hiányzás.
     - name: Keses
       type: integer?
       note: A késés ideje percben.
@@ -487,7 +487,7 @@
       type: integer
     - name: TantargyNev
       type: string?
-      note: A kreta.js leírásában nincs, a weboldal viszont olvassa.
+      note: A kreta.js leírásában nincs, a Fecnify viszont olvassa.
   sample:
     OsztalyCsoportId: 4001
     OsztalyCsoportNev: 9.A

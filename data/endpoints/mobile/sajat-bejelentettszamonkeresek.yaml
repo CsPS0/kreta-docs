@@ -10,9 +10,9 @@ why:
   origin: our-reading
 quirks:
   - A számonkérés napja a `Datum`, a bejelentésé a `BejelentesDatuma`.
-  - A számonkérés módja `Modja` néven jön, nem `Mod` néven, mint az értékeléseknél. A toll a `Mod` mezőt olvassa.
-  - A kreta és az okos-kreta szerint egyszerre legfeljebb egy hónap kérhető le, ezért részletekben kérdeznek. A kreta szerzőjének próbája szerint a `datumIg` napja is benne van a válaszban.
-  - "Dátum helyett azonosítókkal is lehet kérdezni: az e-kreta-hun0r és a kreta-js a `Uids` paramétert is ismeri, a kreta-js pontosvesszővel fűzi össze az azonosítókat."
+  - A számonkérés módja `Modja` néven jön, nem `Mod` néven, mint az értékeléseknél. A Toll a `Mod` mezőt olvassa.
+  - A kreta és az Okos Kréta szerint egyszerre legfeljebb egy hónap kérhető le, ezért részletekben kérdeznek. A kreta szerzőjének próbája szerint a `datumIg` napja is benne van a válaszban.
+  - "Dátum helyett azonosítókkal is lehet kérdezni: az e-kreta-hun0r és a kreta.js a `Uids` paramétert is ismeri, a kreta.js pontosvesszővel fűzi össze az azonosítókat."
 reviewed: false
 verified: null
 operations:
@@ -22,7 +22,7 @@ operations:
       - name: datumTol
         in: query
         required: false
-        note: Sok kliens nem küldi. Aki küldi, többnyire `yyyy-MM-dd` alakban teszi, a kreta-api időponttal együtt.
+        note: Sok kliens nem küldi. Aki küldi, többnyire `yyyy-MM-dd` alakban teszi, a Kréta API könyvtár időponttal együtt.
       - name: datumIg
         in: query
         required: false
@@ -102,6 +102,8 @@ usage:
         line: 54
       - file: src/app/tests/tests.page.ts
         line: 59
+      - file: src/app/_services/kreta-v3.service.ts
+        line: 313
   - app: firka
     method: GET
     state: called
@@ -192,6 +194,8 @@ usage:
         line: 36
       - file: kreta_plusz/blueprints/data.py
         line: 43
+      - file: kreta_plusz/kreta.py
+        line: 309
   - app: kreta-tui
     method: GET
     state: called

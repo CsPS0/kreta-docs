@@ -9,8 +9,8 @@ why:
   text: "A kijelentkezéshez kell: nélküle egy lemásolt frissítő token a helyi adatok törlése után is használható maradna."
   origin: our-reading
 quirks:
-  - "A token mező neve nem egységes: a legtöbb kliens token néven küldi, az app-legacy, a folio és a tinta kódjában refresh_token áll, az rm2-vellum-packages mindkettőt elküldi."
-  - A token fajtáját a kreta-tui, a pala, a radir és az uzenofuzet a token_type_hint mezőben, az e-kreta-hun0r és a kreta-js a token_type mezőben adja meg.
+  - "A token mező neve nem egységes: a legtöbb kliens token néven küldi, a Firka - reFilc legacy, a Folio és a Tinta kódjában refresh_token áll, az rm2 csomagok és appok gyűjtemény mindkettőt elküldi."
+  - A token fajtáját a kreta-tui, a Pala, a Radír és az Üzenőfüzet a token_type_hint mezőben, az e-kreta-hun0r és a kreta.js a token_type mezőben adja meg.
   - "A hívó alkalmazások nem építenek a válaszra: van, amelyik csak az állapotkódot nézi, és van, amelyik meg sem várja."
 reviewed: false
 verified: null
@@ -34,7 +34,7 @@ operations:
         in: header
         required: unknown
         note: application/x-www-form-urlencoded
-    responseNote: A válasz tartalma nem ismert, a források nem írják le. A pala a 200-as és a 204-es állapotkódot is sikernek veszi.
+    responseNote: A válasz tartalma nem ismert, a források nem írják le. A Pala a 200-as és a 204-es állapotkódot is sikernek veszi.
     errors: []
 usage:
   - app: app-legacy

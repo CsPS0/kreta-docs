@@ -12,9 +12,9 @@ quirks:
   - Az oldal címe többnyire /Account/Login, az űrlapé /account/login alakban szerepel a kódokban; a források mindkét írásmódot működőként használják.
   - A ReturnUrl értéke a /connect/authorize/callback útvonal a belépés összes paraméterével, kódolva. Több alkalmazás ezt maga állítja össze, és kihagyja a /connect/authorize lépést.
   - Az űrlap csak a GET kérésnél kapott sütikkel és a hozzájuk tartozó __RequestVerificationToken értékkel együtt küldhető el.
-  - A POST válaszát nem egyformán kezelik. Az e-kreta-hun0r-2-0 és a proxy csak a 200-as választ fogadja el, a kretasync és a nexus-chat viszont csak az átirányítást. A kreta-recap, az okos-kreta és a toll mindkettőre felkészült.
+  - A POST válaszát nem egyformán kezelik. Az e-kreta-hun0r-2.0 és a webkreten proxy csak a 200-as választ fogadja el, a KrétaSync és a Nexus viszont csak az átirányítást. A Jegyem, az Okos Kréta és a Toll mindkettőre felkészült.
   - Ha a Kréta további lépést kér (kétfaktoros belépés vagy captcha), az űrlapot kitöltő kliensek egy része a felhasználót a Kréta saját oldalára küldi.
-  - A webes felület kreta-web kliensnévvel használja ugyanezt az oldalt; a school-dash tanári hivatkozása és a kreta-student-ios-app is így jut ide.
+  - A webes felület kreta-web kliensnévvel használja ugyanezt az oldalt; az Iskola Dashboard tanári hivatkozása és a KRÉTA Student is így jut ide.
 reviewed: false
 verified: null
 operations:
@@ -49,7 +49,7 @@ operations:
       - name: ReturnUrl
         in: body
         required: unknown
-        note: A belépés utáni cím, a pala a címsorban is elküldi.
+        note: A belépés utáni cím, a Pala a címsorban is elküldi.
       - name: __RequestVerificationToken
         in: body
         required: unknown
@@ -57,23 +57,23 @@ operations:
       - name: IsTemporaryLogin
         in: body
         required: unknown
-        note: A legtöbb kliens False, az rm2-vellum-packages és a proxy false értékkel küldi; a pala nem küldi.
+        note: A legtöbb kliens False, a webkreten proxy és az rm2 csomagok és appok gyűjtemény pedig false értékkel küldi; a Pala nem küldi.
       - name: ClientId
         in: body
         required: unknown
-        note: Csak egyes kliensek küldik, többnyire üresen; a kreta-student-ios-app az oldalon kapott értéket adja tovább.
+        note: Csak egyes kliensek küldik, többnyire üresen; a KRÉTA Student az oldalon kapott értéket adja tovább.
       - name: button
         in: body
         required: unknown
-        note: A pala küldi, login értékkel.
+        note: A Pala küldi, login értékkel.
       - name: Content-Type
         in: header
         required: unknown
         note: application/x-www-form-urlencoded
     responseNote: Sikeres belépés után átirányítás a ReturnUrl címre vagy a kétfaktoros oldalra, de több kliens szerint 200-as válasz is jöhet; ilyenkor a ReturnUrl címet külön kell lekérni. Hibás adatnál is 200-as HTML oldal jön, benne az űrlappal.
     errors:
-      - "200 a belépő űrlappal: hibás név, jelszó vagy iskolakód. A 200 önmagában nem jelent hibát; a kreta-ical és a kreta-recap az oldal hibaüzenetét keresi meg."
-      - "429: túl sok kérés, a nexus-chat ilyenkor várakozást kér."
+      - "200 a belépő űrlappal: hibás név, jelszó vagy iskolakód. A 200 önmagában nem jelent hibát; a Kréta iCal és a Jegyem az oldal hibaüzenetét keresi meg."
+      - "429: túl sok kérés, a Nexus ilyenkor várakozást kér."
 usage:
   - app: e-kreta-hun0r
     method: GET

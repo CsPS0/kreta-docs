@@ -9,10 +9,10 @@ why:
   text: Az üzenet megnyitásakor és a „mind olvasott” műveletnél a kliensek így tartják egyben a szerveren az olvasottságot.
   origin: our-reading
 quirks:
-  - "A mobilkliensek (ellenorzo, kreta-api, kreta-js, naplo és tinta) Bearer-tokennel hívják ezt a címet; firka-extension és folio-extension a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
+  - "A mobilkliensek (Arisztokréta, Kréta API, kreta.js, Napló+ és Tinta) Bearer-tokennel hívják ezt a címet; a firka-extension és a folio-extension a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
   - "Úgy néz ki, mint egy lekérdezés, de változtat: POST, és az üzenet olvasottsági jelzőjét írja."
   - "Más a törzs, mint a `kommunikacio/uzenetek/olvasott` címen: itt `postaladaElemAzonositoLista` van, ott `uzenetAzonositoLista`."
-  - "kreta-api, kreta-js és tinta `X-Uzenet-Lokalizacio: hu-HU` fejlécet is küld; hogy a szerver megköveteli-e, nem ismert."
+  - "A Kréta API könyvtár, a kreta.js és a Tinta `X-Uzenet-Lokalizacio: hu-HU` fejlécet is küld; hogy a szerver megköveteli-e, nem ismert."
 reviewed: false
 verified: null
 operations:
@@ -60,14 +60,14 @@ usage:
   - app: kreta-api
     method: POST
     state: called
-    how: "A könyvtár `EAdminApi.readMessage` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `EAdminApi.readMessage` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: EAdminApi.cs
         line: 201
   - app: kreta-js
     method: POST
     state: called
-    how: "A könyvtár `EAdminApiV1.readMessage` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `EAdminApiV1.readMessage` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: src/api.ts
         line: 25

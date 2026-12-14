@@ -20,7 +20,7 @@ export const GROUPS: Record<Group, About> = {
     about: "Értékelések, órarend, mulasztások és házi feladatok a tanuló és a szülő szemével.",
     login: { text: `${TOKEN}, és mellette egy \`apiKey\` fejlécet is.` },
   },
-  idp: { name: "Bejelentkezés", about: "Belépés, kétlépcsős azonosítás, token és kijelentkezés." },
+  idp: { name: "Bejelentkezés", about: "Belépés, kétfaktoros belépés, token és kijelentkezés." },
   eadmin: {
     name: "Üzenetek és ügyintézés",
     about: "Üzenetek, címzettek, csatolmányok és ügyek.",

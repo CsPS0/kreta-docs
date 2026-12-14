@@ -10,7 +10,7 @@ why:
   origin: our-reading
 quirks:
   - Küldéskor a törzs ugyanaz, mint a gondviselő adatlapjának módosításánál.
-  - A kreta-api és a kreta-js JSON-ban, az e-kreta-hun0r-2-0 űrlapként küldi. Nem ismert, hogy a szerver mindkettőt elfogadja-e.
+  - A Kréta API könyvtár és a kreta.js JSON-ban, az e-kreta-hun0r-2.0 űrlapként küldi. Nem ismert, hogy a szerver mindkettőt elfogadja-e.
 reviewed: false
 verified: null
 operations:

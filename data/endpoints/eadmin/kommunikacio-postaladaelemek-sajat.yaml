@@ -4,17 +4,17 @@ host: eugyintezes.e-kreta.hu
 path: /api/v1/kommunikacio/postaladaelemek/sajat
 address: confirmed
 title: Teljes postaláda
-summary: "A felhasználó postaládaelemei egyben, teljes elemalakkal: típus, olvasottság, törölt jelző és beágyazott üzenet. A szövegnek a pala szerint csak az eleje van benne."
+summary: "A felhasználó postaládaelemei egyben, teljes elemalakkal: típus, olvasottság, törölt jelző és beágyazott üzenet. A szövegnek a Pala szerint csak az eleje van benne."
 why:
   text: Egyetlen kéréssel adja az összes mappa elemeit; az egyszerű kliensek ebből szűrnek (pl. csak a `BEERKEZETT` típusúakat).
   origin: our-reading
 quirks:
-  - A micr0softstore-kreten kódkommentje szerint (kreta_utils.py 396-397. sor) ez a cím üres listát adhat akkor is, ha a mappákban van üzenet, ezért a hivatalos webes kliens mappánkénti címeit követi; a pala is a `beerkezett` címhez fordul, ha ez üres.
-  - A sulihub a `isToroltElem` mezővel és a `tipus.kod` értékkel szűri ki a törölteket és az elküldötteket.
-  - A pala kódkommentje szerint a lista az üzenetszövegnek csak az első 100 karakterét hordozza, a teljeset az egyenkénti lekérés adja.
-  - Az app-legacy, a bru02-kreten, a folio, a novynaplo és a tinta kódjában a címet kikommentezték, a mappánkénti címeket használják.
-  - Ugyanennek a szolgáltatásnak van régi mobil változata is, `/integration-kretamobile-api/v1/...` előtaggal (legacy csoport). A tinta-naplo ezt az `/api/v1` címet és a régi mobil előtagút is kéri.
-  - "kreta-api, kreta-js és sulihub `X-Uzenet-Lokalizacio: hu-HU` fejlécet is küld; hogy a szerver megköveteli-e, nem ismert."
+  - A KRETÉN kódkommentje szerint (kreta_utils.py 396-397. sor) ez a cím üres listát adhat akkor is, ha a mappákban van üzenet, ezért a hivatalos webes kliens mappánkénti címeit követi; a Pala is a `beerkezett` címhez fordul, ha ez üres.
+  - A SuliHub az `isToroltElem` mezővel és a `tipus.kod` értékkel szűri ki a törölteket és az elküldötteket.
+  - A Pala kódkommentje szerint a lista az üzenetszövegnek csak az első 100 karakterét hordozza, a teljeset az egyenkénti lekérés adja.
+  - A Firka - reFilc legacy, a kreten, a Folio, a Novy Napló és a Tinta kódjában a címet kikommentezték, a mappánkénti címeket használják.
+  - Ugyanennek a szolgáltatásnak van régi mobil változata is, `/integration-kretamobile-api/v1/...` előtaggal (Régi API csoport). A Tinta Napló ezt az `/api/v1` címet és a régi mobil előtagút is kéri.
+  - "A Kréta API könyvtár, a kreta.js és a SuliHub `X-Uzenet-Lokalizacio: hu-HU` fejlécet is küld; hogy a szerver megköveteli-e, nem ismert."
 reviewed: false
 verified: null
 operations:
@@ -48,14 +48,14 @@ usage:
   - app: kreta-api
     method: GET
     state: called
-    how: "A könyvtár `EAdminApi.getMessages` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `EAdminApi.getMessages` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: EAdminApi.cs
         line: 158
   - app: kreta-js
     method: GET
     state: called
-    how: "A könyvtár `EAdminApiV1.getMessages` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `EAdminApiV1.getMessages` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: src/api.ts
         line: 19

@@ -9,12 +9,12 @@ why:
   text: Belépés után innen lesz meg a név és az iskola neve, és innen derül ki, mely modulokat és adatokat engedi az iskola.
   origin: our-reading
 quirks:
-  - A `TanevUid` tanévenként változik; a sulihub csak ezt olvassa ki, hogy észrevegye a tanévváltást.
-  - "Az adatlap a tanévnek csak az azonosítóját adja, a nevét nem. A sulihub megjegyzése szerint a `/Sajat/Tanevek` és a `/Sajat/Tanulo` cím tanulói fiókkal 403-as választ ad."
-  - Az oktatási azonosító és az osztály neve nincs benne (kreta-homeassistant), ezek a TovabbiAdatok címen vannak.
-  - Az `Intezmeny.Rendszermodulok` mutatja, be van-e kapcsolva például a `LEP`, a `NEP` vagy az `Eugyintezes`; a tinta ettől teszi függővé a hozzájuk tartozó kéréseket.
+  - A `TanevUid` tanévenként változik; a SuliHub csak ezt olvassa ki, hogy észrevegye a tanévváltást.
+  - Az adatlap a tanévnek csak az azonosítóját adja, a nevét nem. A SuliHub megjegyzése szerint a `/Sajat/Tanevek` és a `/Sajat/Tanulo` cím tanulói fiókkal 403-as választ ad.
+  - Az oktatási azonosító és az osztály neve nincs benne (Kreta Home Assistant), ezek a TovabbiAdatok címen vannak.
+  - Az `Intezmeny.Rendszermodulok` mutatja, be van-e kapcsolva például a `LEP`, a `NEP` vagy az `Eugyintezes`; a Tinta ettől teszi függővé a hozzájuk tartozó kéréseket.
   - A `Bankszamla.IsReadOnly` és az `IsElerhetosegSzerkesztheto` jelzi, hogy a tanuló módosíthatja-e ezeket az adatokat.
-  - "Az `IsNincsFelugyeletiJoga` tagadó értelmű: igaz, ha nincs felügyeleti jog. A kreta-api `hasParentalRights` néven, fordított jelentésű néven veszi át."
+  - "Az `IsNincsFelugyeletiJoga` tagadó értelmű: igaz, ha nincs felügyeleti jog. A Kréta API könyvtár `hasParentalRights` néven, fordított jelentésű néven veszi át."
   - Sok személyes adat van benne; naplóba és hibajelentésbe ne kerüljön.
 reviewed: false
 verified: null
@@ -24,7 +24,7 @@ operations:
     params: []
     response: MobilTanuloAdatlap
     errors:
-      - "409 `IntezmenyMarTanevetValtott` szöveggel: az ellenorzo úgy veszi, hogy az iskola már új tanévre váltott. Minden kérésénél figyeli."
+      - "409 `IntezmenyMarTanevetValtott` szöveggel: az Arisztokréta úgy veszi, hogy az iskola már új tanévre váltott. Minden kérésénél figyeli."
 usage:
   - app: app-legacy
     method: GET
@@ -180,6 +180,8 @@ usage:
         line: 31
       - file: kreta_plusz/blueprints/data.py
         line: 43
+      - file: kreta_plusz/kreta.py
+        line: 309
   - app: kreta-tui
     method: GET
     state: called

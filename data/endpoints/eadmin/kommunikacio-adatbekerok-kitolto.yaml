@@ -9,8 +9,8 @@ why:
   text: A kliensek a kérdőívek listáját és határidejét jelenítik meg.
   origin: our-reading
 quirks:
-  - "A mobilkliensek (pala) Bearer-tokennel hívják ezt a címet; webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
-  - Az `isLezartakIs=true` lekérdezési paraméter a lezárt adatbekéréseket is hozza; a pala előbb azzal, aztán nélküle kéri, és az első nem üres választ használja.
+  - "A Pala Bearer-tokennel hívja ezt a címet; a webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
+  - Az `isLezartakIs=true` lekérdezési paraméter a lezárt adatbekéréseket is hozza; a Pala előbb azzal, aztán nélküle kéri, és az első nem üres választ használja.
 reviewed: false
 verified: null
 operations:
@@ -36,7 +36,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "A könyvtár `dataRequests` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `dataRequests` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 20

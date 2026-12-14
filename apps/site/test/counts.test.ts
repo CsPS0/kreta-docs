@@ -11,16 +11,16 @@ const app = (slug: string): App => ({
   slug, repo: `a/${slug}`, url: "", commit: "", name: slug, kind: "app", family: slug, familyReason: "",
   status: "unknown", statusReason: "", license: null, lastActive: "",
 });
-const source: Source = {
-  slug: "s", name: "s", url: "", license: null, readOn: "", family: "s", covers: "", era: "current",
-};
+const source = (slug: string): Source => ({
+  slug, name: slug, url: "", license: null, readOn: "", family: slug, covers: "", era: "current",
+});
 const ds: Dataset = {
-  endpoints: [endpoint("web", "a"), endpoint("mobile", "a", "b"), endpoint("web"), endpoint("web", "a", "a")],
-  apps: [app("a"), app("b"), app("never-used")], sources: [source], fields: [], leftOut: [], excluded: [], manualFiles: [],
+  endpoints: [endpoint("web", "a"), endpoint("mobile", "a", "b"), { ...endpoint("web"), sources: ["s"] }, { ...endpoint("web", "a", "a"), sources: ["s"] }],
+  apps: [app("a"), app("b"), app("never-used")], sources: [source("s"), source("never-cited")], fields: [], leftOut: [], excluded: [], manualFiles: [],
 };
 
-test("a project counts once, and only when it uses an endpoint", () =>
-  expect(siteCounts(ds)).toEqual({ endpoints: 4, projects: 2, sources: 1 }));
+test("every project counts, a description only when an endpoint comes from it", () =>
+  expect(siteCounts(ds)).toEqual({ endpoints: 4, projects: 3, sources: 1 }));
 
 test("groups come in the site's order, without the empty ones", () =>
   expect(groupCounts(ds)).toEqual([{ group: "mobile", count: 1 }, { group: "web", count: 3 }]));

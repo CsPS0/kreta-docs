@@ -4,7 +4,7 @@ host: school
 path: /naplo/V3/Orarend/BejelentettSzamonkeres/{}
 address: confirmed
 quirks:
-  - A weboldal a törlést azzal ellenőrzi, hogy utána a cím már nem érhető el.
+  - A Fecnify a törlést azzal ellenőrzi, hogy utána a cím már nem érhető el.
 reviewed: false
 verified: null
 operations:
@@ -59,6 +59,8 @@ usage:
     evidence:
       - file: tanar/kreta_tanar/providers/kreta.py
         line: 394
+      - file: tanar/kreta_tanar/providers/kreta.py
+        line: 408
     how: A számonkérés törlését küldi (`kreta.py:394`).
 sources: []
 title: Bejelentett számonkérés azonosító szerint

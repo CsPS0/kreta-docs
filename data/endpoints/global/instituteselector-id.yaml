@@ -8,7 +8,7 @@ quirks:
   - A `showOnlyLive=true` lekérdezési paramétert minden kliens elküldi.
   - "Több kliens a saját oldalán korlátoz: a Pala böngészőbővítménye legalább 2 (`kreta_api.js:831`), a Pala Dart kliense (`client.dart:129`), a Folio és a Tinta legalább 3 karaktert kér, mielőtt hív."
   - Bearer token nélkül megy; az iskola címe a választott kódból épül.
-  - A Tinta Napló (tinta-naplo) ugyanezt a keresőt az `idp.e-kreta.hu` gépen kérdezi (`/instituteSelector/{kód vagy név}`), és a választ JSON-listaként olvassa (`instituteCode` vagy `azonosito` mező), nem HTML-ként.
+  - A Tinta Napló ugyanezt a keresőt az `idp.e-kreta.hu` gépen kérdezi (`/instituteSelector/{kód vagy név}`), és a választ JSON-listaként olvassa (`instituteCode` vagy `azonosito` mező), nem HTML-ként.
 reviewed: false
 verified: null
 operations:
@@ -53,6 +53,8 @@ usage:
     evidence:
       - file: crates/kreten-core/src/schools.rs
         line: 41
+      - file: crates/kreten-core/src/schools.rs
+        line: 51
     how: Ha a letöltött lista nem ad találatot, az iskolakereső ezzel keres, és a választ HTML-ként elemzi.
   - app: micr0softstore-kreten
     method: unknown
@@ -104,6 +106,8 @@ usage:
         line: 16
       - file: backend/services/school_service.go
         line: 13
+      - file: backend/kreta/institutes.go
+        line: 31
     how: A `SearchInstitutes` függvény keres vele.
   - app: uzenofuzet
     method: GET
@@ -111,6 +115,8 @@ usage:
     evidence:
       - file: core/src/institutes/search.ts
         line: 3
+      - file: core/src/institutes/search.ts
+        line: 78
     how: Az iskolajavaslatokat adó keresés használja, legfeljebb 20 találatig.
 sources:
   - kreta-student-ios-docs

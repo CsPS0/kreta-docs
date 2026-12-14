@@ -3,11 +3,11 @@ group: web
 host: school
 path: /TanuloErtekeles/InformaciokFeljegyzesek/OpenFeljegyzesAdatok
 address: assumed
-addressNote: Csak az iOS app dokumentációjában szerepel (endpoints.md:91), kód nem hívja.
+addressNote: Csak a KRÉTA Student dokumentációjában szerepel (endpoints.md:91), kód nem hívja.
 title: Feljegyzés részletei
 summary: Egy feljegyzés részleteinek felugró ablaka HTML-ben.
 why:
-  text: A portál ezzel nyitja meg egy feljegyzés teljes szövegét; az iOS app nem használja.
+  text: A portál ezzel nyitja meg egy feljegyzés teljes szövegét; a KRÉTA Student nem használja.
   origin: our-reading
 quirks: []
 reviewed: false

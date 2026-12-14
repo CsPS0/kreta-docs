@@ -4,7 +4,7 @@ host: ier.e-kreta.hu
 path: /FelhasznaloStatusz/IsEnabledInKretaSzuloiMobilApp
 address: confirmed
 quirks:
-  - "A kreta-api (TTMC) bearer tokennel és `X-Uzenet-Lokalizacio: hu-HU` fejléccel hívja, a választ szövegként olvassa és logikai értékké alakítja."
+  - "A Kréta API könyvtár bearer tokennel és `X-Uzenet-Lokalizacio: hu-HU` fejléccel hívja, a választ szövegként olvassa és logikai értékké alakítja."
   - Más szolgáltatás (`ier.e-kreta.hu`), mint a többi Kréta-cím.
 reviewed: false
 verified: null
@@ -15,8 +15,8 @@ operations:
       - name: X-Uzenet-Lokalizacio
         in: header
         required: unknown
-        note: A kreta-api `hu-HU` értéket küld.
-    responseNote: "A törzs egyetlen szó: a kreta-api `true` vagy `false` szövegként olvassa."
+        note: A Kréta API könyvtár `hu-HU` értéket küld.
+    responseNote: "A törzs egyetlen szó: a Kréta API könyvtár `true` vagy `false` szövegként olvassa."
     errors: []
 usage:
   - app: kreta-api
@@ -30,5 +30,5 @@ sources: []
 title: Szülői mobilalkalmazás engedélye
 summary: Igaz vagy hamis értéket ad arról, hogy a bejelentkezett felhasználónál engedélyezett-e a Kréta szülői mobilalkalmazása (az útvonal neve szerint).
 why:
-  text: A szerzők nem írják le, miért.
+  text: Nem ismert, mire használják.
   origin: our-reading

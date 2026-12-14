@@ -58,12 +58,28 @@ function blankNames(e: Endpoint): string[] {
   return names.map((name, i) => (name === "id" && i > 0 ? `id${i + 1}` : name));
 }
 
-const parameter = (p: Param): Json => compact({
+/** `type` is known only of a parameter that comes from a field list. */
+type ShownParam = Param & { type?: string };
+
+/**
+ * A parameter that has the name of a field list, such as WebRacsKerdes, is no parameter itself: the fields of that
+ * list stand in its place. One that the operation describes itself wins over the field of the same name.
+ */
+function withoutLists(op: Operation, { fields }: Dataset): ShownParam[] {
+  const listOf = (p: Param) => fields.find((list) => list.name === p.name);
+  const own = new Set(op.params.map((p) => `${p.in} ${p.name}`));
+  return op.params.flatMap((p): ShownParam[] =>
+    listOf(p)?.fields
+      .filter(({ name }) => !own.has(`${p.in} ${name}`))
+      .map(({ name, type, note }) => ({ name, in: p.in, required: p.required, note, type: type.replace(/\?$/, "") })) ?? [p]);
+}
+
+const parameter = (p: ShownParam): Json => compact({
   name: p.name,
   in: p.in,
   required: p.required === "unknown" ? undefined : p.required,
   description: [p.note, p.required === "unknown" && "Nem ismert, hogy kötelező-e."].filter(Boolean).join(" ") || undefined,
-  schema: {},
+  schema: p.type === undefined ? {} : schemaOf(p.type),
 });
 
 function parametersOf(op: Operation, blanks: string[]): Json[] | undefined {
@@ -173,7 +189,7 @@ export function toOpenApi(ds: Dataset): object {
       const item = (paths[shown.path] ??= {});
       const method = op.method.toLowerCase();
       if (item[method]) throw new Error(`${e.id}: ${op.method} ${shown.path} is already in the OpenAPI file, from another host`);
-      item[method] = operationOf(e, op, shown.blanks, ds);
+      item[method] = operationOf(e, { ...op, params: withoutLists(op, ds) }, shown.blanks, ds);
     }
   }
 

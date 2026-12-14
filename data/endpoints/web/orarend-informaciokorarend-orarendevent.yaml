@@ -3,11 +3,11 @@ group: web
 host: school
 path: /Orarend/InformaciokOrarend/OrarendEvent
 address: assumed
-addressNote: Csak az iOS app dokumentációjában szerepel (endpoints.md:58), kód nem hívja.
+addressNote: Csak a KRÉTA Student dokumentációjában szerepel (endpoints.md:58), kód nem hívja.
 title: Órarendi esemény lap
 summary: Az órarendi esemény felugró ablakának HTML-kerete, amelybe a fülek betöltődnek.
 why:
-  text: A portál ezzel nyitja meg egy óra részleteit; az iOS app nem használja.
+  text: A portál ezzel nyitja meg egy óra részleteit; a KRÉTA Student nem használja.
   origin: our-reading
 quirks: []
 reviewed: false

@@ -5,7 +5,7 @@ path: /Naplo/v2/Ertekeles/OsztalyCsoportErtekeles
 address: confirmed
 quirks:
   - A kérés egyelemű lista, és a válasz is lista. Hiba esetén az első elem `Exception` mezője tartalmazza az üzenetet és a `ValidationItems` listát, amit a kliens kiír.
-  - A weboldal (Fecnify) jegyzete szerint a v2-es kérésforma 500-as hibát adott, ezért az az app a v3 `OsztalyCsoport/Ertekeles` címet használja.
+  - A Fecnify jegyzete szerint a v2-es kérésforma 500-as hibát adott, ezért a v3 `OsztalyCsoport/Ertekeles` címet használja.
 reviewed: false
 verified: null
 operations:

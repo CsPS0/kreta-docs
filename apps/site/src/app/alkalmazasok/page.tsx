@@ -18,6 +18,9 @@ export default function Apps() {
         kiadásaikból és a leírásukból derül ki, és nem jelenti azt, hogy ma működnek. A „friss kiadása van” azt jelenti, hogy 2026-ban jelent meg kiadása, és nem
         találtunk arra utaló jelet, hogy ne működne.
       </p>
+      <p className="mt-2 max-w-[68ch]">
+        Ha egy projektnél nincs licenc megadva, a kódját csak a szerző engedélyével használhatod fel.
+      </p>
       <p className="mt-2">
         <Link href="/alkalmazasok/osszehasonlitas" className="inline-flex min-h-touch items-center font-bold">
           Alkalmazások összehasonlítása

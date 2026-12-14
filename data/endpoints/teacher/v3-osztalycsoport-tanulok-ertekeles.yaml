@@ -4,9 +4,9 @@ host: school
 path: /naplo/V3/OsztalyCsoport/Tanulok/Ertekeles
 address: confirmed
 quirks:
-  - A weboldal az osztályzatot az `ErtekelesOsztalyzatId` (1501-1505) vagy az `Ertekeles` szöveg alapján olvassa; a szöveges és százalékos értékeléseket kihagyja.
-  - "A súly mező eltérő léptékű lehet: a weboldal a 10 alatti értéket szorzónak, a többit százaléknak veszi."
-  - A kreta.js metódusa `getEvaluations`; a weboldal a választ 10 percig gyorsítótárban tartja.
+  - A Fecnify az osztályzatot az `ErtekelesOsztalyzatId` (1501-1505) vagy az `Ertekeles` szöveg alapján olvassa; a szöveges és százalékos értékeléseket kihagyja.
+  - "A súly mező eltérő léptékű lehet: a Fecnify a 10 alatti értéket szorzónak, a többit százaléknak veszi."
+  - A kreta.js metódusa `getEvaluations`; a Fecnify a választ 10 percig gyorsítótárban tartja.
 reviewed: false
 verified: null
 operations:

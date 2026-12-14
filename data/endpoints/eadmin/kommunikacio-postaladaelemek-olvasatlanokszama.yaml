@@ -3,35 +3,35 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kommunikacio/postaladaelemek/olvasatlanokszama
 address: assumed
-addressNote: Csak a két könyvtár és a webkreta írja le; a címet más forrás nem erősíti meg. (A böngészős felület olvasatlan-számlálója a tanulói portál `/Home/EUgyUzenetekRecheck` címét hívja a kreta-student-ios-app dokumentációja szerint.)
+addressNote: Csak a két könyvtár és a webkreta írja le; a címet más forrás nem erősíti meg. (A böngészős felület olvasatlan-számlálója a tanulói portál `/Home/EUgyUzenetekRecheck` címét hívja a KRÉTA Student dokumentációja szerint.)
 title: Olvasatlan üzenetek száma
 summary: Az olvasatlan üzenetek számát adja.
 why:
   text: A kliensek a postaláda jelvényének számát innen vehetik.
   origin: our-reading
 quirks:
-  - "A mobilkliensek (kreta-api és kreta-js) Bearer-tokennel hívják ezt a címet; webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
-  - A kreta-api és a kreta-js egyetlen egész számot vár; a webkreta számot vagy olvasatlanokSzama, darabszam, count mezős objektumot is elfogad.
+  - "A könyvtárak (Kréta API és kreta.js) Bearer-tokennel hívják ezt a címet; a webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
+  - A Kréta API könyvtár és a kreta.js egyetlen egész számot vár; a webkreta számot vagy olvasatlanokSzama, darabszam, count mezős objektumot is elfogad.
 reviewed: false
 verified: null
 operations:
   - method: GET
     effect: read
     params: []
-    responseNote: Egyetlen egész szám (kreta-api, kreta-js); a webkreta szerint objektum is jöhet. Mintát egyik forrás sem ad.
+    responseNote: Egyetlen egész szám (Kréta API, kreta.js); a webkreta szerint objektum is jöhet. Mintát egyik forrás sem ad.
     errors: []
 usage:
   - app: kreta-api
     method: GET
     state: called
-    how: "A könyvtár `EAdminApi.getUnreadMessagesCount` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `EAdminApi.getUnreadMessagesCount` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: EAdminApi.cs
         line: 194
   - app: kreta-js
     method: GET
     state: called
-    how: "A könyvtár `EAdminApiV1.getUnreadMessagesCount` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `EAdminApiV1.getUnreadMessagesCount` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: src/api.ts
         line: 24
@@ -40,7 +40,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "A könyvtár `unreadCount` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `unreadCount` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 17

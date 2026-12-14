@@ -3,13 +3,13 @@ group: mobile
 host: school
 path: /ellenorzo/v3/Fogadoorak/Idopontok/Jelentkezesek/{}
 address: confirmed
-title: Időpontfoglalás `sajat` nélkül
+title: Időpontfoglalás sajat nélkül
 summary: Fogadóóra-időpont foglalását küldi egy olyan címre, amelyből hiányzik a `sajat/` rész.
 why:
-  text: A szerzők nem írják le, miért.
+  text: Nem ismert, mire használják.
   origin: our-reading
 quirks:
-  - "Valószínűleg elírás: az e-kreta-hun0r-2-0 a lemondást már a `sajat/Fogadoorak/Idopontok/Jelentkezesek/{id}` címre küldi, és minden más kliens a foglalást is. Nem ismert, hogy ez a cím létezik-e."
+  - "Valószínűleg elírás: az e-kreta-hun0r-2.0 a lemondást már a `sajat/Fogadoorak/Idopontok/Jelentkezesek/{id}` címre küldi, és minden más kliens a foglalást is. Nem ismert, hogy ez a cím létezik-e."
 reviewed: false
 verified: null
 operations:

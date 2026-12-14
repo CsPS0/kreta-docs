@@ -9,7 +9,7 @@ why:
   text: A küldő kliensek ebből töltik az igazgatóság címzettjeinek választóját.
   origin: our-reading
 quirks:
-  - A tinta jegyzete szerint azokban az iskolákban, ahol a diák csak válaszolhat, a lista 403-at ad.
+  - A Tinta jegyzete szerint azokban az iskolákban, ahol a diák csak válaszolhat, a lista 403-at ad.
 reviewed: false
 verified: null
 operations:
@@ -49,14 +49,14 @@ usage:
   - app: kreta-api
     method: GET
     state: called
-    how: "A könyvtár `EAdminApi.getDirectors` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `EAdminApi.getDirectors` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: EAdminApi.cs
         line: 140
   - app: kreta-js
     method: GET
     state: called
-    how: "A könyvtár `EAdminApiV1.getDirectors` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `EAdminApiV1.getDirectors` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: src/api.ts
         line: 17

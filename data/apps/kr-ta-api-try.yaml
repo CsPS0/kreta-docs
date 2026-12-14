@@ -12,4 +12,4 @@ license: null
 lastActive: "2026-10-18"
 login: A felhasználó a böngészőben lép be a Kréta oldalán, majd a végén kapott címet bemásolja; a szerver PKCE értékkel váltja be a kódot. A tokent a frissítő tokennel újítja meg.
 loginWays: [page]
-summary: Egyfájlos Node.js szerver, amely a saját Kréta-fiók adatait egyszerű REST API-ként adja ki.
+summary: "Saját gépen futó kis Node.js szerver: belépés után REST API-n adja tovább a fiók adatait."

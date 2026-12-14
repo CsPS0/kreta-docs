@@ -10,11 +10,11 @@ why:
   origin: our-reading
 quirks:
   - Egy elem egy tanórát jelent, nem egy napot.
-  - Késésnél a `KesesPercben` van kitöltve. A pala ilyenkor a percet külön összegzi, és nem számolja hiányzott órának.
+  - Késésnél a `KesesPercben` van kitöltve. A Pala ilyenkor a percet külön összegzi, és nem számolja hiányzott órának.
   - Az `IgazolasAllapota` értéke `Igazolt`, `Igazolatlan` vagy `Igazolando`.
   - "Az időpontok UTC-ben vannak: a `Datum` az előző este 22 vagy 23 órája."
-  - A válaszban nincs benne az óra témája; a sulihub az órarendből pótolja.
-  - A kreta és az okos-kreta háromhetes felső határt ír egy kérésre, miközben sok kliens dátum nélkül kéri le az egész listát. A kreta szerzőjének próbája szerint a `datumIg` napja is benne van a válaszban.
+  - A válaszban nincs benne az óra témája; a SuliHub az órarendből pótolja.
+  - A kreta és az Okos Kréta háromhetes felső határt ír egy kérésre, miközben sok kliens dátum nélkül kéri le az egész listát. A kreta szerzőjének próbája szerint a `datumIg` napja is benne van a válaszban.
 reviewed: false
 verified: null
 operations:
@@ -24,7 +24,7 @@ operations:
       - name: datumTol
         in: query
         required: false
-        note: Sok kliens nem küldi. Aki küldi, többnyire `yyyy-MM-dd` alakban teszi, a kreta-api időponttal együtt.
+        note: Sok kliens nem küldi. Aki küldi, többnyire `yyyy-MM-dd` alakban teszi, a Kréta API könyvtár időponttal együtt.
       - name: datumIg
         in: query
         required: false
@@ -96,6 +96,8 @@ usage:
         line: 49
       - file: src/app/absences/absences.page.ts
         line: 84
+      - file: src/app/_services/kreta-v3.service.ts
+        line: 271
   - app: firka
     method: GET
     state: called
@@ -166,6 +168,8 @@ usage:
         line: 34
       - file: kreta_plusz/blueprints/data.py
         line: 43
+      - file: kreta_plusz/kreta.py
+        line: 309
   - app: kreta-tui
     method: GET
     state: called

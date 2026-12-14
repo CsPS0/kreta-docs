@@ -10,16 +10,16 @@ why:
   origin: our-reading
 quirks:
   - "Az itt vizsgált, 2025-ben vagy 2026-ban is módosított alkalmazások többsége a hivatalos tanulói alkalmazás kliensnevét küldi: kreta-ellenorzo-student-mobile-ios vagy kreta-ellenorzo-student-mobile-android. A Firka a futtató rendszer szerint választ a kettő közül."
-  - A Tinta a szülői belépéshez alapértelmezésben a hivatalos szülői alkalmazás nevét (kreta-ellenorzo-guardian-mobile-android) és visszatérési címét, a weboldal tanári része a kreta-naplo-mobile-ios nevet használja; a webkreta a DKT beállításaiból olvassa ki a nevet.
-  - A 2024-ben vagy korábban utoljára módosított kliensek jelszavas kérésében kreta-ellenorzo-mobile vagy kreta-ellenorzo-mobile-android, a naplo tanári alkalmazásnál kreta-naplo-mobile, annak e-ügyintézési részénél kozelkep-js-web szerepel. A kreta-plusz, a kretaplusz és a weboldal a tartaléknak szánt jelszavas kérésben is a kódos belépés kliensnevét küldi.
+  - A Tinta a szülői belépéshez alapértelmezésben a hivatalos szülői alkalmazás nevét (kreta-ellenorzo-guardian-mobile-android) és visszatérési címét, a Fecnify tanári része a kreta-naplo-mobile-ios nevet használja; a webkreta a DKT beállításaiból olvassa ki a nevet.
+  - A 2024-ben vagy korábban utoljára módosított kliensek jelszavas kérésében kreta-ellenorzo-mobile vagy kreta-ellenorzo-mobile-android, a Napló+ tanári alkalmazásnál kreta-naplo-mobile, annak e-ügyintézési részénél kozelkep-js-web szerepel. A KRÉTA Plusz, a kretaplusz és a Fecnify a tartaléknak szánt jelszavas kérésben is a kódos belépés kliensnevét küldi.
   - "Háromféle kérés fut ugyanezen a címen, a grant_type mező dönt köztük: authorization_code (kódbeváltás), refresh_token (megújítás) és password (jelszavas belépés, amelyet a Radír dokumentációja elavultnak ír le)."
-  - Megújításkor a kliensek többsége az institute_code mezőt is elküldi. A kreta-api, a pala, az uzenofuzet, a kreta-plusz, a kretaplusz, a weboldal, valamint az ellenorzo és a naplo fő kérése enélkül küldi.
+  - Megújításkor a kliensek többsége az institute_code mezőt is elküldi. A Kréta API könyvtár, a Pala, az Üzenőfüzet, a KRÉTA Plusz, a kretaplusz, a Fecnify, valamint az Arisztokréta és a Napló+ fő kérése enélkül küldi.
   - A megújítás új frissítő tokent is adhat, ezért azt rögtön menteni kell. Több kliens megtartja a korábbit, ha a válaszból hiányzik az új.
-  - A pala megjegyzése szerint a frissítő token csak egyszer használható, a Tintáé szerint az ugyanazzal a tokennel egyszerre küldött megújításokat a szerver elutasíthatja. Mindkettő egyszerre csak egy megújítást enged.
-  - A refresh_user_data mezőt több kliens false értékkel küldi megújításkor, a kreta-js alapértéke viszont true. A mező hatását egyik forrás sem írja le.
+  - A Pala megjegyzése szerint a frissítő token csak egyszer használható, a Tintáé szerint az ugyanazzal a tokennel egyszerre küldött megújításokat a szerver elutasíthatja. Mindkettő egyszerre csak egy megújítást enged.
+  - A refresh_user_data mezőt több kliens false értékkel küldi megújításkor, a kreta.js alapértéke viszont true. A mező hatását egyik forrás sem írja le.
   - A Radír leírása szerint a frissítő token + jelét az űrlap törzsében %2B alakban kell küldeni.
-  - A jelszavas kéréshez a chalkbot és a kreta-js X-AuthorizationPolicy-Nonce, -Key és -Version fejlécet is küld, és a bru02-kreten meg a naplo-archive is tesz hozzá a /nonce értékéből képzett fejlécet. Az e-kreta-hun0r a megújításhoz küldi a -Key és a -Version fejlécet. Az itt vizsgált, 2025-ben vagy 2026-ban is módosított alkalmazások élő kódja ezek nélkül kér tokent.
-  - A naplo minden tokenkérése és az ellenorzo e-ügyintézési kérése a /connect/Token írásmódot használja; az ellenorzo fő kérése kisbetűs.
+  - A jelszavas kéréshez a Chalkbot és a kreta.js X-AuthorizationPolicy-Nonce, -Key és -Version fejlécet is küld, és a kreten meg a Filc Napló is tesz hozzá a /nonce értékéből képzett fejlécet. Az e-kreta-hun0r a megújításhoz küldi a -Key és a -Version fejlécet. Az itt vizsgált, 2025-ben vagy 2026-ban is módosított alkalmazások élő kódja ezek nélkül kér tokent.
+  - A Napló+ minden tokenkérése és az Arisztokréta e-ügyintézési kérése a /connect/Token írásmódot használja; az Arisztokréta fő kérése kisbetűs.
 reviewed: false
 verified: null
 operations:
@@ -61,11 +61,11 @@ operations:
       - name: scope
         in: body
         required: unknown
-        note: Megújításnál csak a kretenkreta küldi.
+        note: Megújításnál csak a kreten - kreta küldi.
       - name: userName
         in: body
         required: unknown
-        note: A jelszavas kérésben. A kreta-js username néven küldi, megújításkor is.
+        note: A jelszavas kérésben. A kreta.js username néven küldi, megújításkor is.
       - name: password
         in: body
         required: unknown
@@ -76,9 +76,9 @@ operations:
         note: application/x-www-form-urlencoded
     response: IdpToken
     errors:
-      - "400 vagy 401: a kód vagy a frissítő token nem érvényes, a legtöbb kliens ilyenkor új belépést kér. Az okos-kreta és a kreta-homeassistant a 403-at is így kezeli."
+      - "400 vagy 401: a kód vagy a frissítő token nem érvényes, a legtöbb kliens ilyenkor új belépést kér. Az Okos Kréta és a Kreta Home Assistant a 403-at is így kezeli."
       - "invalid_grant az error mezőben: lejárt vagy már felhasznált token, jelszavas kérésnél hibás név vagy jelszó."
-      - "invalid_client és unauthorized_client az error mezőben: a toll és a kreta-recap külön üzenetet ad rájuk."
+      - "invalid_client és unauthorized_client az error mezőben: a Toll és a Jegyem külön üzenetet ad rájuk."
 usage:
   - app: app-legacy
     method: POST
@@ -137,7 +137,7 @@ usage:
   - app: ekreta-rs
     method: POST
     state: called
-    how: A belépéskor kapott kódot váltja tokenre, külön függvénnyel pedig megújítja azt. Az rsfilc is ezen keresztül kér tokent.
+    how: A belépéskor kapott kódot váltja tokenre, külön függvénnyel pedig megújítja azt. A RozsdásFilc is ezen keresztül kér tokent.
     evidence:
       - file: src/account.rs
         line: 185

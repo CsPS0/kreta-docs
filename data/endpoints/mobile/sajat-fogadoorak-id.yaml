@@ -6,10 +6,10 @@ address: confirmed
 title: Egy fogadóóra
 summary: Egyetlen fogadóóra adatait adja, a foglalható időpontokkal együtt.
 why:
-  text: A kreten-desktop a megnyitott fogadóórához ezzel frissíti az időpontokat.
+  text: A KRETÉN Desktop a megnyitott fogadóórához ezzel frissíti az időpontokat.
   origin: our-reading
 quirks:
-  - A tinta nem kéri le külön, mert a lista is tartalmazza az időpontokat.
+  - A Tinta nem kéri le külön, mert a lista is tartalmazza az időpontokat.
 reviewed: false
 verified: null
 operations:

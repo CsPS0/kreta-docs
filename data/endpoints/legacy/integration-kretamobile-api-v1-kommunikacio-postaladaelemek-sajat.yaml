@@ -68,5 +68,5 @@ sources:
 title: Postaláda listája (régi)
 summary: A felhasználó postaládájának elemeit adja listában, üzenetenként a fő adatokkal.
 why:
-  text: Az Atlantisz-Proxy, az e-kreta-cli, a Szivacs Napló és a Tinta Napló az üzenetlistát és az új üzenetekről szóló értesítést ebből építi.
+  text: Az Atlantisz-Proxy, az e-Kréta CLI, a Szivacs Napló és a Tinta Napló az üzenetlistát és az új üzenetekről szóló értesítést ebből építi.
   origin: our-reading

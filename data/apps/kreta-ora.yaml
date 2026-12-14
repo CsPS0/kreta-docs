@@ -5,7 +5,7 @@ commit: "9a8724e4bca6cfc2582d67b1d873e78b702a03d1"
 name: Kréta Óra
 kind: app
 family: filc-firka
-familyReason: A leírása szerint a Kréta mobil protokolljának ismerete a kreten-desktop dokumentációjából és a Firkából származik (kódot nem vett át).
+familyReason: A leírása szerint a Kréta mobil protokolljának ismerete a KRETÉN Desktop dokumentációjából és a Firkából származik (kódot nem vett át).
 status: unknown
 statusReason: A README szerint még nem próbálták ki valódi Kréta-fiókkal, és 2026-os kiadás nincs.
 license: null

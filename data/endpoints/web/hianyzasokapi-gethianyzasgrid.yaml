@@ -10,9 +10,9 @@ why:
   origin: our-reading
 quirks:
   - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
-  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és az iOS app; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
-  - A bővítmények `pageSize=500`, az iOS app 100 méretet kér.
-  - A késés percét a bővítmények a `KesesPercben` mezőből olvassák, az iOS app a `Perc` mezőből; a két név a kódokban eltér, hogy ugyanaz a mező-e, nem ismert. A típust a bővítmények a `MulasztasTipus` számból döntik el (1500 hiányzás, 1499 késés).
+  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és a KRÉTA Student; az utóbbi dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
+  - A bővítmények `pageSize=500`, a KRÉTA Student 100 méretet kér.
+  - A késés percét a bővítmények a `KesesPercben` mezőből olvassák, a KRÉTA Student a `Perc` mezőből; a két név a kódokban eltér, hogy ugyanaz a mező-e, nem ismert. A típust a bővítmények a `MulasztasTipus` számból döntik el (1500 hiányzás, 1499 késés).
 reviewed: false
 verified: null
 operations:

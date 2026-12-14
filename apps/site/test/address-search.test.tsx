@@ -55,9 +55,9 @@ describe("what is found", () => {
     expect(textOf(html)).toContain(`Mind a ${ix.endpoints.length} végpont`);
   });
 
-  test("nothing found says so and leads to the list", () => {
-    expect(textOf(found("xyzxyz"))).toContain("Nincs találat");
-    expect(linksOf(found("xyzxyz"))).toEqual(["/vegpontok"]);
+  test("nothing found says what to try, and leads to the left-out addresses and to the list", () => {
+    expect(textOf(found("xyzxyz"))).toContain("Nincs találat. Hagyd el a cím végéről az azonosítót, vagy keress egy szóra");
+    expect(linksOf(found("xyzxyz"))).toEqual(["/kimaradt", "/vegpontok"]);
   });
 });
 

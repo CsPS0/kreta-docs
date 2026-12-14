@@ -5,7 +5,7 @@ commit: "5fbc8785798e1032a91af510589a209276db4a42"
 name: kreta.js
 kind: library
 family: kreta-js-plusz
-familyReason: A weboldal tanári README-je szerint onnan ismeri a tanári címeket, a weboldal pedig közös kódot használ a kreta-plusz tárolóval, ezért egy családba soroltuk őket.
+familyReason: A Fecnify tanári README-je szerint onnan ismeri a tanári címeket, a Fecnify pedig közös kódot használ a KRÉTA Plusz tárolóval, ezért egy családba soroltuk őket.
 status: unknown
 statusReason: Az archivált állapot és a 2024-es utolsó kiadás még nem jelenti, hogy nem működik; a tanári API egyik fő forrása, ezért nem soroljuk a megszűntek közé.
 license: MIT

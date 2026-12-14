@@ -6,7 +6,7 @@ address: confirmed
 title: Bizonyítványba kerülő értékelések
 summary: Az értékelések közül csak a bizonyítványhoz tartozókat adja.
 why:
-  text: A vizsgált kliensek közül csak a kreta-js könyvtárban szerepel. Nem ismert, hogy valamelyik alkalmazás használja-e.
+  text: A vizsgált kliensek közül csak a kreta.js könyvtárban szerepel. Nem ismert, hogy valamelyik alkalmazás használja-e.
   origin: our-reading
 quirks:
   - Az alkalmazások a teljes listát kérik le, és a `Tipus.Nev` mező alapján válogatnak.

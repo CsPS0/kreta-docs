@@ -4,7 +4,7 @@ host: kretamobile.blob.core.windows.net
 path: /configuration/EllenorzoMobilVersionInfo.json
 address: confirmed
 quirks:
-  - A minta 2018-2020-as adatokat mutat; a mai tartalmát nem ismerjük.
+  - A mezőket az Arisztokréta `MobileVersionInfo` modelljéből ismerjük, amelyet a kódja nem használ; a neve alapján tartozik ide. A fájl mai tartalmát nem láttuk.
 reviewed: false
 verified: null
 operations:
@@ -23,7 +23,7 @@ usage:
     how: Csak a projekt régi leírása említi ezt a címet; a kód nem hívja.
 sources: []
 title: Mobilverzió-információ
-summary: A mobil ellenőrző alkalmazás legújabb és legalacsonyabb támogatott verzióját, tiltott verzióit és áruházi címeit adja.
+summary: A mobil ellenőrző alkalmazás legújabb és legalacsonyabb támogatott verzióját és a tiltott verziókat adja.
 why:
-  text: A szerzők nem írják le, miért.
+  text: Nem ismert, mire használják.
   origin: our-reading

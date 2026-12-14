@@ -9,9 +9,9 @@ why:
   text: A kliensek ebből mutatják a feladatokat, és ebből küldenek értesítést az új feladatról vagy a közelgő határidőről.
   origin: our-reading
 quirks:
-  - "`datumTol` nélkül a pala leírása szerint 500, a kr-ta-api-try megjegyzése szerint 400 vagy 500 a válasz. A `datumIg` elhagyható: több kliens csak kezdő napot küld."
-  - A kreta, az okos-kreta és a micr0softstore-kreten legfeljebb háromhetes részletekben kérdez. A kreten-desktop a tanév kezdetétől is lekéri záró dátum nélkül, és tartalékként 21 napos részleteket is kér. Az ellenorzo kódja három hétnél hosszabb időszakra hibát dob, de ezt az ágát semmi nem hívja.
-  - Több kliens (app-legacy, bru02-kreten, folio, novynaplo, tinta) a lista minden elemét külön is lekéri, mert a listában a szöveg hiányozhat. A radir csak akkor teszi ezt, ha tényleg nincs szöveg.
+  - "`datumTol` nélkül a Pala leírása szerint 500, a Saját Kréta API megjegyzése szerint 400 vagy 500 a válasz. A `datumIg` elhagyható: több kliens csak kezdő napot küld."
+  - A kreta, az Okos Kréta és a KRETÉN legfeljebb háromhetes részletekben kérdez. A KRETÉN Desktop a tanév kezdetétől is lekéri záró dátum nélkül, és tartalékként 21 napos részleteket is kér. Az Arisztokréta kódja három hétnél hosszabb időszakra hibát dob, de ezt az ágát semmi nem hívja.
+  - Több kliens (Firka - reFilc legacy, kreten, Folio, Novy Napló, Tinta) a lista minden elemét külön is lekéri, mert a listában a szöveg hiányozhat. A Radír csak akkor teszi ezt, ha tényleg nincs szöveg.
   - A `Szoveg` HTML-t tartalmazhat, megjelenítés előtt tisztítani kell.
   - A válaszban nincs módosítási dátum, ezért a szerkesztett feladatot csak a korábbi szöveggel összevetve lehet észrevenni.
 reviewed: false
@@ -23,13 +23,13 @@ operations:
       - name: datumTol
         in: query
         required: unknown
-        note: Két forrás szerint nélküle hiba a válasz. Többnyire `yyyy-MM-dd` alakban küldik, a kreta-api időponttal együtt.
+        note: Két forrás szerint nélküle hiba a válasz. Többnyire `yyyy-MM-dd` alakban küldik, a Kréta API könyvtár időponttal együtt.
       - name: datumIg
         in: query
         required: false
     response: MobilHaziFeladat[]
     errors:
-      - "400 vagy 500: a kr-ta-api-try és a pala szerint hiányzó `datumTol` esetén; mindkettő alapértelmezett kezdő napot küld."
+      - "400 vagy 500: a Saját Kréta API és a Pala szerint hiányzó `datumTol` esetén; mindkettő alapértelmezett kezdő napot küld."
 usage:
   - app: app-legacy
     method: GET
@@ -175,6 +175,8 @@ usage:
         line: 35
       - file: kreta_plusz/blueprints/data.py
         line: 43
+      - file: kreta_plusz/kreta.py
+        line: 309
   - app: kreta-recap
     method: GET
     state: called

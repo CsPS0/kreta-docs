@@ -6,7 +6,7 @@ address: confirmed
 title: Belépési oldal
 summary: Az iskolai portál bejelentkező oldala. A Novy Napló arra használja, hogy lássa, elérhető-e az iskola portálja.
 why:
-  text: A Novy Napló lekéri, és a válaszkódból dönti el, hogy a KRÉTA frissítés alatt áll-e, mert az idp működhet akkor is, ha az iskola oldala nem.
+  text: A Novy Napló lekéri, és a válaszkódból dönti el, hogy a Kréta frissítés alatt áll-e, mert az idp működhet akkor is, ha az iskola oldala nem.
   origin: our-reading
 quirks:
   - A Novy Napló kódjának megjegyzése szerint az idp működhet akkor is, ha az iskola oldala nem.

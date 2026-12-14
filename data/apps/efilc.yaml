@@ -5,7 +5,7 @@ commit: "3ca6dfb032826767ba73c50c7ca72ffd5e2250c9"
 name: eFilc
 kind: app
 family: filc-firka
-familyReason: Ugyanaz a készítő (bru02), mint a bru02-kreten, amely közös kódot használ a Filc családdal.
+familyReason: Ugyanaz a készítő (bru02), mint a kreten, amely közös kódot használ a Filc családdal.
 status: retired
 statusReason: Az összes címe régi v1 (mapi/api/v1, idp/api/v1/token, az intézménylista és a regisztráció v1 címe), a tároló archivált.
 license: MIT

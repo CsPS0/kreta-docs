@@ -10,9 +10,9 @@ why:
   origin: our-reading
 quirks:
   - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
-  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és az iOS app; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
-  - Az `ID` mező szöveg, nem szám (az iOS app megjegyzése).
-  - A bővítmények `pageSize=1000` méretet kérnek, az iOS app 100-at.
+  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és a KRÉTA Student; az utóbbi dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
+  - Az `ID` mező szöveg, nem szám (a KRÉTA Student megjegyzése).
+  - A bővítmények `pageSize=1000` méretet kérnek, a KRÉTA Student 100-at.
 reviewed: false
 verified: null
 operations:
@@ -43,6 +43,8 @@ usage:
         line: 265
       - file: timetable/timetable.js
         line: 328
+      - file: timetable/timetable.js
+        line: 267
   - app: folio-extension
     method: GET
     state: called
@@ -54,6 +56,8 @@ usage:
         line: 265
       - file: timetable/timetable.js
         line: 328
+      - file: timetable/timetable.js
+        line: 267
   - app: kreta-student-ios-app
     method: GET
     state: called

@@ -6,10 +6,10 @@ address: confirmed
 title: Alkalmazáshasználat jelzése
 summary: A neve szerint azt jelzi a szervernek, hogy a felhasználó éppen használja az alkalmazást.
 why:
-  text: A vizsgált kliensek közül csak a kreta-api könyvtárban szerepel. Nem ismert, hogy valamelyik alkalmazás használja-e.
+  text: A vizsgált kliensek közül csak a Kréta API könyvtárban szerepel. Nem ismert, hogy valamelyik alkalmazás használja-e.
   origin: our-reading
 quirks:
-  - A kreta-api `postAppUsage` néven, törzs nélkül küldi. Hogy a szerver mire használja, nem ismert.
+  - A Kréta API könyvtár `postAppUsage` néven, törzs nélkül küldi. Hogy a szerver mire használja, nem ismert.
 reviewed: false
 verified: null
 operations:

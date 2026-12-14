@@ -79,5 +79,5 @@ sources: []
 title: Tanári házi feladat
 summary: "A tanár által kiadott házi feladat részletei: szöveg, határidő, óra, tantárgy."
 why:
-  text: Az Atlantisz-Proxy, az e-kreta-cli és a Szivacs Napló az órarendben látott `TeacherHomeworkId` alapján ebből mutatja a házi szövegét.
+  text: Az Atlantisz-Proxy, az e-Kréta CLI és a Szivacs Napló az órarendben látott `TeacherHomeworkId` alapján ebből mutatja a házi szövegét.
   origin: our-reading

@@ -9,8 +9,8 @@ why:
   text: A kliensek a profiloldalon engedik szerkeszteni a számlát. Lekérdezni nem itt, hanem a tanuló adatlapján lehet.
   origin: our-reading
 quirks:
-  - A folio, a kreten-desktop, a micr0softstore-kreten és a tinta is figyeli az adatlap `Bankszamla.IsReadOnly` mezőjét; ha igaz, a számla nem módosítható.
-  - A folio és a tinta a `SzamlavezetoBank` mezőt nem küldi. Nem ismert, hogy a szerver megköveteli-e.
+  - A Folio, a KRETÉN Desktop, a KRETÉN és a Tinta is figyeli az adatlap `Bankszamla.IsReadOnly` mezőjét; ha igaz, a számla nem módosítható.
+  - A Folio és a Tinta a `SzamlavezetoBank` mezőt nem küldi. Nem ismert, hogy a szerver megköveteli-e.
   - Az e-kreta-hun0r a mentésnél nem JSON-t küld, ezért az ő kérése valószínűleg nem működik.
 reviewed: false
 verified: null

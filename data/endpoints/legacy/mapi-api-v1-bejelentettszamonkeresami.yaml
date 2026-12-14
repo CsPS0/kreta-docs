@@ -60,5 +60,5 @@ sources: []
 title: Számonkérések (mapi, Ami)
 summary: A tanulónak bejelentett számonkéréseket adja dátumszűréssel.
 why:
-  text: Az Atlantisz-Proxy és a Neo Napló ezzel tölti a számonkérések listáját. A mai megfelelője a mobil csoport `BejelentettSzamonkeresek` címe.
+  text: Az Atlantisz-Proxy és a Neo Napló ezzel tölti a számonkérések listáját. A mai megfelelője a Mobil API csoport `BejelentettSzamonkeresek` címe.
   origin: our-reading

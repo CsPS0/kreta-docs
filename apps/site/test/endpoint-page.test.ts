@@ -157,6 +157,12 @@ describe("why", () => {
     const why = { text: "Értesítéshez kell.", origin: "our-reading" } as const;
     expect(textOf(x({ usage: [usage("ora", "called", { why })] }))).toContain("A mi olvasatunk: Értesítéshez kell.");
   });
+
+  test("an unknown reason is not called a reading of ours", () => {
+    const text = textOf(x({ why: { text: "Nem ismert, mire használják.", origin: "our-reading" } }));
+    expect(text).toContain("Nem ismert, mire használják.");
+    expect(text).not.toContain("A mi olvasatunk");
+  });
 });
 
 describe("apps", () => {

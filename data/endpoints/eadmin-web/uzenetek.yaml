@@ -6,7 +6,7 @@ address: confirmed
 title: Üzenetek oldala
 summary: Az e-ügyintézés üzenetoldala; az átirányításos bejelentkezés ide tér vissza.
 why:
-  text: A bejelentkezés `returnUrl` értéke, és a pala műszerfalának gombja ide mutat.
+  text: A bejelentkezés `returnUrl` értéke, és a Pala műszerfalának gombja ide mutat.
   origin: our-reading
 quirks:
   - "Weboldal, nem adatcím: böngészőben nyílik, a `bff` munkamenettel."

@@ -11,7 +11,7 @@ why:
 quirks:
   - "Nem időszakokat, hanem napokat ad: egy szünet minden napja külön elem. Dátumra nem szűr senki."
   - A nap típusa a `Naptipus.Nev`, például `tanitasi_nap` vagy `oszi_szunet`.
-  - A kreta-api egyetlen objektumot vár, a többi kliens listát dolgoz fel.
+  - A Kréta API könyvtár egyetlen objektumot vár, a többi kliens listát dolgoz fel.
   - A `Datum` UTC-ben van, ezért helyi időre kell átszámolni.
 reviewed: false
 verified: null

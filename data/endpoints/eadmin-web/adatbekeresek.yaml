@@ -6,11 +6,11 @@ address: confirmed
 title: Adatbekérések oldala
 summary: Az e-ügyintézés weboldala, ahol a felhasználó az adatbekéréseit (kérdőíveit) látja és tölti ki.
 why:
-  text: A pala műszerfala ide mutat egy gombbal, ha a felhasználó a kérdőívet a hivatalos felületen akarja kitölteni.
+  text: A Pala műszerfala ide mutat egy gombbal, ha a felhasználó a kérdőívet a hivatalos felületen akarja kitölteni.
   origin: our-reading
 quirks:
   - "Weboldal, nem adatcím: böngészőben nyílik, a `bff` munkamenettel."
-  - A pala a kérdőívek listáját nem innen, hanem a `kommunikacio/adatbekerok/kitolto` címről olvassa.
+  - A Pala a kérdőívek listáját nem innen, hanem a `kommunikacio/adatbekerok/kitolto` címről olvassa.
 reviewed: false
 verified: null
 operations:

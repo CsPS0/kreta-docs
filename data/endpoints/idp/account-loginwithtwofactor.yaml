@@ -9,15 +9,15 @@ why:
   text: Aki bekapcsolta a kétfaktoros belépést, ezen a lépésen át jut be. A saját űrlapot használó kliensek vagy bekérik tőle a kódot, vagy a Kréta oldalára küldik.
   origin: our-reading
 quirks:
-  - A folio-extension, a kreta-api és a webkreta a hat számjegyet hat külön, azonos nevű VerificationValue mezőben küldi. A firka-extension ehelyett egyetlen VerificationCode mezőt és egy IsRecoveryCode mezőt küld. A folio a Kréta saját oldalának hat kódmezőjét tölti ki.
-  - "A többi, űrlapot küldő kliens ezt a lépést nem végzi el: a kreta-recap hibát ad, a pala és a kreta-student-ios-app a Kréta saját oldalára küldi a felhasználót."
+  - A folio-extension, a Kréta API könyvtár és a webkreta a hat számjegyet hat külön, azonos nevű VerificationValue mezőben küldi. A firka-extension ehelyett egyetlen VerificationCode mezőt és egy IsRecoveryCode mezőt küld. A Folio a Kréta saját oldalának hat kódmezőjét tölti ki.
+  - "A többi, űrlapot küldő kliens ezt a lépést nem végzi el: a Jegyem hibát ad, a Pala és a KRÉTA Student a Kréta saját oldalára küldi a felhasználót."
 reviewed: false
 verified: null
 operations:
   - method: GET
     effect: read
     params: []
-    responseNote: HTML oldal űrlappal. A kreta-api a ReturnUrl, a ClientId és a __RequestVerificationToken rejtett mezőt olvassa ki belőle.
+    responseNote: HTML oldal űrlappal. A Kréta API könyvtár a ReturnUrl, a ClientId és a __RequestVerificationToken rejtett mezőt olvassa ki belőle.
     errors: []
   - method: POST
     effect: write
@@ -41,7 +41,7 @@ operations:
       - name: PredefinedVerificationValue
         in: body
         required: unknown
-        note: A kreta-api üresen, a folio-extension az oldalon kapott értékkel küldi.
+        note: A Kréta API könyvtár üresen, a folio-extension az oldalon kapott értékkel küldi.
       - name: RememberLogin
         in: body
         required: unknown
@@ -65,9 +65,9 @@ operations:
         in: header
         required: unknown
         note: application/x-www-form-urlencoded
-    responseNote: Jó kód esetén átirányítás a /connect/authorize/callback címre. A kreta-api olyan HTML oldalra is felkészült, amely csak hivatkozást tartalmaz erre a címre, vagy hibaüzenetet ad.
+    responseNote: Jó kód esetén átirányítás a /connect/authorize/callback címre. A Kréta API könyvtár olyan HTML oldalra is felkészült, amely csak hivatkozást tartalmaz erre a címre, vagy hibaüzenetet ad.
     errors:
-      - Elutasított kódnál nem jön átirányítás; a kreta-api és a webkreta ilyenkor hibát jelez.
+      - Elutasított kódnál nem jön átirányítás; a Kréta API könyvtár és a webkreta ilyenkor hibát jelez.
 usage:
   - app: firka-extension
     method: POST

@@ -5,7 +5,7 @@ commit: "7f7ea0c813f8342d6ef251eddc158de86d4d5c26"
 name: KRÉTA Plusz
 kind: app
 family: kreta-js-plusz
-familyReason: Közös kód a kretaplusz és a weboldal tárolóval (azonos hosszú sorok a Kréta-kliens modulban); a weboldal tanári része a kreta.js-ből is ismeri a címeket, ezért az is ide tartozik.
+familyReason: Közös kód a kretaplusz és a Fecnify tárolóval (azonos hosszú sorok a Kréta-kliens modulban); a Fecnify tanári része a kreta.js-ből is ismeri a címeket, ezért az is ide tartozik.
 status: unknown
 statusReason: Nem találtunk 2026-os kiadást vagy változásnaplót, és a README sem írja, hogy működik-e.
 license: null

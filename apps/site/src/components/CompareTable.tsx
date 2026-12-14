@@ -139,7 +139,7 @@ const UseSign = ({ method, state }: { method?: Use["method"]; state: State }) =>
 );
 
 const LEGEND: [State, string][] = [
-  ["called", "a kódja elküldi a kérést"],
+  ["called", "a kódja elküldi a kérést, vagy megnyitja a címet"],
   ["defined-only", "a cím megvan a kódjában, de semmi nem használja"],
   ["unchecked", "a cím megvan a kódjában, de még nem tudjuk, hívja-e"],
   ["docs-only", "a projekt leírja, a kódja nem használja"],

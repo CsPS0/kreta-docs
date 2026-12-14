@@ -3,11 +3,11 @@ group: web
 host: school
 path: /Orarend/InformaciokTanorak/OpenTanitasiOraInfoPopUp
 address: assumed
-addressNote: Csak az iOS app dokumentációjában szerepel (endpoints.md:59), kód nem hívja.
+addressNote: Csak a KRÉTA Student dokumentációjában szerepel (endpoints.md:59), kód nem hívja.
 title: Tanítási óra felugró
 summary: Egy tanítási óra információs felugró ablakának HTML-je.
 why:
-  text: A portál ezzel mutatja a naplózott óra adatait; az iOS app nem használja.
+  text: A portál ezzel mutatja a naplózott óra adatait; a KRÉTA Student nem használja.
   origin: our-reading
 quirks: []
 reviewed: false

@@ -9,7 +9,7 @@ why:
   text: Az igazolás részletein a felhasználó ezzel nyithatja meg a hivatalos dokumentumot.
   origin: our-reading
 quirks:
-  - Az azonosító nem az ügy azonosítója, hanem a határozat `iktatottHatarozat` mezőjének `azonosito` értéke (tinta).
+  - Az azonosító nem az ügy azonosítója, hanem a határozat `iktatottHatarozat` mezőjének `azonosito` értéke (Tinta).
 reviewed: false
 verified: null
 operations:
@@ -20,7 +20,7 @@ operations:
         in: path
         required: true
         note: Az iktatott határozat azonosítója.
-    responseNote: Letölthető dokumentum bájtjai; a tinta `.pdf` néven menti és nyitja meg (justification_detail.dart 139-140. és 169-170. sor).
+    responseNote: Letölthető dokumentum bájtjai; a Tinta `.pdf` néven menti és nyitja meg (justification_detail.dart 139-140. és 169-170. sor).
     errors: []
 usage:
   - app: tinta
@@ -32,4 +32,6 @@ usage:
         line: 139
       - file: folio_mobile_ui/lib/pages/absences/justification/justification_detail.dart
         line: 169
+      - file: folio_kreta_api/lib/providers/case_provider.dart
+        line: 240
 sources: []

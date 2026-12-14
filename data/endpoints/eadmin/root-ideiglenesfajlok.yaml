@@ -7,7 +7,7 @@ addressNote: "Csak definíciók: a kliensek az `/api/v1` nélküli címet írtá
 title: Ideiglenes fájl (előtag nélkül)
 summary: Az ideiglenes feltöltés `/api/v1` előtag nélküli címe; hívó kliens nincs.
 why:
-  text: A szerzők nem írják le, miért.
+  text: Nem ismert, mire használják.
   origin: our-reading
 quirks:
   - A kliensek ugyanazt a feltöltést az `/api/v1/ideiglenesfajlok` címen hívják.

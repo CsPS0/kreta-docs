@@ -5,11 +5,11 @@ commit: "3d2bbfe2dd3cbd2af5a424a96126226c49e65f74"
 name: ekreta-rs
 kind: library
 family: jark
-familyReason: Ugyanaz a készítő (jark); a README szerint a crate-et elsősorban az rsfilc használja.
+familyReason: Ugyanaz a készítő (jark); a README szerint a csomagot elsősorban a RozsdásFilc használja.
 status: unknown
 statusReason: A Codeberg-tárolónak nincs kiadása, és a README sem írja, hogy működik-e.
 license: MIT
 lastActive: "2026-09-25"
 login: A hívó által megadott névvel és jelszóval megy végig a Kréta belépő oldalán, PKCE értékkel. A megújításhoz külön függvénye van.
 loginWays: [form]
-summary: "Rust programkönyvtár a Kréta lekérdezéséhez: iskolák, jegyek, órarend, üzenetek és hiányzások; főleg az rsfilc használja. A licenc a Cargo.toml-ból való (licencfájl nincs)."
+summary: "Rust programkönyvtár a Kréta lekérdezéséhez: iskolák, jegyek, órarend, üzenetek és hiányzások; főleg a RozsdásFilc használja. A licenc a Cargo.toml-ból való (licencfájl nincs)."
