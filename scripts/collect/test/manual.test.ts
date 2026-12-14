@@ -31,6 +31,7 @@ describe("loadManual", () => {
     const entry = (kind: string, body: string) => writeFileSync(join(work, "manual.yaml"), `${kind}:\n  - ${body}\n`);
     const cases: [string, string][] = [
       ["add", "{app: a, group: mobile, host: school, path: /x, method: GET, file: src/secret.js, line: 1}"],
+      ["add", "{app: a, group: mobile, host: school, path: /x, method: GET, file: f.ts, line: 1, baseFile: src/secret.js, baseLine: 2}"],
       ["ignore", "{app: a, file: src/secret.js, line: 9, reason: r}"],
       ["ignoreFiles", "{app: a, file: src/secret.js, reason: r}"],
       ["docFiles", "{app: a, file: src/secret.js, reason: r}"],
@@ -42,8 +43,6 @@ describe("loadManual", () => {
     }
     entry("add", "{app: b, group: mobile, host: school, path: /x, method: GET, file: src/secret.js, line: 1}");
     expect(loadManual(work).add).toHaveLength(1);
-    entry("add", "{app: a, group: mobile, host: school, path: /x, method: GET, file: f.ts, line: 1, baseFile: src/secret.js, baseLine: 2}");
-    expect(loadManual(work).add).toHaveLength(1); // a base file is only read to check the path, never cited
     rmSync(join(work, "excluded-sources.yaml"));
   });
 

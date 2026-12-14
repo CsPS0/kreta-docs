@@ -5,7 +5,7 @@ import { loadDataset, type Dataset, type Group, type Problem } from "@kreta-docs
 import { canonical } from "./canonical.ts";
 import { extract, repoText, type Hit } from "./extract.ts";
 import { keyOf, loadCorrections, type Correction } from "./import.ts";
-import { appFilesOf, checkAdd, loadManual, type Manual } from "./manual.ts";
+import { appFilesOf, checkAdd, excludedFilesOf, loadManual, type Manual } from "./manual.ts";
 import { loadRepos, type RepoEntry } from "./repos.ts";
 
 type Pin = { slug: string; repo: string; commit: string };
@@ -33,7 +33,7 @@ export function checkEvidence(ds: Dataset, repoDir: string, pins: Pin[] = ds.app
   const appHas = (slug: string) => (word: string) => {
     if (text.slug !== slug) {
       text.slug = slug;
-      text.value = repoText(join(repoDir, slug), appFilesOf(manual, slug));
+      text.value = repoText(join(repoDir, slug), appFilesOf(manual, slug), excludedFilesOf(ds.excluded, slug));
     }
     return text.value.includes(word);
   };

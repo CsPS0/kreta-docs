@@ -61,25 +61,25 @@ export function loadManual(dataDir: string): Manual {
   return result.data;
 }
 
-/** An entry of any kind that names an excluded file is an error. A base file is only read to check the path, never cited. */
+/** An entry of any kind that names an excluded file is an error. The base file counts too: an excluded file is never read. */
 function refuseExcluded(manual: Manual, dataDir: string) {
   const excluded = new Set(readExcludedSources(dataDir).map((x) => `${x.app}\0${x.file}`));
   if (excluded.size === 0) return;
   const problems: string[] = [];
-  const lists: [string, { app: string; file: string }[]][] = [
+  const lists: [string, { app: string; file: string; baseFile?: string }[]][] = [
     ["add", manual.add], ["ignore", manual.ignore], ["ignoreFiles", manual.ignoreFiles],
     ["docFiles", manual.docFiles], ["appFiles", manual.appFiles],
   ];
   for (const [kind, entries] of lists)
     entries.forEach((e, i) => {
-      if (excluded.has(`${e.app}\0${e.file}`))
+      if (excluded.has(`${e.app}\0${e.file}`) || (e.baseFile !== undefined && excluded.has(`${e.app}\0${e.baseFile}`)))
         problems.push(`manual.yaml: ${kind}[${i}] (${e.app}): points to an excluded source`);
     });
   if (problems.length) throw new DataError(problems);
 }
 
 /** The excluded files of one app. */
-export const excludedFilesOf = (excluded: { app: string; file: string }[], app: string): Set<string> =>
+export const excludedFilesOf = (excluded: { app: string; file: string; baseFile?: string }[], app: string): Set<string> =>
   new Set(excluded.filter((x) => x.app === app).map((x) => x.file));
 
 /** The files of one app that are read although they look like tests. */
