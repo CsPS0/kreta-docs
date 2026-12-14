@@ -1,0 +1,30 @@
+id: idp/account-loginwithrecoverycode
+group: idp
+host: idp.e-kreta.hu
+path: /account/loginwithrecoverycode
+address: confirmed
+title: Helyreállító kódos belépés, másik cím
+summary: A firka-extension kétfaktoros oldalán a helyreállító kódos belépés gombja erre a címre mutat.
+why:
+  text: A kétfaktoros oldal helyreállító kódot ajánló gombjához kellene, de a bővítmény ide nem küld kérést.
+  origin: our-reading
+quirks:
+  - A firka-extension gombján ott a cím, de a bővítmény maga küldi el az űrlapot, és az mindig a kétfaktoros oldal címére megy.
+  - A folio-extension ugyanerre a célra a /account/loginwithtwofactorrecoverycode címet használja. A forrásokból nem derül ki, melyik cím él.
+reviewed: false
+verified: null
+operations:
+  - method: POST
+    effect: write
+    params: []
+    responseNote: A válasz nem ismert, a források nem írják le.
+    errors: []
+usage:
+  - app: firka-extension
+    method: POST
+    state: defined-only
+    how: A kétfaktoros oldal helyreállító kódot ajánló gombján szerepel, de az űrlap nem erre a címre megy.
+    evidence:
+      - file: login/twofactor.js
+        line: 71
+sources: []

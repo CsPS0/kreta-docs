@@ -10,4 +10,5 @@ status: unknown
 statusReason: A README szerint a telepítők jelenleg nem működnek, de ez nem azt mondja, hogy maga a kliens megszűnt; 2026-os kiadás nincs.
 license: MIT
 lastActive: "2026-03-23"
+login: Beágyazott böngészőben nyitja meg a Kréta belépő oldalát, és PKCE értékkel váltja tokenre a kapott kódot. A tokent a frissítő tokennel újítja meg.
 summary: Windowsra írt, nem hivatalos Kréta-kliens.

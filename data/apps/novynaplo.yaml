@@ -10,4 +10,5 @@ status: unknown
 statusReason: A README 2023-as állapotleírása a Flutter-frissítés miatti korlátokról szól, nem arról, hogy működik; 2026-os kiadás nincs.
 license: MIT
 lastActive: "2024-11-02"
+login: Webnézetben nyitja meg a Kréta belépő oldalát, és PKCE értékkel váltja tokenre a kapott kódot. A tokent a frissítő tokennel újítja meg.
 summary: Flutter alapú, nem hivatalos Kréta-kliens jegyekkel, dolgozatokkal, átlagokkal és feljegyzésekkel.

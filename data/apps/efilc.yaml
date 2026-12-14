@@ -10,4 +10,5 @@ status: retired
 statusReason: Az összes címe régi v1 (mapi/api/v1, idp/api/v1/token, az intézménylista és a regisztráció v1 címe), a tároló archivált.
 license: MIT
 lastActive: "2019-09-18"
+login: Az iskola saját címén (/idp/api/v1/Token), névvel és jelszóval kér tokent. A munkamenet alatt a frissítő tokennel újítja meg.
 summary: Webes Kréta kliens diákoknak, a GitHub-leírás szerint progresszív webalkalmazás.

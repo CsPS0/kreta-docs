@@ -10,4 +10,5 @@ status: working
 statusReason: A v0.1 kiadás 2026-10-22-én jelent meg.
 license: null
 lastActive: "2026-12-13"
+login: Saját űrlapján kéri a nevet és a jelszót, majd ezekkel végigmegy a Kréta belépő oldalán, és PKCE értékkel kap tokent. Kézzel is be lehet lépni a Kréta oldalán, a végén kapott címet kell bemásolni; a tanári és a tanulói rész is megújítja a tokent.
 summary: PostgreSQL-alapú Python webalkalmazás tanulói és tanári Kréta-felülettel.

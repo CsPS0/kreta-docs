@@ -10,4 +10,5 @@ status: unknown
 statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik; az utolsó változtatás dátuma önmagában nem bizonyíték.
 license: null
 lastActive: "2026-10-18"
+login: Saját űrlapján kéri a nevet és a jelszót, majd ezekkel végigmegy a Kréta belépő oldalán, és PKCE értékkel kap tokent. Kézzel is be lehet lépni a Kréta oldalán, a végén kapott címet kell bemásolni; a tokent megújítja.
 summary: Egyfájlos Flask webalkalmazás, amely OAuth2 és PKCE belépéssel mutatja a Kréta adatait.
