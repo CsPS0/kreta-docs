@@ -12,12 +12,12 @@ import { SourceList } from "./SourceList";
 export function HistoryEntry({ item }: { item: HistoryItem }) {
   const { date, kind, title, text, note, apps, sources } = item;
   return (
-    <li className="relative grid gap-x-6 pb-10 pl-9 lg:grid-cols-[9rem_minmax(0,1fr)_17rem] lg:gap-x-14 lg:pl-0">
-      <span className="absolute left-0 top-0 flex w-6 justify-center bg-paper py-1.5 lg:left-[9.75rem]">
+    <li className="relative grid gap-x-6 pb-10 pl-9 lg:grid-cols-[11rem_minmax(0,2fr)_minmax(0,1fr)] lg:gap-x-14 lg:pl-0">
+      <span className="absolute left-0 top-0 flex w-6 justify-center bg-paper py-1.5 lg:left-[12rem]">
         <Mark kind="history" value={kind} />
       </span>
       <div className="flex flex-wrap items-baseline gap-x-3 lg:flex-col lg:items-end lg:text-right">
-        <time dateTime={date} className="font-bold tabular-nums">{huDate(date)}</time>
+        <time dateTime={date} className="whitespace-nowrap font-bold tabular-nums">{huDate(date)}</time>
         <span className="text-small text-soft">{wordsOf({ kind: "history", value: kind })}</span>
       </div>
       <div>

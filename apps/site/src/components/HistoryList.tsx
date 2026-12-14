@@ -17,7 +17,7 @@ export function HistoryList({ items }: { items: readonly HistoryItem[] }) {
       <AddressWatch />
       <form aria-label="Szűrés" onSubmit={(e) => e.preventDefault()} className="needs-script mt-5">
         <fieldset className="flex flex-wrap gap-x-7">
-          <legend className="font-bold">Mi látszódjon?</legend>
+          <legend className="font-bold">Szűrés téma szerint</legend>
           {kindCounts(items).map(([kind, count]) => (
             <label key={kind} className="flex min-h-touch cursor-pointer items-center gap-2.5">
               <input
@@ -36,10 +36,10 @@ export function HistoryList({ items }: { items: readonly HistoryItem[] }) {
       <p role="status" className="mt-2 text-soft">
         {shown === items.length ? `Mind a ${shown} bejegyzés` : `${shown} bejegyzés a ${items.length} közül`}
       </p>
-      <ol className="relative mt-8 before:absolute before:bottom-0 before:left-[11px] before:top-0 before:w-0.5 before:bg-line lg:before:left-[calc(9.75rem+11px)]">
+      <ol className="relative mt-8 before:absolute before:bottom-0 before:left-[11px] before:top-0 before:w-0.5 before:bg-line lg:before:left-[calc(12rem+11px)]">
         {years.map(({ year, items }) => (
           <li key={year}>
-            <h2 className="relative mb-6 w-fit rounded-control bg-board px-3 py-1 tabular-nums text-chalk lg:ml-[10.5rem] lg:-translate-x-1/2">
+            <h2 className="relative mb-6 w-fit rounded-control bg-board px-3 py-1 tabular-nums text-chalk lg:ml-[12.75rem] lg:-translate-x-1/2">
               {year}
             </h2>
             <ol>{items.map((item) => <HistoryEntry key={item.date + item.title} item={item} />)}</ol>
