@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { App } from "@kreta-docs/schema";
-import { AppLinks } from "@/components/AppLinks";
+import { AppLinkList, AppLinks } from "@/components/AppLinks";
 import { CodeSource } from "@/components/CodeSource";
 import { EndpointLink } from "@/components/EndpointLink";
 import { type Section, TextPage } from "@/components/TextPage";
@@ -45,7 +45,7 @@ const Way = ({ title, children, apps }: { title: string; children: string; apps:
     <>
       <h3>{title} ({apps.length})</h3>
       <p>{children}</p>
-      <p><AppLinks apps={apps} /></p>
+      <AppLinkList apps={apps} />
     </>
   );
 
@@ -104,8 +104,8 @@ function sections(): Section[] {
           </p>
           <h3>Kliensnév és visszatérési cím</h3>
           <p>
-            A kliensnév mondja meg a Krétának, melyik alkalmazás lép be. A vizsgált projektek többsége a hivatalos
-            tanulói alkalmazás nevét küldi: <code>kreta-ellenorzo-student-mobile-ios</code> vagy{" "}
+            A kliensnév mondja meg a Krétának, melyik alkalmazás lép be. A 2025-ben vagy 2026-ban is módosított
+            projektek többsége a hivatalos tanulói alkalmazás nevét küldi: <code>kreta-ellenorzo-student-mobile-ios</code> vagy{" "}
             <code>kreta-ellenorzo-student-mobile-android</code>. Az ehhez tartozó visszatérési
             cím <code>https://mobil.e-kreta.hu/ellenorzo-student/prod/oauthredirect</code>. Ez a Kréta saját címe, ezért
             az alkalmazásnak a webnézetben kell figyelnie, mikor ér oda a böngésző. A többi név
@@ -171,8 +171,8 @@ function sections(): Section[] {
           <Sample text={REFRESH_REQUEST} label="A token megújítása, kitalált értékekkel" />
           <ul>
             <li>
-              Érdemes kicsivel a lejárat előtt megújítani: a kreta-tui 30 másodperccel, a Pala bővítménye 2 perccel,
-              a Firka háttérben futó része 5 perccel előbb teszi.
+              Érdemes kicsivel a lejárat előtt megújítani: a kreta-tui 30 másodperccel, a Pala bővítménye 2 perccel
+              előbb teszi.
             </li>
             <li>
               A válaszban új frissítő token is jöhet. Azonnal mentsd el, mert a Pala és a Radír szerint a régi
@@ -190,7 +190,6 @@ function sections(): Section[] {
           <CodeSource refs={[
             ["kreta-tui", "src/api/auth.rs", 86],
             ["pala", "extension/shared/kreta_api.js", 1017],
-            ["firka", "firka/lib/api/client/kreta_client.dart", 362],
             ["radir", "web/public/kreta-api/index.html", 212],
             ["radir", "web/public/kreta-api/index.html", 227],
             ["radir", "web/public/kreta-api/index.html", 451],
@@ -279,7 +278,10 @@ function sections(): Section[] {
           </p>
           <CodeSource refs={[["pala", "app/lib/state/app_model.dart", 270]]} />
           {revoking.size > 0 && (
-            <p>Ezek a projektek hívják: <AppLinks apps={apps.filter((a) => revoking.has(a.slug))} />.</p>
+            <>
+              <p>Ezek a projektek vonják vissza a tokent:</p>
+              <AppLinkList apps={apps.filter((a) => revoking.has(a.slug))} />
+            </>
           )}
         </>
       ),
@@ -297,8 +299,8 @@ function sections(): Section[] {
           </p>
           <p>
             Három hátránya van. A jelszó átmegy az alkalmazáson, tehát a felhasználónak meg kell bíznia benne. Ha a
-            Kréta átalakítja a belépő oldalát, a belépés elromolhat. A captcha és a kétfaktoros lépés pedig itt nem
-            végezhető el, azokhoz a Kréta oldala kell.
+            Kréta átalakítja a belépő oldalát, a belépés elromolhat. Ha pedig captcha vagy
+            kétfaktoros lépés jön, a felhasználót úgyis át kell küldeni a Kréta oldalára.
           </p>
           <h3>Token névért és jelszóért</h3>
           <p>
@@ -307,7 +309,7 @@ function sections(): Section[] {
             <EndpointLink id="legacy/idp-api-v1-token" path="/idp/api/v1/Token" /> végpontra. A Radír leírása
             mindkettőt elavultnak jelöli, új klienshez ne ezt válaszd.
           </p>
-          <CodeSource refs={[["radir", "web/public/kreta-api/index.html", 440]]} />
+          <CodeSource refs={[["radir", "web/public/kreta-api/index.html", 440], ["radir", "web/public/kreta-api/index.html", 442]]} />
           <h3>Az iskola webes felülete</h3>
           <p>
             Néhány projekt nem a mobil API-t használja, hanem a böngészős naplót. Ott a munkamenetet sütik tartják
@@ -354,7 +356,7 @@ export default function Login() {
       title="Bejelentkezés"
       lead={
         <p>
-          A mobil API minden lekérdezéséhez hozzáférési token kell. Ez az oldal azt írja le, hogyan jut hozzá egy
+          A mobil API csak hozzáférési tokennel adja ki a tanuló adatait. Ez az oldal azt írja le, hogyan jut hozzá egy
           alkalmazás, mi történik, amikor lejár, és melyik projekt melyik utat választotta. A leírás nyilvános
           projektek kódján és leírásain alapul, nem hivatalos dokumentáción.
         </p>

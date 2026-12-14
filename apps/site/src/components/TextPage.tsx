@@ -15,7 +15,7 @@ export function TextPage({ title, lead, sections }: { title: string; lead: React
     <div className="wrap pb-16 pt-8">
       <h1 className="text-h1">{title}</h1>
       <div className={PROSE}>{lead}</div>
-      <div className="mt-8 grid items-start gap-x-10 gap-y-2 lg:grid-cols-[14rem_minmax(0,1fr)]">
+      <div className="mt-8 grid grid-cols-1 items-start gap-x-10 gap-y-2 lg:grid-cols-[14rem_minmax(0,1fr)]">
         <nav aria-label="Ezen az oldalon" className="lg:sticky lg:top-4 lg:mt-10">
           <ul>
             {sections.map(({ id, title }) => (

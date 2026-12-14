@@ -17,7 +17,9 @@ export function CodeSource({ refs }: { refs: readonly CodeRef[] }) {
         return (
           <Fragment key={`${slug}/${file}/${line}`}>
             {i > 0 && "; "}
-            {app ? <a href={repoLink(app, file, line)} rel="noreferrer">{place}</a> : place}
+            {app
+              ? <a href={repoLink(app, file, line)} rel="noreferrer" title={file} className="max-sm:inline-flex max-sm:min-h-touch max-sm:items-center">{place}</a>
+              : place}
           </Fragment>
         );
       })}

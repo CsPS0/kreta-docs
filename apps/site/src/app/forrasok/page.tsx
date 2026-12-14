@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { type Confidence, confidenceOf } from "@kreta-docs/schema";
 import Link from "next/link";
-import { AppLinks } from "@/components/AppLinks";
+import { AppLinkList, AppLinks } from "@/components/AppLinks";
 import { Label } from "@/components/Label";
 import { type Section, TextPage } from "@/components/TextPage";
 import { getData } from "@/lib/data";
@@ -25,7 +25,7 @@ const LABELS: readonly { value: Confidence; meaning: string }[] = [
 ];
 
 const isOnCodeberg = ({ url }: { url: string }) => new URL(url).hostname === "codeberg.org";
-const CELL = "py-2.5 pr-4 align-top";
+const CELL = "py-2.5 pr-4 align-top last:pr-0";
 
 function sections(): Section[] {
   const { apps, sources, endpoints } = getData();
@@ -78,11 +78,11 @@ function sections(): Section[] {
             Hogy miért soroltunk egy projektet a családjába, az az alkalmazás oldalán olvasható. Ezek a családok
             állnak több tagból:
           </p>
-          <ul>
+          <ul className="list-none! pl-0!">
             {families.map((f) => (
-              <li key={f.family}>
-                <AppLinks apps={f.apps} />
-                {f.sources.length > 0 && `${f.apps.length > 0 ? ", " : ""}${f.sources.map((s) => `${s.name} (leírás)`).join(", ")}`}
+              <li key={f.family} className="border-b border-line pb-2">
+                <AppLinkList apps={f.apps} />
+                {f.sources.length > 0 && <span className="text-soft">Leírás: {f.sources.map((s) => s.name).join(", ")}</span>}
               </li>
             ))}
           </ul>
@@ -120,13 +120,13 @@ function sections(): Section[] {
         <>
           <p>
             Ezeknek a kódját olvastuk. A kód azóta változhatott, ezért minden hivatkozás pontosan arra a változatra
-            visz, amelyet láttunk. A név a projekt saját oldalára vezet ezen az oldalon belül.
+            visz, amelyet láttunk. A projekt neve az itteni leírására visz, a változat a kódjára.
           </p>
           <table className="mt-4 w-full max-w-[46rem] table-fixed text-left">
             <thead>
               <tr className="border-b border-line">
-                <th scope="col" className="w-[44%] py-2 pr-4">Projekt</th>
-                <th scope="col" className="w-[31%] py-2 pr-4">Licenc</th>
+                <th scope="col" className="w-[42%] py-2 pr-4">Projekt</th>
+                <th scope="col" className="w-[30%] py-2 pr-4">Licenc</th>
                 <th scope="col" className="py-2">Változat</th>
               </tr>
             </thead>
@@ -139,7 +139,7 @@ function sections(): Section[] {
                   <td className={CELL}><span className="flex min-h-touch items-center sm:min-h-0">{licenseName(app.license)}</span></td>
                   <td className={CELL}>
                     <a href={repoLink(app)} rel="noreferrer" aria-label={`${app.name}, az olvasott változat: ${app.commit.slice(0, 7)}`}
-                      className="flex min-h-touch items-center font-mono sm:min-h-0">
+                      className="flex min-h-touch items-center whitespace-nowrap font-mono text-small sm:min-h-0">
                       {app.commit.slice(0, 7)}
                     </a>
                   </td>
