@@ -3,36 +3,69 @@ group: mobile
 host: school
 path: /ellenorzo/v3/sajat/BejelentettSzamonkeresek
 address: confirmed
-quirks: []
+title: Bejelentett számonkérések
+summary: A tanárok által előre bejelentett dolgozatokat és feleléseket adja, témával, móddal és az óra sorszámával.
+why:
+  text: A kliensek ebből jelzik előre a dolgozatokat, és ebből írnak naptárbejegyzést vagy emlékeztetőt.
+  origin: our-reading
+quirks:
+  - A számonkérés napja a `Datum`, a bejelentésé a `BejelentesDatuma`.
+  - A számonkérés módja `Modja` néven jön, nem `Mod` néven, mint az értékeléseknél. A toll a `Mod` mezőt olvassa.
+  - A kreta és az okos-kreta szerint egyszerre legfeljebb egy hónap kérhető le, ezért részletekben kérdeznek. A kreta szerzőjének próbája szerint a `datumIg` napja is benne van a válaszban.
+  - "Dátum helyett azonosítókkal is lehet kérdezni: az e-kreta-hun0r és a kreta-js a `Uids` paramétert is ismeri, a kreta-js pontosvesszővel fűzi össze az azonosítókat."
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
+    effect: read
+    params:
+      - name: datumTol
+        in: query
+        required: false
+        note: Sok kliens nem küldi. Aki küldi, többnyire `yyyy-MM-dd` alakban teszi, a kreta-api időponttal együtt.
+      - name: datumIg
+        in: query
+        required: false
+      - name: Uids
+        in: query
+        required: false
+        note: Számonkérések azonosítói, dátum helyett; több érték pontosvesszővel.
+    response: MobilSzamonkeres[]
     errors: []
 usage:
   - app: app-legacy
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Szinkronizáláskor tölti le a bejelentett számonkéréseket.
     evidence:
       - file: refilc_kreta_api/lib/client/api.dart
         line: 117
+      - file: refilc_kreta_api/lib/providers/exam_provider.dart
+        line: 81
   - app: bru02-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az `ExamProvider` tölti le és tárolja el a számonkéréseket.
     evidence:
       - file: lib/client/api.dart
         line: 61
+      - file: lib/providers/exam_provider.dart
+        line: 42
   - app: chalkbot
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A számonkéréseket kiíró parancs és az értesítő kéri le.
     evidence:
       - file: utils/commonEndpoints.json
         line: 10
+      - file: commands/szamonkeresek.js
+        line: 18
+      - file: utils/kretaNotify.js
+        line: 27
   - app: e-kreta-hun0r
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "Két függvénye van rá: a `getAnnouncedTestsByDate` dátumokkal, a `getAnnouncedTestsByUids` azonosítókkal kérdez."
     evidence:
       - file: e_kreta/api/kreta_api.py
         line: 93
@@ -43,181 +76,280 @@ usage:
       - file: e_kreta/api/kreta_api.py
         line: 103
   - app: e-kreta-hun0r-2-0
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `get_announced_tests` függvénye kéri le, szűrhető dátumra.
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 77
   - app: ekreta-rs
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A `fetch_announced_tests` függvény kéri le, nem kötelező kezdő és záró dátummal.
     evidence:
       - file: src/endpoints/announced_tests.rs
         line: 24
+      - file: src/account.rs
+        line: 102
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A számonkérések oldala kéri le.
     evidence:
       - file: src/app/_services/kreta-v3.service.ts
         line: 54
+      - file: src/app/tests/tests.page.ts
+        line: 59
   - app: firka
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Szinkronizáláskor és az órára küldött adatok előtt kéri le.
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 65
+      - file: firka/lib/api/client/kreta_client.dart
+        line: 770
+      - file: firka/lib/services/wear_sync_cache.dart
+        line: 58
   - app: folio
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Szinkronizáláskor tölti le a bejelentett számonkéréseket.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 131
+      - file: folio_kreta_api/lib/providers/exam_provider.dart
+        line: 81
   - app: grafit
     method: GET
-    state: unchecked
+    state: called
+    how: Szinkronizáláskor és a háttérben futó értesítés-ellenőrzéskor kéri le.
     evidence:
       - file: app/src/main/java/hu/grafit/data/KretaSync.kt
         line: 191
   - app: kr-ta-api-try
     method: GET
-    state: unchecked
+    state: called
+    how: A saját webes felületének szervere kéri le, a felületről kapott dátumokkal.
     evidence:
       - file: server.js
         line: 240
+      - file: server.js
+        line: 404
   - app: kreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A `kreta-combine` eszköz kéri le, legfeljebb egyhónapos részletekben.
     evidence:
       - file: kreta-rs/src/client/exam.rs
         line: 20
+      - file: kreta-combine/src/receive.rs
+        line: 41
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `GetAnnouncedTests` függvénye kéri le, nem kötelező kezdő és záró dátummal.
     evidence:
       - file: MobileApi.cs
         line: 45
   - app: kreta-homeassistant
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Minden frissítéskor lekéri, hónapos részletekben.
     evidence:
       - file: custom_components/kreta/api/client.py
         line: 276
+      - file: custom_components/kreta/coordinator.py
+        line: 238
   - app: kreta-ical
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Hónaponként kéri le az egész tanévet, és iCal-naptárat készít belőle.
     evidence:
       - file: tests_ical.py
         line: 136
+      - file: tests_ical.py
+        line: 210
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A `getAnnouncedTests` dátumokkal, a `getAnnouncedTestsByUids` azonosítókkal kéri le.
     evidence:
       - file: src/api.ts
         line: 44
+      - file: src/lib/MobileApiV3.ts
+        line: 114
+      - file: src/lib/MobileApiV3.ts
+        line: 144
   - app: kreta-plusz
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kezdőképernyőhöz kéri le a szerver, alapesetben 60 nappal korábbi kezdettel.
     evidence:
       - file: kreta_plusz/config.py
         line: 36
+      - file: kreta_plusz/blueprints/data.py
+        line: 43
   - app: kreta-tui
     method: GET
-    state: unchecked
+    state: called
+    how: A terminálos felület számonkéréseihez kéri le, dátum nélkül.
     evidence:
       - file: src/api/client.rs
         line: 88
+      - file: src/app.rs
+        line: 397
   - app: kretaplusz
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az oldal a saját szerverén keresztül kéri le a számonkéréseket.
     evidence:
       - file: app.py
         line: 44
+      - file: app.py
+        line: 293
+      - file: public/index.html
+        line: 366
   - app: kreten-desktop
     method: GET
-    state: unchecked
+    state: called
+    how: Szinkronizáláskor kéri le, a tanév kezdetétől.
     evidence:
       - file: crates/kreten-core/src/sync.rs
         line: 118
+      - file: crates/kreten-core/src/sync.rs
+        line: 173
   - app: micr0softstore-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az áttekintőhöz kéri le a számonkéréseket.
     evidence:
       - file: kreta_utils.py
         line: 84
+      - file: app.py
+        line: 176
+      - file: app.py
+        line: 271
   - app: nexus-chat
     method: GET
-    state: unchecked
+    state: called
+    how: A teljes betöltés részeként kéri le, 7 nappal korábbi kezdettel.
     evidence:
       - file: src/lib/kreta/server.ts
         line: 122
+      - file: src/lib/kreta/server.ts
+        line: 131
   - app: novynaplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Szinkronizáláskor kéri le a számonkéréseket.
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 46
+      - file: lib/API/requestHandler.dart
+        line: 482
   - app: okos-kreta
     method: GET
-    state: unchecked
+    state: called
+    how: A múlt héttől hat héttel előre kéri le, 28 napos részletekben.
     evidence:
       - file: custom_components/okos_kreta/api.py
         line: 355
+      - file: custom_components/okos_kreta/coordinator.py
+        line: 170
   - app: pala
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A bejelentett számonkéréseket kéri le.
     evidence:
       - file: lib/api/api.dart
         line: 151
+      - file: lib/api/client.dart
+        line: 813
+      - file: extension/shared/kreta_api.js
+        line: 1234
   - app: radir
     method: GET
-    state: unchecked
+    state: called
+    how: Az iskolai adatok frissítésekor kéri le.
     evidence:
       - file: RadirKit/Sources/RadirKit/School/SchoolData.swift
         line: 234
+      - file: Radir/App/SchoolModel.swift
+        line: 41
   - app: rm2-vellum-packages
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Szinkronizáláskor kéri le, 14 nappal korábbi kezdettel.
     evidence:
       - file: tinta/backend/app.go
         line: 125
+      - file: tinta/backend/app.go
+        line: 130
   - app: sulihub
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Dátumszakaszokban kéri le a saját adatbázisába.
     evidence:
       - file: kreta_api.py
         line: 640
+      - file: kreta_api_sync.py
+        line: 185
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Szinkronizáláskor és a háttérben futó értesítés-ellenőrzéskor kéri le.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 201
+      - file: folio_kreta_api/lib/providers/exam_provider.dart
+        line: 82
+      - file: folio/lib/helpers/update_notifier.dart
+        line: 354
   - app: tinta-naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kezdőképernyő, a háttérben futó értesítő és az órás alkalmazás is lekéri.
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 66
       - file: shared/kreta_config.json
         line: 18
+      - file: lib/services/kreta_client.dart
+        line: 1829
+      - file: android/app/src/main/kotlin/hu/mlnlbrt/tintanaplo/KretaSyncWorker.kt
+        line: 128
+      - file: wear/src/main/kotlin/hu/mlnlbrt/tintanaplo/wear/data/KretaWearApiClient.kt
+        line: 241
   - app: toll
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Szinkronizáláskor kéri le, dátum nélkül.
     evidence:
       - file: backend/kreta/exams.go
         line: 18
+      - file: backend/db/sync.go
+        line: 63
   - app: uzenofuzet
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A számonkéréseket adó eszköz kéri le, alapesetben a következő 30 napra.
     evidence:
       - file: core/src/mcp/kretaTools.ts
         line: 263
+      - file: core/src/mcp/kretaTools.ts
+        line: 198
+      - file: core/src/mcp/kretaTools.ts
+        line: 197
   - app: weboldal
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kezdőképernyőhöz kéri le a szerver, alapesetben 60 nappal korábbi kezdettel.
     evidence:
       - file: zsirkreta/config.py
         line: 66
+      - file: zsirkreta/blueprints/data.py
+        line: 68
 sources:
   - ekreta-api-2023
   - ekreta-docs-v3

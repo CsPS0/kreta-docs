@@ -2,95 +2,154 @@ id: mobile/sajat-ertekelesek-atlagok-osztalyatlagok
 group: mobile
 host: school
 path: /ellenorzo/v3/sajat/Ertekelesek/Atlagok/OsztalyAtlagok
-address: assumed
-quirks: []
+address: confirmed
+title: Osztályátlagok tantárgyanként
+summary: Tantárgyanként megadja a tanuló saját átlagát, az osztály vagy csoport átlagát és a kettő különbségét.
+why:
+  text: A tanuló jegyeiből csak a saját átlaga számolható ki; az osztály átlagához ez a lekérdezés kell.
+  origin: our-reading
+quirks:
+  - Az `oktatasiNevelesiFeladatUid` értéke az OsztalyCsoportok válaszából jön, `OktatasNevelesiFeladat.Uid` néven, `szám,Név` alakban. A kliensek háromféleképpen küldik, és nem ismert, melyiket várja a szerver.
+  - "Első alak, a teljes azonosító egyszer (`?oktatasiNevelesiFeladatUid=7,Gimnazium`): app-legacy, bru02-kreten, folio, novynaplo, pala, proxy, radir, tinta. A könyvtárak közül az e-kreta-hun0r, az e-kreta-hun0r-2-0, a kreta-api és a kreta-js is egyszer küldi, amit kap."
+  - "Második alak, a vesszőnél levágott azonosító egyszer (`?oktatasiNevelesiFeladatUid=7`): csak a kreten-desktop próbálja, elsőként."
+  - "Harmadik alak, a levágott azonosító kétszer, ugyanazzal a névvel (`?oktatasiNevelesiFeladatUid=7&oktatasiNevelesiFeladatUid=7`): uzenofuzet. A firka és a grafit kódja is így állítja össze, de egyik sem hívja. Az uzenofuzet megjegyzése szerint a szerver kétszer várja a paramétert."
+  - A kreten-desktop mindhárom alakot végigpróbálja. A megjegyzése szerint a szerver HTTP 500 választ ad arra, amelyiket nem fogadja el.
+  - Egy tanulónak több csoportja lehet. A pala és a kreten-desktop az `Osztaly` típusút keresi, az uzenofuzet minden különböző feladat-azonosítóra kérdez, a proxy azt, amelyikhez a jegy tartozik, a többi alkalmazás a lista első elemét.
+  - Az iskola letilthatja az osztályátlagot. A novynaplo és a kreten-desktop előbb a tanulói adatlap `IsOsztalyAtlagMegjeleniteseEllenorzoben` beállítását nézi meg.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
-    errors: []
+    effect: read
+    params:
+      - name: oktatasiNevelesiFeladatUid
+        in: query
+        required: unknown
+        note: Három alakban küldik; lásd a megjegyzéseket.
+      - name: tantargyUid
+        in: query
+        required: false
+        note: Egy tantárgyra szűkít. A proxy és a kreta-js mindig küldi (a kreta-js üresen is), az e-kreta-hun0r, az e-kreta-hun0r-2-0 és a kreta-api csak akkor, ha megkapja.
+    response: MobilOsztalyAtlag[]
+    errors:
+      - "500: a kreten-desktop a paraméter következő alakjával próbálja újra."
 usage:
   - app: app-legacy
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az osztályátlagokat tölti le a jegyek után, a teljes azonosítót egyszer küldi.
     evidence:
       - file: refilc_kreta_api/lib/client/api.dart
         line: 114
+      - file: refilc_kreta_api/lib/client/api.dart
+        line: 24
+      - file: refilc_kreta_api/lib/providers/grade_provider.dart
+        line: 195
   - app: bru02-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A `GradeProvider` kéri le az osztályátlagokat, a teljes azonosítót egyszer küldi.
     evidence:
       - file: lib/client/api.dart
         line: 59
+      - file: lib/client/api.dart
+        line: 16
+      - file: lib/providers/grade_provider.dart
+        line: 60
   - app: e-kreta-hun0r
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `getClassAverage` függvénye kéri le, a feladat- és a tantárgyazonosítót egyszer küldi.
     evidence:
       - file: e_kreta/api/kreta_api.py
         line: 107
       - file: e_kreta/api/kreta_api.py
         line: 113
   - app: e-kreta-hun0r-2-0
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A `get_class_average` és a `get_subject_average` függvény is ezt a címet kéri le, mindkettő egyszer küldi az azonosítót.
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 95
       - file: src/kreta/mobile/endpoints.py
         line: 351
   - app: firka
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A `getClassGroupAverages` függvény a vesszőnél levágott azonosítót kétszer küldené, de semmi nem hívja.
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 53
+      - file: firka/lib/api/client/kreta_client.dart
+        line: 608
   - app: folio
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Szinkronizáláskor tölti le az osztályátlagokat, a teljes azonosítót egyszer küldi.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 127
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 24
+      - file: folio_kreta_api/lib/providers/grade_provider.dart
+        line: 207
   - app: grafit
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A `getClassGroupAverages` függvény a vesszőnél levágott azonosítót kétszer küldené, de csak a teszt hívja.
     evidence:
       - file: app/src/main/java/hu/grafit/data/KretaSync.kt
         line: 248
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `GetClassAverage` függvénye kéri le; a kapott azonosítót egyszer küldi, mellé tantárgyat is lehet adni.
     evidence:
       - file: MobileApi.cs
         line: 50
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A `getClassAverage` függvény kéri le; a kapott azonosítót egyszer küldi, mellé mindig ad `tantargyUid` paramétert is.
     evidence:
       - file: src/api.ts
         line: 46
+      - file: src/lib/MobileApiV3.ts
+        line: 161
   - app: kreten-desktop
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "Három alakot próbál sorban: levágott azonosító egyszer, levágott kétszer, végül a teljes egyszer."
     evidence:
       - file: crates/kreten-core/src/sync.rs
         line: 332
+      - file: crates/kreten-core/src/sync.rs
+        line: 338
+      - file: crates/kreten-core/src/sync.rs
+        line: 415
   - app: micr0softstore-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A `get_class_averages` függvény paraméter nélkül kérné le, de semmi nem hívja.
     evidence:
       - file: kreta_utils.py
         line: 82
+      - file: kreta_utils.py
+        line: 390
   - app: novynaplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Csak akkor kéri le, ha az iskola engedi az osztályátlag megjelenítését; a teljes azonosítót egyszer küldi.
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 42
+      - file: lib/API/requestHandler.dart
+        line: 1085
   - app: pala
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az osztályátlagokat kéri le, az osztály teljes azonosítóját egyszer küldi.
     evidence:
       - file: extension/shared/kreta_api.js
         line: 1220
@@ -98,38 +157,55 @@ usage:
         line: 145
       - file: lib/models/class_average.dart
         line: 1
+      - file: lib/api/client.dart
+        line: 671
   - app: proxy
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A jegyösszesítőhöz tantárgyanként külön kéri le, a teljes azonosítóval és `tantargyUid` paraméterrel.
     evidence:
       - file: src/services/grades.ts
         line: 14
+      - file: src/services/grades.ts
+        line: 107
   - app: radir
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A jegyekkel együtt kéri le, az első csoport teljes azonosítóját egyszer küldi.
     evidence:
       - file: RadirKit/Sources/RadirKit/Grades/GradesService.swift
         line: 38
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Szinkronizáláskor tölti le az osztályátlagokat, a teljes azonosítót egyszer küldi.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 197
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 29
+      - file: folio_kreta_api/lib/providers/grade_provider.dart
+        line: 208
   - app: tinta-naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A címet összeállító függvény kétszer írná bele az azonosítót, de semmi nem hívja.
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 54
   - app: uzenofuzet
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az átlagokat adó eszköz minden feladattípusra lekéri; a vesszőnél levágott azonosítót kétszer küldi.
     evidence:
       - file: core/src/kreta/client.ts
         line: 98
       - file: core/src/mcp/kretaTools.ts
         line: 323
+      - file: core/src/mcp/kretaTools.ts
+        line: 321
+      - file: core/src/mcp/shape.ts
+        line: 95
 sources:
   - ekreta-api-2023
   - ekreta-docs-v3

@@ -3,77 +3,146 @@ group: mobile
 host: school
 path: /ellenorzo/v3/sajat/HaziFeladatok/{}
 address: confirmed
-quirks: []
+title: Egy házi feladat
+summary: "Egyetlen házi feladat teljes tartalmát adja: a szöveget, a határidőt és a csatolmányokat."
+why:
+  text: A lista elemeiből a szöveg hiányozhat, az órarendben pedig csak a feladat azonosítója szerepel; a részletekhez ez kell.
+  origin: our-reading
+quirks:
+  - Az azonosító a lista `Uid` mezője vagy az óra `HaziFeladatUid` mezője. A tinta-naplo a vesszőnél levágja, a többi kliens változatlanul küldi.
+  - Az app-legacy, a bru02-kreten, a folio, a novynaplo és a tinta a lista minden elemére külön kérést küld.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
       - name: id
         in: path
         required: true
+        note: A házi feladat azonosítója.
+    response: MobilHaziFeladat
     errors: []
 usage:
+  - app: app-legacy
+    method: GET
+    state: called
+    how: A lista minden elemét külön is lekéri, és ezt a választ tárolja el.
+    evidence:
+      - file: refilc_kreta_api/lib/client/api.dart
+        line: 118
+      - file: refilc_kreta_api/lib/providers/homework_provider.dart
+        line: 106
+  - app: bru02-kreten
+    method: GET
+    state: called
+    how: A `HomeworkProvider` a lista minden elemét külön is lekéri.
+    evidence:
+      - file: lib/client/api.dart
+        line: 62
+      - file: lib/providers/homework_provider.dart
+        line: 47
   - app: e-kreta-hun0r
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `getHomework` függvénye kér le vele egy feladatot.
     evidence:
       - file: e_kreta/api/kreta_api.py
         line: 169
       - file: e_kreta/api/kreta_api.py
         line: 172
   - app: e-kreta-hun0r-2-0
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `get_homework` függvénye kér le vele egy feladatot.
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 199
   - app: ellenorzo
     method: GET
-    state: unchecked
+    state: called
+    how: Az óra házi feladatait mutató oldal kér le vele egy feladatot.
     evidence:
       - file: src/app/_services/kreta-v3.service.ts
         line: 369
+      - file: src/app/timetable-homeworks/timetable-homeworks.page.ts
+        line: 53
+  - app: folio
+    method: GET
+    state: called
+    how: A lista minden elemét külön is lekéri, és ezt a választ tárolja el.
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 132
+      - file: folio_kreta_api/lib/providers/homework_provider.dart
+        line: 105
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `GetHomework` függvénye kér le vele egy feladatot.
     evidence:
       - file: MobileApi.cs
         line: 105
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A `getHomework` függvény kér le vele egy feladatot.
     evidence:
       - file: src/api.ts
         line: 129
+      - file: src/lib/MobileApiV3.ts
+        line: 305
   - app: novynaplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A lista elemeihez és az órákhoz kötött feladatokhoz kéri le a teljes szöveget.
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 49
+      - file: lib/API/requestHandler.dart
+        line: 858
   - app: pala
     method: GET
-    state: unchecked
+    state: defined-only
+    how: A cím azonosítóval is összeállítható, de azonosítót semmi nem ad át neki.
     evidence:
       - file: lib/api/api.dart
         line: 99
   - app: radir
     method: GET
-    state: unchecked
+    state: called
+    how: Csak akkor kéri le, ha a listában a feladatnak nincs szövege.
     evidence:
       - file: RadirKit/Sources/RadirKit/School/SchoolData.swift
         line: 247
+      - file: RadirKit/Sources/RadirKit/School/SchoolData.swift
+        line: 248
+  - app: tinta
+    method: GET
+    state: called
+    how: A lista minden elemét külön is lekéri, és ezt a választ tárolja el.
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 202
+      - file: folio_kreta_api/lib/providers/homework_provider.dart
+        line: 112
   - app: tinta-naplo
-    method: unknown
-    state: docs-only
+    method: GET
+    state: called
+    how: Akkor kéri le, ha egy órához tartozó feladat nincs benne a listában; az azonosítót a vesszőnél levágja.
     evidence:
       - file: lib/services/kreta_client.dart
         line: 1592
+      - file: lib/services/kreta_client.dart
+        line: 1609
+      - file: lib/screens/timetable_screen.dart
+        line: 1050
+      - file: lib/services/kreta_client.dart
+        line: 2467
   - app: uzenofuzet
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Egy házi feladat részleteit adó eszköz kéri le.
     evidence:
       - file: core/src/mcp/kretaTools.ts
         line: 300

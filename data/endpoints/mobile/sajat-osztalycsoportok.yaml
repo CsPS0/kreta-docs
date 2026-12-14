@@ -3,151 +3,216 @@ group: mobile
 host: school
 path: /ellenorzo/v3/sajat/OsztalyCsoportok
 address: confirmed
-quirks: []
+title: Osztályok és csoportok
+summary: A tanuló osztályát és csoportjait adja, a hozzájuk tartozó nevelési-oktatási feladattal és az osztályfőnök azonosítójával.
+why:
+  text: Az átlagok lekéréséhez kell az itt szereplő `OktatasNevelesiFeladat.Uid`; a legtöbb kliens csak ezért hívja.
+  origin: our-reading
+quirks:
+  - Nem ismert, hogy a lista sorrendje állandó-e. A legtöbb kliens az első elemet veszi; a pala és a kreten-desktop az `Osztaly` típusút keresi.
+  - Az `OktatasNevelesiFeladat.Uid` alakja `szám,Név`; hogy az átlagoknál levágva vagy egészben kell-e, lásd az OsztalyAtlagok megjegyzéseit.
+  - Az `OsztalyFonok` csak azonosítót ad, nevet nem; a nevet és az elérhetőséget az Osztalyfonokok cím adja meg.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    response: MobilOsztalyCsoport[]
     errors: []
 usage:
   - app: app-legacy
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A lista első eleméből veszi az átlagokhoz kellő feladat-azonosítót.
     evidence:
       - file: refilc_kreta_api/lib/client/api.dart
         line: 112
+      - file: refilc_kreta_api/lib/providers/grade_provider.dart
+        line: 188
   - app: bru02-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A `GradeProvider` a lista első eleméből veszi az átlagokhoz kellő azonosítót.
     evidence:
       - file: lib/client/api.dart
         line: 58
+      - file: lib/providers/grade_provider.dart
+        line: 56
   - app: chalkbot
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: Csak a cím szerepel a kódban, semmi nem hívja.
     evidence:
       - file: utils/commonEndpoints.json
         line: 8
   - app: e-kreta-hun0r
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `getGroups` függvénye kéri le.
     evidence:
       - file: e_kreta/api/kreta_api.py
         line: 155
       - file: e_kreta/api/kreta_api.py
         line: 158
   - app: e-kreta-hun0r-2-0
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `get_groups` függvénye kéri le.
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 178
   - app: ekreta-rs
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A `fetch_classes` függvény kéri le.
     evidence:
       - file: src/endpoints/classes.rs
         line: 24
+      - file: src/account.rs
+        line: 99
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az átlagok lekérése előtt az első elem feladat-azonosítóját veszi ki belőle.
     evidence:
       - file: src/app/_services/kreta-v3.service.ts
         line: 48
+      - file: src/app/_models/user.ts
+        line: 1031
   - app: firka
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Belépéskor kéri le és menti el.
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 41
+      - file: firka/lib/api/client/kreta_client.dart
+        line: 637
+      - file: firka/lib/api/client/kreta_client.dart
+        line: 227
   - app: folio
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A lista első eleméből veszi az átlagokhoz kellő feladat-azonosítót.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 125
+      - file: folio_kreta_api/lib/providers/grade_provider.dart
+        line: 190
   - app: grafit
     method: GET
-    state: unchecked
+    state: called
+    how: Szinkronizáláskor menti el a tanuló csoportjait.
     evidence:
       - file: app/src/main/java/hu/grafit/data/KretaSync.kt
         line: 182
   - app: kr-ta-api-try
     method: GET
-    state: unchecked
+    state: called
+    how: A saját webes felületének szervere kéri le, paraméter nélkül.
     evidence:
       - file: server.js
         line: 235
+      - file: server.js
+        line: 404
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `GetGroups` függvénye kéri le.
     evidence:
       - file: MobileApi.cs
         line: 90
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A `getGroups` függvény kéri le.
     evidence:
       - file: src/api.ts
         line: 52
+      - file: src/lib/MobileApiV3.ts
+        line: 282
   - app: kreten-desktop
     method: GET
-    state: unchecked
+    state: called
+    how: Szinkronizáláskor kéri le, és az aktív osztályt veszi előre az átlagok lekéréséhez.
     evidence:
       - file: crates/kreten-core/src/sync.rs
         line: 86
+      - file: crates/kreten-core/src/sync.rs
+        line: 173
   - app: micr0softstore-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: Van rá függvény, de az alkalmazásban semmi nem hívja.
     evidence:
       - file: kreta_utils.py
         line: 81
   - app: novynaplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az első elem feladat-azonosítóját veszi ki belőle az osztályátlagokhoz.
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 40
+      - file: lib/API/requestHandler.dart
+        line: 1052
   - app: pala
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az osztályt keresi meg benne, hogy az osztályátlagokhoz legyen feladat-azonosító.
     evidence:
       - file: lib/api/api.dart
         line: 143
+      - file: lib/api/client.dart
+        line: 660
+      - file: extension/shared/kreta_api.js
+        line: 1214
   - app: proxy
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A jegyösszesítőhöz kéri le, hogy legyen feladat-azonosító az átlagokhoz.
     evidence:
       - file: src/services/classgroups.ts
         line: 6
+      - file: src/services/grades.ts
+        line: 57
   - app: radir
     method: GET
-    state: unchecked
+    state: called
+    how: Az első elem feladat-azonosítóját veszi ki belőle az átlagokhoz.
     evidence:
       - file: RadirKit/Sources/RadirKit/Grades/GradesService.swift
         line: 35
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A lista első eleméből veszi az átlagokhoz kellő azonosítót, a kérdőívekhez pedig az osztályfőnökét.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 195
+      - file: folio_kreta_api/lib/providers/grade_provider.dart
+        line: 191
+      - file: folio_kreta_api/lib/providers/questionnaire_provider.dart
+        line: 80
   - app: tinta-naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A címet összeállító függvény megvan, de semmi nem hívja.
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 42
   - app: uzenofuzet
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A `kreta_class_groups` eszköz kéri le, és az átlagok előtt is ebből veszi a feladat-azonosítókat.
     evidence:
       - file: core/src/mcp/kretaTools.ts
         line: 233
       - file: core/src/mcp/kretaTools.ts
         line: 319
+      - file: core/src/mcp/kretaTools.ts
+        line: 170
 sources:
   - ekreta-api-2023
   - ekreta-docs-v3

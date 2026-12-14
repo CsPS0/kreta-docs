@@ -3,229 +3,360 @@ group: mobile
 host: school
 path: /ellenorzo/v3/sajat/TanuloAdatlap
 address: confirmed
-quirks: []
+title: Tanuló adatlapja
+summary: A tanuló személyes adatait, gondviselőit, bankszámláját és az iskola beállításait adja egy objektumban.
+why:
+  text: Belépés után innen lesz meg a név és az iskola neve, és innen derül ki, mely modulokat és adatokat engedi az iskola.
+  origin: our-reading
+quirks:
+  - A `TanevUid` tanévenként változik; a sulihub csak ezt olvassa ki, hogy észrevegye a tanévváltást.
+  - Az oktatási azonosító és az osztály neve nincs benne (kreta-homeassistant), ezek a TovabbiAdatok címen vannak.
+  - Az `Intezmeny.Rendszermodulok` mutatja, be van-e kapcsolva például a `LEP`, a `NEP` vagy az `Eugyintezes`; a tinta ettől teszi függővé a hozzájuk tartozó kéréseket.
+  - A `Bankszamla.IsReadOnly` és az `IsElerhetosegSzerkesztheto` jelzi, hogy a tanuló módosíthatja-e ezeket az adatokat.
+  - "Az `IsNincsFelugyeletiJoga` tagadó értelmű: igaz, ha nincs felügyeleti jog. A kreta-api `hasParentalRights` néven, fordított jelentésű néven veszi át."
+  - Sok személyes adat van benne; naplóba és hibajelentésbe ne kerüljön.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
-    errors: []
+    response: MobilTanuloAdatlap
+    errors:
+      - "409 `IntezmenyMarTanevetValtott` szöveggel: az ellenorzo úgy veszi, hogy az iskola már új tanévre váltott. Minden kérésénél figyeli."
 usage:
   - app: app-legacy
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Belépéskor és szinkronizáláskor tölti le a tanuló nevét és adatait.
     evidence:
       - file: refilc_kreta_api/lib/client/api.dart
         line: 109
+      - file: refilc/lib/api/login.dart
+        line: 150
+      - file: refilc/lib/api/login.dart
+        line: 273
+      - file: refilc/lib/api/providers/sync.dart
+        line: 134
   - app: asztal
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A tanuló nevét és születési dátumát olvassa ki.
     evidence:
       - file: api.py
         line: 220
+      - file: api.py
+        line: 219
   - app: bru02-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A cím és a hívást összeállító függvény megvan, de a könyvtárban semmi nem hívja.
     evidence:
       - file: lib/client/api.dart
         line: 55
   - app: chalkbot
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A `whoami` parancs írja ki belőle a tanuló adatait.
     evidence:
       - file: utils/commonEndpoints.json
         line: 5
+      - file: commands/whoami.js
+        line: 15
   - app: e-kreta-hun0r
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `getStudent` függvénye kéri le.
     evidence:
       - file: e_kreta/api/kreta_api.py
         line: 240
       - file: e_kreta/api/kreta_api.py
         line: 243
   - app: e-kreta-hun0r-2-0
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `get_student` függvénye kéri le.
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 336
   - app: ekreta-rs
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A `fetch_info` függvény kéri le.
     evidence:
       - file: src/endpoints/user_info.rs
         line: 42
+      - file: src/account.rs
+        line: 83
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A felhasználói oldal és a belépés utáni betöltés kéri le.
     evidence:
       - file: src/app/_services/kreta-v3.service.ts
         line: 47
+      - file: src/app/_models/user.ts
+        line: 290
+      - file: src/app/user/user.page.ts
+        line: 46
   - app: firka
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Belépéskor és a kezdőlap frissítésekor kéri le.
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 38
+      - file: firka/lib/api/client/kreta_client.dart
+        line: 616
+      - file: firka/lib/api/client/kreta_client.dart
+        line: 226
   - app: folio
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Belépéskor, szinkronizáláskor és a bankszámla mentése után kéri le.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 122
+      - file: folio/lib/api/login.dart
+        line: 99
+      - file: folio/lib/api/providers/sync.dart
+        line: 119
+      - file: folio_mobile_ui/lib/screens/settings/profile_screen.dart
+        line: 226
   - app: grafit
     method: GET
-    state: unchecked
+    state: called
+    how: Szinkronizáláskor olvassa be a tanuló adatait.
     evidence:
       - file: app/src/main/java/hu/grafit/data/KretaSync.kt
         line: 177
   - app: kr-ta-api-try
     method: GET
-    state: unchecked
+    state: called
+    how: A saját webes felületének szervere kéri le, paraméter nélkül.
     evidence:
       - file: server.js
         line: 234
+      - file: server.js
+        line: 404
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `GetStudent` függvénye kéri le.
     evidence:
       - file: MobileApi.cs
         line: 170
   - app: kreta-homeassistant
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Minden frissítéskor lekéri, a beállításkor ezzel ellenőrzi a belépést is.
     evidence:
       - file: custom_components/kreta/api/client.py
         line: 164
       - file: custom_components/kreta/api/client.py
         line: 166
+      - file: custom_components/kreta/coordinator.py
+        line: 236
+      - file: custom_components/kreta/config_flow.py
+        line: 107
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A `getStudent` függvény kéri le.
     evidence:
       - file: src/api.ts
         line: 66
+      - file: src/lib/MobileApiV3.ts
+        line: 465
   - app: kreta-plusz
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kezdőképernyő adatai között kéri le a szerver.
     evidence:
       - file: kreta_plusz/config.py
         line: 31
+      - file: kreta_plusz/blueprints/data.py
+        line: 43
   - app: kreta-tui
     method: GET
-    state: unchecked
+    state: called
+    how: A terminálos felület indulásakor és frissítésekor kéri le.
     evidence:
       - file: src/api/client.rs
         line: 79
+      - file: src/app.rs
+        line: 394
   - app: kretaplusz
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A szerver továbbítaná a kérést, de az oldal nem kéri.
     evidence:
       - file: app.py
         line: 39
   - app: kreten-desktop
     method: GET
-    state: unchecked
+    state: called
+    how: Szinkronizáláskor letölti, és bankszámla módosítása előtt ebből nézi meg, hogy szerkeszthető-e.
     evidence:
       - file: crates/kreten-core/src/lib.rs
         line: 328
       - file: crates/kreten-core/src/sync.rs
         line: 83
+      - file: crates/kreten-core/src/sync.rs
+        line: 173
   - app: kretenkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kezdőablak a nevet és az iskolát írja ki belőle.
     evidence:
       - file: kreten - kreta/modules/TanluoAdatlap.cs
         line: 31
+      - file: kreten - kreta/WelcomeForm.cs
+        line: 98
   - app: micr0softstore-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kezdőlaphoz kéri le, és bankszámla módosítása előtt ebből nézi meg, hogy szerkeszthető-e.
     evidence:
       - file: kreta_utils.py
         line: 78
+      - file: app.py
+        line: 171
+      - file: app.py
+        line: 331
   - app: nexus-chat
     method: GET
-    state: unchecked
+    state: called
+    how: A teljes betöltés részeként kéri le a tanuló nevét és iskoláját.
     evidence:
       - file: src/lib/kreta/server.ts
         line: 122
+      - file: src/lib/kreta/server.ts
+        line: 131
   - app: novynaplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Belépés után kéri le a tanuló adatait.
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 37
+      - file: lib/API/requestHandler.dart
+        line: 305
   - app: okos-kreta
     method: GET
-    state: unchecked
+    state: called
+    how: Naponta egyszer kéri le, beállításkor pedig ezzel ellenőrzi a belépést.
     evidence:
       - file: custom_components/okos_kreta/api.py
         line: 341
+      - file: custom_components/okos_kreta/coordinator.py
+        line: 159
+      - file: custom_components/okos_kreta/config_flow.py
+        line: 84
   - app: pala
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A tanuló adatait kéri le a profilhoz.
     evidence:
       - file: lib/api/api.dart
         line: 140
+      - file: lib/api/client.dart
+        line: 683
+      - file: extension/shared/kreta_api.js
+        line: 1230
   - app: radir
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Belépéskor kéri le a tanuló adatait.
     evidence:
       - file: RadirKit/Sources/RadirKit/Kreta/KretaConstants.swift
         line: 16
+      - file: Radir/App/AppModel.swift
+        line: 95
   - app: rm2-vellum-packages
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az e-papíros táblagép szinkronizálásakor kéri le a nevet és az iskolát.
     evidence:
       - file: tinta/backend/app.go
         line: 120
+      - file: tinta/backend/app.go
+        line: 130
   - app: study-nest
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kezdőlap köszöntéséhez veszi ki belőle a nevet.
     evidence:
       - file: lib/controllers/kreta_controller.dart
         line: 131
+      - file: lib/pages/home/home.dart
+        line: 193
   - app: sulihub
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Csak a tanév azonosítóját olvassa ki belőle, hogy észrevegye a tanévváltást.
     evidence:
       - file: kreta_api.py
         line: 668
+      - file: app.py
+        line: 579
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Belépéskor, szinkronizáláskor és a bankszámla mentése után kéri le.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 180
+      - file: folio/lib/api/login.dart
+        line: 91
+      - file: folio/lib/api/providers/sync.dart
+        line: 154
+      - file: folio_mobile_ui/lib/screens/settings/profile_screen.dart
+        line: 228
   - app: tinta-naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kezdőképernyő adataival együtt kéri le.
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 39
       - file: shared/kreta_config.json
         line: 19
+      - file: lib/services/kreta_client.dart
+        line: 2405
+      - file: lib/services/kreta_client.dart
+        line: 2445
   - app: toll
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Belépéskor a nevet, a profilpanelhez a részletes adatokat kéri le.
     evidence:
       - file: backend/kreta/student.go
         line: 32
+      - file: app.go
+        line: 91
+      - file: app.go
+        line: 154
+      - file: frontend/src/components/ProfilePanel.tsx
+        line: 94
   - app: uzenofuzet
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A tanulói adatokat adó eszköz kéri le, és a kapcsolat ellenőrzésére is ezt hívja.
     evidence:
       - file: core/src/mcp/kretaTools.ts
         line: 209
       - file: core/src/mcp/kretaTools.ts
         line: 227
   - app: weboldal
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kezdőképernyő adatai között kéri le a szerver.
     evidence:
       - file: zsirkreta/config.py
         line: 61
+      - file: zsirkreta/blueprints/data.py
+        line: 68
 sources:
   - ekreta-api-2023
   - ekreta-docs-v3

@@ -3,136 +3,214 @@ group: mobile
 host: school
 path: /ellenorzo/v3/sajat/OrarendElemek
 address: confirmed
-quirks: []
+title: Órarend időszakra
+summary: A megadott napok óráit és a tanév rendjének napi eseményeit adja egy listában.
+why:
+  text: Az órarendet, az elmaradt és helyettesített órákat, valamint az órákhoz kötött házi feladatot és számonkérést is ebből lehet kiolvasni.
+  origin: our-reading
+quirks:
+  - A lista nem csak órákat tartalmaz. A `Tipus.Nev` értéke óránál `TanitasiOra` vagy `OrarendiOra`, naptári eseménynél `TanevRendjeEsemeny`; a kreta-homeassistant és a kretasync csak az első kettőt tartja meg.
+  - Az olyan elem, amelynek a kezdete és a vége azonos, nem óra, hanem a nap felirata (ekreta-rs).
+  - "Az időszak leghosszabb megengedett hossza forrásonként eltér: a kreta, a kr-ta-api-try és az okos-kreta egy hónapot ír, a kreta-ora és a kreten-desktop 42 napot. A kr-ta-api-try megjegyzése szerint a túl hosszú kérésre 400 a válasz."
+  - Nem egyértelmű, hogy a `datumIg` napja beleszámít-e. A kreta szerzője a saját fiókjával azt látta, hogy nem (2026. február), a kreta-ora megjegyzése szerint igen.
+  - Az időpontok UTC-ben vannak. A sulihub megjegyzése szerint a szűrés is az UTC szerinti napot nézi, ezért az első nap egész napos eseménye kimaradhat; a sulihub egy nappal korábbról kérdez.
+  - Elmaradt óránál az `Allapot.Nev` értéke `Elmaradt`, hiányzásnál a `TanuloJelenlet.Nev` értéke `Hianyzas`. Helyettesítésnél a `HelyettesTanarNeve` van kitöltve.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
-    errors: []
+    effect: read
+    params:
+      - name: datumTol
+        in: query
+        required: unknown
+        note: A kr-ta-api-try megjegyzése szerint dátum nélkül hiba a válasz. A kliensek többsége `yyyy-MM-dd` alakban küldi; néhány kliens, például a kreta-api, a pala és a tinta, időponttal együtt.
+      - name: datumIg
+        in: query
+        required: unknown
+    response: MobilOra[]
+    errors:
+      - "400: a kr-ta-api-try szerint túl hosszú időszaknál jön, ezért hónaponként kérdez."
 usage:
   - app: app-legacy
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kiválasztott hét óráit kéri le az órarend képernyőhöz.
     evidence:
       - file: refilc_kreta_api/lib/client/api.dart
         line: 116
+      - file: refilc_kreta_api/lib/providers/timetable_provider.dart
+        line: 117
   - app: asztal
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az aktuális hét óráit kéri le, `yyyy-MM-dd` alakú dátumokkal.
     evidence:
       - file: api.py
         line: 306
+      - file: api.py
+        line: 305
   - app: bru02-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A `TimetableProvider` egy hét óráit kéri le.
     evidence:
       - file: lib/client/api.dart
         line: 60
+      - file: lib/providers/timetable_provider.dart
+        line: 53
   - app: chalkbot
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: Csak a cím szerepel a kódban, semmi nem hívja.
     evidence:
       - file: utils/commonEndpoints.json
         line: 9
   - app: e-kreta-hun0r
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `getLessons` függvénye kéri le, kezdő és záró dátummal.
     evidence:
       - file: e_kreta/api/kreta_api.py
         line: 197
       - file: e_kreta/api/kreta_api.py
         line: 200
   - app: ekreta-rs
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A `fetch_timetable` függvény kéri le, a kezdő nap előtti este 11 órától.
     evidence:
       - file: src/endpoints/lessons.rs
         line: 105
+      - file: src/account.rs
+        line: 89
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A házi feladatok és az órarend oldala kéri le hetente, valamint az óraértesítések ütemezése.
     evidence:
       - file: src/app/_services/kreta-v3.service.ts
         line: 57
+      - file: src/app/homeworks/homeworks.page.ts
+        line: 65
+      - file: src/app/_models/user.ts
+        line: 528
   - app: firka
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Szinkronizáláskor, a widgethez és az órához kéri le, legfeljebb 14 napos részletekben.
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 56
+      - file: firka/lib/api/client/kreta_client.dart
+        line: 748
+      - file: firka/lib/data/widget.dart
+        line: 302
   - app: folio
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kiválasztott hét óráit kéri le az órarend képernyőhöz.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 130
+      - file: folio_kreta_api/lib/providers/timetable_provider.dart
+        line: 117
   - app: grafit
     method: GET
-    state: unchecked
+    state: called
+    how: Szinkronizáláskor e heti és jövő heti órákat kér, más hetet csak lapozáskor.
     evidence:
       - file: app/src/main/java/hu/grafit/data/KretaSync.kt
         line: 156
   - app: kr-ta-api-try
     method: GET
-    state: unchecked
+    state: called
+    how: A saját webes felületének szervere kéri le, alapesetben az aktuális hétre.
     evidence:
       - file: server.js
         line: 237
+      - file: server.js
+        line: 404
   - app: kreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A `kreta-combine` eszköz kéri le, legfeljebb egyhónapos részletekben.
     evidence:
       - file: kreta-rs/src/client/timetable.rs
         line: 22
+      - file: kreta-combine/src/receive.rs
+        line: 20
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `GetLessons` függvénye kéri le, nem kötelező kezdő és záró dátummal.
     evidence:
       - file: MobileApi.cs
         line: 120
   - app: kreta-homeassistant
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Minden frissítéskor lekéri az aktuális és a következő hetek óráit.
     evidence:
       - file: custom_components/kreta/api/client.py
         line: 220
+      - file: custom_components/kreta/coordinator.py
+        line: 237
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A `getLessons` függvény kéri le, alapesetben az utolsó 7 napra.
     evidence:
       - file: src/api.ts
         line: 59
+      - file: src/lib/MobileApiV3.ts
+        line: 359
   - app: kreta-ora
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A telefonos szinkronizálás kéri le, hogy az órarend az okosórán is meglegyen.
     evidence:
       - file: android/core/src/main/kotlin/hu/kretaora/core/net/KretaApi.kt
         line: 52
       - file: apple/KretaKit/Sources/KretaKit/Net/KretaAPI.swift
         line: 51
+      - file: android/core/src/main/kotlin/hu/kretaora/core/sync/SyncEngine.kt
+        line: 138
+      - file: apple/KretaKit/Sources/KretaKit/Sync/SyncEngine.swift
+        line: 154
   - app: kreta-plusz
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kezdőképernyőhöz kéri le a szerver, alapesetben az aktuális hétre.
     evidence:
       - file: kreta_plusz/config.py
         line: 33
+      - file: kreta_plusz/blueprints/data.py
+        line: 43
   - app: kreta-tui
     method: GET
-    state: unchecked
+    state: called
+    how: Egy hét óráit kéri le, hétfőtől a következő hétfőig.
     evidence:
       - file: src/api/client.rs
         line: 102
+      - file: src/app.rs
+        line: 415
   - app: kretaplusz
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Egy hét óráit kéri le a saját szerverén keresztül.
     evidence:
       - file: app.py
         line: 41
+      - file: app.py
+        line: 293
+      - file: public/index.html
+        line: 355
   - app: kretasync
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az órákat kéri le, hogy naptárba írja; a külön futtatható szkriptje is ezt hívja.
     evidence:
       - file: public/relay/kreta_relay.py
         line: 38
@@ -142,112 +220,174 @@ usage:
         line: 7
       - file: src/kreta/client.ts
         line: 151
+      - file: src/sync.ts
+        line: 57
   - app: kreten-desktop
     method: GET
-    state: unchecked
+    state: called
+    how: Szinkronizáláskor a tárolt időszakot, lapozáskor a kért napokat tölti le.
     evidence:
       - file: crates/kreten-core/src/lib.rs
         line: 255
       - file: crates/kreten-core/src/sync.rs
         line: 111
+      - file: crates/kreten-core/src/sync.rs
+        line: 173
   - app: micr0softstore-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az áttekintő és az órarend oldala kéri le.
     evidence:
       - file: kreta_utils.py
         line: 83
+      - file: app.py
+        line: 172
+      - file: app.py
+        line: 193
   - app: nexus-chat
     method: GET
-    state: unchecked
+    state: called
+    how: A teljes betöltés részeként kéri le, 7 nappal korábbtól 14 nappal későbbig.
     evidence:
       - file: src/lib/kreta/server.ts
         line: 122
+      - file: src/lib/kreta/server.ts
+        line: 131
   - app: novynaplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az előző, a mostani és a következő hét óráit kéri le.
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 43
+      - file: lib/API/requestHandler.dart
+        line: 689
   - app: okos-kreta
     method: GET
-    state: unchecked
+    state: called
+    how: Minden frissítéskor lekéri, 28 napos részletekben.
     evidence:
       - file: custom_components/okos_kreta/api.py
         line: 352
+      - file: custom_components/okos_kreta/coordinator.py
+        line: 171
   - app: pala
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A megnyitott hét óráit kéri le.
     evidence:
       - file: extension/shared/kreta_api.js
         line: 1698
       - file: lib/api/api.dart
         line: 148
+      - file: lib/api/client.dart
+        line: 701
+      - file: extension/shared/kreta_api.js
+        line: 1232
   - app: proxy
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A heti órarendet adó saját címéhez kéri le.
     evidence:
       - file: src/services/timetable.ts
         line: 17
+      - file: src/routes/student.ts
+        line: 28
   - app: radir
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az órarend betöltésekor kéri le a hét óráit.
     evidence:
       - file: RadirKit/Sources/RadirKit/Timetable/TimetableService.swift
         line: 8
-      - file: marketing/og/og-api.html
-        line: 37
+      - file: Radir/Timetable/TimetableModel.swift
+        line: 41
   - app: rm2-vellum-packages
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Szinkronizáláskor két külön kéréssel tölti le a mostani és a következő hetet.
     evidence:
       - file: tinta/backend/app.go
         line: 121
       - file: tinta/backend/app.go
         line: 122
+      - file: tinta/backend/app.go
+        line: 130
   - app: sulihub
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Dátumszakaszokban kéri le a saját adatbázisába, egy nappal korábbi kezdettel.
     evidence:
       - file: kreta_api.py
         line: 617
+      - file: kreta_api_sync.py
+        line: 202
   - app: tablafilc
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az órarend oldalához kéri le, a kódba írt 2020-as dátumokkal.
     evidence:
       - file: api.js
         line: 159
+      - file: index.js
+        line: 97
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kiválasztott hét óráit kéri le, a háttérben pedig a következő két napét.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 200
+      - file: folio_kreta_api/lib/providers/timetable_provider.dart
+        line: 118
+      - file: folio/lib/helpers/update_notifier.dart
+        line: 454
   - app: tinta-naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A megnyitott napokra kéri le; a háttérben futó értesítő a következő 7 napot nézi.
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 57
       - file: shared/kreta_config.json
         line: 15
+      - file: lib/services/kreta_client.dart
+        line: 1417
+      - file: android/app/src/main/kotlin/hu/mlnlbrt/tintanaplo/KretaSyncWorker.kt
+        line: 135
+      - file: wear/src/main/kotlin/hu/mlnlbrt/tintanaplo/wear/data/KretaWearApiClient.kt
+        line: 170
   - app: toll
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kezdőlap és az órarend oldala kéri le a hét óráit.
     evidence:
       - file: backend/kreta/timetable.go
         line: 43
+      - file: app.go
+        line: 264
+      - file: frontend/src/components/OrarendPage.tsx
+        line: 176
   - app: uzenofuzet
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az órarendet adó eszköz kéri le, a kérdezőtől kapott időszakra.
     evidence:
       - file: core/src/mcp/kretaTools.ts
         line: 249
+      - file: core/src/mcp/kretaTools.ts
+        line: 198
+      - file: core/src/mcp/kretaTools.ts
+        line: 197
   - app: weboldal
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kezdőképernyőhöz kéri le a szerver, alapesetben az aktuális hétre.
     evidence:
       - file: zsirkreta/config.py
         line: 63
+      - file: zsirkreta/blueprints/data.py
+        line: 68
 sources:
   - ekreta-api-2023
   - ekreta-docs-v3
