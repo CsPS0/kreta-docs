@@ -1,5 +1,5 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, isAbsolute, join, relative, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import {
   AppSchema, DataError, GroupSchema, isCanonicalFile, LeftOutSchema, MethodSchema, readExcludedSources,
   type Evidence, type Group, type Method, type Usage,
@@ -10,6 +10,7 @@ import { addHit, keyOf, loadCorrections, readLeftOut, skipRules, type Index, typ
 import { type Candidate } from "./canonical.ts";
 import { extract, extractRepo, isTestPath, type Hit } from "./extract.ts";
 import { appFilesOf, excludedFilesOf, loadManual } from "./manual.ts";
+import { isInside } from "./own-folder.ts";
 import { fetchAll, loadRepos, MIN_FREE_BYTES, type RepoEntry } from "./repos.ts";
 
 const ResearchEndpointSchema = z.object({
@@ -480,12 +481,6 @@ function fail(lines: string[]): never {
 
 export class UsageError extends Error {}
 
-/** True when `path` is `folder` or inside it; case, slashes and `..` do not matter. */
-const isInside = (path: string, folder: string): boolean => {
-  const rel = relative(resolve(folder).toLowerCase(), resolve(path).toLowerCase());
-  return rel === "" || (!rel.startsWith("..") && !isAbsolute(rel));
-};
-
 const ONLY_FOR: Record<string, string[]> = { only: ["fetch", "report"], newest: ["report"], research: ["import"], out: ["import"], force: ["import"], group: ["evidence"] };
 
 export function parseArgs(argv: string[]) {
@@ -514,8 +509,9 @@ export function parseArgs(argv: string[]) {
     if (value === undefined) throw new UsageError(`Hiányzik az érték: ${arg}\n${USAGE}`);
     options[name as keyof typeof options] = value;
   }
-  if (command === "report" && isInside(options.newest, options.cache))
-    throw new UsageError(`A --newest mappa nem lehet a letöltött tárolók mappája (${options.cache}) vagy annak belseje.\n${USAGE}`);
+  for (const pinned of [options.cache, join(ROOT, ".cache", "repos")])
+    if (command === "report" && isInside(options.newest, pinned))
+      throw new UsageError(`A --newest mappa nem lehet a letöltött tárolók mappája (${pinned}) vagy annak belseje.\n${USAGE}`);
   if (options.group !== undefined && !GroupSchema.safeParse(options.group).success)
     throw new UsageError(`Ismeretlen csoport: ${options.group}\nCsoportok: ${GroupSchema.options.join(", ")}\n${USAGE}`);
   return { command: command as "fetch" | "import" | "evidence" | "report", ...options, force };
