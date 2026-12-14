@@ -52,7 +52,7 @@ function lookOf(props: Exclude<Props, { kind: "method" }>): Look {
   }
 }
 
-/** The only place where values from the data become Hungarian words. Group names are in groups.ts. */
+/** The only place where values from the data become Hungarian words. Group names are in lib/groups.ts. */
 export function Label(props: Props) {
   if (props.kind === "method") return <MethodBox method={props.value} />;
   const { text, mark, tone = "" } = lookOf(props);

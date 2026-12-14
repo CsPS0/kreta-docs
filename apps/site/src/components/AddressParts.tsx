@@ -1,7 +1,7 @@
 import type { Endpoint } from "@kreta-docs/schema";
 import { shownHost, splitPath } from "@/lib/address";
 import { AddressText } from "./AddressText";
-import { GROUPS } from "./groups";
+import { GROUPS } from "@/lib/groups";
 
 type Props = Pick<Endpoint, "host" | "path" | "group" | "title">;
 

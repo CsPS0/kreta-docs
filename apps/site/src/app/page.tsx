@@ -1,5 +1,5 @@
 import { AddressParts } from "@/components/AddressParts";
-import { GROUPS } from "@/components/groups";
+import { GROUPS } from "@/lib/groups";
 import { groupCounts, siteCounts } from "@/lib/counts";
 import { getData } from "@/lib/data";
 

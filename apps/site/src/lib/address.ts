@@ -13,11 +13,12 @@ export const shownHost = (host: string): string => (host === "school" ? "{iskola
 
 export type Run = { text: string; blank: boolean };
 
-const BREAKS = /(?<=[/.])|(?<=[^\p{Lu}/.])(?=\p{Lu})/u;
+/** The last part keeps every break out of a blank: no } may follow before another brace. */
+const BREAKS = /(?:(?<=[/.])|(?<=[^\p{Lu}/.])(?=\p{Lu}))(?![^{}]*\})/u;
 
 /**
  * Cuts an address into pieces. A line may end only between two pieces: after a slash, after a dot
- * or before a capital letter. Inside a piece, {} and {name} are blanks for the reader to fill in.
+ * or before a capital letter. {} and {name} are blanks for the reader to fill in, and are never cut.
  */
 export function breakable(address: string): Run[][] {
   return address.split(BREAKS).map((piece) =>

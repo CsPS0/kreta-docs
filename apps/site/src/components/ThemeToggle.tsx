@@ -22,9 +22,14 @@ export function ThemeToggle() {
       onClick={switchTheme}
       className="needs-script ml-auto min-h-touch rounded-control border border-line px-3.5 hover:border-ink"
     >
-      <span className="dark:hidden">Sötét</span>
-      <span className="hidden dark:inline">Világos</span>
-      <span className="sr-only"> téma</span>
+      <span className="dark:hidden">
+        <span aria-hidden="true">Sötét</span>
+        <span className="sr-only">Váltás sötét témára</span>
+      </span>
+      <span className="hidden dark:inline">
+        <span aria-hidden="true">Világos</span>
+        <span className="sr-only">Váltás világos témára</span>
+      </span>
     </button>
   );
 }

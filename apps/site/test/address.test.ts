@@ -51,6 +51,15 @@ describe("breakable", () => {
       [{ text: "{}", blank: true }, { text: "/", blank: false }],
       [{ text: "fajlok", blank: false }],
     ]));
+  test("a named blank stays whole, whatever its name has in it", () => {
+    expect(breakable("/tanulok/{tanuloId}/orak")).toEqual([
+      [{ text: "/", blank: false }],
+      [{ text: "tanulok/", blank: false }],
+      [{ text: "tanuloId", blank: true }, { text: "/", blank: false }],
+      [{ text: "orak", blank: false }],
+    ]);
+    expect(breakable("{a/b.C}Elem")).toEqual([[{ text: "a/b.C", blank: true }], [{ text: "Elem", blank: false }]]);
+  });
   test("a named blank shows its name", () =>
     expect(breakable("{iskola}.e-kreta.hu")[0]).toEqual([
       { text: "iskola", blank: true }, { text: ".", blank: false },

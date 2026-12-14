@@ -1,12 +1,13 @@
 import { describe, expect, test } from "bun:test";
-import { GROUPS } from "@/components/groups";
+import { GROUPS } from "@/lib/groups";
 import { groupCounts, siteCounts } from "@/lib/counts";
 import { getData } from "@/lib/data";
 import { PAGES, SITE_NAME } from "@/lib/pages";
-import { builtPage, builtRoutes, builtStyles } from "./built";
+import { THEME_SCRIPT } from "@/lib/theme";
+import { builtFiles, builtPage, builtRoutes, isBuilt } from "./built";
+import { isOtherHost, requestsInCss, requestsInHtml, requestsInJs } from "./requests";
 
 const FOOTER = "Nem hivatalos oldal. Nincs kapcsolatban a KRÉTA üzemeltetőivel.";
-const OTHER_HOST = /(^|[\s,])([a-z][a-z0-9+.-]*:)?\/\//i;
 
 type Tag = { name: string; attributes: Record<string, string> };
 
@@ -38,17 +39,26 @@ describe.each(builtRoutes())("built page %s", (route) => {
     expect(textOf(html, "main h1")).not.toBe("");
   });
 
-  test("asks nothing from another host", () => {
-    const requested = tags
-      .filter((t) => t.name !== "a")
-      .flatMap((t) => ["src", "srcset", "href", "action", "data", "poster", "style"].map((a) => t.attributes[a] ?? ""));
-    expect(requested.filter((value) => OTHER_HOST.test(value))).toEqual([]);
+  test("asks nothing from another host", () => expect(requestsInHtml(html)).toEqual([]));
+
+  test("sets the stored theme before anything is drawn", () => {
+    const inHead = tagsOf(html.slice(0, html.indexOf("<body"))).filter((t) => t.name === "script");
+    const inline = inHead.filter((t) => !("src" in t.attributes));
+    expect(textOf(html, "head script:not([src])")).toBe(THEME_SCRIPT);
+    expect(inline).toHaveLength(1);
+    for (const name of ["async", "defer", "type"]) expect(inline[0]?.attributes).not.toHaveProperty(name);
+  });
+
+  test("has an icon of its own", () => {
+    const icon = tags.find((t) => t.name === "link" && t.attributes.rel === "icon")?.attributes.href ?? "";
+    expect(icon).toStartWith("/");
+    expect(isBuilt(icon)).toBe(true);
   });
 
   test("links out without a referrer, and inside only to pages that exist", () => {
     for (const { attributes } of tags.filter((t) => t.name === "a")) {
       const href = attributes.href ?? "";
-      if (OTHER_HOST.test(href)) expect(attributes.rel).toContain("noreferrer");
+      if (isOtherHost(href)) expect(attributes.rel).toContain("noreferrer");
       else if (href.startsWith("/")) expect(builtPage(href.replace(/[?#].*$/, ""))).not.toBe("");
     }
   });
@@ -59,13 +69,12 @@ describe.each(builtRoutes())("built page %s", (route) => {
   });
 });
 
-test("stylesheets ask nothing from another host", () => {
-  const styles = builtStyles();
+test("stylesheets and scripts ask nothing from another host", () => {
+  const [styles, scripts] = [builtFiles(".css"), builtFiles(".js")];
   expect(styles.length).toBeGreaterThan(0);
-  for (const { css } of styles) {
-    expect(css).not.toMatch(/url\(\s*["']?([a-z][a-z0-9+.-]*:)?\/\//i);
-    expect(css).not.toMatch(/@import/i);
-  }
+  expect(scripts.length).toBeGreaterThan(0);
+  expect(styles.flatMap(({ text }) => requestsInCss(text))).toEqual([]);
+  expect(scripts.flatMap(({ text }) => requestsInJs(text))).toEqual([]);
 });
 
 test("there is a 404 page with a way back", () => {

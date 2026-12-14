@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "bun --bun next dev",
-    "build": "next build",
+    "dev": "NEXT_TELEMETRY_DISABLED=1 bun --bun next dev",
+    "build": "NEXT_TELEMETRY_DISABLED=1 next build",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit"
   },

@@ -25,5 +25,8 @@ export const builtRoutes = (): string[] =>
   filesEndingIn(".html").map((f) =>
     f === "index.html" ? "/" : `/${f.split(sep).join("/").slice(0, -".html".length)}`);
 
-export const builtStyles = (): { file: string; css: string }[] =>
-  filesEndingIn(".css").map((file) => ({ file, css: readFileSync(join(OUT, file), "utf8") }));
+export const builtFiles = (ending: ".css" | ".js"): { file: string; text: string }[] =>
+  filesEndingIn(ending).map((file) => ({ file, text: readFileSync(join(OUT, file), "utf8") }));
+
+/** Whether an address such as "/icon.svg?x" names a file that was built. */
+export const isBuilt = (address: string): boolean => existsSync(join(OUT, address.replace(/[?#].*$/, "")));

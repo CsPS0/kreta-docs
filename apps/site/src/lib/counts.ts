@@ -1,5 +1,5 @@
 import type { Dataset, Group } from "@kreta-docs/schema";
-import { GROUP_ORDER } from "@/components/groups";
+import { GROUP_ORDER } from "@/lib/groups";
 
 /** A project is an app with at least one known usage. */
 export function siteCounts(ds: Dataset): { endpoints: number; projects: number; sources: number } {
