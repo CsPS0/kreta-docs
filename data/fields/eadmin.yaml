@@ -2,7 +2,7 @@
   fields:
     - name: azonosito
       type: integer
-      note: A kreta.js szövegnek írja a típusát, az Arisztokréta és az ekreta-rs számnak.
+      note: Az Arisztokréta és az ekreta-rs számnak írja a típusát, a kreta.js csak a címzett típusok szótáránál, máshol szövegnek.
     - name: kod
       type: string
     - name: rovidNev
@@ -21,7 +21,6 @@
   fields:
     - name: azonosito
       type: integer
-      note: A kreta.js szövegnek írja a típusát, az Arisztokréta számnak.
     - name: kod
       type: string
       note: A címezhető csoport kódja, többes számban.
