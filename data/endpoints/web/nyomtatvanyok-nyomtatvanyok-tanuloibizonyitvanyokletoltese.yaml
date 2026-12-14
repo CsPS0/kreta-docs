@@ -3,18 +3,35 @@ group: web
 host: school
 path: /Nyomtatvanyok/Nyomtatvanyok/TanuloiBizonyitvanyokLetoltese
 address: confirmed
-quirks: []
+title: Bizonyítványok letöltése
+summary: Egy tanév bizonyítványait adja letölthető fájlként.
+why:
+  text: A bizonyítványok letöltése tanév szerint.
+  origin: our-reading
+quirks:
+  - "POST, de csak olvas: a kérés űrlapot küld, a válasz fájl."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
 reviewed: false
 verified: null
 operations:
   - method: POST
-    effect: unknown
-    params: []
+    effect: read
+    params:
+      - name: TanevId
+        in: body
+        required: unknown
+        note: A tanév azonosítója a `GetTanevekForBizonyitvanyok` listából.
+      - name: Content-Type
+        in: header
+        required: unknown
+        note: application/x-www-form-urlencoded
+    responseNote: A fájl tartalma (letöltés); a webkreta a válasz fejléceiből és törzséből olvassa a nevet és a típust.
     errors: []
 usage:
   - app: webkreta
     method: POST
-    state: unchecked
+    state: called
+    how: A `documents.downloadCertificates` hívás küldi a tanév azonosítójával.
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 30

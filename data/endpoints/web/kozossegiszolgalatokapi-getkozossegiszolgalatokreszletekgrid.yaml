@@ -2,19 +2,40 @@ id: web/kozossegiszolgalatokapi-getkozossegiszolgalatokreszletekgrid
 group: web
 host: school
 path: /api/KozossegiSzolgalatokApi/GetKozossegiSzolgalatokReszletekGrid
-address: assumed
-quirks: []
+address: confirmed
+title: Tanuló közösségi szolgálata (tanári)
+summary: Egy tanuló közösségi szolgálatának részleteit adja rácsban a tanári fióknak.
+why:
+  text: A tanári fiók egy kiválasztott tanuló közösségi szolgálatát olvassa vele.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - Tanári fiókhoz tartozik, a webkreta tanári kliense használja.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: WebRacsKerdes
+        in: query
+        required: unknown
+        note: "Közös rácsparaméterek: sort, page, pageSize, group, filter, data és _ (időbélyeg a gyorsítótár ellen); lásd a WebRacsKerdes mezőlistát."
+      - name: tanuloId
+        in: query
+        required: unknown
+        note: A kiválasztott tanuló azonosítója.
+      - name: sort
+        in: query
+        required: unknown
+        note: IntervallumKezdete-desc
     errors: []
+    responseNote: Kendo-rács. A webkreta nyers sorokat ad vissza, a mezőneveket a kód nem mutatja.
 usage:
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A `studentCommunityService` hívás kéri le egy tanulóra.
     evidence:
       - file: src/gradebook/teacher/endpoints.ts
         line: 20

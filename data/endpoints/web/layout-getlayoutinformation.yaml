@@ -2,25 +2,47 @@ id: web/layout-getlayoutinformation
 group: web
 host: school
 path: /Layout/GetLayoutInformation
-address: assumed
-quirks: []
+address: confirmed
+title: Elrendezési információ
+summary: "A portál fejlécének adatait adja: intézmény neve, kezdőlap címe, felhasználó neve, üzenet- és eseményszám."
+why:
+  text: Az iOS app ebből veszi a felhasználó és az intézmény nevét a profil képernyőre.
+  origin: our-reading
+quirks:
+  - POST, bár csak olvas.
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: POST
+    effect: read
+    params:
+      - name: url
+        in: body
+        required: unknown
+        note: 'JSON-törzs: {"url": "/Intezmeny/Faliujsag"}, az oldal, amelyhez az elrendezést kérik.'
+      - name: Content-Type
+        in: header
+        required: unknown
+        note: application/json
+      - name: X-Requested-With
+        in: header
+        required: unknown
+        note: XMLHttpRequest; a JSON-válaszhoz küldik.
+    response: WebElrendezesValasz
     errors: []
 usage:
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: defined-only
+    how: A WebApiService.getUserInfo hívná, de a WebUser példányosítása ki van kommentezve, így nem fut le.
     evidence:
       - file: src/app/_services/web-api.service.ts
         line: 130
   - app: kreta-student-ios-app
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A profil betöltésekor kéri le a felhasználó és az intézmény nevét; hiba esetén a belépés a profil képernyőn is hibát ad.
     evidence:
       - file: KretaStudent/App/Models/ProfileModels.swift
         line: 3

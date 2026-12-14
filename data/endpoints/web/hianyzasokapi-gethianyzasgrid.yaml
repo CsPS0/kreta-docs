@@ -2,33 +2,57 @@ id: web/hianyzasokapi-gethianyzasgrid
 group: web
 host: school
 path: /api/HianyzasokApi/GetHianyzasGrid
-address: assumed
-quirks: []
+address: confirmed
+title: Hiányzások rács
+summary: "A tanuló mulasztásait adja rácsban: dátum, óra, tantárgy, a mulasztás típusa, késés percben, igazolás."
+why:
+  text: A hiányzás-képernyők és -kártyák ebből számolják az igazolt és igazolatlan hiányzásokat, késéseket.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és az iOS app; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
+  - A bővítmények `pageSize=500`, az iOS app 100 méretet kér.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: WebRacsKerdes
+        in: query
+        required: unknown
+        note: "Közös rácsparaméterek: sort, page, pageSize, group, filter, data és _ (időbélyeg a gyorsítótár ellen); lásd a WebRacsKerdes mezőlistát."
+      - name: sort
+        in: query
+        required: unknown
+        note: MulasztasDatum-desc
+      - name: data
+        in: query
+        required: unknown
+        note: "{} (üres JSON-objektum)"
     errors: []
+    response: WebHianyzasRacs
 usage:
   - app: firka-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A hiányzások oldalt ebből tölti fel.
     evidence:
       - file: absences/absences.js
         line: 18
   - app: folio-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A hiányzások oldalt és a kezdőlapi kártyát ebből tölti fel.
     evidence:
       - file: absences/absences.js
         line: 18
       - file: dashboard/dashboard.js
         line: 388
   - app: kreta-student-ios-app
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A hiányzás képernyő tölti be, és ebből számolja az összesítést.
     evidence:
       - file: KretaStudent/App/Models/AttendanceModels.swift
         line: 3
@@ -37,8 +61,9 @@ usage:
       - file: api-tester/kreta_tester/client.py
         line: 307
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az `absences` rács a mulasztásokat adja vissza.
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 7

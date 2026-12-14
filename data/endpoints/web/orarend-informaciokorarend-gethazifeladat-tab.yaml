@@ -2,33 +2,68 @@ id: web/orarend-informaciokorarend-gethazifeladat-tab
 group: web
 host: school
 path: /Orarend/InformaciokOrarend/GetHaziFeladat_Tab
-address: assumed
-quirks: []
+address: confirmed
+title: Óra házi feladata (HTML)
+summary: Egy óra házi feladatának HTML-lapja; a kezdőlapon és az órarendben a bővítmények innen olvassák a feladat szövegét.
+why:
+  text: A házi feladat szövege és csatolmányai így érhetők el egy órához, mert az órarendi JSON csak jelzi, hogy van házi.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - A bővítmények a mai dátumot küldik a `Date` mezőben, nem az óráét.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: Id
+        in: query
+        required: unknown
+        note: Az óra (esemény) azonosítója.
+      - name: EventType
+        in: query
+        required: unknown
+        note: A bővítmények 2-t küldenek.
+      - name: Date
+        in: query
+        required: unknown
+        note: "Dátum a portál formátumában: `ÉÉÉÉ. HH. NN. 0:00:00`."
+      - name: _
+        in: query
+        required: unknown
+        note: Időbélyeg a gyorsítótár ellen.
+      - name: Accept
+        in: header
+        required: unknown
+        note: text/html
+      - name: X-Requested-With
+        in: header
+        required: unknown
+        note: XMLHttpRequest; a JSON-válaszhoz küldik.
     errors: []
+    responseNote: HTML-részlet; a bővítmény a `.panel-body` tartalmát olvassa. A dokumentáció szerint egy rejtett `TanarHaziFeladat_Id` mező kell a csatolmányok kereséséhez.
 usage:
   - app: firka-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az órarendben a házi feladat részleteit tölti be vele egy óra megnyitásakor.
     evidence:
       - file: timetable/timetable.js
         line: 183
   - app: folio-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kezdőlap és az órarend a házi feladatok szövegét olvassa ki vele.
     evidence:
       - file: dashboard/dashboard.js
         line: 509
       - file: timetable/timetable.js
         line: 183
   - app: kreta-student-ios-app
-    method: unknown
+    method: GET
     state: docs-only
+    how: Csak a dokumentációban szerepel; kód nem hívja.
     evidence:
       - file: api-docs/endpoints.md
         line: 57

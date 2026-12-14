@@ -2,25 +2,34 @@ id: web/layout-logout
 group: web
 host: school
 path: /Layout/LogOut
-address: assumed
-quirks: []
+address: confirmed
+title: Kijelentkezés (Layout)
+summary: Kijelentkezteti a felhasználót az iskolai portálról; a régi Coware alkalmazások küldik.
+why:
+  text: A régi Coware alkalmazások a webes munkamenet végén ezzel zárják le a bejelentkezést.
+  origin: our-reading
+quirks:
+  - A `/Home/Logout` útvonal is kijelentkeztet; a két írásmód eltér (`LogOut` és `Logout`).
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: POST
+    effect: write
     params: []
+    responseNote: A kliensek a választ nem olvassák, utána törlik a sütiket.
     errors: []
 usage:
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: defined-only
+    how: A WebApiService.logout hívná, de a WebUser példányosítása ki van kommentezve, így nem fut le.
     evidence:
       - file: src/app/_services/web-api.service.ts
         line: 177
   - app: naplo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: defined-only
+    how: A KretaWebService.logout hívná, de a szolgáltatást semmi nem használja.
     evidence:
       - file: src/app/_services/kreta-web.service.ts
         line: 88

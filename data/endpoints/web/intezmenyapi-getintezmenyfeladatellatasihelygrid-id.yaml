@@ -2,28 +2,47 @@ id: web/intezmenyapi-getintezmenyfeladatellatasihelygrid-id
 group: web
 host: school
 path: /api/IntezmenyApi/GetIntezmenyFeladatEllatasiHelyGrid/{}
-address: assumed
-quirks: []
+address: confirmed
+title: Feladatellátási helyek rács
+summary: Egy működési hely feladatellátási helyeit adja rácsban (az oktatási-nevelési feladat típusával).
+why:
+  text: A webkreta az intézmény feladattípusainak lekérdezéséhez használja.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - Az azonosító az útvonal utolsó szakasza.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params:
+      - name: WebRacsKerdes
+        in: query
+        required: unknown
+        note: "Közös rácsparaméterek: sort, page, pageSize, group, filter, data és _ (időbélyeg a gyorsítótár ellen); lásd a WebRacsKerdes mezőlistát."
+      - name: data
+        in: query
+        required: unknown
+        note: "{} (üres JSON-objektum)"
       - name: id
         in: path
-        required: true
+        required: unknown
+        note: A működési hely azonosítója (a webkreta `workplaceId` értéke).
     errors: []
+    response: WebIntezmenyHelyRacs
 usage:
   - app: kreta-student-ios-app
-    method: unknown
+    method: GET
     state: docs-only
+    how: Csak a dokumentációban szerepel; kód nem hívja.
     evidence:
       - file: api-docs/endpoints.md
         line: 101
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az `institute.sites(workplaceId)` hívás kéri le egy működési hely helyeit.
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 21

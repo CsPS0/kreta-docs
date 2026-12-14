@@ -2,19 +2,27 @@ id: web/orarend-tanariorarend
 group: web
 host: school
 path: /Orarend/TanariOrarend
-address: assumed
-quirks: []
+address: confirmed
+title: Tanári órarend oldal
+summary: A tanári órarend HTML-oldala. A webkreta ebből olvassa ki a bejelentkezett tanár azonosítóját.
+why:
+  text: "A webkreta így dönti el, hogy a fiók tanári-e: ha az oldalban nincs `setCalendarTanarId`, diáknak veszi."
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
     errors: []
+    responseNote: HTML-oldal. A webkreta a `setCalendarTanarId("<szám>")` hívásból olvassa a tanár azonosítóját; 403 vagy 404 esetén nem tanárnak veszi a fiókot.
 usage:
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A fiók szerepének felismeréséhez tölti le; az eredményt a munkamenet idejére megjegyzi.
     evidence:
       - file: src/gradebook/teacher/endpoints.ts
         line: 2

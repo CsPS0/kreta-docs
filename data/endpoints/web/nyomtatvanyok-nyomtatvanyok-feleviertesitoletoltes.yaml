@@ -3,18 +3,31 @@ group: web
 host: school
 path: /Nyomtatvanyok/Nyomtatvanyok/FeleviErtesitoLetoltes
 address: confirmed
-quirks: []
+title: Félévi értesítő letöltése
+summary: A félévi értesítő fájlját adja.
+why:
+  text: A félévi értesítő letöltése.
+  origin: our-reading
+quirks:
+  - "POST, de csak olvas: a kérés űrlapot küld, a válasz fájl."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
 reviewed: false
 verified: null
 operations:
   - method: POST
-    effect: unknown
-    params: []
+    effect: read
+    params:
+      - name: (törzs)
+        in: body
+        required: unknown
+        note: Üres űrlap.
+    responseNote: A fájl tartalma (letöltés); a webkreta a válasz fejléceiből és törzséből olvassa a nevet és a típust.
     errors: []
 usage:
   - app: webkreta
     method: POST
-    state: unchecked
+    state: called
+    how: A `documents.downloadReport('semester')` hívás küldi, ha a nyomtatványok oldalon a gomb elérhető.
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 27

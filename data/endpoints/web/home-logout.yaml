@@ -3,22 +3,27 @@ group: web
 host: school
 path: /Home/Logout
 address: confirmed
-quirks: []
+title: Kijelentkezés (Home)
+summary: Kijelentkezteti a felhasználót az iskolai portálról. A bővítmények a lejárati számláló nullánál erre navigálnak.
+why:
+  text: A bővítmények a saját kijelentkezés-gombjukat és a munkamenet lejáratakor az automatikus kijelentkezést ide kötik.
+  origin: our-reading
+quirks:
+  - "Két írásmód szerepel: `/Home/Logout` és a szerepválasztó oldalon `/Home/LogOut`; a szerver kisbetű-nagybetű különbségéről nincs adat."
+  - A kijelentkezés megszünteti a munkamenetet; a böngésző GET navigációja is kilépést okoz.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: write
     params: []
-    errors: []
-  - method: POST
-    effect: unknown
-    params: []
+    responseNote: Átirányítás/HTML. A szerepválasztó oldalon a bővítmény `POST /Home/LogOut` kérést is küld (nagy L-lel), majd az idp kijelentkezésére lép.
     errors: []
 usage:
   - app: firka-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A menü kijelentkezés pontja és a lejárati számláló nullánál az automatikus kijelentkezés.
     evidence:
       - file: global/navigation.js
         line: 58
@@ -33,8 +38,9 @@ usage:
       - file: tools/createTemplate.js
         line: 143
   - app: folio-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A menü kijelentkezés pontja és a lejárati számláló nullánál az automatikus kijelentkezés.
     evidence:
       - file: global/navigation.js
         line: 58

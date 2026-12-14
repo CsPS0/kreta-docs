@@ -2,19 +2,33 @@ id: web/home-eugyuzenetekrecheck
 group: web
 host: school
 path: /Home/EUgyUzenetekRecheck
-address: assumed
-quirks: []
+address: confirmed
+title: Olvasatlan üzenetek száma
+summary: Az olvasatlan eÜgyintézési üzenetek számát adja, és azt, milyen gyakran érdemes újra kérdezni (180000 ms).
+why:
+  text: Az iOS app a profil képernyőn mutatott olvasatlan üzenetszámot ebből veszi, a dokumentáció szerint a portál hárompercenként kérdezi.
+  origin: our-reading
+quirks:
+  - POST, bár csak olvas. Üres törzzsel küldik.
+  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és az iOS app; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: POST
+    effect: read
+    params:
+      - name: X-Requested-With
+        in: header
+        required: unknown
+        note: XMLHttpRequest; a JSON-válaszhoz küldik.
     errors: []
+    response: WebUzenetEllenorzesValasz
 usage:
   - app: kreta-student-ios-app
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A profil betöltésekor kéri le az olvasatlan üzenetek számát; hiba esetén a rétegmenüben kapott számot használja.
     evidence:
       - file: KretaStudent/App/Networking/KretaEndpoint.swift
         line: 82
