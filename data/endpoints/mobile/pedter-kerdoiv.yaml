@@ -2,27 +2,47 @@ id: mobile/pedter-kerdoiv
 group: mobile
 host: school
 path: /ellenorzo/V3/Pedter/Kerdoiv
-address: assumed
-quirks: []
+address: confirmed
+title: Kitöltött kérdőív beküldése
+summary: Egy tanárról szóló kérdőív válaszait küldi be.
+why:
+  text: A tinta ezzel teszi lehetővé, hogy a kérdőívet az alkalmazásban is ki lehessen tölteni.
+  origin: our-reading
+quirks:
+  - A válasz mindig szöveg, az 1 és 5 közötti pontszám is.
+  - A tinta csak teljesen kitöltött kérdőívet enged beküldeni.
 reviewed: false
 verified: null
 operations:
   - method: POST
-    effect: unknown
-    params: []
+    effect: write
+    params:
+      - name: TanarId
+        in: body
+        required: unknown
+        note: A tanár azonosítója, szám.
+      - name: Valaszok
+        in: body
+        required: unknown
+        note: "Lista; egy elem mezői: `KerdesId` (szám) és `Valasz` (szöveg)."
+    responseNote: Nem ismert; egyik kliens sem olvas ki belőle adatot.
     errors: []
 usage:
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A könyvtár `postQuestionnaire` függvénye küldi el JSON-ban a tanár azonosítóját és a válaszokat.
     evidence:
       - file: MobileApi.cs
         line: 229
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A kitöltött kérdőívet küldi el. Csak akkor engedi, ha minden kérdésre van válasz.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 187
+      - file: folio_kreta_api/lib/providers/questionnaire_provider.dart
+        line: 68
 sources:
   - nzx

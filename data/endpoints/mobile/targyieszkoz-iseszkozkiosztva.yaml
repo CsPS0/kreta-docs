@@ -3,48 +3,68 @@ group: mobile
 host: school
 path: /ellenorzo/v3/TargyiEszkoz/IsEszkozKiosztva
 address: confirmed
-quirks: []
+title: Kapott-e tanulói eszközt
+summary: Megmondja, hogy a tanulónak kiosztottak-e tárgyi eszközt, például laptopot.
+why:
+  text: Az uzenofuzet a kiosztást és a regisztrációt egyszerre kérdezi le, hogy az eszköz teljes állapotát megadhassa.
+  origin: our-reading
+quirks:
+  - Az e-kreta-hun0r a válasz szövegét Python `bool()` hívással alakítja át, ami a `false` szövegre is igazat ad. Az eredménye ezért nem használható.
+  - A kreta-api a választ szövegként olvassa be, és `true` vagy `false` értéket vár.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    responseNote: Egyetlen `true` vagy `false` érték.
     errors: []
 usage:
   - app: e-kreta-hun0r
     method: GET
-    state: unchecked
+    state: called
+    how: A könyvtár `getDeviceGivenState` függvénye kéri le, és a válasz szövegét alakítja igaz vagy hamis értékké.
     evidence:
       - file: e_kreta/api/kreta_api.py
         line: 141
   - app: e-kreta-hun0r-2-0
     method: GET
-    state: unchecked
+    state: called
+    how: A könyvtár `get_device_state` függvénye kéri le.
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 151
+      - file: src/kreta/mobile/endpoints.py
+        line: 149
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `GetDeviceGivenState` függvénye kéri le, és igaz vagy hamis szöveget vár.
     evidence:
       - file: MobileApi.cs
         line: 70
   - app: kreta-js
     method: GET
-    state: unchecked
+    state: called
+    how: A könyvtár `getDeviceGivenState` függvénye kéri le.
     evidence:
       - file: src/api.ts
         line: 50
+      - file: src/lib/MobileApiV3.ts
+        line: 221
   - app: micr0softstore-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A `get_device_state` függvény lekérné, de semmi nem hívja.
     evidence:
       - file: kreta_utils.py
         line: 91
+      - file: kreta_utils.py
+        line: 409
   - app: uzenofuzet
     method: GET
-    state: unchecked
+    state: called
+    how: Az MCP-kiszolgáló egyik eszköze kéri le, az `IsRegisztralt` válaszával együtt adja vissza.
     evidence:
       - file: core/src/mcp/kretaTools.ts
         line: 339

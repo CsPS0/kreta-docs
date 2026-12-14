@@ -2,33 +2,47 @@ id: mobile/documents-digitalisbizonyitvanyok
 group: mobile
 host: school
 path: /ellenorzo/V3/documents/digitalisbizonyitvanyok
-address: assumed
-quirks: []
+address: confirmed
+title: Digitális bizonyítványok listája
+summary: A tanuló elérhető digitális bizonyítványait sorolja fel a tanév, a típus és a kiállítás napjával.
+why:
+  text: A folio és a tinta a profil képernyőn ebből kínálja fel a letölthető bizonyítványokat.
+  origin: our-reading
+quirks:
+  - Az `Id` itt szám, nem szöveges `Uid`, mint a legtöbb listában.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    response: MobilDigitalisBizonyitvany[]
     errors: []
 usage:
   - app: folio
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A profil képernyőn sorolja fel a digitális bizonyítványokat.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 142
+      - file: folio_mobile_ui/lib/screens/settings/profile_screen.dart
+        line: 119
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `GetDigitalCertifications` függvénye kéri le.
     evidence:
       - file: MobileApi.cs
         line: 80
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A profil képernyőn sorolja fel a digitális bizonyítványokat.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 212
+      - file: folio_mobile_ui/lib/screens/settings/profile_screen.dart
+        line: 121
 sources:
   - nzx

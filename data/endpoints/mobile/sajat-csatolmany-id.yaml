@@ -2,69 +2,110 @@ id: mobile/sajat-csatolmany-id
 group: mobile
 host: school
 path: /ellenorzo/v3/sajat/Csatolmany/{}
-address: assumed
-quirks: []
+address: confirmed
+title: Csatolmány letöltése
+summary: Egy házi feladathoz feltöltött fájl tartalmát adja vissza.
+why:
+  text: A házi feladat válasza csak a csatolmány nevét és azonosítóját adja, a megnyitáshoz maga a fájl kell.
+  origin: our-reading
+quirks:
+  - A folio, a tinta és az app-legacy ezt a címet hívja; az ellenorzo és a novynaplo még a `HaziFeladatok/Csatolmanyok/{id}` címet, az azonosító után vesszővel a típussal.
+  - A fájl nevét és típusát a kliensek a házi feladat `Csatolmanyok` listájából veszik.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
       - name: id
         in: path
         required: true
+        note: A csatolmány `Uid` mezője.
+    responseNote: A fájl tartalma, nem JSON.
     errors: []
 usage:
   - app: app-legacy
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A házi feladat csatolmányát tölti le és nyitja meg.
     evidence:
       - file: refilc_kreta_api/lib/client/api.dart
         line: 122
+      - file: refilc_kreta_api/lib/models/homework.dart
+        line: 82
+      - file: refilc/lib/helpers/attachment_helper.dart
+        line: 49
+      - file: refilc/lib/helpers/attachment_helper.dart
+        line: 52
   - app: e-kreta-hun0r
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `downloadAttachment` függvénye tölti le a fájlt.
     evidence:
       - file: e_kreta/api/kreta_api.py
         line: 86
       - file: e_kreta/api/kreta_api.py
         line: 89
   - app: e-kreta-hun0r-2-0
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `download_attachment` függvénye tölti le a fájlt.
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 60
+      - file: src/kreta/mobile/endpoints.py
+        line: 58
   - app: folio
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A házi feladat csatolmányát tölti le és nyitja meg.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 136
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 47
+      - file: folio_kreta_api/lib/models/homework.dart
+        line: 82
+      - file: folio/lib/helpers/attachment_helper.dart
+        line: 49
+      - file: folio/lib/helpers/attachment_helper.dart
+        line: 52
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `downloadAttachment` függvénye tölti le a fájlt.
     evidence:
       - file: MobileApi.cs
         line: 35
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `downloadAttachment` függvénye tölti le a fájlt.
     evidence:
       - file: src/api.ts
         line: 125
+      - file: src/lib/MobileApiV3.ts
+        line: 101
   - app: radir
-    method: unknown
+    method: GET
     state: docs-only
+    how: Csak a projekt API-leírásában szerepel.
     evidence:
       - file: web/public/kreta-api/index.html
         line: 352
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A házi feladat csatolmányát tölti le és nyitja meg.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 206
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 77
+      - file: folio_kreta_api/lib/models/homework.dart
+        line: 167
+      - file: folio/lib/helpers/attachment_helper.dart
+        line: 73
 sources:
   - ekreta-api-2023
   - nzx

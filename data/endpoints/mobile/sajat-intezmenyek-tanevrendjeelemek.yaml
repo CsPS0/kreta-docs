@@ -2,74 +2,111 @@ id: mobile/sajat-intezmenyek-tanevrendjeelemek
 group: mobile
 host: school
 path: /ellenorzo/v3/sajat/Intezmenyek/TanevRendjeElemek
-address: assumed
-quirks: []
+address: confirmed
+title: Tanév rendje
+summary: "A tanév napjait adja egyenként: tanítási nap, szünet, ünnepnap vagy áthelyezett munkanap."
+why:
+  text: A kliensek ebből tudják, mikor nincs tanítás, és melyik nap órarendje érvényes egy áthelyezett napon.
+  origin: our-reading
+quirks:
+  - "Nem időszakokat, hanem napokat ad: egy szünet minden napja külön elem. Dátumra nem szűr senki."
+  - A nap típusa a `Naptipus.Nev`, például `tanitasi_nap` vagy `oszi_szunet`.
+  - A kreta-api egyetlen objektumot vár, a többi kliens listát dolgoz fel.
+  - A `Datum` UTC-ben van, ezért helyi időre kell átszámolni.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    response: MobilTanevRendjeElem[]
     errors: []
 usage:
   - app: e-kreta-hun0r
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `getSchoolYearCalendar` függvénye kéri le.
     evidence:
       - file: e_kreta/api/kreta_api.py
         line: 233
       - file: e_kreta/api/kreta_api.py
         line: 236
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `GetSchoolYearCalendar` függvénye kéri le. Lista helyett egyetlen elemet vár.
     evidence:
       - file: MobileApi.cs
         line: 165
   - app: kreta-homeassistant
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Minden frissítéskor lekéri, és a soron következő naptári napot mutatja meg belőle érzékelőként.
     evidence:
       - file: custom_components/kreta/api/client.py
         line: 369
+      - file: custom_components/kreta/coordinator.py
+        line: 241
+      - file: custom_components/kreta/sensor.py
+        line: 348
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `getSchoolYearCalendar` függvénye kéri le.
     evidence:
       - file: src/api.ts
         line: 65
+      - file: src/lib/MobileApiV3.ts
+        line: 454
   - app: kreten-desktop
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Minden szinkronizáláskor lekéri.
     evidence:
       - file: crates/kreten-core/src/sync.rs
         line: 87
+      - file: crates/kreten-core/src/sync.rs
+        line: 173
   - app: micr0softstore-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Csak a tanév első és utolsó tanítási napját és az első félév végét tartja meg belőle.
     evidence:
       - file: kreta_utils.py
         line: 299
+      - file: app.py
+        line: 177
   - app: okos-kreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Minden frissítéskor lekéri, és ebből készíti el a tanév naptárát.
     evidence:
       - file: custom_components/okos_kreta/api.py
         line: 370
+      - file: custom_components/okos_kreta/coordinator.py
+        line: 167
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A szüneteket, a munkanap-áthelyezéseket és a hetirendet olvassa ki belőle.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 193
       - file: folio_kreta_api/lib/models/school_calendar.dart
         line: 2
+      - file: folio_kreta_api/lib/providers/school_calendar_provider.dart
+        line: 54
+      - file: folio_kreta_api/lib/providers/school_calendar_provider.dart
+        line: 180
   - app: uzenofuzet
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A `kreta_school_calendar` eszköz adja vissza.
     evidence:
       - file: core/src/mcp/kretaTools.ts
         line: 241
+      - file: core/src/mcp/kretaTools.ts
+        line: 170
 sources:
   - ekreta-api-2023
   - kreten-desktop-docs

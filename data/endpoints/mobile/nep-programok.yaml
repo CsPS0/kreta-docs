@@ -2,27 +2,41 @@ id: mobile/nep-programok
 group: mobile
 host: school
 path: /ellenorzo/V3/Nep/Programok
-address: assumed
-quirks: []
+address: confirmed
+title: NEP-programok listája
+summary: A tanulónak szóló NEP-programokat adja, helyszínnel, időponttal és a gondviselő döntésével.
+why:
+  text: A tinta a LEP-előadásokkal közös oldalon mutatja őket, hogy a gondviselő egy helyen dönthessen.
+  origin: our-reading
+quirks:
+  - "A mezőnevek eltérnek a LEP-előadásokétól: `Id`, `ProgramNev`, `Kezdete`, `Vege`."
+  - A tinta csak akkor kérdez, ha az adatlap `Rendszermodulok` listájában a `NEP` modul be van kapcsolva.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    response: MobilNepProgram[]
     errors: []
 usage:
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `GetNepEvents` függvénye kéri le.
     evidence:
       - file: MobileApi.cs
         line: 125
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Csak akkor kéri le, ha az iskolában be van kapcsolva a NEP modul.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 191
+      - file: folio_kreta_api/lib/providers/program_event_provider.dart
+        line: 77
+      - file: folio_kreta_api/lib/providers/program_event_provider.dart
+        line: 82
 sources:
   - nzx

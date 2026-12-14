@@ -3,56 +3,86 @@ group: mobile
 host: school
 path: /ellenorzo/v3/felhasznalok/Alkalmazottak/Tanarok/Osztalyfonokok
 address: confirmed
-quirks: []
+title: Osztályfőnökök adatai
+summary: A megadott azonosítójú osztályfőnökök nevét, osztályait és elérhetőségeit adja meg.
+why:
+  text: Az OsztalyCsoportok válasza csak az osztályfőnök azonosítóját tartalmazza; a névhez és az elérhetőséghez ez a második kérés kell.
+  origin: our-reading
+quirks:
+  - Az azonosítók az OsztalyCsoportok `OsztalyFonok.Uid` mezőjéből jönnek.
+  - "Több azonosító összefűzésére két alak látható: a kreta-js pontosvesszőt, az e-kreta-hun0r-2-0 szóközt tesz közéjük. Nem ismert, hogy a szerver mindkettőt elfogadja-e."
+  - A válaszban tanárok e-mail-címe és telefonszáma is benne lehet.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
+    effect: read
+    params:
+      - name: Uids
+        in: query
+        required: unknown
+        note: Az osztályfőnökök azonosítói.
+    response: MobilOsztalyfonok[]
     errors: []
 usage:
   - app: e-kreta-hun0r
     method: GET
-    state: unchecked
+    state: called
+    how: A könyvtár `getClassMaster` függvénye kéri le, osztályfőnök-azonosítókkal.
     evidence:
       - file: e_kreta/api/kreta_api.py
         line: 120
   - app: e-kreta-hun0r-2-0
     method: GET
-    state: unchecked
+    state: called
+    how: A könyvtár `get_class_master` függvénye kéri le, szóközzel összefűzött azonosítókkal.
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 111
+      - file: src/kreta/mobile/endpoints.py
+        line: 109
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A lekérdező függvény a kérés előtt hibát dob, ezért sosem küldi el.
     evidence:
       - file: src/app/_services/kreta-v3.service.ts
         line: 60
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `GetClassMaster` függvénye kéri le, `Uids` paraméterrel.
     evidence:
       - file: MobileApi.cs
         line: 55
   - app: kreta-js
     method: GET
-    state: unchecked
+    state: called
+    how: A könyvtár `getClassMaster` függvénye kéri le, pontosvesszővel összefűzött azonosítókkal.
     evidence:
       - file: src/api.ts
         line: 47
+      - file: src/lib/MobileApiV3.ts
+        line: 178
   - app: micr0softstore-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A `get_class_masters` függvény lekérné, de semmi nem hívja.
     evidence:
       - file: kreta_utils.py
         line: 97
+      - file: kreta_utils.py
+        line: 460
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az osztályok és csoportok válaszából vett azonosítókkal kéri le az osztályfőnököket.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 189
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 49
+      - file: folio_kreta_api/lib/providers/questionnaire_provider.dart
+        line: 84
 sources:
   - nzx

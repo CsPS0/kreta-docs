@@ -8,6 +8,7 @@ add:
   - {"app":"app-legacy","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kommunikacio/postaladaelemek/elkuldott","method":"GET","file":"refilc_kreta_api/lib/providers/message_provider.dart","line":70,"baseFile":"refilc_kreta_api/lib/client/api.dart","baseLine":99}
   - {"app":"app-legacy","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kommunikacio/postaladaelemek/torolt","method":"GET","file":"refilc_kreta_api/lib/providers/message_provider.dart","line":70,"baseFile":"refilc_kreta_api/lib/client/api.dart","baseLine":99}
   - {"app":"app-legacy","group":"dkt-web","host":"dkttanulo.e-kreta.hu","path":"/sso","method":"GET","file":"refilc_mobile_ui/lib/screens/settings/settings_screen.dart","line":261}
+  - {"app":"app-legacy","group":"mobile","host":"school","path":"/ellenorzo/V3/Sajat/HaziFeladatok/{}","method":"GET","file":"refilc_kreta_api/lib/providers/homework_provider.dart","line":106,"baseFile":"refilc_kreta_api/lib/client/api.dart","baseLine":118}
   - {"app":"asztal","group":"legacy","host":"school","path":"/idp/api/v1/Token","method":"POST","file":"api.py","line":55,"commented":true}
   - {"app":"atlantisz","group":"global","host":"kretaglobalmobileapi2.ekreta.hu","path":"/api/v2/Institute/{}","method":"GET","file":"index.js","line":37,"quirk":"Néhány alkalmazás ugyanezt a szolgáltatást a kretaglobalmobileapi.ekreta.hu címen éri el (a 2-es szám nélkül): atlantisz."}
   - {"app":"atlantisz","group":"global","host":"kretaglobalmobileapi2.ekreta.hu","path":"/api/v2/Institute","method":"GET","file":"index.js","line":47,"quirk":"Néhány alkalmazás ugyanezt a szolgáltatást a kretaglobalmobileapi.ekreta.hu címen éri el (a 2-es szám nélkül): atlantisz."}
@@ -17,6 +18,7 @@ add:
   - {"app":"bru02-kreten","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kommunikacio/postaladaelemek/beerkezett","method":"GET","file":"lib/providers/message_provider.dart","line":43,"baseFile":"lib/client/api.dart","baseLine":46}
   - {"app":"bru02-kreten","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kommunikacio/postaladaelemek/elkuldott","method":"GET","file":"lib/providers/message_provider.dart","line":43,"baseFile":"lib/client/api.dart","baseLine":46}
   - {"app":"bru02-kreten","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kommunikacio/postaladaelemek/torolt","method":"GET","file":"lib/providers/message_provider.dart","line":43,"baseFile":"lib/client/api.dart","baseLine":46}
+  - {"app":"bru02-kreten","group":"mobile","host":"school","path":"/ellenorzo/V3/Sajat/HaziFeladatok/{}","method":"GET","file":"lib/providers/homework_provider.dart","line":47,"baseFile":"lib/client/api.dart","baseLine":62}
   - {"app":"e-kreta-cli","group":"global","host":"kretaglobalmobileapi2.ekreta.hu","path":"/api/v1/Institute","method":"GET","file":"src/utils.js","line":14,"quirk":"Néhány alkalmazás ugyanezt a szolgáltatást a kretaglobalmobileapi.ekreta.hu címen éri el (a 2-es szám nélkül): e-kreta-cli, efilc, ellenorzo, kreta-api-python."}
   - {"app":"e-kreta-hun0r","group":"idp","host":"idp.e-kreta.hu","path":"/connect/authorize/callback","method":"GET","file":"e_kreta/api/idp_api.py","line":63}
   - {"app":"e-kreta-hun0r","group":"mobile","host":"school","path":"/ellenorzo/v3/felhasznalok/Alkalmazottak/Tanarok/Osztalyfonokok","method":"GET","file":"e_kreta/api/kreta_api.py","line":120,"baseFile":"e_kreta/config.py","baseLine":7}
@@ -47,6 +49,7 @@ add:
   - {"app":"ekreta-rs","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kommunikacio/postaladaelemek/torolt","method":"GET","file":"src/account.rs","line":124,"wordsNotChecked":"the address is only written in a file that we do not use"}
   - {"app":"ekreta-rs","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kommunikacio/postaladaelemek/{}","method":"GET","file":"src/account.rs","line":113,"wordsNotChecked":"the address is only written in a file that we do not use"}
   - {"app":"ekreta-rs","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/dokumentumok/uzenetek/{}","method":"GET","file":"src/account.rs","line":139,"wordsNotChecked":"the address is only written in a file that we do not use"}
+  - {"app":"ekreta-rs","group":"mobile","host":"school","path":"/ellenorzo/V3/Sajat/Feljegyzesek","method":"GET","file":"src/account.rs","line":121,"baseFile":"src/endpoints/evaluations.rs","baseLine":48}
   - {"app":"ellenorzo","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kreta/alkalmazottak/tanar","method":"GET","file":"src/app/_services/administration.service.ts","line":60,"baseFile":"src/app/_services/administration.service.ts","baseLine":49}
   - {"app":"ellenorzo","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kreta/alkalmazottak/oszalyfonok","method":"GET","file":"src/app/_services/administration.service.ts","line":61,"baseFile":"src/app/_services/administration.service.ts","baseLine":49}
   - {"app":"ellenorzo","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kreta/alkalmazottak/igazgatosag","method":"GET","file":"src/app/_services/administration.service.ts","line":62,"baseFile":"src/app/_services/administration.service.ts","baseLine":49}
@@ -84,6 +87,7 @@ add:
   - {"app":"folio","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kommunikacio/postaladaelemek/elkuldott","method":"GET","file":"folio_kreta_api/lib/providers/message_provider.dart","line":70,"baseFile":"folio_kreta_api/lib/client/api.dart","baseLine":111}
   - {"app":"folio","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kommunikacio/postaladaelemek/torolt","method":"GET","file":"folio_kreta_api/lib/providers/message_provider.dart","line":70,"baseFile":"folio_kreta_api/lib/client/api.dart","baseLine":111}
   - {"app":"folio","group":"dkt-web","host":"dkttanulo.e-kreta.hu","path":"/sso","method":"GET","file":"folio_mobile_ui/lib/screens/settings/profile_screen.dart","line":268}
+  - {"app":"folio","group":"mobile","host":"school","path":"/ellenorzo/V3/Sajat/HaziFeladatok/{}","method":"GET","file":"folio_kreta_api/lib/providers/homework_provider.dart","line":105,"baseFile":"folio_kreta_api/lib/client/api.dart","baseLine":132}
   - {"app":"folio-extension","group":"web","host":"school","path":"/Intezmeny/Faliujsag/GetMoreEntries","method":"GET","file":"dashboard/dashboard.js","line":410,"baseFile":"dashboard/dashboard.js","baseLine":110}
   - {"app":"folio-extension","group":"web","host":"school","path":"/Home/Logout","method":"GET","file":"global/navigation.js","line":58}
   - {"app":"folio-extension","group":"idp","host":"idp.e-kreta.hu","path":"/security","method":"GET","file":"profile/profile.js","line":461}
@@ -406,6 +410,17 @@ add:
   - {"app":"radir","group":"dkt-web","host":"kretadktapi.e-kreta.hu","path":"/dktapi/intezmenyek/tanulok/oraifeladatok/beadasok/{}/fajlok/veglegesites","method":"POST","file":"web/public/kreta-api/index.html","line":427}
   - {"app":"radir","group":"dkt-web","host":"kretadktapi.e-kreta.hu","path":"/dktapi/intezmenyek/tanulok/oraifeladatok/{}/fajlok/{}/url","method":"GET","file":"web/public/kreta-api/index.html","line":431}
   - {"app":"radir","group":"dkt-web","host":"kretadktapi.e-kreta.hu","path":"/dktapi/intezmenyek/tanulok/oraifeladatok/beadasok/{}/fajlok/{}/url","method":"GET","file":"web/public/kreta-api/index.html","line":431}
+  - {"app":"tinta","group":"mobile","host":"school","path":"/ellenorzo/V3/Sajat/HaziFeladatok/{}","method":"GET","file":"folio_kreta_api/lib/providers/homework_provider.dart","line":112,"baseFile":"folio_kreta_api/lib/client/api.dart","baseLine":202}
+  - {"app":"tinta","group":"mobile","host":"school","path":"/ellenorzo/V3/Lep/Eloadasok/GondviseloEngedelyezes","method":"POST","file":"folio_kreta_api/lib/providers/program_event_provider.dart","line":94,"baseFile":"folio_kreta_api/lib/client/api.dart","baseLine":190}
+  - {"app":"tinta","group":"mobile","host":"school","path":"/ellenorzo/V3/Nep/Programok/GondviseloEngedelyezes","method":"POST","file":"folio_kreta_api/lib/providers/program_event_provider.dart","line":94,"baseFile":"folio_kreta_api/lib/client/api.dart","baseLine":191}
+  - {"app":"tinta-naplo","group":"mobile","host":"school","path":"/ellenorzo/v3/sajat/HaziFeladatok/{}","method":"GET","file":"lib/services/kreta_client.dart","line":1611,"baseFile":"kreta_api/lib/src/endpoints.dart","baseLine":63}
+  - {"app":"weboldal","group":"mobile","host":"school","path":"/ellenorzo/V3/Sajat/TanuloAdatlap","method":"GET","file":"zsirkreta/kreta.py","line":438}
+  - {"app":"weboldal","group":"mobile","host":"school","path":"/ellenorzo/V3/Sajat/Ertekelesek","method":"GET","file":"zsirkreta/kreta.py","line":438}
+  - {"app":"weboldal","group":"mobile","host":"school","path":"/ellenorzo/V3/Sajat/OrarendElemek","method":"GET","file":"zsirkreta/kreta.py","line":438}
+  - {"app":"weboldal","group":"mobile","host":"school","path":"/ellenorzo/V3/Sajat/Mulasztasok","method":"GET","file":"zsirkreta/kreta.py","line":438}
+  - {"app":"weboldal","group":"mobile","host":"school","path":"/ellenorzo/V3/Sajat/HaziFeladatok","method":"GET","file":"zsirkreta/kreta.py","line":438}
+  - {"app":"weboldal","group":"mobile","host":"school","path":"/ellenorzo/V3/Sajat/BejelentettSzamonkeresek","method":"GET","file":"zsirkreta/kreta.py","line":438}
+  - {"app":"weboldal","group":"mobile","host":"school","path":"/ellenorzo/V3/Sajat/Feljegyzesek","method":"GET","file":"zsirkreta/kreta.py","line":438}
   - {"app":"weboldal","group":"idp","host":"idp.e-kreta.hu","path":"/Account/Login","method":"POST","file":"zsirkreta/kreta.py","line":130,"baseFile":"zsirkreta/kreta.py","baseLine":100}
   - {"app":"weboldal","group":"idp","host":"idp.e-kreta.hu","path":"/Account/Login","method":"POST","file":"tanar/kreta_tanar/kreta_client.py","line":132,"baseFile":"tanar/kreta_tanar/kreta_client.py","baseLine":95}
 ignore:
