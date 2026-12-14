@@ -2,38 +2,54 @@ id: dkt-web/intezmenyek-tanulok-oraifeladatok-beadasok-id-fajlok-id
 group: dkt-web
 host: kretadktapi.e-kreta.hu
 path: /dktapi/intezmenyek/tanulok/oraifeladatok/beadasok/{}/fajlok/{}
-address: confirmed
-quirks: []
+address: assumed
+addressNote: Az /intezmenyek/ kezdetű rész a kódból biztos; a gazdagép és a /dktapi előtag a bff/url válaszától függ (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). Az e-kreta-hun0r-2-0 a https://kretadktapi.e-kreta.hu/dktapi/ címet írja be fixen.
+title: Órai feladat beadott fájljának törlése
+summary: Törli az órai feladat beadásához csatolt fájlt.
+why:
+  text: A tanuló így veheti le a tévesen csatolt fájlt a válaszáról.
+  origin: our-reading
+quirks:
+  - A radir leírása szerint minden DKT-kéréshez el kell küldeni az IntezmenyId és a TanevId fejlécet (index.html:405).
 reviewed: false
 verified: null
 operations:
   - method: DELETE
-    effect: unknown
+    effect: write
     params:
-      - name: id
+      - name: IntezmenyId
+        in: header
+        required: unknown
+        note: A kreta-tui a legtöbb DKT-kéréshez elküldi (a felhasznalo/tanulo válaszából).
+      - name: TanevId
+        in: header
+        required: unknown
+        note: A kreta-tui a legtöbb DKT-kéréshez elküldi (a felhasznalo/tanulo válaszából).
+      - name: beadas
         in: path
         required: true
-      - name: id2
+      - name: fajl
         in: path
         required: true
-    errors: []
-  - method: GET
-    effect: unknown
-    params:
-      - name: id
-        in: path
-        required: true
-      - name: id2
-        in: path
-        required: true
-    errors: []
+    responseNote: A kreta-tui nem olvassa a választ.
+    errors:
+      - "401: a kreta-tui új tokent kér, és egyszer megismétli a kérést; más hibánál a lekérdezés hibával áll meg."
 usage:
   - app: kreta-tui
-    method: unknown
-    state: unchecked
+    method: DELETE
+    state: called
+    how: A kijelölt saját fájl törlése a feladatrészletben (client.rs:193, app.rs:985).
     evidence:
       - file: src/api/client.rs
         line: 193
+      - file: src/api/client.rs
+        line: 194
       - file: src/app.rs
-        line: 1052
+        line: 985
+  - app: radir
+    method: DELETE
+    state: docs-only
+    evidence:
+      - file: web/public/kreta-api/index.html
+        line: 420
 sources: []

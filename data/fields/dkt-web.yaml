@@ -1,0 +1,628 @@
+- name: DktKonfig
+  fields:
+    - name: apiUrl
+      type: string
+      note: A DKT-kiszolgáló címe; ehhez fűzi a webkreta a bff/url és a user-login útvonalat.
+    - name: authType
+      type: string?
+      note: A bff érték BFF módú belépést jelent.
+    - name: idpClientId
+      type: string
+    - name: idpScope
+      type: string
+    - name: idpRedirectUri
+      type: string
+  sample:
+    apiUrl: https://kretadktapi-kk.e-kreta.hu/dktapi
+    authType: bff
+    idpClientId: minta-kliens
+    idpScope: openid minta
+    idpRedirectUri: https://dkttanulo.e-kreta.hu/minta
+- name: DktTanulo
+  fields:
+    - name: id
+      type: unknown
+    - name: nev
+      type: string
+    - name: emailCim
+      type: string?
+    - name: oktatasiAzonosito
+      type: unknown?
+    - name: osztalyNev
+      type: string?
+    - name: intezmenyId
+      type: unknown
+      note: A kreta-tui ezt küldi IntezmenyId fejlécként; szám vagy szöveg lehet.
+    - name: tanevId
+      type: unknown
+      note: A kreta-tui ezt küldi TanevId fejlécként; szám vagy szöveg lehet.
+    - name: szuletesiIdo
+      type: datetime?
+    - name: szuletesiHely
+      type: string?
+    - name: anyjaNeve
+      type: string?
+    - name: kretaFelhasznaloId
+      type: unknown?
+    - name: intezmenyAzonosito
+      type: string?
+    - name: intezmenyOMKod
+      type: string?
+    - name: kirKodok
+      type: unknown[]?
+    - name: tipus
+      type: string?
+    - name: szerepkorok
+      type: unknown[]?
+  sample:
+    id: 4001
+    nev: Minta Mihály
+    emailCim: minta@example.org
+    oktatasiAzonosito: "70000000000"
+    osztalyNev: 9.a
+    intezmenyId: 1001
+    tanevId: 2026
+    szuletesiIdo: 2009-05-04T00:00:00
+    szuletesiHely: Mintaváros
+    anyjaNeve: Minta Katalin
+    kretaFelhasznaloId: 5001
+    intezmenyAzonosito: klik000000000
+    intezmenyOMKod: "000000"
+    kirKodok:
+      - "000000"
+    tipus: Tanulo
+    szerepkorok:
+      - Tanulo
+- name: DktModulok
+  fields:
+    - name: module.munkater
+      type: boolean?
+    - name: module.munkater.inaktiv
+      type: boolean?
+      note: Az archivált munkaterek elérhetők.
+    - name: module.munkater.kalkulalt
+      type: boolean?
+      note: A kalkulált munkaterek elérhetők.
+    - name: module.hazi_feladat
+      type: boolean?
+    - name: module.orai_feladat
+      type: boolean?
+    - name: module.nyelvi_feladat
+      type: boolean?
+    - name: module.elearning_feladat
+      type: boolean?
+    - name: module.tananyagtar
+      type: boolean?
+    - name: module.tananyagtar.globalis
+      type: boolean?
+    - name: module.tananyagtar.intezmenyi
+      type: boolean?
+    - name: module.tananyagtar.sajat
+      type: boolean?
+    - name: module.tananyagtar.default
+      type: string?
+      note: Az alapértelmezett tananyagtár-hatókör.
+    - name: module.online_konzultacio
+      type: boolean?
+    - name: module.teendok
+      type: boolean?
+    - name: module.uzenofal
+      type: boolean?
+    - name: module.uzenofal.privat
+      type: boolean?
+    - name: module.tudaskviz
+      type: boolean?
+    - name: module.orarend.nezet.default
+      type: string?
+      note: Az alapértelmezett órarendnézet.
+  sample:
+    module.munkater: true
+    module.munkater.inaktiv: false
+    module.munkater.kalkulalt: false
+    module.hazi_feladat: true
+    module.orai_feladat: true
+    module.nyelvi_feladat: false
+    module.elearning_feladat: false
+    module.tananyagtar: true
+    module.tananyagtar.globalis: true
+    module.tananyagtar.intezmenyi: true
+    module.tananyagtar.sajat: false
+    module.tananyagtar.default: null
+    module.online_konzultacio: false
+    module.teendok: true
+    module.uzenofal: true
+    module.uzenofal.privat: true
+    module.tudaskviz: false
+    module.orarend.nezet.default: null
+- name: DktFeladat
+  fields:
+    - name: id
+      type: integer
+    - name: cim
+      type: string?
+    - name: nev
+      type: string?
+      note: Tartalék a cim helyett (webkreta).
+    - name: szoveg
+      type: string?
+      note: HTML.
+    - name: leiras
+      type: string?
+      note: Tartalék a szoveg helyett (webkreta).
+    - name: tantargyId
+      type: unknown?
+    - name: tantargyNev
+      type: string?
+    - name: tantargyKategoriaNev
+      type: string?
+      note: Tartalék a tantargyNev helyett (webkreta).
+    - name: alkalmazottId
+      type: unknown?
+    - name: alkalmazottNev
+      type: string?
+    - name: helyettesitoAlkalmazottId
+      type: unknown?
+    - name: helyettesitoAlkalmazottNev
+      type: string?
+      note: Ha van, a webkreta ezt mutatja a tanár neveként.
+    - name: osztalyCsoportNev
+      type: string?
+    - name: celCsoportNev
+      type: string?
+    - name: csoportId
+      type: unknown?
+    - name: osztalyId
+      type: unknown?
+    - name: munkaTerUzenoFalId
+      type: unknown?
+    - name: rogzitesIdopontja
+      type: datetime?
+    - name: letrehozasIdeje
+      type: datetime?
+    - name: lathatosagIdopontja
+      type: datetime?
+    - name: utolsoModositasIdeje
+      type: datetime?
+    - name: beadasHatarido
+      type: datetime?
+    - name: kesz
+      type: boolean?
+    - name: tanitasiOraId
+      type: unknown?
+    - name: oraDatum
+      type: datetime?
+    - name: oraszam
+      type: integer?
+    - name: oraTema
+      type: string?
+    - name: isElmaradtOra
+      type: boolean?
+    - name: beadandoTipusId
+      type: integer?
+      note: "1: a feladathoz beadás tartozik (kreta-tui)."
+    - name: beadandoTipusNev
+      type: string?
+    - name: csatolasEngedelyezesTipusId
+      type: integer?
+      note: "1: fájl csatolható (kreta-tui)."
+    - name: csatolasEngedelyezesTipusNev
+      type: string?
+    - name: tanuloBeadasStatuszId
+      type: integer?
+    - name: tanuloBeadasStatuszNev
+      type: string?
+    - name: tanuloErtekelesId
+      type: unknown?
+    - name: tanuloErtekelesTipusId
+      type: unknown?
+    - name: tanuloErtekelesTipusNev
+      type: string?
+    - name: tanuloErtekelesOsztalyzatId
+      type: unknown?
+    - name: tanuloErtekelesOsztalyzatNev
+      type: string?
+    - name: tanuloErtekelesSzazalek
+      type: number?
+    - name: tanuloErtekelesSzoveg
+      type: string?
+  sample:
+    id: 7001
+    cim: Fogalmazás
+    szoveg: <p>Írj egy levelet.</p>
+    tantargyId: 101
+    tantargyNev: Angol nyelv
+    alkalmazottId: 301
+    alkalmazottNev: Minta Márta
+    osztalyCsoportNev: 9.a angol
+    rogzitesIdopontja: 2026-03-01T14:30:00
+    beadasHatarido: 2026-03-09T23:59:00
+    oraDatum: 2026-03-02T00:00:00
+    oraszam: 1
+    oraTema: Levélírás
+    beadandoTipusId: 1
+    csatolasEngedelyezesTipusId: 1
+    tanuloBeadasStatuszId: 2
+    tanuloBeadasStatuszNev: Megnyitotta
+    tanuloErtekelesOsztalyzatNev: null
+    tanuloErtekelesSzazalek: null
+    tanuloErtekelesSzoveg: null
+- name: DktBeadas
+  fields:
+    - name: id
+      type: integer
+    - name: szoveg
+      type: string?
+      note: A beadott válasz, HTML.
+    - name: statuszNev
+      type: string?
+    - name: visszacsatolasMegjegyzes
+      type: string?
+      note: A tanár megjegyzése (HTML).
+    - name: ertekelesOsztalyzatNev
+      type: string?
+    - name: ertekelesSzazalek
+      type: unknown?
+      note: Szám vagy szöveg lehet.
+    - name: ertekelesSzoveg
+      type: string?
+  sample:
+    id: 8001
+    szoveg: <p>Kész.</p>
+    statuszNev: Megnyitotta
+    visszacsatolasMegjegyzes: null
+    ertekelesOsztalyzatNev: null
+    ertekelesSzazalek: null
+    ertekelesSzoveg: null
+- name: DktFajl
+  fields:
+    - name: id
+      type: integer
+    - name: fajlNev
+      type: string?
+      note: A kreta-tui a fajlNev és a kiterjesztes összefűzésével kapja a fájl nevét.
+    - name: kiterjesztes
+      type: string?
+    - name: nev
+      type: string?
+      note: Tartalék a fajlNev helyett (webkreta).
+    - name: fajlMeretByte
+      type: integer?
+  sample:
+    id: 11
+    fajlNev: minta
+    kiterjesztes: .pdf
+    nev: null
+    fajlMeretByte: 20480
+- name: DktFeltoltes
+  fields:
+    - name: fajlId
+      type: unknown
+      note: A kreta-tui változtatás nélkül továbbadja a véglegesítés kérésébe.
+    - name: fajlMeretByteLength
+      type: unknown
+      note: A kreta-tui változtatás nélkül továbbadja a véglegesítés kérésébe.
+  sample:
+    fajlId: minta-fajl-azonosito
+    fajlMeretByteLength: 20480
+- name: DktKonzultacio
+  fields:
+    - name: id
+      type: unknown
+    - name: cim
+      type: string?
+    - name: nev
+      type: string?
+      note: Tartalék a cim helyett.
+    - name: alkalmazottNev
+      type: string?
+    - name: kezdet
+      type: datetime?
+    - name: kezdesIdopont
+      type: datetime?
+      note: Tartalék a kezdet helyett.
+    - name: veg
+      type: datetime?
+    - name: befejezesIdopont
+      type: datetime?
+      note: Tartalék a veg helyett.
+    - name: leiras
+      type: string?
+  sample:
+    id: 91
+    cim: Fogadóóra
+    alkalmazottNev: Minta Márta
+    kezdet: 2026-03-10T15:00:00
+    veg: 2026-03-10T15:30:00
+    leiras: Minta leírás
+- name: DktNyelviFeladat
+  fields:
+    - name: id
+      type: unknown
+    - name: cim
+      type: string?
+    - name: nev
+      type: string?
+      note: Tartalék a cim helyett.
+    - name: szoveg
+      type: string?
+    - name: leiras
+      type: string?
+      note: Tartalék a szoveg helyett.
+    - name: beadasHatarido
+      type: datetime?
+    - name: tanuloBeadasStatuszNev
+      type: string?
+  sample:
+    id: 9101
+    cim: Angol házi
+    szoveg: Végezd el a leckéket.
+    beadasHatarido: 2026-03-08T23:59:00
+    tanuloBeadasStatuszNev: Megnyitotta
+- name: DktElearningFeladat
+  fields:
+    - name: id
+      type: unknown
+    - name: cim
+      type: string?
+    - name: nev
+      type: string?
+      note: Tartalék a cim helyett.
+    - name: tantargyNev
+      type: string?
+    - name: leiras
+      type: string?
+    - name: beadasHatarido
+      type: datetime?
+  sample:
+    id: 9301
+    cim: Minta e-learning
+    tantargyNev: Informatika
+    leiras: Minta leírás
+    beadasHatarido: 2026-03-12T23:59:00
+- name: DktTeendo
+  fields:
+    - name: feladatId
+      type: unknown?
+    - name: id
+      type: unknown?
+      note: Tartalék a feladatId helyett.
+    - name: beadasHatarido
+      type: datetime?
+    - name: tanuloBeadasStatuszId
+      type: integer?
+  sample:
+    feladatId: 7001
+    beadasHatarido: 2026-03-09T23:59:00
+    tanuloBeadasStatuszId: 2
+- name: DktUzenofalErtesites
+  fields:
+    - name: uzenoFalId
+      type: unknown
+    - name: ujUzenetek
+      type: unknown
+      note: Lista vagy szám; a webkreta az olvasatlan üzenetek darabszámát számolja belőle.
+  sample:
+    uzenoFalId: 5001
+    ujUzenetek:
+      - 9001
+      - 9002
+- name: DktMegnevezes
+  fields:
+    - name: id
+      type: unknown
+    - name: nev
+      type: string?
+  sample:
+    id: 1
+    nev: Minta
+- name: DktTananyagFajl
+  fields:
+    - name: id
+      type: unknown
+    - name: nev
+      type: string?
+    - name: fajlNev
+      type: string?
+      note: Tartalék a nev helyett.
+    - name: kiterjesztes
+      type: string?
+    - name: fajlMeretByte
+      type: integer?
+    - name: feltoltesDatum
+      type: datetime?
+    - name: fajlGuid
+      type: string?
+  sample:
+    id: 12
+    nev: minta.pdf
+    kiterjesztes: .pdf
+    fajlMeretByte: 20480
+    feltoltesDatum: 2026-02-20T10:00:00
+    fajlGuid: 00000000-0000-0000-0000-000000000000
+- name: DktTananyag
+  fields:
+    - name: id
+      type: unknown
+    - name: cim
+      type: string?
+    - name: leiras
+      type: string?
+    - name: szerzo
+      type: string?
+    - name: tema
+      type: string?
+    - name: temakor
+      type: string?
+    - name: mufaj
+      type: string?
+    - name: keszitesEv
+      type: integer?
+    - name: link
+      type: string?
+    - name: fajlLink
+      type: string?
+    - name: licensz
+      type: string?
+    - name: isKedvenc
+      type: boolean?
+    - name: tantargyKategoriak
+      type: DktMegnevezes[]?
+    - name: evfolyamok
+      type: DktMegnevezes[]?
+    - name: fajlok
+      type: DktTananyagFajl[]?
+  sample:
+    id: 301
+    cim: Minta tananyag
+    leiras: Rövid leírás
+    szerzo: Minta Szerző
+    tema: Minta téma
+    temakor: Minta témakör
+    mufaj: Feladatlap
+    keszitesEv: 2025
+    link: null
+    fajlLink: null
+    licensz: null
+    isKedvenc: false
+    tantargyKategoriak:
+      - id: 1
+        nev: Matematika
+    evfolyamok:
+      - id: 9
+        nev: 9. évfolyam
+    fajlok:
+      - id: 12
+        nev: minta.pdf
+        kiterjesztes: .pdf
+        fajlMeretByte: 20480
+        feltoltesDatum: 2026-02-20T10:00:00
+        fajlGuid: 00000000-0000-0000-0000-000000000000
+- name: DktTananyagOldal
+  fields:
+    - name: tananyagok
+      type: DktTananyag[]?
+      note: A találatok az oldalon.
+    - name: osszesOldal
+      type: integer?
+      note: A találati oldalak száma; a webkreta ennyiig lapoz.
+  sample:
+    tananyagok:
+      - id: 301
+        cim: Minta tananyag
+    osszesOldal: 3
+- name: DktTanitottTantargy
+  fields:
+    - name: tantargyId
+      type: unknown?
+    - name: tantargyNev
+      type: string?
+    - name: tantargyKategoriaId
+      type: unknown?
+    - name: tantargyKategoriaNev
+      type: string?
+    - name: csoportId
+      type: unknown?
+    - name: osztalyCsoportNev
+      type: string?
+    - name: osztalyId
+      type: unknown?
+    - name: osztalyNev
+      type: string?
+    - name: munkaTerTipusNev
+      type: string?
+  sample:
+    tantargyId: 101
+    tantargyNev: Angol nyelv
+    tantargyKategoriaId: 1
+    tantargyKategoriaNev: Idegen nyelv
+    csoportId: 2001
+    osztalyCsoportNev: 9.a angol
+    osztalyId: null
+    osztalyNev: 9.a
+    munkaTerTipusNev: Csoport
+- name: DktTanar
+  fields:
+    - name: alkalmazottId
+      type: unknown
+    - name: alkalmazottNev
+      type: string?
+    - name: alkalmazottGuid
+      type: string?
+    - name: intezmenyId
+      type: unknown?
+    - name: tanevId
+      type: unknown?
+    - name: alkalmazottAvatarEleres
+      type: string?
+    - name: alkalmazottAvatarTipusId
+      type: integer?
+    - name: tanitottTantargyak
+      type: DktTanitottTantargy[]?
+    - name: alkalmazottUzenoFalId
+      type: unknown?
+    - name: alkalmazottHirdetoFalId
+      type: unknown?
+  sample:
+    alkalmazottId: 301
+    alkalmazottNev: Minta Márta
+    alkalmazottGuid: 00000000-0000-0000-0000-000000000000
+    intezmenyId: 1001
+    tanevId: 2026
+    alkalmazottAvatarEleres: null
+    alkalmazottAvatarTipusId: null
+    tanitottTantargyak: []
+    alkalmazottUzenoFalId: 5001
+    alkalmazottHirdetoFalId: null
+- name: DktUzenofal
+  fields:
+    - name: id
+      type: unknown
+    - name: nev
+      type: string?
+    - name: intezmenyGuid
+      type: string?
+    - name: alkalmazottId
+      type: unknown?
+    - name: alkalmazottGuid
+      type: string?
+    - name: alkalmazottNev
+      type: string?
+    - name: tipusId
+      type: unknown?
+    - name: tipusNev
+      type: string?
+  sample:
+    id: 5001
+    nev: Minta Márta üzenőfala
+    intezmenyGuid: 00000000-0000-0000-0000-000000000000
+    alkalmazottId: 301
+    alkalmazottGuid: 00000000-0000-0000-0000-000000000000
+    alkalmazottNev: Minta Márta
+    tipusId: 1
+    tipusNev: Alkalmazott
+- name: DktBeszelgetes
+  fields:
+    - name: uzenoFalId
+      type: unknown?
+    - name: id
+      type: unknown?
+      note: Tartalék az uzenoFalId helyett.
+    - name: alkalmazottId
+      type: unknown?
+    - name: alkalmazottNev
+      type: string?
+    - name: ujUzenetek
+      type: unknown?
+      note: Lista vagy szám.
+    - name: utolsoUzenetSzoveg
+      type: string?
+      note: HTML.
+    - name: utolsoModositasIdeje
+      type: datetime?
+  sample:
+    uzenoFalId: 5002
+    alkalmazottId: 301
+    alkalmazottNev: Minta Márta
+    ujUzenetek: []
+    utolsoUzenetSzoveg: <p>Köszönöm!</p>
+    utolsoModositasIdeje: 2026-03-02T11:00:00

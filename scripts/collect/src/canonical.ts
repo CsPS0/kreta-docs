@@ -28,6 +28,9 @@ const tanulokGroup = (repo: string): Group => {
 /** Host labels that are services, not a school's own address. */
 const SERVICE_LABELS = /^(idp|eugyintezes|files|intezmenykereso|kretadktapi|kretaglobalapi|kretaglobalmobileapi2?|kretamobile)/;
 
+/** The DKT entry point where kreta-tui and radir ask for the base address (bff/url). */
+const DKT_ENTRY_HOST = "kretadktapi-kk.e-kreta.hu";
+
 const SCHOOL_HOST = /^(\{\}|[^.{}]+)\.e-?kreta\.hu$/;
 
 const sameHost = (written: string, host: string): boolean => {
@@ -131,7 +134,11 @@ export function canonical(raw: string, repo: string): Candidate | null {
       : done("dkt-mobil", "school", `/dktapi/mobil/intezmenyek${l}`, true);
   }
 
-  if (/^\/dktapi\//i.test(l)) return done("dkt", "school", l);
+  if (/^\/dktapi\//i.test(l)) {
+    // the workspace list is one endpoint (the schema allows a path on one host only); the rest is the DKT service
+    if (/^\/dktapi\/intezmenyek\/munkaterek\/tanulok$/i.test(l)) return done("dkt", "school", l);
+    return /^\/dktapi\/intezmenyek\/bff(\/|$)/i.test(l) ? done("dkt-web", DKT_ENTRY_HOST, l) : done("dkt-web", "kretadktapi.e-kreta.hu", l);
+  }
 
   if (/^\/tanulok\//i.test(l)) {
     l = l.replace(/%+$/, "");
@@ -152,7 +159,8 @@ export function canonical(raw: string, repo: string): Candidate | null {
   if (!written && /^\/intezmenyek\/kreta\/publikus/i.test(l)) return done("global", "kretaglobalapi.e-kreta.hu", l, true);
   if (!written && /^\/intezmenyek\/[a-z]/i.test(l) && !/^\/intezmenyek\/(funkciojogosultsagok|sajat)/i.test(l)) {
     if (low().includes("/mobil/")) return done("dkt-mobil", "school", `/dktapi/mobil${l.replace(/\/mobil(?=\/)/i, "")}`, true);
-    if (/^\/intezmenyek\/(bff|munkaterek)(\/|$)/i.test(l)) return done("dkt", "school", `/dktapi${l}`, true);
+    if (/^\/intezmenyek\/munkaterek\/tanulok$/i.test(l)) return done("dkt", "school", `/dktapi${l}`, true);
+    if (/^\/intezmenyek\/bff(\/|$)/i.test(l)) return done("dkt-web", DKT_ENTRY_HOST, `/dktapi${l}`, true);
     return done("dkt-web", "kretadktapi.e-kreta.hu", `/dktapi${l}`, true);
   }
 

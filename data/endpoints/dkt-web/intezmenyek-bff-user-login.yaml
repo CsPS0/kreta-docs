@@ -1,0 +1,37 @@
+id: dkt-web/intezmenyek-bff-user-login
+group: dkt-web
+host: kretadktapi-kk.e-kreta.hu
+path: /dktapi/intezmenyek/bff/user-login
+address: assumed
+addressNote: A webkreta a config.deploy.json apiUrl értékéhez fűzi, ugyanahhoz az alaphoz, mint a bff/url kérést; az apiUrl értéke a kódban nincs meg, ezért a gazdagép (kretadktapi-kk) feltevés.
+title: DKT BFF bejelentkezés
+summary: "A DKT BFF módú belépésének kérése: a webkreta az átirányítási címet adja át, a választ eldobja, és ezután ugyanazzal a sütitárolóval kéri a bff/url-t."
+why:
+  text: Ha a config.deploy.json szerint a DKT BFF módú, a webkreta ezt kéri a bff/url előtt.
+  origin: our-reading
+quirks:
+  - Csak akkor kerül sor rá, ha a konfigurációban az authType értéke bff; különben a webkreta OAuth + PKCE belépést használ az idp.e-kreta.hu címen.
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: unknown
+    params:
+      - name: redirectUrl
+        in: query
+        required: unknown
+        note: A konfiguráció idpRedirectUri értéke.
+    responseNote: A webkreta a válasz szövegét eldobja, és a következő kérést ugyanazzal a sütitárolóval küldi; hogy a kiszolgáló pontosan mit állít be, a kódból nem látszik.
+    errors:
+      - "401 vagy 498 (lejárt munkamenet): a webkreta eldobja a DKT-munkamenetet, újra belép, és egyszer megismétli a kérést."
+usage:
+  - app: webkreta
+    method: GET
+    state: called
+    how: "Nyilvános könyvtári metódus: BFF módú belépéskor a bff/url kérése előtt hívja (sign-in.ts:25)."
+    evidence:
+      - file: src/dkt/endpoints.ts
+        line: 13
+      - file: src/dkt/sign-in.ts
+        line: 25
+sources: []

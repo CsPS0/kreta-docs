@@ -3,19 +3,30 @@ group: dkt-web
 host: dkttanulo.e-kreta.hu
 path: /assets/config/config.deploy.json
 address: confirmed
-quirks: []
+title: DKT webes konfiguráció
+summary: "A DKT webes felületének konfigurációja: a kiszolgáló címe, a belépés módja és a belépéshez szükséges azonosítók."
+why:
+  text: A webkreta ebből tudja meg, hová kell a DKT-kéréseket küldenie, és BFF vagy OAuth módban kell-e belépnie.
+  origin: our-reading
+quirks:
+  - A konfiguráció egy fix címről jön, a kérésben nincs iskola; a kiszolgáló címe (apiUrl) ebből a fájlból való, az iskola DKT-alapcímét viszont a bff/url válasza adja.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
-    errors: []
+    response: DktKonfig
+    errors:
+      - "401 vagy 498 (lejárt munkamenet): a webkreta eldobja a DKT-munkamenetet, újra belép, és egyszer megismétli a kérést."
 usage:
   - app: webkreta
     method: GET
-    state: unchecked
+    state: called
+    how: "Nyilvános könyvtári metódus: A DKT-munkamenet kiépítésének első kérése (sign-in.ts:20)."
     evidence:
       - file: src/dkt/endpoints.ts
         line: 12
+      - file: src/dkt/sign-in.ts
+        line: 20
 sources: []
