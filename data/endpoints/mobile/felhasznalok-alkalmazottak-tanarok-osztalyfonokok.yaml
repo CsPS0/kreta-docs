@@ -2,7 +2,7 @@ id: mobile/felhasznalok-alkalmazottak-tanarok-osztalyfonokok
 group: mobile
 host: school
 path: /ellenorzo/v3/felhasznalok/Alkalmazottak/Tanarok/Osztalyfonokok
-address: assumed
+address: confirmed
 quirks: []
 reviewed: false
 verified: null
@@ -12,6 +12,18 @@ operations:
     params: []
     errors: []
 usage:
+  - app: e-kreta-hun0r
+    method: GET
+    state: unchecked
+    evidence:
+      - file: e_kreta/api/kreta_api.py
+        line: 120
+  - app: e-kreta-hun0r-2-0
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/kreta/mobile/endpoints.py
+        line: 111
   - app: ellenorzo
     method: unknown
     state: unchecked
@@ -24,6 +36,12 @@ usage:
     evidence:
       - file: MobileApi.cs
         line: 55
+  - app: kreta-js
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 47
   - app: micr0softstore-kreten
     method: unknown
     state: unchecked

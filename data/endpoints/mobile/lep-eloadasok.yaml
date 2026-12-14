@@ -2,7 +2,7 @@ id: mobile/lep-eloadasok
 group: mobile
 host: school
 path: /ellenorzo/v3/Lep/Eloadasok
-address: assumed
+address: confirmed
 quirks: []
 reviewed: false
 verified: null
@@ -12,12 +12,30 @@ operations:
     params: []
     errors: []
 usage:
+  - app: e-kreta-hun0r
+    method: GET
+    state: unchecked
+    evidence:
+      - file: e_kreta/api/kreta_api.py
+        line: 183
+  - app: e-kreta-hun0r-2-0
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/kreta/mobile/endpoints.py
+        line: 227
   - app: kreta-api
     method: unknown
     state: unchecked
     evidence:
       - file: MobileApi.cs
         line: 110
+  - app: kreta-js
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 57
   - app: kreten-desktop
     method: unknown
     state: unchecked
@@ -36,6 +54,12 @@ usage:
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 190
+  - app: uzenofuzet
+    method: GET
+    state: unchecked
+    evidence:
+      - file: core/src/mcp/kretaTools.ts
+        line: 244
 sources:
   - kreten-desktop-docs
   - nzx

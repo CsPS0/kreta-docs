@@ -2,7 +2,7 @@ id: mobile/targyieszkoz-iseszkozkiosztva
 group: mobile
 host: school
 path: /ellenorzo/v3/TargyiEszkoz/IsEszkozKiosztva
-address: assumed
+address: confirmed
 quirks: []
 reviewed: false
 verified: null
@@ -12,17 +12,41 @@ operations:
     params: []
     errors: []
 usage:
+  - app: e-kreta-hun0r
+    method: GET
+    state: unchecked
+    evidence:
+      - file: e_kreta/api/kreta_api.py
+        line: 141
+  - app: e-kreta-hun0r-2-0
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/kreta/mobile/endpoints.py
+        line: 151
   - app: kreta-api
     method: unknown
     state: unchecked
     evidence:
       - file: MobileApi.cs
         line: 70
+  - app: kreta-js
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 50
   - app: micr0softstore-kreten
     method: unknown
     state: unchecked
     evidence:
       - file: kreta_utils.py
         line: 91
+  - app: uzenofuzet
+    method: GET
+    state: unchecked
+    evidence:
+      - file: core/src/mcp/kretaTools.ts
+        line: 339
 sources:
   - nzx

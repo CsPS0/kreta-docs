@@ -7,7 +7,7 @@ quirks: []
 reviewed: false
 verified: null
 operations:
-  - method: unknown
+  - method: POST
     effect: unknown
     params: []
     errors: []
@@ -24,6 +24,12 @@ usage:
     evidence:
       - file: src/app/_services/kreta.service.ts
         line: 857
+  - app: neo-naplo
+    method: POST
+    state: unchecked
+    evidence:
+      - file: app/KretaApi.php
+        line: 499
   - app: szivacs-naplo
     method: unknown
     state: unchecked

@@ -1,0 +1,21 @@
+id: eadmin-web/adatbekeresek
+group: eadmin-web
+host: eugyintezes.e-kreta.hu
+path: /adatbekeresek
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: pala
+    method: GET
+    state: unchecked
+    evidence:
+      - file: extension/dashboard/dashboard.html
+        line: 530
+sources: []

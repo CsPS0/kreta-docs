@@ -72,6 +72,18 @@ usage:
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 131
+  - app: grafit
+    method: GET
+    state: unchecked
+    evidence:
+      - file: app/src/main/java/hu/grafit/data/KretaSync.kt
+        line: 191
+  - app: kr-ta-api-try
+    method: GET
+    state: unchecked
+    evidence:
+      - file: server.js
+        line: 240
   - app: kreta
     method: unknown
     state: unchecked
@@ -108,24 +120,48 @@ usage:
     evidence:
       - file: kreta_plusz/config.py
         line: 36
+  - app: kreta-tui
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/api/client.rs
+        line: 88
   - app: kretaplusz
     method: unknown
     state: unchecked
     evidence:
       - file: app.py
         line: 44
+  - app: kreten-desktop
+    method: GET
+    state: unchecked
+    evidence:
+      - file: crates/kreten-core/src/sync.rs
+        line: 118
   - app: micr0softstore-kreten
     method: unknown
     state: unchecked
     evidence:
       - file: kreta_utils.py
         line: 84
+  - app: nexus-chat
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/lib/kreta/server.ts
+        line: 122
   - app: novynaplo
     method: unknown
     state: unchecked
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 46
+  - app: okos-kreta
+    method: GET
+    state: unchecked
+    evidence:
+      - file: custom_components/okos_kreta/api.py
+        line: 355
   - app: pala
     method: unknown
     state: unchecked
@@ -133,9 +169,11 @@ usage:
       - file: lib/api/api.dart
         line: 151
   - app: radir
-    method: unknown
+    method: GET
     state: unchecked
     evidence:
+      - file: RadirKit/Sources/RadirKit/School/SchoolData.swift
+        line: 234
       - file: web/public/kreta-api/index.html
         line: 325
   - app: rm2-vellum-packages

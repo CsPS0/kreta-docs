@@ -2,7 +2,7 @@ id: eadmin/kreta-gyerekemadatok
 group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kreta/gyerekemadatok
-address: assumed
+address: confirmed
 quirks: []
 reviewed: false
 verified: null
@@ -18,6 +18,12 @@ usage:
     evidence:
       - file: EAdminApi.cs
         line: 116
+  - app: kreta-js
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 13
   - app: tinta
     method: unknown
     state: unchecked

@@ -1,0 +1,24 @@
+id: dkt-web/intezmenyek-tanulok-oraifeladatok-id-beadas
+group: dkt-web
+host: kretadktapi.e-kreta.hu
+path: /dktapi/intezmenyek/tanulok/oraifeladatok/{}/beadas
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: unknown
+    params:
+      - name: id
+        in: path
+        required: true
+    errors: []
+usage:
+  - app: kreta-tui
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/api/client.rs
+        line: 141
+sources: []

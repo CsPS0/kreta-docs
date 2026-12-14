@@ -52,5 +52,11 @@ usage:
     evidence:
       - file: src/app/_services/kreta-eugy.service.ts
         line: 50
+  - app: tinta
+    method: POST
+    state: unchecked
+    evidence:
+      - file: folio_kreta_api/lib/providers/message_provider.dart
+        line: 129
 sources:
   - nzx

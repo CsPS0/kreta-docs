@@ -1,0 +1,27 @@
+id: idp/security
+group: idp
+host: idp.e-kreta.hu
+path: /security
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: firka-extension
+    method: GET
+    state: unchecked
+    evidence:
+      - file: profile/profile.js
+        line: 461
+  - app: folio-extension
+    method: GET
+    state: unchecked
+    evidence:
+      - file: profile/profile.js
+        line: 461
+sources: []

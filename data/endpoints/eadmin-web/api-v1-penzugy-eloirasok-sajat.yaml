@@ -1,0 +1,21 @@
+id: eadmin-web/api-v1-penzugy-eloirasok-sajat
+group: eadmin-web
+host: eugyintezes.e-kreta.hu
+path: /api/v1/penzugy/eloirasok/sajat
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: webkreta
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/eugyintezes/endpoints.ts
+        line: 25
+sources: []

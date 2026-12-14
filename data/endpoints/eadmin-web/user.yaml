@@ -7,7 +7,7 @@ quirks: []
 reviewed: false
 verified: null
 operations:
-  - method: unknown
+  - method: GET
     effect: unknown
     params: []
     errors: []
@@ -18,5 +18,11 @@ usage:
     evidence:
       - file: api-docs/authentication.md
         line: 75
+  - app: webkreta
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/eugyintezes/endpoints.ts
+        line: 5
 sources:
   - kreta-student-ios-docs

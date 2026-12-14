@@ -7,7 +7,7 @@ quirks: []
 reviewed: false
 verified: null
 operations:
-  - method: unknown
+  - method: GET
     effect: unknown
     params:
       - name: id
@@ -33,6 +33,12 @@ usage:
     evidence:
       - file: src/endpoints/messages.rs
         line: 137
+  - app: ellenorzo
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/app/_services/administration.service.ts
+        line: 817
   - app: firka-extension
     method: unknown
     state: unchecked
@@ -51,12 +57,12 @@ usage:
     evidence:
       - file: tools/background.js
         line: 99
-  - app: neo-naplo
-    method: unknown
+  - app: naplo
+    method: GET
     state: unchecked
     evidence:
-      - file: app/KretaApi.php
-        line: 487
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 71
   - app: novynaplo
     method: unknown
     state: unchecked

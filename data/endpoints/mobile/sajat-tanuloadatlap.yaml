@@ -74,6 +74,18 @@ usage:
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 122
+  - app: grafit
+    method: GET
+    state: unchecked
+    evidence:
+      - file: app/src/main/java/hu/grafit/data/KretaSync.kt
+        line: 177
+  - app: kr-ta-api-try
+    method: GET
+    state: unchecked
+    evidence:
+      - file: server.js
+        line: 234
   - app: kreta-api
     method: unknown
     state: unchecked
@@ -100,6 +112,12 @@ usage:
     evidence:
       - file: kreta_plusz/config.py
         line: 31
+  - app: kreta-tui
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/api/client.rs
+        line: 79
   - app: kretaplusz
     method: unknown
     state: unchecked
@@ -107,13 +125,15 @@ usage:
       - file: app.py
         line: 39
   - app: kreten-desktop
-    method: unknown
+    method: GET
     state: unchecked
     evidence:
       - file: crates/kreten-core/src/integration_tests.rs
         line: 401
       - file: crates/kreten-core/src/lib.rs
         line: 328
+      - file: crates/kreten-core/src/sync.rs
+        line: 83
   - app: kretenkreta
     method: unknown
     state: unchecked
@@ -126,12 +146,24 @@ usage:
     evidence:
       - file: kreta_utils.py
         line: 78
+  - app: nexus-chat
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/lib/kreta/server.ts
+        line: 122
   - app: novynaplo
     method: unknown
     state: unchecked
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 37
+  - app: okos-kreta
+    method: GET
+    state: unchecked
+    evidence:
+      - file: custom_components/okos_kreta/api.py
+        line: 341
   - app: pala
     method: unknown
     state: unchecked

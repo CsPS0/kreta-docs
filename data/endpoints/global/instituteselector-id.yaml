@@ -3,11 +3,12 @@ group: global
 host: intezmenykereso.e-kreta.hu
 path: /instituteSelector/{}
 address: confirmed
-quirks: []
+quirks:
+  - "Az idp.e-kreta.hu gépen is elérhető ugyanez az intézménykereső (instituteSelector): tinta-naplo."
 reviewed: false
 verified: null
 operations:
-  - method: unknown
+  - method: GET
     effect: unknown
     params:
       - name: id
@@ -28,11 +29,11 @@ usage:
       - file: folio/lib/api/client.dart
         line: 92
   - app: kreta-student-ios-app
-    method: unknown
-    state: docs-only
+    method: GET
+    state: unchecked
     evidence:
-      - file: api-docs/authentication.md
-        line: 19
+      - file: KretaStudent/App/Networking/KretaEndpoint.swift
+        line: 48
   - app: kreten-desktop
     method: unknown
     state: unchecked
@@ -65,6 +66,12 @@ usage:
     evidence:
       - file: folio/lib/api/client.dart
         line: 91
+  - app: tinta-naplo
+    method: GET
+    state: unchecked
+    evidence:
+      - file: lib/services/school_year_schedule_service.dart
+        line: 1121
   - app: toll
     method: unknown
     state: unchecked

@@ -2,7 +2,7 @@ id: mobile/lep-eloadasok-gondviseloengedelyezes
 group: mobile
 host: school
 path: /ellenorzo/v3/Lep/Eloadasok/GondviseloEngedelyezes
-address: assumed
+address: confirmed
 quirks: []
 reviewed: false
 verified: null
@@ -12,17 +12,41 @@ operations:
     params: []
     errors: []
 usage:
+  - app: e-kreta-hun0r
+    method: POST
+    state: unchecked
+    evidence:
+      - file: e_kreta/api/kreta_api.py
+        line: 289
+  - app: e-kreta-hun0r-2-0
+    method: POST
+    state: unchecked
+    evidence:
+      - file: src/kreta/mobile/endpoints.py
+        line: 508
   - app: kreta-api
     method: unknown
     state: unchecked
     evidence:
       - file: MobileApi.cs
         line: 252
+  - app: kreta-js
+    method: POST
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 75
   - app: kreten-desktop
     method: unknown
     state: unchecked
     evidence:
       - file: crates/kreten-core/src/lib.rs
         line: 280
+  - app: micr0softstore-kreten
+    method: POST
+    state: unchecked
+    evidence:
+      - file: kreta_utils.py
+        line: 457
 sources:
   - nzx

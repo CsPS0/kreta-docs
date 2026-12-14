@@ -1,0 +1,33 @@
+id: dkt-web/sso
+group: dkt-web
+host: dkttanulo.e-kreta.hu
+path: /sso
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: app-legacy
+    method: GET
+    state: unchecked
+    evidence:
+      - file: refilc_mobile_ui/lib/screens/settings/settings_screen.dart
+        line: 261
+  - app: folio
+    method: GET
+    state: unchecked
+    evidence:
+      - file: folio_mobile_ui/lib/screens/settings/profile_screen.dart
+        line: 268
+  - app: tinta
+    method: GET
+    state: unchecked
+    evidence:
+      - file: folio_mobile_ui/lib/screens/settings/profile_screen.dart
+        line: 270
+sources: []

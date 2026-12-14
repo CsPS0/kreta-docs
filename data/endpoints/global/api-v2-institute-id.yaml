@@ -3,11 +3,12 @@ group: global
 host: kretaglobalmobileapi2.ekreta.hu
 path: /api/v2/Institute/{}
 address: confirmed
-quirks: []
+quirks:
+  - "Néhány alkalmazás ugyanezt a szolgáltatást a kretaglobalmobileapi.ekreta.hu címen éri el (a 2-es szám nélkül): atlantisz."
 reviewed: false
 verified: null
 operations:
-  - method: unknown
+  - method: GET
     effect: unknown
     params:
       - name: id
@@ -16,7 +17,7 @@ operations:
     errors: []
 usage:
   - app: atlantisz
-    method: unknown
+    method: GET
     state: unchecked
     evidence:
       - file: index.js

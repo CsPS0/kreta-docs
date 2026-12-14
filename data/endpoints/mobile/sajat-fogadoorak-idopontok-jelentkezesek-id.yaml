@@ -2,7 +2,7 @@ id: mobile/sajat-fogadoorak-idopontok-jelentkezesek-id
 group: mobile
 host: school
 path: /ellenorzo/v3/sajat/Fogadoorak/Idopontok/Jelentkezesek/{}
-address: assumed
+address: confirmed
 quirks: []
 reviewed: false
 verified: null
@@ -58,14 +58,12 @@ usage:
         line: 132
   - app: tinta
     method: unknown
-    state: docs-only
+    state: unchecked
     evidence:
-      - file: docs/superpowers/plans/2026-10-27-fogadoorak.md
-        line: 15
-      - file: docs/superpowers/specs/2026-10-27-fogadoorak-design.md
-        line: 22
-      - file: docs/superpowers/specs/2026-10-27-fogadoorak-design.md
-        line: 23
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 64
+      - file: folio_kreta_api/lib/providers/consulting_provider.dart
+        line: 151
 sources:
   - ekreta-api-2023
   - nzx

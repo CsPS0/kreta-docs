@@ -2,12 +2,12 @@ id: eadmin/kreta-gondviselok-osztaly-id
 group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kreta/gondviselok/osztaly/{}
-address: assumed
+address: confirmed
 quirks: []
 reviewed: false
 verified: null
 operations:
-  - method: unknown
+  - method: GET
     effect: unknown
     params:
       - name: id
@@ -15,10 +15,28 @@ operations:
         required: true
     errors: []
 usage:
+  - app: ellenorzo
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/app/_services/administration.service.ts
+        line: 69
   - app: kreta-api
     method: unknown
     state: unchecked
     evidence:
       - file: EAdminApi.cs
         line: 68
+  - app: kreta-js
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 115
+  - app: naplo
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 62
 sources: []

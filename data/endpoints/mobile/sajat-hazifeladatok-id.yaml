@@ -2,7 +2,7 @@ id: mobile/sajat-hazifeladatok-id
 group: mobile
 host: school
 path: /ellenorzo/v3/sajat/HaziFeladatok/{}
-address: assumed
+address: confirmed
 quirks: []
 reviewed: false
 verified: null
@@ -29,6 +29,12 @@ usage:
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 199
+  - app: ellenorzo
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/app/_services/kreta-v3.service.ts
+        line: 369
   - app: kreta-api
     method: unknown
     state: unchecked
@@ -47,10 +53,18 @@ usage:
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 49
-  - app: radir
-    method: unknown
+  - app: pala
+    method: GET
     state: unchecked
     evidence:
+      - file: lib/api/api.dart
+        line: 99
+  - app: radir
+    method: GET
+    state: unchecked
+    evidence:
+      - file: RadirKit/Sources/RadirKit/School/SchoolData.swift
+        line: 247
       - file: RadirKit/Tests/RadirKitTests/SchoolDataTests.swift
         line: 60
       - file: web/public/kreta-api/index.html

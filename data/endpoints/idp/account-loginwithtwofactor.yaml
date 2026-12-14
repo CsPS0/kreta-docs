@@ -7,7 +7,11 @@ quirks: []
 reviewed: false
 verified: null
 operations:
-  - method: unknown
+  - method: GET
+    effect: unknown
+    params: []
+    errors: []
+  - method: POST
     effect: unknown
     params: []
     errors: []
@@ -36,4 +40,12 @@ usage:
         line: 55
       - file: manifest_fox.json
         line: 99
+  - app: kreta-api
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: IDP.cs
+        line: 125
+      - file: IDP.cs
+        line: 139
 sources: []

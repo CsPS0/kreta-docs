@@ -1,0 +1,21 @@
+id: mobile/gondviselo-istorvenyeskepviselo
+group: mobile
+host: school
+path: /ellenorzo/v3/Gondviselo/IsTorvenyesKepviselo
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: kreta-js
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 54
+sources: []

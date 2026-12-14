@@ -96,6 +96,7 @@ export function canonical(raw: string, repo: string): Candidate | null {
   ) {
     l = l.replace(/\[\^$/, "").replace(/%3f/gi, "");
     if (l.toLowerCase().includes("-en")) return null;
+    if (/^\/connect\/authorize\/callback/i.test(l)) return done("idp", "idp.e-kreta.hu", "/connect/authorize/callback");
     return done("idp", "idp.e-kreta.hu", l.replace(/(callback|token|authorize).*/i, "$1"));
   }
 
@@ -164,7 +165,6 @@ export function canonical(raw: string, repo: string): Candidate | null {
   if (/^\/(kommunikacio|adatszotarak|dokumentumok|ideiglenesfajlok|kreta\/[a-z]+|ugy|belepteto|uzenet|rendszeruzenetek|status|intezmenyek)(\/|$)/i.test(l2)) {
     const lower = l2.toLowerCase();
     if (["/uzenet", "/kommunikacio", "/dokumentumok", "/dokumentumok/uzenetek", "/intezmenyek"].includes(lower)) return null;
-    if (lower === "/ideiglenesfajlok") return done("files", "files.e-kreta.hu", l2);
     const web = ["/uzenet/", "/rendszeruz", "/intezmenyek/funk"].some((p) => lower.startsWith(p));
     return done(web ? "eadmin-web" : "eadmin", "eugyintezes.e-kreta.hu", `${apiPrefix ? apiPrefix[0] : "/api/v1"}${l2}`, !apiPrefix);
   }
@@ -172,7 +172,7 @@ export function canonical(raw: string, repo: string): Candidate | null {
   if (/^\/api\/[a-z]+api\//i.test(l) && !low().includes("mobileapi") && !low().includes("dwmapi")) {
     return done("web", "school", l);
   }
-  if (/^\/(adminisztracio|intezmeny\/(falius|informaciok)|layout\/(get|dash|update|logout)|home\/(eugy|getis|uzen)|orarend\/(info|tanari)|tanulo\/|tanuloertekeles\/|hianyzas\/(hia|inf))/i.test(l)) {
+  if (/^\/(adminisztracio|intezmeny\/(faliujsag|informaciok)|layout\/(get|dash|update|logout)|home\/(eugy|getis|uzen|logout)|nyomtatvanyok\/|orarend\/(info|tanari)|tanulo\/|tanuloertekeles\/|hianyzas\/(hia|inf))/i.test(l)) {
     return done("web", "school", l);
   }
 

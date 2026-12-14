@@ -13,19 +13,19 @@ operations:
     errors: []
 usage:
   - app: app-legacy
-    method: unknown
+    method: GET
     state: defined-only
     evidence:
       - file: refilc_kreta_api/lib/client/api.dart
         line: 128
   - app: bru02-kreten
-    method: unknown
+    method: GET
     state: defined-only
     evidence:
       - file: lib/client/api.dart
         line: 69
   - app: folio
-    method: unknown
+    method: GET
     state: defined-only
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
@@ -43,7 +43,7 @@ usage:
       - file: src/api.ts
         line: 19
   - app: novynaplo
-    method: unknown
+    method: GET
     state: defined-only
     evidence:
       - file: lib/API/apiEndpoints.dart
@@ -69,7 +69,7 @@ usage:
       - file: kreta_api.py
         line: 702
   - app: tinta
-    method: unknown
+    method: GET
     state: defined-only
     evidence:
       - file: folio_kreta_api/lib/client/api.dart

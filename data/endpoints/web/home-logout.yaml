@@ -1,0 +1,51 @@
+id: web/home-logout
+group: web
+host: school
+path: /Home/Logout
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: unknown
+    params: []
+    errors: []
+  - method: POST
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: firka-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: global/navigation.js
+        line: 58
+      - file: roleselect/roleselect.js
+        line: 14
+      - file: roleselect/roleselect.js
+        line: 192
+      - file: tools/createTemplate.js
+        line: 80
+      - file: tools/createTemplate.js
+        line: 123
+      - file: tools/createTemplate.js
+        line: 143
+  - app: folio-extension
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: global/navigation.js
+        line: 58
+      - file: roleselect/roleselect.js
+        line: 14
+      - file: roleselect/roleselect.js
+        line: 192
+      - file: tools/createTemplate.js
+        line: 80
+      - file: tools/createTemplate.js
+        line: 123
+      - file: tools/createTemplate.js
+        line: 143
+sources: []

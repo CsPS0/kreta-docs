@@ -3,8 +3,9 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { loadDataset, type Dataset, type Problem } from "@kreta-docs/schema";
 import { canonical } from "./canonical.ts";
-import { extract, type Hit } from "./extract.ts";
+import { extract, repoText, type Hit } from "./extract.ts";
 import { keyOf, loadCorrections, type Correction } from "./import.ts";
+import { checkAdd, loadManual, type Manual } from "./manual.ts";
 import { loadRepos } from "./repos.ts";
 
 type Pin = { slug: string; repo: string; commit: string };
@@ -22,10 +23,20 @@ const head = (dir: string): string => {
  * the file and the line exist, and that line holds the endpoint. Web pages are only checked for form.
  * Without `pins` the apps of the dataset are used. No network use.
  */
-export function checkEvidence(ds: Dataset, repoDir: string, pins: Pin[] = ds.apps): Problem[] {
+export function checkEvidence(ds: Dataset, repoDir: string, pins: Pin[] = ds.apps, manual: Manual = { add: [], ignore: [] }): Problem[] {
   const problems: Problem[] = [];
   const pinOf = new Map(pins.map((p) => [p.slug, p]));
   const state = new Map<string, "ok" | "reported">();
+  const addedAt = new Map<string, Manual["add"][number]>();
+  for (const a of manual.add) addedAt.set(`${a.app}\0${a.file}\0${a.line}\0${a.group}\0${keyOf(a)}`, a);
+  const text = { slug: "", value: "" };
+  const appHas = (slug: string) => (word: string) => {
+    if (text.slug !== slug) {
+      text.slug = slug;
+      text.value = repoText(join(repoDir, slug));
+    }
+    return text.value.includes(word);
+  };
   const hitsOf = new Map<string, { lines: number; hits: Hit[] } | null>();
 
   const readFile = (slug: string, file: string) => {
@@ -82,6 +93,14 @@ export function checkEvidence(ds: Dataset, repoDir: string, pins: Pin[] = ds.app
         const file = readFile(u.app, ev.file);
         if (!file) return void bad(`${ev.file} does not exist in ${u.app}`);
         if (ev.line > file.lines) return void bad(`${ev.file}:${ev.line} is past the end of the file (${file.lines} lines)`);
+        const added = addedAt.get(`${u.app}\0${ev.file}\0${ev.line}\0${e.group}\0${wanted}`);
+        if (added) {
+          const lines = (f: string) => readFile(u.app, f) ? readFileSync(join(repoDir, u.app, f), "utf8").split("\n") : null;
+          const message = checkAdd(added, lines, appHas(u.app));
+          if (message) bad(`manual entry: ${message}`);
+          else seen.push(added.commented === true);
+          return;
+        }
         const here = file.hits.filter((h) => {
           if (h.line !== ev.line) return false;
           const c = canonical(h.raw, pin.repo);
@@ -121,12 +140,44 @@ export function checkAccounted(ds: Dataset, researchKeys: string[], corrections:
   return problems;
 }
 
+/** Every hand-added address must be in the dataset (or left out) with its line as evidence; every ignored line must exist. */
+export function checkManual(ds: Dataset, manual: Manual, repoDir: string): Problem[] {
+  const problems: Problem[] = [];
+  const leftOut = new Set(ds.leftOut.map((l) => l.path.toLowerCase()));
+  const lineCount = (app: string, file: string): number | null => {
+    const full = join(repoDir, app, file);
+    if (!existsSync(full)) return null;
+    const t = readFileSync(full, "utf8");
+    return t.split("\n").length - (t.endsWith("\n") ? 1 : 0);
+  };
+  for (const a of manual.add) {
+    const at = `manual.yaml add ${a.app} ${a.file}:${a.line} ${a.path}`;
+    if (leftOut.has(keyOf(a))) continue;
+    const e = ds.endpoints.find((x) => x.group === a.group && keyOf(x) === keyOf(a));
+    if (!e) {
+      problems.push({ file: "manual.yaml", message: `${at}: there is no such endpoint` });
+      continue;
+    }
+    const u = e.usage.find((x) => x.app === a.app);
+    if (!u?.evidence.some((ev) => "file" in ev && ev.file === a.file && ev.line === a.line)) {
+      problems.push({ file: "manual.yaml", message: `${at}: the line is not evidence of ${e.id}` });
+    }
+  }
+  for (const i of manual.ignore) {
+    const n = lineCount(i.app, i.file);
+    if (n === null || i.line > n) problems.push({ file: "manual.yaml", message: `ignore ${i.app} ${i.file}:${i.line}: the line does not exist` });
+  }
+  return problems;
+}
+
 export function runEvidence(args: { data: string; cache: string }) {
   const ds = loadDataset(args.data);
   const pins = loadRepos(args.data);
   const keys = JSON.parse(readFileSync(join(import.meta.dir, "..", "research-keys.json"), "utf8")) as string[];
+  const manual = loadManual(args.data);
   const problems = [
-    ...checkEvidence(ds, args.cache, pins),
+    ...checkEvidence(ds, args.cache, pins, manual),
+    ...checkManual(ds, manual, args.cache),
     ...checkAccounted(ds, keys, loadCorrections(args.data)),
   ].map((p) => `${p.file}: ${p.message}`);
   console.log(`Végpont: ${ds.endpoints.length}, kihagyott: ${ds.leftOut.length}, kutatási cím: ${keys.length}`);

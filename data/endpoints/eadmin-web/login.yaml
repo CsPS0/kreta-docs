@@ -7,7 +7,7 @@ quirks: []
 reviewed: false
 verified: null
 operations:
-  - method: unknown
+  - method: GET
     effect: unknown
     params: []
     errors: []
@@ -30,5 +30,11 @@ usage:
     evidence:
       - file: KretaStudent/App/Authentication/OIDCAuthenticator.swift
         line: 300
+  - app: webkreta
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/eugyintezes/endpoints.ts
+        line: 5
 sources:
   - kreta-student-ios-docs

@@ -89,3 +89,22 @@ test("a version without the service name and a typo in the scheme", () => {
   });
   expect(canonical("https//idp.e-kreta.hu/connect/revocation", "x/y")).toMatchObject({ group: "idp", address: "confirmed" });
 });
+
+test("the login callback is an endpoint of its own", () => {
+  expect(canonical("https://idp.e-kreta.hu/connect/authorize/callback?prompt=none", "x/y"))
+    .toMatchObject({ group: "idp", path: "/connect/authorize/callback", address: "confirmed" });
+  expect(canonical("https://idp.e-kreta.hu/connect/authorize?client_id=x", "x/y")).toMatchObject({ path: "/connect/authorize" });
+});
+
+test("temporary file uploads belong to the e-administration host", () => {
+  expect(canonical("https://eugyintezes.e-kreta.hu/api/v1/ideiglenesfajlok", "x/y"))
+    .toMatchObject({ group: "eadmin", host: "eugyintezes.e-kreta.hu", path: "/api/v1/ideiglenesfajlok" });
+  expect(canonical("/ideiglenesfajlok", "x/y")?.group).toBe("eadmin");
+});
+
+test("school web pages: the notice board, logout and the printout downloads", () => {
+  expect(canonical("/Intezmeny/Faliujsag/GetMoreEntries", "x/y")).toMatchObject({ group: "web", path: "/Intezmeny/Faliujsag/GetMoreEntries" });
+  expect(canonical("/Intezmeny/Faliujsag", "x/y")?.group).toBe("web");
+  expect(canonical("/Home/Logout", "x/y")?.group).toBe("web");
+  expect(canonical("/Nyomtatvanyok/Nyomtatvanyok/TanuloiIndex", "x/y")?.group).toBe("web");
+});

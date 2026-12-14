@@ -1,0 +1,92 @@
+id: web/intezmeny-faliujsag
+group: web
+host: school
+path: /Intezmeny/Faliujsag
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: ellenorzo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/app/_services/web-api.service.ts
+        line: 127
+  - app: firka-extension
+    method: GET
+    state: unchecked
+    evidence:
+      - file: dashboard/dashboard.js
+        line: 371
+      - file: dashboard/dashboard.js
+        line: 555
+      - file: manifest.json
+        line: 58
+      - file: manifest.json
+        line: 147
+      - file: manifest_fox.json
+        line: 58
+      - file: manifest_fox.json
+        line: 147
+      - file: settings/index.js
+        line: 67
+      - file: tools/createTemplate.js
+        line: 21
+  - app: folio-extension
+    method: GET
+    state: unchecked
+    evidence:
+      - file: dashboard/dashboard.js
+        line: 1372
+      - file: global/theme.js
+        line: 196
+      - file: manifest.json
+        line: 58
+      - file: manifest.json
+        line: 147
+      - file: manifest_fox.json
+        line: 58
+      - file: manifest_fox.json
+        line: 147
+      - file: settings/index.js
+        line: 67
+      - file: tools/createTemplate.js
+        line: 21
+  - app: kreta-student-ios-app
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: KretaStudent/App/Authentication/WebOIDCLoginView.swift
+        line: 115
+      - file: KretaStudent/App/Networking/KretaEndpoint.swift
+        line: 66
+      - file: KretaStudent/App/Networking/KretaEndpoint.swift
+        line: 73
+      - file: KretaStudent/App/Networking/KretaEndpoint.swift
+        line: 78
+      - file: KretaStudent/App/Networking/KretaEndpoint.swift
+        line: 82
+      - file: KretaStudent/App/Networking/KretaEndpoint.swift
+        line: 86
+      - file: KretaStudent/App/Networking/KretaEndpoint.swift
+        line: 218
+      - file: KretaStudent/Tests/AutoLoginTests.swift
+        line: 153
+      - file: KretaStudent/Tests/AutoLoginTests.swift
+        line: 168
+      - file: KretaStudent/Tests/AutoLoginTests.swift
+        line: 177
+      - file: KretaStudent/Tests/PersistentCacheTests.swift
+        line: 16
+      - file: api-tester/kreta_tester/client.py
+        line: 142
+      - file: api-tester/kreta_tester/mock_server.py
+        line: 189
+sources:
+  - kreta-student-ios-docs

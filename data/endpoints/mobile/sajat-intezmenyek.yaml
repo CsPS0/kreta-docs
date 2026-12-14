@@ -2,12 +2,12 @@ id: mobile/sajat-intezmenyek
 group: mobile
 host: school
 path: /ellenorzo/V3/Sajat/Intezmenyek
-address: assumed
+address: confirmed
 quirks: []
 reviewed: false
 verified: null
 operations:
-  - method: unknown
+  - method: GET
     effect: unknown
     params: []
     errors: []
@@ -42,6 +42,12 @@ usage:
     evidence:
       - file: src/api.ts
         line: 56
+  - app: kreten-desktop
+    method: GET
+    state: unchecked
+    evidence:
+      - file: crates/kreten-core/src/sync.rs
+        line: 90
   - app: micr0softstore-kreten
     method: unknown
     state: unchecked

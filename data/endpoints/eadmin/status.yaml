@@ -2,7 +2,7 @@ id: eadmin/status
 group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/status
-address: assumed
+address: confirmed
 quirks: []
 reviewed: false
 verified: null
@@ -18,6 +18,12 @@ usage:
     evidence:
       - file: EAdminApi.cs
         line: 170
+  - app: kreta-js
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 20
   - app: kreta-student-ios-app
     method: unknown
     state: unchecked

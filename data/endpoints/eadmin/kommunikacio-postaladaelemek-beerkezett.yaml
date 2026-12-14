@@ -7,11 +7,29 @@ quirks: []
 reviewed: false
 verified: null
 operations:
-  - method: unknown
+  - method: GET
     effect: unknown
     params: []
     errors: []
 usage:
+  - app: app-legacy
+    method: GET
+    state: unchecked
+    evidence:
+      - file: refilc_kreta_api/lib/providers/message_provider.dart
+        line: 70
+  - app: bru02-kreten
+    method: GET
+    state: unchecked
+    evidence:
+      - file: lib/providers/message_provider.dart
+        line: 43
+  - app: ekreta-rs
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/endpoints/messages.rs
+        line: 63
   - app: ellenorzo
     method: unknown
     state: unchecked
@@ -24,12 +42,30 @@ usage:
     evidence:
       - file: messages/messages.js
         line: 51
+  - app: folio
+    method: GET
+    state: unchecked
+    evidence:
+      - file: folio_kreta_api/lib/providers/message_provider.dart
+        line: 70
   - app: folio-extension
     method: unknown
     state: unchecked
     evidence:
       - file: messages/messages.js
         line: 51
+  - app: kreten-desktop
+    method: GET
+    state: unchecked
+    evidence:
+      - file: crates/kreten-core/src/sync.rs
+        line: 139
+  - app: micr0softstore-kreten
+    method: GET
+    state: unchecked
+    evidence:
+      - file: kreta_utils.py
+        line: 398
   - app: naplo
     method: unknown
     state: unchecked
@@ -42,6 +78,18 @@ usage:
     evidence:
       - file: extension/shared/kreta_api.js
         line: 1355
+  - app: radir
+    method: GET
+    state: unchecked
+    evidence:
+      - file: RadirKit/Sources/RadirKit/Messaging/Messaging.swift
+        line: 125
+  - app: tinta
+    method: GET
+    state: unchecked
+    evidence:
+      - file: folio_kreta_api/lib/providers/message_provider.dart
+        line: 80
   - app: tinta-naplo
     method: unknown
     state: unchecked

@@ -2,12 +2,12 @@ id: mobile/sajat-hazifeladatok-megoldva
 group: mobile
 host: school
 path: /ellenorzo/V3/Sajat/HaziFeladatok/Megoldva
-address: assumed
+address: confirmed
 quirks: []
 reviewed: false
 verified: null
 operations:
-  - method: unknown
+  - method: POST
     effect: unknown
     params: []
     errors: []
@@ -30,6 +30,12 @@ usage:
     evidence:
       - file: utils/commonEndpoints.json
         line: 12
+  - app: ellenorzo
+    method: POST
+    state: unchecked
+    evidence:
+      - file: src/app/_services/kreta-v3.service.ts
+        line: 400
   - app: folio
     method: unknown
     state: defined-only

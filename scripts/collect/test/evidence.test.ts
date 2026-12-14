@@ -4,7 +4,8 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import type { Dataset, Endpoint, Evidence } from "@kreta-docs/schema";
-import { checkAccounted, checkEvidence } from "../src/evidence.ts";
+import { checkAccounted, checkEvidence, checkManual } from "../src/evidence.ts";
+import type { Manual } from "../src/manual.ts";
 
 const work = mkdtempSync(join(tmpdir(), "collect-evidence-"));
 afterAll(() => rmSync(work, { recursive: true, force: true }));
@@ -126,5 +127,50 @@ describe("checkAccounted", () => {
   test("a correction must point at endpoints and must not be one itself", () => {
     expect(accounted(["host/a"], [{ ...e("/a"), host: "host" }], [], [{ from: "host/a", to: ["mobile/nowhere"] }]))
       .toEqual([expect.stringContaining("mobile/nowhere"), expect.stringContaining("still an endpoint")]);
+  });
+});
+
+describe("hand-added entries", () => {
+  put("gamma/api.js", "const root = 'x';\ncall(root, 'Hazifeladatok', id);\n");
+  const pins = [{ slug: "gamma", repo: "o/gamma", commit: "a".repeat(40) }];
+  const added = (over: Record<string, unknown> = {}) => ({
+    app: "gamma", group: "mobile" as const, host: "school", path: "/ellenorzo/v3/Sajat/Hazifeladatok", method: "GET" as const,
+    file: "api.js", line: 2, ...over,
+  });
+  const dataset = (state: "unchecked" | "defined-only" = "unchecked"): Dataset => ({
+    endpoints: [endpoint([], {
+      path: "/ellenorzo/v3/Sajat/Hazifeladatok",
+      usage: [{ app: "gamma", method: "GET", state, evidence: [{ file: "api.js", line: 2 }] }],
+    })],
+    apps: [], sources: [], fields: [], leftOut: [],
+  });
+  const run = (manual: Manual, d = dataset()) =>
+    checkEvidence(d, repoDir, pins, manual).map((p) => p.message).filter((m) => !m.includes("commit"));
+
+  test("a line the extractor cannot read is fine when the entry holds", () =>
+    expect(run({ add: [added()], ignore: [] })).toEqual([]));
+
+  test("without the entry the same line is not evidence", () =>
+    expect(run({ add: [], ignore: [] })).toEqual([expect.stringContaining("does not hold this endpoint")]));
+
+  test("an entry whose line does not hold the path is reported", () =>
+    expect(run({ add: [added({ path: "/ellenorzo/v3/Sajat/Hazifeladatok", line: 1 })], ignore: [] })).toEqual([expect.stringContaining("does not hold this endpoint")]));
+
+  test("a commented entry with a defined-only state is fine, and a live one is not", () => {
+    expect(run({ add: [added({ commented: true })], ignore: [] }, dataset("defined-only"))).toEqual([]);
+    expect(run({ add: [added()], ignore: [] }, dataset("defined-only"))).toEqual([expect.stringContaining("defined-only but an evidence line is live code")]);
+  });
+
+  test("checkManual: an entry with no endpoint or no evidence, and an ignored line that is gone", () => {
+    const d = dataset();
+    const manual: Manual = {
+      add: [added(), added({ line: 1 }), added({ path: "/ellenorzo/v3/Sajat/Other" })],
+      ignore: [{ app: "gamma", file: "api.js", line: 1, reason: "r" }, { app: "gamma", file: "api.js", line: 9, reason: "r" }],
+    };
+    const messages = checkManual(d, manual, repoDir).map((p) => p.message);
+    expect(messages).toHaveLength(3);
+    expect(messages[0]).toContain("the line is not evidence");
+    expect(messages[1]).toContain("there is no such endpoint");
+    expect(messages[2]).toContain("does not exist");
   });
 });

@@ -1,0 +1,52 @@
+id: teacher/v3-hazifeladat-id
+group: teacher
+host: school
+path: /naplo/V3/HaziFeladat/{}
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: DELETE
+    effect: unknown
+    params:
+      - name: id
+        in: path
+        required: true
+    errors: []
+  - method: GET
+    effect: unknown
+    params:
+      - name: id
+        in: path
+        required: true
+    errors: []
+  - method: PUT
+    effect: unknown
+    params:
+      - name: id
+        in: path
+        required: true
+    errors: []
+usage:
+  - app: kreta-js
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 138
+      - file: src/api.ts
+        line: 142
+      - file: src/api.ts
+        line: 144
+  - app: weboldal
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: tanar/kreta_tanar/providers/kreta.py
+        line: 250
+      - file: tanar/kreta_tanar/providers/kreta.py
+        line: 389
+      - file: tanar/kreta_tanar/providers/kreta.py
+        line: 436
+sources: []

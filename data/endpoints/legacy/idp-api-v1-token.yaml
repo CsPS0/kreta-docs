@@ -7,13 +7,13 @@ quirks: []
 reviewed: false
 verified: null
 operations:
-  - method: unknown
+  - method: POST
     effect: unknown
     params: []
     errors: []
 usage:
   - app: asztal
-    method: unknown
+    method: POST
     state: defined-only
     evidence:
       - file: api.py
@@ -56,6 +56,14 @@ usage:
     evidence:
       - file: kreta_api.py
         line: 59
+  - app: neo-naplo
+    method: POST
+    state: unchecked
+    evidence:
+      - file: app/KretaApi.php
+        line: 107
+      - file: app/KretaApi.php
+        line: 128
   - app: radir
     method: unknown
     state: unchecked

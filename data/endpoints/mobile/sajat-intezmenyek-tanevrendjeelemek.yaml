@@ -20,12 +20,6 @@ usage:
         line: 233
       - file: e_kreta/api/kreta_api.py
         line: 236
-  - app: e-kreta-hun0r-2-0
-    method: unknown
-    state: unchecked
-    evidence:
-      - file: src/kreta/mobile/endpoints.py
-        line: 326
   - app: kreta-api
     method: unknown
     state: unchecked

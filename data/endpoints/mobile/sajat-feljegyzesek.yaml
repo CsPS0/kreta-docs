@@ -2,7 +2,7 @@ id: mobile/sajat-feljegyzesek
 group: mobile
 host: school
 path: /ellenorzo/v3/sajat/Feljegyzesek
-address: assumed
+address: confirmed
 quirks: []
 reviewed: false
 verified: null
@@ -68,6 +68,18 @@ usage:
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 120
+  - app: grafit
+    method: GET
+    state: unchecked
+    evidence:
+      - file: app/src/main/java/hu/grafit/data/KretaSync.kt
+        line: 193
+  - app: kr-ta-api-try
+    method: GET
+    state: unchecked
+    evidence:
+      - file: server.js
+        line: 241
   - app: kreta-api
     method: unknown
     state: unchecked
@@ -86,12 +98,24 @@ usage:
     evidence:
       - file: kreta_plusz/config.py
         line: 37
+  - app: kreta-tui
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/api/client.rs
+        line: 91
   - app: kretaplusz
     method: unknown
     state: unchecked
     evidence:
       - file: app.py
         line: 45
+  - app: kreten-desktop
+    method: GET
+    state: unchecked
+    evidence:
+      - file: crates/kreten-core/src/sync.rs
+        line: 98
   - app: micr0softstore-kreten
     method: unknown
     state: unchecked
@@ -104,6 +128,12 @@ usage:
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 35
+  - app: okos-kreta
+    method: GET
+    state: unchecked
+    evidence:
+      - file: custom_components/okos_kreta/api.py
+        line: 367
   - app: pala
     method: unknown
     state: unchecked
@@ -111,9 +141,11 @@ usage:
       - file: lib/api/api.dart
         line: 138
   - app: radir
-    method: unknown
+    method: GET
     state: unchecked
     evidence:
+      - file: RadirKit/Sources/RadirKit/School/SchoolData.swift
+        line: 238
       - file: web/public/kreta-api/index.html
         line: 338
   - app: sulihub

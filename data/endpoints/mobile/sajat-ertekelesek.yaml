@@ -74,6 +74,18 @@ usage:
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 123
+  - app: grafit
+    method: GET
+    state: unchecked
+    evidence:
+      - file: app/src/main/java/hu/grafit/data/KretaSync.kt
+        line: 189
+  - app: kr-ta-api-try
+    method: GET
+    state: unchecked
+    evidence:
+      - file: server.js
+        line: 236
   - app: kreta-api
     method: unknown
     state: unchecked
@@ -98,12 +110,30 @@ usage:
     evidence:
       - file: kreta_plusz/config.py
         line: 32
+  - app: kreta-recap
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/lib/kreta/recap.ts
+        line: 42
+  - app: kreta-tui
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/api/client.rs
+        line: 82
   - app: kretaplusz
     method: unknown
     state: unchecked
     evidence:
       - file: app.py
         line: 40
+  - app: kreten-desktop
+    method: GET
+    state: unchecked
+    evidence:
+      - file: crates/kreten-core/src/sync.rs
+        line: 84
   - app: kretenkreta
     method: unknown
     state: unchecked
@@ -118,12 +148,24 @@ usage:
     evidence:
       - file: kreta_utils.py
         line: 79
+  - app: nexus-chat
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/lib/kreta/server.ts
+        line: 122
   - app: novynaplo
     method: unknown
     state: unchecked
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 38
+  - app: okos-kreta
+    method: GET
+    state: unchecked
+    evidence:
+      - file: custom_components/okos_kreta/api.py
+        line: 361
   - app: pala
     method: unknown
     state: unchecked
@@ -137,9 +179,11 @@ usage:
       - file: src/services/grades.ts
         line: 36
   - app: radir
-    method: unknown
+    method: GET
     state: unchecked
     evidence:
+      - file: RadirKit/Sources/RadirKit/Grades/GradesService.swift
+        line: 9
       - file: RadirKit/Tests/RadirKitTests/GradesServiceTests.swift
         line: 29
       - file: marketing/og/og-api.html

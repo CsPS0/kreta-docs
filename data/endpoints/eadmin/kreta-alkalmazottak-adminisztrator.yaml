@@ -2,7 +2,7 @@ id: eadmin/kreta-alkalmazottak-adminisztrator
 group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kreta/alkalmazottak/adminisztrator
-address: assumed
+address: confirmed
 quirks: []
 reviewed: false
 verified: null
@@ -12,11 +12,29 @@ operations:
     params: []
     errors: []
 usage:
+  - app: ellenorzo
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/app/_services/administration.service.ts
+        line: 63
   - app: kreta-api
     method: unknown
     state: unchecked
     evidence:
       - file: EAdminApi.cs
         line: 92
+  - app: kreta-js
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 10
+  - app: naplo
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 56
 sources:
   - nzx

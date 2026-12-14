@@ -7,7 +7,7 @@ quirks: []
 reviewed: false
 verified: null
 operations:
-  - method: unknown
+  - method: GET
     effect: unknown
     params: []
     errors: []
@@ -26,4 +26,10 @@ usage:
         line: 242
       - file: src/assets/bgfetch/BackgroundFetchHeadlessTask.java
         line: 379
+  - app: neo-naplo
+    method: GET
+    state: unchecked
+    evidence:
+      - file: app/KretaApi.php
+        line: 236
 sources: []

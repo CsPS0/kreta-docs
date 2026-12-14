@@ -33,6 +33,6 @@
 - from: "{school}/mapi/api/v1/hazifeladat/tanarhazifeladat"
   to: [legacy/mapi-api-v1-hazifeladat-tanarhazifeladat-id]
   reason: The code and the docs append the homework id to this address after a slash, which the import had cut off.
-- from: "{school}/mapi/api/v1/hazifeladat/tanulohazifeladatlista"
-  to: [legacy/mapi-api-v1-hazifeladat-tanulohazifeladatlista-id]
-  reason: The code appends the homework id to this address after a slash, which the import had cut off.
+- from: files.e-kreta.hu/ideiglenesfajlok
+  to: [eadmin/ideiglenesfajlok, eadmin/root-ideiglenesfajlok]
+  reason: The apps post the upload to the e-administration host (base address plus /ideiglenesfajlok), never to files.e-kreta.hu.

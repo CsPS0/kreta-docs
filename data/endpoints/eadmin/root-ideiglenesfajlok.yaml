@@ -1,0 +1,39 @@
+id: eadmin/root-ideiglenesfajlok
+group: eadmin
+host: eugyintezes.e-kreta.hu
+path: /ideiglenesfajlok
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: POST
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: app-legacy
+    method: POST
+    state: unchecked
+    evidence:
+      - file: refilc_kreta_api/lib/client/api.dart
+        line: 138
+  - app: bru02-kreten
+    method: POST
+    state: unchecked
+    evidence:
+      - file: lib/client/api.dart
+        line: 76
+  - app: folio
+    method: POST
+    state: unchecked
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 158
+  - app: tinta
+    method: POST
+    state: unchecked
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 228
+sources: []

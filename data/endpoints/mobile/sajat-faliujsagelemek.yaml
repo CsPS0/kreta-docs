@@ -2,7 +2,7 @@ id: mobile/sajat-faliujsagelemek
 group: mobile
 host: school
 path: /ellenorzo/V3/Sajat/FaliujsagElemek
-address: assumed
+address: confirmed
 quirks: []
 reviewed: false
 verified: null
@@ -62,6 +62,18 @@ usage:
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 121
+  - app: grafit
+    method: GET
+    state: unchecked
+    evidence:
+      - file: app/src/main/java/hu/grafit/data/KretaSync.kt
+        line: 192
+  - app: kr-ta-api-try
+    method: GET
+    state: unchecked
+    evidence:
+      - file: server.js
+        line: 242
   - app: kreta-api
     method: unknown
     state: unchecked
@@ -74,6 +86,12 @@ usage:
     evidence:
       - file: src/api.ts
         line: 62
+  - app: kreten-desktop
+    method: GET
+    state: unchecked
+    evidence:
+      - file: crates/kreten-core/src/sync.rs
+        line: 98
   - app: micr0softstore-kreten
     method: unknown
     state: unchecked

@@ -62,14 +62,26 @@ usage:
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 132
+  - app: grafit
+    method: GET
+    state: unchecked
+    evidence:
+      - file: app/src/main/java/hu/grafit/data/KretaSync.kt
+        line: 190
   - app: homie
     method: unknown
     state: unchecked
     evidence:
       - file: bin/homie.dart
         line: 317
+  - app: kr-ta-api-try
+    method: GET
+    state: unchecked
+    evidence:
+      - file: server.js
+        line: 239
   - app: kreta
-    method: unknown
+    method: GET
     state: unchecked
     evidence:
       - file: kreta-rs/src/client/homework.rs
@@ -100,24 +112,54 @@ usage:
     evidence:
       - file: kreta_plusz/config.py
         line: 35
+  - app: kreta-recap
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/lib/kreta/recap.ts
+        line: 42
+  - app: kreta-tui
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/api/client.rs
+        line: 94
   - app: kretaplusz
     method: unknown
     state: unchecked
     evidence:
       - file: app.py
         line: 43
+  - app: kreten-desktop
+    method: GET
+    state: unchecked
+    evidence:
+      - file: crates/kreten-core/src/sync.rs
+        line: 147
   - app: micr0softstore-kreten
     method: unknown
     state: unchecked
     evidence:
       - file: kreta_utils.py
         line: 85
+  - app: nexus-chat
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/lib/kreta/server.ts
+        line: 122
   - app: novynaplo
     method: unknown
     state: unchecked
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 47
+  - app: okos-kreta
+    method: GET
+    state: unchecked
+    evidence:
+      - file: custom_components/okos_kreta/api.py
+        line: 358
   - app: pala
     method: unknown
     state: unchecked
@@ -125,9 +167,11 @@ usage:
       - file: lib/api/api.dart
         line: 152
   - app: radir
-    method: unknown
+    method: GET
     state: unchecked
     evidence:
+      - file: RadirKit/Sources/RadirKit/School/SchoolData.swift
+        line: 244
       - file: RadirKit/Tests/RadirKitTests/SchoolDataTests.swift
         line: 59
       - file: marketing/og/og-api.html

@@ -2,7 +2,7 @@ id: mobile/bejelentes-covid
 group: mobile
 host: school
 path: /ellenorzo/v3/Bejelentes/Covid
-address: assumed
+address: confirmed
 quirks: []
 reviewed: false
 verified: null
@@ -12,12 +12,30 @@ operations:
     params: []
     errors: []
 usage:
+  - app: e-kreta-hun0r
+    method: POST
+    state: unchecked
+    evidence:
+      - file: e_kreta/api/kreta_api.py
+        line: 275
+  - app: e-kreta-hun0r-2-0
+    method: POST
+    state: unchecked
+    evidence:
+      - file: src/kreta/mobile/endpoints.py
+        line: 415
   - app: kreta-api
     method: unknown
     state: unchecked
     evidence:
       - file: MobileApi.cs
         line: 218
+  - app: kreta-js
+    method: POST
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 72
   - app: micr0softstore-kreten
     method: unknown
     state: unchecked

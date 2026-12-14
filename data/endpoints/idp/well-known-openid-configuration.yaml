@@ -7,7 +7,7 @@ quirks: []
 reviewed: false
 verified: null
 operations:
-  - method: unknown
+  - method: GET
     effect: unknown
     params: []
     errors: []
@@ -18,4 +18,10 @@ usage:
     evidence:
       - file: scripts/check-kreta-connection.mjs
         line: 4
+  - app: webkreta
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/dkt/endpoints.ts
+        line: 11
 sources: []

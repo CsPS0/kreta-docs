@@ -317,3 +317,16 @@ export function extractRepo(dir: string): Hit[] {
   }
   return hits;
 }
+
+/** All the text of a checked-out repository, lowercase: to see whether the app uses a word anywhere. */
+export function repoText(dir: string): string {
+  const parts: string[] = [];
+  for (const path of listFiles(dir)) {
+    const full = join(dir, path);
+    try {
+      if (statSync(full).size > MAX_FILE) continue;
+      parts.push(readFileSync(full, "utf8").toLowerCase());
+    } catch {}
+  }
+  return parts.join("\n");
+}

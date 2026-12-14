@@ -29,6 +29,10 @@ describe("slugFor", () => {
     ];
     for (const [group, path, slug] of cases) expect(slugFor(path, group as never)).toBe(slug);
   });
+  test("an e-administration path without its /api/v1 base does not take the name of the one with it", () => {
+    expect(slugFor("/api/v1/ideiglenesfajlok", "eadmin")).toBe("ideiglenesfajlok");
+    expect(slugFor("/ideiglenesfajlok", "eadmin")).toBe("root-ideiglenesfajlok");
+  });
   test("a path without the prefix keeps all its parts", () =>
     expect(slugFor("/Other/Thing", "mobile")).toBe("other-thing"));
 });
@@ -408,5 +412,94 @@ describe("running again", () => {
     write(dataDir, "left-out.yaml", stringify([{ path: "{school}/ellenorzo/v3/sajat/x", reason: "Nem végpont." }]));
     call(research({ "{school}/ellenorzo/v3/sajat/x": ep() }));
     expect(existsSync(join(dataDir, "endpoints/mobile/sajat-x.yaml"))).toBe(false);
+  });
+});
+
+describe("the hand-kept file", () => {
+  const manual = (text: string) => write(dataDir, "manual.yaml", text);
+  const base = js("const root = 'base';", "call(root, 'Foo');", "// call(root, 'Bar');");
+
+  test("an added address becomes a confirmed endpoint with its method and one usage", () => {
+    setup({ repos: [{ slug: "alpha", files: { "api.js": base } }] });
+    manual([
+      "add:",
+      "  - {app: alpha, group: mobile, host: school, path: /ellenorzo/v3/Sajat/Foo, method: GET, file: api.js, line: 2, baseFile: api.js, baseLine: 1}",
+      "  - {app: alpha, group: mobile, host: school, path: /ellenorzo/v3/Sajat/Foo, method: GET, file: api.js, line: 2}",
+    ].join("\n"));
+    const summary = call(research({}));
+    expect(summary.created).toBe(1);
+    const e = read("mobile/sajat-foo");
+    expect(e.address).toBe("confirmed");
+    expect(e.operations.map((o: { method: string }) => o.method)).toEqual(["GET"]);
+    expect(e.usage).toEqual([{ app: "alpha", method: "GET", state: "unchecked", evidence: [{ file: "api.js", line: 2 }] }]);
+  });
+
+  test("a commented entry is defined-only when the app has no other line there", () => {
+    setup({ repos: [{ slug: "alpha", files: { "api.js": base } }] });
+    manual("add:\n  - {app: alpha, group: mobile, host: school, path: /ellenorzo/v3/Sajat/Bar, method: unknown, file: api.js, line: 3, commented: true}\n");
+    call(research({}));
+    const e = read("mobile/sajat-bar");
+    expect(e.usage[0].state).toBe("defined-only");
+    expect(e.operations.map((o: { method: string }) => o.method)).toEqual(["unknown"]);
+  });
+
+  test("an ignored line is not evidence, and an added entry takes its place", () => {
+    setup({ repos: [{ slug: "alpha", files: { "api.js": js(`get("${url("/ellenorzo/v3/Sajat/Wrong")}");`) } }] });
+    manual([
+      "add:",
+      "  - {app: alpha, group: mobile, host: school, path: /ellenorzo/v3/Sajat/Right, method: GET, file: api.js, line: 1}",
+      "ignore:",
+      "  - {app: alpha, file: api.js, line: 1, reason: a check on the address}",
+    ].join("\n"));
+    call(research({}));
+    expect(existsSync(join(dataDir, "endpoints", "mobile", "sajat-wrong.yaml"))).toBe(false);
+    expect(read("mobile/sajat-right").usage[0].evidence).toEqual([{ file: "api.js", line: 1 }]);
+  });
+
+  test("an address already found by the extractor gets no second usage and keeps the one spelling", () => {
+    setup({ repos: [{ slug: "alpha", files: { "api.js": js(`get("${url("/ellenorzo/v3/Sajat/Foo")}");`) } }] });
+    manual("add:\n  - {app: alpha, group: mobile, host: school, path: /ellenorzo/v3/sajat/foo, method: POST, file: api.js, line: 1}\n");
+    call(research({}));
+    const e = read("mobile/sajat-foo");
+    expect(e.path).toBe("/ellenorzo/v3/Sajat/Foo");
+    expect(e.usage).toHaveLength(1);
+    expect(e.usage[0].method).toBe("POST");
+  });
+
+  test("two different methods on one app and endpoint give two operations and an unknown usage method", () => {
+    setup({ repos: [{ slug: "alpha", files: { "api.js": base } }] });
+    manual([
+      "add:",
+      "  - {app: alpha, group: mobile, host: school, path: /ellenorzo/v3/Sajat/Foo, method: GET, file: api.js, line: 2}",
+      "  - {app: alpha, group: mobile, host: school, path: /ellenorzo/v3/Sajat/Foo, method: DELETE, file: api.js, line: 3}",
+    ].join("\n"));
+    call(research({}));
+    const e = read("mobile/sajat-foo");
+    expect(e.operations.map((o: { method: string }) => o.method).sort()).toEqual(["DELETE", "GET"]);
+    expect(e.usage[0].method).toBe("unknown");
+    expect(e.usage[0].evidence).toHaveLength(2);
+  });
+
+  test("an added address on the left-out list stays out", () => {
+    setup({ repos: [{ slug: "alpha", files: { "api.js": base } }], leftOut: [{ path: "{school}/ellenorzo/v3/sajat/foo", reason: "teszt" }] });
+    manual("add:\n  - {app: alpha, group: mobile, host: school, path: /ellenorzo/v3/Sajat/Foo, method: GET, file: api.js, line: 2}\n");
+    const summary = call(research({}));
+    expect(summary.created).toBe(0);
+    expect(summary.manualLeftOut).toHaveLength(1);
+  });
+
+  test("a quirk is kept and a second import changes nothing", () => {
+    setup({ repos: [{ slug: "alpha", files: { "api.js": base } }] });
+    manual("add:\n  - {app: alpha, group: mobile, host: school, path: /ellenorzo/v3/Sajat/Foo, method: GET, file: api.js, line: 2, quirk: Egy megjegyzés.}\n");
+    call(research({}));
+    expect(read("mobile/sajat-foo").quirks).toEqual(["Egy megjegyzés."]);
+    const again = call(research({}));
+    expect(again).toMatchObject({ created: 0, extended: 0, unchanged: 1 });
+  });
+
+  test("an unknown app in the file is refused", () => {
+    setup({ repos: [{ slug: "alpha", files: { "api.js": base } }] });
+    manual("add:\n  - {app: nope, group: mobile, host: school, path: /x, method: GET, file: api.js, line: 2}\n");
+    expect(() => call(research({}))).toThrow(/unknown app/);
   });
 });

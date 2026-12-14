@@ -71,9 +71,11 @@ usage:
       - file: web/public/kreta-api/index.html
         line: 215
   - app: rm2-vellum-packages
-    method: unknown
+    method: POST
     state: unchecked
     evidence:
+      - file: tinta/backend/kreta.go
+        line: 152
       - file: tinta/dev/mini-kamu/server.py
         line: 247
   - app: tinta

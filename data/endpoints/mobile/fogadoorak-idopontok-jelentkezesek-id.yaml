@@ -1,0 +1,24 @@
+id: mobile/fogadoorak-idopontok-jelentkezesek-id
+group: mobile
+host: school
+path: /ellenorzo/v3/Fogadoorak/Idopontok/Jelentkezesek/{}
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: POST
+    effect: unknown
+    params:
+      - name: id
+        in: path
+        required: true
+    errors: []
+usage:
+  - app: e-kreta-hun0r-2-0
+    method: POST
+    state: unchecked
+    evidence:
+      - file: src/kreta/mobile/endpoints.py
+        line: 423
+sources: []

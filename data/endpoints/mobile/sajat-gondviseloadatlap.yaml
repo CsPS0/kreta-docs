@@ -2,7 +2,7 @@ id: mobile/sajat-gondviseloadatlap
 group: mobile
 host: school
 path: /ellenorzo/v3/sajat/GondviseloAdatlap
-address: assumed
+address: confirmed
 quirks: []
 reviewed: false
 verified: null
@@ -48,6 +48,12 @@ usage:
         line: 53
       - file: src/api.ts
         line: 74
+  - app: kreten-desktop
+    method: GET
+    state: unchecked
+    evidence:
+      - file: crates/kreten-core/src/sync.rs
+        line: 89
   - app: micr0softstore-kreten
     method: unknown
     state: unchecked

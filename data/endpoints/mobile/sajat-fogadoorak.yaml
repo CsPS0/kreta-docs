@@ -2,7 +2,7 @@ id: mobile/sajat-fogadoorak
 group: mobile
 host: school
 path: /ellenorzo/v3/sajat/Fogadoorak
-address: assumed
+address: confirmed
 quirks: []
 reviewed: false
 verified: null
@@ -38,6 +38,12 @@ usage:
     evidence:
       - file: src/api.ts
         line: 48
+  - app: kreten-desktop
+    method: GET
+    state: unchecked
+    evidence:
+      - file: crates/kreten-core/src/sync.rs
+        line: 88
   - app: micr0softstore-kreten
     method: unknown
     state: unchecked

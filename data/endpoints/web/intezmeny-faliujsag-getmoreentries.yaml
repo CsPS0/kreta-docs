@@ -1,0 +1,46 @@
+id: web/intezmeny-faliujsag-getmoreentries
+group: web
+host: school
+path: /Intezmeny/Faliujsag/GetMoreEntries
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: firka-extension
+    method: GET
+    state: unchecked
+    evidence:
+      - file: dashboard/dashboard.js
+        line: 226
+  - app: folio-extension
+    method: GET
+    state: unchecked
+    evidence:
+      - file: dashboard/dashboard.js
+        line: 410
+  - app: kreta-student-ios-app
+    method: GET
+    state: unchecked
+    evidence:
+      - file: KretaStudent/App/Models/AnnouncementModels.swift
+        line: 67
+      - file: KretaStudent/App/Networking/KretaEndpoint.swift
+        line: 213
+      - file: api-tester/kreta_tester/client.py
+        line: 327
+      - file: api-tester/kreta_tester/mock_server.py
+        line: 144
+  - app: webkreta
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/gradebook/endpoints.ts
+        line: 18
+sources:
+  - kreta-student-ios-docs

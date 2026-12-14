@@ -1,0 +1,24 @@
+id: mobile/sajat-hazifeladatok-id-kommentek
+group: mobile
+host: school
+path: /ellenorzo/v3/sajat/HaziFeladatok/{}/Kommentek
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: unknown
+    params:
+      - name: id
+        in: path
+        required: true
+    errors: []
+usage:
+  - app: ellenorzo
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/app/_services/kreta-v3.service.ts
+        line: 423
+sources: []

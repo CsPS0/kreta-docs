@@ -7,7 +7,7 @@ quirks: []
 reviewed: false
 verified: null
 operations:
-  - method: unknown
+  - method: GET
     effect: unknown
     params:
       - name: id
@@ -27,6 +27,12 @@ usage:
     evidence:
       - file: src/app/_services/kreta.service.ts
         line: 1103
+  - app: neo-naplo
+    method: GET
+    state: unchecked
+    evidence:
+      - file: app/KretaApi.php
+        line: 487
   - app: tinta-naplo
     method: unknown
     state: unchecked

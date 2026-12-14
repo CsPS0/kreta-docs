@@ -2,7 +2,7 @@ id: eadmin/kreta-alkalmazottak-tanar
 group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kreta/alkalmazottak/tanar
-address: assumed
+address: confirmed
 quirks: []
 reviewed: false
 verified: null
@@ -24,6 +24,12 @@ usage:
     evidence:
       - file: lib/client/api.dart
         line: 75
+  - app: ellenorzo
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/app/_services/administration.service.ts
+        line: 60
   - app: folio
     method: unknown
     state: unchecked
@@ -36,6 +42,18 @@ usage:
     evidence:
       - file: EAdminApi.cs
         line: 182
+  - app: kreta-js
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 22
+  - app: naplo
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 53
   - app: novynaplo
     method: unknown
     state: unchecked
@@ -49,9 +67,11 @@ usage:
       - file: lib/api/api.dart
         line: 158
   - app: radir
-    method: unknown
+    method: GET
     state: unchecked
     evidence:
+      - file: RadirKit/Sources/RadirKit/Messaging/Messaging.swift
+        line: 155
       - file: RadirKit/Tests/RadirKitTests/MessagingTests.swift
         line: 44
       - file: web/public/kreta-api/index.html

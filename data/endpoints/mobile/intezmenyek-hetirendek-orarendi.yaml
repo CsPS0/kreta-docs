@@ -1,0 +1,21 @@
+id: mobile/intezmenyek-hetirendek-orarendi
+group: mobile
+host: school
+path: /ellenorzo/v3/Intezmenyek/Hetirendek/Orarendi
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: e-kreta-hun0r-2-0
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/kreta/mobile/endpoints.py
+        line: 370
+sources: []

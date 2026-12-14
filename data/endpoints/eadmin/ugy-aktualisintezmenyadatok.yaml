@@ -7,7 +7,7 @@ quirks: []
 reviewed: false
 verified: null
 operations:
-  - method: unknown
+  - method: GET
     effect: unknown
     params: []
     errors: []
@@ -18,6 +18,12 @@ usage:
     evidence:
       - file: EAdminApi.cs
         line: 128
+  - app: kreta-js
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 15
   - app: kreta-student-ios-app
     method: unknown
     state: unchecked
@@ -26,5 +32,17 @@ usage:
         line: 357
       - file: api-tester/kreta_tester/mock_server.py
         line: 108
+  - app: naplo
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 43
+  - app: webkreta
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/eugyintezes/endpoints.ts
+        line: 8
 sources:
   - kreta-student-ios-docs

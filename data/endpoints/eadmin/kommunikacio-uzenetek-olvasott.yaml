@@ -12,12 +12,6 @@ operations:
     params: []
     errors: []
 usage:
-  - app: neo-naplo
-    method: unknown
-    state: unchecked
-    evidence:
-      - file: app/KretaApi.php
-        line: 499
   - app: tinta-naplo
     method: unknown
     state: unchecked

@@ -2,7 +2,7 @@ id: mobile/targyieszkoz-regisztracio
 group: mobile
 host: school
 path: /ellenorzo/v3/TargyiEszkoz/Regisztracio
-address: assumed
+address: confirmed
 quirks: []
 reviewed: false
 verified: null
@@ -11,7 +11,17 @@ operations:
     effect: unknown
     params: []
     errors: []
+  - method: GET
+    effect: unknown
+    params: []
+    errors: []
 usage:
+  - app: e-kreta-hun0r-2-0
+    method: POST
+    state: unchecked
+    evidence:
+      - file: src/kreta/mobile/endpoints.py
+        line: 456
   - app: kreta-api
     method: unknown
     state: unchecked
@@ -20,5 +30,13 @@ usage:
         line: 190
       - file: MobileApi.cs
         line: 240
+  - app: kreta-js
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 68
+      - file: src/api.ts
+        line: 73
 sources:
   - nzx

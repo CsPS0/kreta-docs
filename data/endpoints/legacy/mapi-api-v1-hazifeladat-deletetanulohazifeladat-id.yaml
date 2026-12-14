@@ -2,12 +2,12 @@ id: legacy/mapi-api-v1-hazifeladat-deletetanulohazifeladat-id
 group: legacy
 host: school
 path: /mapi/api/v1/HaziFeladat/DeleteTanuloHaziFeladat/{}
-address: assumed
+address: confirmed
 quirks: []
 reviewed: false
 verified: null
 operations:
-  - method: unknown
+  - method: DELETE
     effect: unknown
     params:
       - name: id
@@ -21,5 +21,11 @@ usage:
     evidence:
       - file: src/app/_services/kreta.service.ts
         line: 946
+  - app: neo-naplo
+    method: DELETE
+    state: unchecked
+    evidence:
+      - file: app/KretaApi.php
+        line: 441
 sources:
   - e-kreta-api-docs

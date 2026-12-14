@@ -7,7 +7,7 @@ quirks: []
 reviewed: false
 verified: null
 operations:
-  - method: unknown
+  - method: GET
     effect: unknown
     params: []
     errors: []
@@ -28,4 +28,10 @@ usage:
         line: 331
       - file: src/app/_services/kreta.service.ts
         line: 1063
+  - app: neo-naplo
+    method: GET
+    state: unchecked
+    evidence:
+      - file: app/KretaApi.php
+        line: 381
 sources: []

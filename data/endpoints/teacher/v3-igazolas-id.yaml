@@ -1,0 +1,24 @@
+id: teacher/v3-igazolas-id
+group: teacher
+host: school
+path: /naplo/V3/Igazolas/{}
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: DELETE
+    effect: unknown
+    params:
+      - name: id
+        in: path
+        required: true
+    errors: []
+usage:
+  - app: kreta-js
+    method: DELETE
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 140
+sources: []

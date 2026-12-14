@@ -68,6 +68,18 @@ usage:
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 125
+  - app: grafit
+    method: GET
+    state: unchecked
+    evidence:
+      - file: app/src/main/java/hu/grafit/data/KretaSync.kt
+        line: 182
+  - app: kr-ta-api-try
+    method: GET
+    state: unchecked
+    evidence:
+      - file: server.js
+        line: 235
   - app: kreta-api
     method: unknown
     state: unchecked
@@ -81,13 +93,15 @@ usage:
       - file: src/api.ts
         line: 52
   - app: kreten-desktop
-    method: unknown
+    method: GET
     state: unchecked
     evidence:
       - file: crates/kreten-core/src/integration_tests.rs
         line: 345
       - file: crates/kreten-core/src/integration_tests.rs
         line: 378
+      - file: crates/kreten-core/src/sync.rs
+        line: 86
   - app: micr0softstore-kreten
     method: unknown
     state: unchecked
@@ -113,9 +127,11 @@ usage:
       - file: src/services/classgroups.ts
         line: 6
   - app: radir
-    method: unknown
+    method: GET
     state: unchecked
     evidence:
+      - file: RadirKit/Sources/RadirKit/Grades/GradesService.swift
+        line: 35
       - file: RadirKit/Tests/RadirKitTests/GradesServiceTests.swift
         line: 30
       - file: web/public/kreta-api/index.html

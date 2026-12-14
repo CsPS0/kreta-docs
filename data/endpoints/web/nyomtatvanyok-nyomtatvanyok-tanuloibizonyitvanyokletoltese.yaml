@@ -1,0 +1,21 @@
+id: web/nyomtatvanyok-nyomtatvanyok-tanuloibizonyitvanyokletoltese
+group: web
+host: school
+path: /Nyomtatvanyok/Nyomtatvanyok/TanuloiBizonyitvanyokLetoltese
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: POST
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: webkreta
+    method: POST
+    state: unchecked
+    evidence:
+      - file: src/gradebook/endpoints.ts
+        line: 30
+sources: []

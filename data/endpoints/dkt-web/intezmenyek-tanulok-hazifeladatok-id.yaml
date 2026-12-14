@@ -1,0 +1,24 @@
+id: dkt-web/intezmenyek-tanulok-hazifeladatok-id
+group: dkt-web
+host: kretadktapi.e-kreta.hu
+path: /dktapi/intezmenyek/tanulok/hazifeladatok/{}
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: unknown
+    params:
+      - name: id
+        in: path
+        required: true
+    errors: []
+usage:
+  - app: webkreta
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/dkt/endpoints.ts
+        line: 8
+sources: []

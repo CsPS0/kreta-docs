@@ -8,6 +8,7 @@ import { Document, parse, parseDocument, visit } from "yaml";
 import { z } from "zod";
 import { canonical, type Candidate } from "./canonical.ts";
 import { extract, extractRepo, type Hit } from "./extract.ts";
+import { loadManual } from "./manual.ts";
 import { fetchAll, loadRepos, type RepoEntry } from "./repos.ts";
 
 const ResearchEndpointSchema = z.object({
@@ -35,6 +36,8 @@ export type ImportSummary = {
   /** Research lines of a kept endpoint that hold nothing in the checkout: the code decides, so these only show a moved line. */
   movedLines: { app: string; id: string; line: string }[];
   notFetched: string[];
+  /** Hand-added addresses that went to the left-out list instead of an endpoint. */
+  manualLeftOut: string[];
 };
 
 const PREFIXES: Record<Group, string> = {
@@ -46,8 +49,11 @@ const PREFIXES: Record<Group, string> = {
 /** The file name of an endpoint: the path without the group's prefix, as lowercase words. */
 export function slugFor(path: string, group: Group): string {
   const prefix = PREFIXES[group];
-  const rest = path.toLowerCase().startsWith(prefix) ? path.slice(prefix.length) : path;
-  return rest.replaceAll("{}", "id").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  const has = path.toLowerCase().startsWith(prefix);
+  const rest = has ? path.slice(prefix.length) : path;
+  const slug = rest.replaceAll("{}", "id").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  // the same service is also written without its /api/v1 base: keep the two file names apart
+  return group === "eadmin" && !has ? `root-${slug}` : slug;
 }
 
 const YAML_WORDS = /^(y|n|yes|no|on|off|true|false|null|~)$/i;
@@ -103,12 +109,17 @@ const isText = (file: string) => /\.md$/i.test(file);
 
 type Located = {
   file: string; line: number; commented: boolean; doc: boolean; address: Candidate["address"]; path: string;
+  /** Set for an address a person added (data/manual.yaml). */
+  manual?: boolean; method?: Method;
 };
 type Index = Map<string, Located[]>;
 
 const byCode = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
-function addHit(index: Index, repo: string, hit: Hit) {
+type Skip = (file: string, line: number) => boolean;
+
+function addHit(index: Index, repo: string, hit: Hit, skip: Skip) {
+  if (skip(hit.file, hit.line)) return;
   const c = canonical(hit.raw, repo);
   if (!c) return;
   const id = `${c.group} ${keyOf(c)}`;
@@ -118,17 +129,17 @@ function addHit(index: Index, repo: string, hit: Hit) {
   index.set(id, list);
 }
 
-function buildIndex(dir: string, repo: string): Index {
+function buildIndex(dir: string, repo: string, skip: Skip): Index {
   const index: Index = new Map();
-  for (const hit of extractRepo(dir)) addHit(index, repo, hit);
+  for (const hit of extractRepo(dir)) addHit(index, repo, hit, skip);
   return index;
 }
 
 /** The walk skips some folders (specs, test); a line the research names there is read from its file. */
-function addNamedLine(index: Index, dir: string, repo: string, file: string, line: number) {
+function addNamedLine(index: Index, dir: string, repo: string, file: string, line: number, skip: Skip) {
   const full = join(dir, file);
   if (!existsSync(full)) return;
-  for (const hit of extract(readFileSync(full, "utf8"), file)) if (hit.line === line) addHit(index, repo, hit);
+  for (const hit of extract(readFileSync(full, "utf8"), file)) if (hit.line === line) addHit(index, repo, hit, skip);
 }
 
 const parseLine = (text: string): [string, number] => {
@@ -150,6 +161,7 @@ type Candidate2 = {
   id: string;
   rel: string;
   hits: Map<string, Located[]>; // app slug -> hits
+  quirks: Set<string>;
 };
 
 /**
@@ -162,9 +174,14 @@ export function importEndpoints(research: Research, repoDir: string, dataDir: st
   const slugOf = new Map(repos.map((r) => [r.repo.replace("/", "_"), r.slug]));
   const leftOut = readLeftOut(dataDir);
   const corrections = loadCorrections(dataDir);
+  const manual = loadManual(dataDir);
+  const ignored = new Set(manual.ignore.map((i) => `${i.app}\0${i.file}\0${i.line}`));
+  const skipFor = (slug: string): Skip => (file, line) => ignored.has(`${slug}\0${file}\0${line}`);
+  for (const a of manual.add) if (!bySlug.has(a.app)) throw new DataError([`manual.yaml: unknown app "${a.app}"`]);
+  for (const i of manual.ignore) if (!bySlug.has(i.app)) throw new DataError([`manual.yaml: unknown app "${i.app}"`]);
 
   const summary: ImportSummary = {
-    created: 0, extended: 0, unchanged: 0, leftOut: 0, byGroup: {}, ties: [], movedLines: [], notFetched: [],
+    created: 0, extended: 0, unchanged: 0, leftOut: 0, byGroup: {}, ties: [], movedLines: [], notFetched: [], manualLeftOut: [],
   };
 
   // research lines per app: the names of the research become app slugs
@@ -197,7 +214,7 @@ export function importEndpoints(research: Research, repoDir: string, dataDir: st
   for (const repo of repos) {
     const dir = join(repoDir, repo.slug);
     if (!existsSync(dir)) continue;
-    indexes.set(repo.slug, buildIndex(dir, repo.repo));
+    indexes.set(repo.slug, buildIndex(dir, repo.repo, skipFor(repo.slug)));
   }
   for (const e of Object.values(research.endpoints)) {
     for (const kind of ["code", "docs"] as const) {
@@ -206,7 +223,7 @@ export function importEndpoints(research: Research, repoDir: string, dataDir: st
         if (!index) continue;
         for (const line of lines.filter((l) => l !== "")) {
           const [file, n] = fileLine(slug, line);
-          addNamedLine(index, join(repoDir, slug), bySlug.get(slug)!.repo, file, n);
+          addNamedLine(index, join(repoDir, slug), bySlug.get(slug)!.repo, file, n, skipFor(slug));
         }
       }
     }
@@ -219,7 +236,7 @@ export function importEndpoints(research: Research, repoDir: string, dataDir: st
     let c = candidates.get(gk);
     if (!c) {
       const slug = slugFor(splitKey(key).path, group);
-      c = { key, group, id: `${group}/${slug}`, rel: join("endpoints", group, `${slug}.yaml`), hits: new Map() };
+      c = { key, group, id: `${group}/${slug}`, rel: join("endpoints", group, `${slug}.yaml`), hits: new Map(), quirks: new Set() };
       candidates.set(gk, c);
     }
     return c;
@@ -235,6 +252,21 @@ export function importEndpoints(research: Research, repoDir: string, dataDir: st
       }
       candidate(gk.slice(0, at) as Group, key).hits.set(slug, hits);
     }
+  }
+  for (const a of manual.add) {
+    const key = `${a.host === "school" ? "{school}" : a.host}${a.path}`.toLowerCase();
+    if (leftOut.has(key)) {
+      skipped.add(key);
+      summary.manualLeftOut.push(`${a.app} ${a.file}:${a.line} ${key}`);
+      continue;
+    }
+    const c = candidate(a.group, key);
+    if (a.quirk) c.quirks.add(a.quirk);
+    const list = c.hits.get(a.app) ?? [];
+    const here = list.find((h) => h.file === a.file && h.line === a.line);
+    if (here) Object.assign(here, { manual: true, method: a.method, address: "confirmed", commented: a.commented === true });
+    else list.push({ file: a.file, line: a.line, commented: a.commented === true, doc: false, address: "confirmed", path: a.path, manual: true, method: a.method });
+    c.hits.set(a.app, list);
   }
   const foundKeys = new Set([...candidates.values()].map((c) => c.key));
   const fixed = new Map(corrections.map((c) => [c.from.toLowerCase(), c]));
@@ -291,8 +323,9 @@ export function importEndpoints(research: Research, repoDir: string, dataDir: st
       if (live) [state, lines] = ["unchecked", code];
       else if (code.some((h) => !h.doc)) [state, lines] = ["defined-only", code];
       else [state, lines] = ["docs-only", [...code, ...text]];
+      const known = [...new Set(code.map((h) => h.method).filter((m): m is Method => m !== undefined && m !== "unknown"))];
       usages.push({
-        app: slug, method: "unknown", state,
+        app: slug, method: known.length === 1 ? known[0]! : "unknown", state,
         evidence: sortEvidence(lines.map((h) => ({ file: h.file, line: h.line }))),
       });
     }
@@ -328,13 +361,16 @@ export function importEndpoints(research: Research, repoDir: string, dataDir: st
     }
     usages.sort((a, b) => byCode(a.app, b.app));
 
-    const chosen = spelling(counted.some((x) => !isText(x.hit.file)) ? counted.filter((x) => !isText(x.hit.file)) : counted);
+    const found = counted.filter((x) => !x.hit.manual);
+    const forSpelling = found.some((x) => !isText(x.hit.file)) ? found.filter((x) => !isText(x.hit.file)) : found.length > 0 ? found : counted;
+    const chosen = spelling(forSpelling);
     const path = chosen?.path ?? splitKey(c.key).path;
     if (chosen?.tie) summary.ties.push({ id: c.id, spellings: chosen.tied });
     const address = counted.some((x) => x.hit.address === "confirmed") ? "confirmed" : "assumed";
 
     const pathParams = Array.from({ length: (path.match(/\{\}/g) ?? []).length }, (_, i) => i === 0 ? "id" : `id${i + 1}`);
-    const methods = [...new Set<Method>(entries.flatMap((e) => e.method))];
+    const added = counted.map((x) => x.hit.method).filter((m): m is Method => m !== undefined && m !== "unknown");
+    const methods = [...new Set<Method>([...entries.flatMap((e) => e.method), ...added])].filter((m) => m !== "unknown");
     const operations = (methods.length > 0 ? methods : (["unknown"] as Method[])).map((method) => ({
       method, effect: "unknown",
       params: pathParams.map((name) => ({ name, in: "path", required: true })),
@@ -342,7 +378,7 @@ export function importEndpoints(research: Research, repoDir: string, dataDir: st
     }));
 
     const endpoint = {
-      id: c.id, group: c.group, host: splitKey(c.key).host, path, address, quirks: [], reviewed: false, verified: null,
+      id: c.id, group: c.group, host: splitKey(c.key).host, path, address, quirks: [...c.quirks].sort(byCode), reviewed: false, verified: null,
       operations, usage: usages, sources: [...sources].sort(byCode),
     };
     summary.byGroup[c.group] = (summary.byGroup[c.group] ?? 0) + 1;

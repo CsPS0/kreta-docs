@@ -7,7 +7,11 @@ quirks: []
 reviewed: false
 verified: null
 operations:
-  - method: unknown
+  - method: GET
+    effect: unknown
+    params: []
+    errors: []
+  - method: POST
     effect: unknown
     params: []
     errors: []
@@ -30,6 +34,20 @@ usage:
         line: 12
       - file: src/kreta/idp/login.py
         line: 31
+  - app: ekreta-rs
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/account.rs
+        line: 206
+      - file: src/account.rs
+        line: 235
+  - app: firka
+    method: GET
+    state: unchecked
+    evidence:
+      - file: firka_common/lib/core/consts.dart
+        line: 61
   - app: firka-extension
     method: unknown
     state: unchecked
@@ -60,6 +78,12 @@ usage:
     evidence:
       - file: app/src/main/java/hu/grafit/data/KretaApi.kt
         line: 25
+  - app: kr-ta-api-try
+    method: GET
+    state: unchecked
+    evidence:
+      - file: server.js
+        line: 77
   - app: kreta
     method: unknown
     state: unchecked
@@ -70,16 +94,26 @@ usage:
         line: 229
       - file: thanks.py
         line: 39
-  - app: kreta-api-new
+  - app: kreta-api
     method: unknown
+    state: unchecked
+    evidence:
+      - file: IDP.cs
+        line: 58
+      - file: IDP.cs
+        line: 59
+  - app: kreta-api-new
+    method: POST
     state: unchecked
     evidence:
       - file: routes/login.js
         line: 28
   - app: kreta-homeassistant
-    method: unknown
+    method: GET
     state: unchecked
     evidence:
+      - file: custom_components/kreta/api/client.py
+        line: 54
       - file: custom_components/kreta/api/client.py
         line: 88
   - app: kreta-ical
@@ -91,41 +125,111 @@ usage:
       - file: tests_ical.py
         line: 54
   - app: kreta-ora
+    method: GET
+    state: unchecked
+    evidence:
+      - file: android/core/src/main/kotlin/hu/kretaora/core/auth/LoginAttempt.kt
+        line: 103
+      - file: apple/KretaKit/Sources/KretaKit/Auth/LoginAttempt.swift
+        line: 67
+      - file: apple/KretaKit/Tests/KretaKitTests/LoginAttemptTests.swift
+        line: 107
+  - app: kreta-recap
     method: unknown
     state: unchecked
     evidence:
-      - file: apple/KretaKit/Tests/KretaKitTests/LoginAttemptTests.swift
-        line: 107
+      - file: src/lib/kreta/api.ts
+        line: 86
+      - file: src/lib/kreta/api.ts
+        line: 99
   - app: kreta-student-ios-app
     method: unknown
     state: unchecked
     evidence:
+      - file: KretaStudent/App/Authentication/OIDCAuthenticator.swift
+        line: 83
+      - file: KretaStudent/App/Authentication/OIDCAuthenticator.swift
+        line: 151
       - file: KretaStudent/Tests/AutoLoginTests.swift
         line: 52
-  - app: kreten-desktop
-    method: unknown
-    state: docs-only
+  - app: kreta-tui
+    method: POST
+    state: unchecked
     evidence:
-      - file: docs/API.md
-        line: 188
+      - file: src/api/auth.rs
+        line: 253
+  - app: kretasync
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/kreta/client.ts
+        line: 124
+      - file: src/kreta/client.ts
+        line: 134
+      - file: src/kreta/client.ts
+        line: 200
+  - app: kreten-desktop
+    method: GET
+    state: unchecked
+    evidence:
+      - file: crates/kreten-core/src/auth.rs
+        line: 94
   - app: kretenkreta
     method: unknown
     state: unchecked
     evidence:
       - file: kreten - kreta/Form1.cs
         line: 47
+  - app: micr0softstore-kreten
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: kreta_utils.py
+        line: 142
+      - file: kreta_utils.py
+        line: 150
+  - app: nexus-chat
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/lib/kreta/login.ts
+        line: 5
+      - file: src/lib/kreta/login.ts
+        line: 6
+  - app: okos-kreta
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: custom_components/okos_kreta/api.py
+        line: 30
+      - file: custom_components/okos_kreta/api.py
+        line: 209
   - app: pala
     method: unknown
     state: unchecked
     evidence:
       - file: lib/api/client.dart
         line: 203
+  - app: proxy
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: src/services/token.ts
+        line: 48
+      - file: src/services/token.ts
+        line: 62
   - app: radir
     method: unknown
     state: unchecked
     evidence:
       - file: web/public/kreta-api/index.html
         line: 150
+  - app: rm2-vellum-packages
+    method: POST
+    state: unchecked
+    evidence:
+      - file: tinta/backend/login.go
+        line: 95
   - app: school-dash
     method: unknown
     state: unchecked
@@ -134,6 +238,12 @@ usage:
         line: 153
       - file: index.html
         line: 339
+  - app: study-nest
+    method: GET
+    state: unchecked
+    evidence:
+      - file: lib/services/login.dart
+        line: 70
   - app: sulihub
     method: unknown
     state: unchecked
@@ -144,8 +254,18 @@ usage:
     method: unknown
     state: unchecked
     evidence:
+      - file: kreta_cli_test.py
+        line: 579
+      - file: lib/core/kreta_auth_config.dart
+        line: 54
       - file: shared/kreta_config.json
         line: 4
+  - app: toll
+    method: POST
+    state: unchecked
+    evidence:
+      - file: backend/kreta/auth.go
+        line: 136
 sources:
   - kreta-student-ios-docs
   - kreten-desktop-docs

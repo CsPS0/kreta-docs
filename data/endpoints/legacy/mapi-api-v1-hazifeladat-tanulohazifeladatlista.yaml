@@ -1,0 +1,21 @@
+id: legacy/mapi-api-v1-hazifeladat-tanulohazifeladatlista
+group: legacy
+host: school
+path: /mapi/api/v1/HaziFeladat/TanuloHaziFeladatLista
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: neo-naplo
+    method: GET
+    state: unchecked
+    evidence:
+      - file: app/KretaApi.php
+        line: 451
+sources: []

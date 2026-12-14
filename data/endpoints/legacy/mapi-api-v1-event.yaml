@@ -7,7 +7,7 @@ quirks: []
 reviewed: false
 verified: null
 operations:
-  - method: unknown
+  - method: GET
     effect: unknown
     params: []
     errors: []
@@ -18,6 +18,12 @@ usage:
     evidence:
       - file: lib.php
         line: 209
+  - app: kreta-api-python
+    method: GET
+    state: unchecked
+    evidence:
+      - file: kreta_api.py
+        line: 31
   - app: szivacs-naplo
     method: unknown
     state: unchecked

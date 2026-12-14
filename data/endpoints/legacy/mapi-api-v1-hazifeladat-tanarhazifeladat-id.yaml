@@ -7,7 +7,7 @@ quirks: []
 reviewed: false
 verified: null
 operations:
-  - method: unknown
+  - method: GET
     effect: unknown
     params:
       - name: id
@@ -41,6 +41,18 @@ usage:
         line: 554
       - file: src/app/_services/kreta.service.ts
         line: 595
+  - app: kreta-api-python
+    method: GET
+    state: unchecked
+    evidence:
+      - file: kreta_api.py
+        line: 27
+  - app: neo-naplo
+    method: GET
+    state: unchecked
+    evidence:
+      - file: app/KretaApi.php
+        line: 412
   - app: szivacs-naplo
     method: unknown
     state: unchecked

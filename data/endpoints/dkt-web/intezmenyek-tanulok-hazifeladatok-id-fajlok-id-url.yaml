@@ -1,13 +1,13 @@
-id: dkt-web/intezmenyek-tanulok-id-beadasok-id-fajlok-id
+id: dkt-web/intezmenyek-tanulok-hazifeladatok-id-fajlok-id-url
 group: dkt-web
 host: kretadktapi.e-kreta.hu
-path: /dktapi/intezmenyek/tanulok/{}/beadasok/{}/fajlok/{}
-address: assumed
+path: /dktapi/intezmenyek/tanulok/hazifeladatok/{}/fajlok/{}/url
+address: confirmed
 quirks: []
 reviewed: false
 verified: null
 operations:
-  - method: unknown
+  - method: GET
     effect: unknown
     params:
       - name: id
@@ -16,23 +16,18 @@ operations:
       - name: id2
         in: path
         required: true
-      - name: id3
-        in: path
-        required: true
     errors: []
 usage:
   - app: kreta-tui
-    method: unknown
+    method: GET
     state: unchecked
     evidence:
       - file: src/api/client.rs
-        line: 193
-      - file: src/app.rs
-        line: 1052
-  - app: radir
-    method: unknown
+        line: 200
+  - app: webkreta
+    method: GET
     state: unchecked
     evidence:
-      - file: web/public/kreta-api/index.html
-        line: 420
+      - file: src/dkt/endpoints.ts
+        line: 40
 sources: []

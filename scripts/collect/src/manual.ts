@@ -1,0 +1,79 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { DataError, GroupSchema, MethodSchema } from "@kreta-docs/schema";
+import { parse } from "yaml";
+import { z } from "zod";
+
+/** An address a person followed by hand: the extractor cannot find it because the code joins it to a base. */
+export const AddSchema = z.strictObject({
+  app: z.string(),
+  group: GroupSchema,
+  host: z.string(), // "school" or a host name
+  path: z.string().startsWith("/"),
+  method: MethodSchema,
+  file: z.string(),
+  line: z.number().int().positive(),
+  baseFile: z.string().optional(),
+  baseLine: z.number().int().positive().optional(),
+  commented: z.boolean().optional(),
+  /** A Hungarian sentence for the endpoint's quirks. */
+  quirk: z.string().optional(),
+});
+
+/** A line the extractor finds that is no request: a comment, a check on an address, a Referer value. */
+export const IgnoreSchema = z.strictObject({
+  app: z.string(),
+  file: z.string(),
+  line: z.number().int().positive(),
+  reason: z.string(),
+});
+
+export const ManualSchema = z.strictObject({
+  add: z.array(AddSchema).default([]),
+  ignore: z.array(IgnoreSchema).default([]),
+});
+
+export type Add = z.infer<typeof AddSchema>;
+export type Ignore = z.infer<typeof IgnoreSchema>;
+export type Manual = z.infer<typeof ManualSchema>;
+
+/** data/manual.yaml; a missing file means nothing. The loader of the dataset ignores it. */
+export function loadManual(dataDir: string): Manual {
+  const file = join(dataDir, "manual.yaml");
+  if (!existsSync(file)) return { add: [], ignore: [] };
+  const result = ManualSchema.safeParse(parse(readFileSync(file, "utf8")) ?? {});
+  if (!result.success) throw new DataError(result.error.issues.map((i) => `manual.yaml: ${i.path.join(".")}: ${i.message}`));
+  return result.data;
+}
+
+const lower = (s: string) => s.toLowerCase();
+
+/**
+ * Checks one added address against the checkout: the file and the line exist, and the line (with the base line)
+ * holds the path's fixed parts. Parts the code only fills in with a fixed word for a variable may stand anywhere
+ * in the app's code. Returns a message, or null when the entry holds.
+ */
+export function checkAdd(
+  add: Add,
+  read: (file: string) => string[] | null,
+  appHas: (word: string) => boolean,
+): string | null {
+  const lines = read(add.file);
+  if (!lines) return `${add.file} does not exist in ${add.app}`;
+  if (add.line > lines.length) return `${add.file}:${add.line} is past the end of the file (${lines.length} lines)`;
+  let text = lines[add.line - 1]!;
+  if (add.baseFile !== undefined && add.baseLine !== undefined) {
+    const base = read(add.baseFile);
+    if (!base) return `${add.baseFile} does not exist in ${add.app}`;
+    if (add.baseLine > base.length) return `${add.baseFile}:${add.baseLine} is past the end of the file`;
+    text += "\n" + base[add.baseLine - 1]!;
+  }
+  text = lower(text);
+  const words = add.path.split("/").filter((w) => w !== "" && w !== "{}").map((w) => lower(w.replace(/\?.*$/, "")));
+  if (words.length === 0) return `${add.path} has no fixed part`;
+  const lastOn = words.map((w) => text.includes(w)).lastIndexOf(true);
+  if (lastOn < 0) return `${add.file}:${add.line} holds no part of ${add.path}`;
+  // the words after the last one on the line were put in for a variable: the app must use them somewhere
+  for (const w of words.slice(lastOn + 1)) if (!appHas(w)) return `${add.app} never uses the word "${w}" of ${add.path}`;
+  return null;
+}

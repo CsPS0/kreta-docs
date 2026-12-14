@@ -1,0 +1,21 @@
+id: mobile/sajat-igazolasok
+group: mobile
+host: school
+path: /ellenorzo/v3/sajat/Igazolasok
+address: confirmed
+quirks: []
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: unknown
+    params: []
+    errors: []
+usage:
+  - app: sulihub
+    method: GET
+    state: unchecked
+    evidence:
+      - file: kreta_api.py
+        line: 658
+sources: []

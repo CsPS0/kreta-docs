@@ -46,6 +46,12 @@ usage:
         line: 96
       - file: folio_kreta_api/lib/client/api.dart
         line: 119
+  - app: kreta-js
+    method: GET
+    state: unchecked
+    evidence:
+      - file: src/api.ts
+        line: 37
   - app: novynaplo
     method: unknown
     state: unchecked

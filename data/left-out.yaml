@@ -12,3 +12,5 @@
   reason: Csak egy összefűzött cím eleje (a webkreta endpoints.ts 46. sora ehhez fűzi a tananyagok/fajlok szakaszt), önmagában nem végpont.
 - path: "{school}/intezmeny/informaciokintezmeny"
   reason: Csak egy Referer fejléc értéke az iOS alkalmazásban, a kód nem ezt a címet kéri le.
+- path: mobil.e-kreta.hu/ellenorzo-student/prod/oauthredirect
+  reason: A bejelentkezés visszatérési címe, az alkalmazások csak a kódot olvassák ki belőle, nem kérik le.

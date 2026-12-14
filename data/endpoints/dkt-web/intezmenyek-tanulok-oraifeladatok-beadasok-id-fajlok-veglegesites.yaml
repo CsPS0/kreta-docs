@@ -1,13 +1,13 @@
-id: dkt-web/intezmenyek-tanulok-id
+id: dkt-web/intezmenyek-tanulok-oraifeladatok-beadasok-id-fajlok-veglegesites
 group: dkt-web
 host: kretadktapi.e-kreta.hu
-path: /dktapi/intezmenyek/tanulok/{}
-address: assumed
+path: /dktapi/intezmenyek/tanulok/oraifeladatok/beadasok/{}/fajlok/veglegesites
+address: confirmed
 quirks: []
 reviewed: false
 verified: null
 operations:
-  - method: unknown
+  - method: POST
     effect: unknown
     params:
       - name: id
@@ -16,15 +16,9 @@ operations:
     errors: []
 usage:
   - app: kreta-tui
-    method: unknown
+    method: POST
     state: unchecked
     evidence:
       - file: src/api/client.rs
-        line: 257
-  - app: radir
-    method: unknown
-    state: unchecked
-    evidence:
-      - file: web/public/kreta-api/index.html
-        line: 414
+        line: 187
 sources: []
