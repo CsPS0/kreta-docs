@@ -3,44 +3,63 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/ugy/aktualisIntezmenyAdatok
 address: confirmed
-quirks: []
+title: Az iskola adatai
+summary: "Az e-ügyintézés szerinti aktuális intézmény: neve, OM-azonosítója, címe, tankerülete és hogy az üzenetkezelés elérhető-e."
+why:
+  text: A kliensek az iskola nevét és az üzenetkezelés elérhetőségét ebből jelenítik meg.
+  origin: our-reading
+quirks:
+  - "A mobilkliensek (kreta-api és kreta-js) Bearer-tokennel hívják ezt a címet; webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
+  - Az `IsUzenetKezelesElerheto` mező nagy kezdőbetűvel jön.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    response: EadminIntezmenyAdat
     errors: []
 usage:
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "A könyvtár `EAdminApi.getCurrentInstitutionDetails` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: EAdminApi.cs
         line: 128
   - app: kreta-js
     method: GET
-    state: unchecked
+    state: called
+    how: "A könyvtár `EAdminApiV1.getCurrentInstitutionDetails` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/api.ts
         line: 15
+      - file: src/lib/EAdminApiV1.ts
+        line: 259
   - app: kreta-student-ios-app
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: Csak a repó `api-tester` próbakliense hívja a munkamenet-sütivel; az alkalmazás kódja nem.
     evidence:
       - file: api-tester/kreta_tester/client.py
         line: 357
   - app: naplo
     method: GET
-    state: unchecked
+    state: defined-only
+    how: A szolgáltatás `getInstituteDetails` függvénye; sehonnan sem hívják, az `isMessagingEnabled` az általa elmentendő beállítást olvasná.
     evidence:
       - file: src/app/_services/kreta-eugy.service.ts
         line: 43
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 253
   - app: webkreta
     method: GET
-    state: unchecked
+    state: called
+    how: "A könyvtár `institution` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 8
+      - file: src/eugyintezes/institution.ts
+        line: 19
 sources:
   - kreta-student-ios-docs

@@ -27,7 +27,7 @@ const MANUAL_LISTS = ["add", "ignore", "ignoreFiles", "docFiles", "appFiles"] as
 
 /**
  * The files that entries of data/manual.yaml name, read without the collector's schema (a broken entry is
- * the collector's problem, not ours). `add` entries also name a base file.
+ * the collector's problem, not ours).
  */
 export function readManualFiles(root: string): ManualFile[] {
   const file = join(root, "manual.yaml");
@@ -45,10 +45,9 @@ export function readManualFiles(root: string): ManualFile[] {
     if (!Array.isArray(entries)) continue;
     entries.forEach((entry, i) => {
       if (typeof entry !== "object" || entry === null) return;
-      const { app, file, baseFile } = entry as Record<string, unknown>;
+      const { app, file } = entry as Record<string, unknown>;
       if (typeof app !== "string") return;
-      for (const f of [file, baseFile])
-        if (typeof f === "string") found.push({ app, file: f, where: `${list}[${i}]` });
+      if (typeof file === "string") found.push({ app, file, where: `${list}[${i}]` });
     });
   }
   return found;

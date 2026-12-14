@@ -3,40 +3,57 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kreta/gondviselok/osztaly/{}
 address: confirmed
+title: Egy osztály gondviselői
+summary: Egy osztály gondviselőit adja, a tanuló nevével és a rokonsági fokkal. A cím végén az osztály `kretaAzonosito` értéke áll.
+why:
+  text: "Tanároknak szóló címzési funkció: egy osztály szüleinek üzenet küldéséhez."
+  origin: our-reading
 quirks: []
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
       - name: id
         in: path
         required: true
+        note: Az osztály `kretaAzonosito` értéke.
+    response: EadminGondviselo[]
     errors: []
 usage:
   - app: ellenorzo
     method: GET
-    state: unchecked
+    state: called
+    how: Egy kiválasztott osztály gondviselőit tölti be (`getStudentsOrParents`).
     evidence:
       - file: src/app/_services/administration.service.ts
         line: 69
+      - file: src/app/_services/administration.service.ts
+        line: 563
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "A könyvtár `EAdminApi.getAddressableGuardiansForClass` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: EAdminApi.cs
         line: 68
   - app: kreta-js
     method: GET
-    state: unchecked
+    state: called
+    how: "A könyvtár `EAdminApiV1.getAddressableGuardiansForClass` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/api.ts
         line: 115
+      - file: src/lib/EAdminApiV1.ts
+        line: 143
   - app: naplo
     method: GET
-    state: unchecked
+    state: called
+    how: Egy kiválasztott osztály gondviselőit tölti be.
     evidence:
       - file: src/app/_services/kreta-eugy.service.ts
         line: 62
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 470
 sources: []

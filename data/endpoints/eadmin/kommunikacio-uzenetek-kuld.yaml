@@ -3,19 +3,48 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kommunikacio/uzenetek/kuld
 address: assumed
-quirks: []
+addressNote: Csak a tinta-naplo hívja, a régi mobil előtagú címmel együtt, tartaléknak; más kliens vagy dokumentáció nem említi. A cím a tinta-naplo kódjában betűre így áll, de hogy a szerver ismeri-e, nem bizonyított.
+title: Üzenet küldése (tartalék)
+summary: Szabad szöveges üzenetet küld a tárgy, a szöveg és a címzett neve alapján.
+why:
+  text: A tinta-naplo ezzel próbálkozik másodikként, ha a régi mobil előtagú küldés nem sikerül.
+  origin: our-reading
+quirks:
+  - A tinta-naplo először a legacy csoport `/integration-kretamobile-api/v1/kommunikacio/uzenetek/kuld` címét hívja, és csak ha az hibát ad, ezt; a hiba csendben elmarad, a kliens ilyenkor a küldött üzenetet helyben elmenti.
+  - A tinta-naplo POST-tal próbál, 405-ös válasznál PUT-tal.
+  - A többi kliens a `kommunikacio/uzenetek` címre küld.
+  - "Küldés: az üzenet kimegy a címzettnek, ha a hívás sikerül."
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
-    errors: []
+  - method: POST
+    effect: write
+    params:
+      - name: targy
+        in: body
+        required: unknown
+      - name: szoveg
+        in: body
+        required: unknown
+      - name: cimzettLista
+        in: body
+        required: unknown
+        note: "A tinta-naplo csak a címzett nevét küldi: [{nev}]."
+      - name: csatolmanyok
+        in: body
+        required: unknown
+        note: A tinta-naplo üres listát küld.
+    responseNote: A tinta-naplo csak az állapotkódot nézi; hogy a szerver elfogadja-e ezt a címet, és mit válaszol, nem ismert.
+    errors:
+      - "405: a tinta-naplo PUT-tal ismétli."
 usage:
   - app: tinta-naplo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Üzenetküldésnél tartalék cím a régi mobil előtagú után (`sendMessage`).
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 107
+      - file: lib/services/kreta_client.dart
+        line: 2387
 sources: []

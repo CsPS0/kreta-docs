@@ -2,69 +2,95 @@ id: eadmin/kommunikacio-cimezhetotipusok
 group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kommunikacio/cimezhetotipusok
-address: assumed
-quirks: []
+address: confirmed
+title: Címezhető típusok
+summary: Azokat a címzetti típusokat adja, amelyeknek a felhasználó üzenetet írhat.
+why:
+  text: A küldő felület ebből tudja, kiknek lehet egyáltalán írni, és milyen címzettlistákat kell lekérni.
+  origin: our-reading
+quirks:
+  - "Nem ugyanaz a lista, mint az `adatszotarak/cimzetttipusok`: a kódok többes számúak (TANAROK, OSZTALYFONOKOK, IGAZGATOSAG, GONDVISELOK, TANULOK, ADMINISZTRATOROK, SZMK_KEPVISELOK) és az azonosítók 1-től 7-ig mennek; a címzett `tipus` mezőjébe üzenetküldéskor nem ezt a listát kell tenni, hanem az `adatszotarak/cimzetttipusok` megfelelő elemét. Az ellenorzo és a naplo a kettőt beépített táblázattal köti össze (kódjukban: TANAROK -> TANAR stb.); ez a táblázat a két alkalmazás kódjából való, nem rögzített szerverválasz."
+  - "A tinta szerint sok iskolában a diákoknál a lista üres: ilyenkor új üzenet nem indítható, csak válasz. A tinta ezt számon tartja, és a címzettlistákat nem is kéri."
+  - A Filc-rokon kliensek más, `adatszotarak/cimzetttipusok` címet hívnak; a `cimezhetotipusok` definíciója náluk is megvan, de csak a tinta hívja.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
+    response: EadminTipus[]
     errors: []
 usage:
   - app: app-legacy
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: Csak definíció (`availableCategories`); a kód nem hívja.
     evidence:
       - file: refilc_kreta_api/lib/client/api.dart
         line: 135
   - app: bru02-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: Csak definíció (`availableCategories`); a kód nem hívja.
     evidence:
       - file: lib/client/api.dart
         line: 74
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A címzettválasztó típuslistáját tölti be (`getAddresseeTypeList`).
     evidence:
       - file: src/app/_services/administration.service.ts
         line: 58
+      - file: src/app/_services/administration.service.ts
+        line: 495
   - app: folio
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: Csak definíció (`availableCategories`); a kód nem hívja.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 155
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "A könyvtár `EAdminApi.getAddressableType` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: EAdminApi.cs
         line: 80
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "A könyvtár `EAdminApiV1.getAddressableType` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/api.ts
         line: 8
+      - file: src/lib/EAdminApiV1.ts
+        line: 165
   - app: naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A címzettválasztó típuslistáját tölti be.
     evidence:
       - file: src/app/_services/kreta-eugy.service.ts
         line: 51
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 448
   - app: novynaplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: Csak definíció; az `AdminEndpoints` osztályt a kód sehol sem használja.
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 64
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Ebből tudja meg, kinek írhat a diák; üres lista esetén letiltja az új üzenetet (`fetchAllRecipients`).
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 225
+      - file: folio_kreta_api/lib/providers/message_provider.dart
+        line: 256
 sources:
   - ekreta-docs-v3

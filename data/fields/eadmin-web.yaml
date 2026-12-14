@@ -1,0 +1,157 @@
+- name: EadminWebClaim
+  fields:
+    - name: type
+      type: string
+      note: Pl. sub, name, email, role, kreta:user_name, kreta:institute_code, kreta:school_year_id, bff:session_expires_in, bff:logout_url.
+    - name: value
+      type: string
+    - name: valueType
+      type: string?
+  sample:
+    type: name
+    value: Minta Péter
+    valueType: http://www.w3.org/2001/XMLSchema#string
+- name: EadminWebFunkcioJog
+  fields:
+    - name: funkcio
+      type: unknown
+      note: A webkreta szövegként vagy kod/nev mezős objektumként is elfogadja.
+    - name: vanJogosultsag
+      type: boolean
+  sample:
+    funkcio: UzenetKuldes
+    vanJogosultsag: true
+- name: EadminWebRendszeruzenet
+  fields:
+    - name: azonosito
+      type: unknown?
+    - name: cim
+      type: string?
+      note: A webkreta cim vagy megnevezes mezőt keres.
+    - name: szoveg
+      type: string?
+      note: A webkreta szoveg vagy uzenet mezőt keres.
+    - name: kezdet
+      type: datetime?
+    - name: veg
+      type: datetime?
+  sample:
+    azonosito: 1
+    cim: Karbantartás
+    szoveg: Szombaton a rendszer nem lesz elérhető.
+    kezdet: "2026-09-19T00:00:00"
+    veg: "2026-09-20T00:00:00"
+- name: EadminWebProfil
+  fields:
+    - name: uzenet
+      type: unknown
+      note: "Két logikai mező van benne: ertesitesUzeneteimrol, gyerekemErtesiteseUzeneteimrol."
+  sample:
+    uzenet:
+      ertesitesUzeneteimrol: true
+      gyerekemErtesiteseUzeneteimrol: false
+- name: EadminWebDij
+  fields:
+    - name: azonosito
+      type: unknown?
+    - name: megnevezes
+      type: string?
+      note: A webkreta megnevezes vagy eloirasTipusNev mezőt keres.
+    - name: osszeg
+      type: number?
+    - name: fizetesiHatarido
+      type: datetime?
+    - name: statusz
+      type: unknown?
+    - name: isBefizetve
+      type: boolean?
+  sample:
+    azonosito: 1
+    megnevezes: Tanszercsomag
+    osszeg: 5000
+    fizetesiHatarido: "2026-10-01T00:00:00"
+    isBefizetve: false
+- name: EadminWebAdatbekeres
+  fields:
+    - name: azonosito
+      type: unknown
+    - name: megnevezes
+      type: string
+    - name: statusz
+      type: EadminTipus
+    - name: felelos
+      type: unknown?
+      note: A webkreta és a pala a felelős nev mezőjét olvassa.
+    - name: kitoltesiHataridoDatum
+      type: datetime?
+    - name: visszajelzesIdopontjaDatum
+      type: datetime?
+    - name: visszajelzesStatusz
+      type: unknown?
+    - name: visszajelzesKitoltoNev
+      type: string?
+    - name: visszajelzesKitoltoTitulus
+      type: string?
+    - name: visszajelzesLista
+      type: unknown[]?
+  sample:
+    azonosito: 1
+    megnevezes: Adategyeztetés
+    statusz:
+      azonosito: 1
+      kod: KIKULDVE
+      rovidNev: Kiküldve
+      nev: Kiküldve
+      leiras: Kiküldve
+    kitoltesiHataridoDatum: "2026-10-15T00:00:00"
+- name: EadminWebAdatbekeresReszlet
+  fields:
+    - name: azonosito
+      type: unknown
+    - name: megnevezes
+      type: string
+    - name: kiseroSzoveg
+      type: string?
+    - name: kitoltesiHataridoDatum
+      type: datetime?
+    - name: letrehozvaDatum
+      type: datetime?
+    - name: statusz
+      type: unknown?
+    - name: isAtruhazhato
+      type: boolean?
+    - name: urlapDefinicio
+      type: string?
+      note: A webkreta JSON-szövegként dolgozza fel.
+    - name: visszajelzesLista
+      type: unknown[]?
+      note: Elemei a webkreta szerint a kitoltoNev, kitoltoTitulus, kitoltoOktatasiAzonosito, kitoltoOsztalyCsoport, cimzett, visszajelzesIdopontjaDatum és urlapValasz mezőt hordozzák.
+  sample:
+    azonosito: 1
+    megnevezes: Adategyeztetés
+    kitoltesiHataridoDatum: "2026-10-15T00:00:00"
+    isAtruhazhato: false
+- name: EadminWebLapozott
+  fields:
+    - name: items
+      type: EadminPostaladaelemLista[]
+    - name: pageNumber
+      type: integer
+    - name: pageSize
+      type: integer
+    - name: totalPages
+      type: integer
+    - name: totalCount
+      type: integer
+    - name: sortBy
+      type: string?
+    - name: sortOrder
+      type: string?
+  sample:
+    items: []
+    pageNumber: 1
+    pageSize: 20
+    totalPages: 1
+    totalCount: 0
+    sortBy: kuldesDatum
+    sortOrder: desc

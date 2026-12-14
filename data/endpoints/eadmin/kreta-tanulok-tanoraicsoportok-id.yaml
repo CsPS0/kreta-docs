@@ -3,28 +3,41 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kreta/tanulok/tanoraicsoportok/{}
 address: confirmed
+title: Egy csoport tanulói
+summary: Egy tanórai csoport tanulóit adja. A cím végén a csoport `kretaAzonosito` értéke áll.
+why:
+  text: Egy csoport tanulóinak üzenet küldéséhez.
+  origin: our-reading
 quirks: []
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
       - name: id
         in: path
         required: true
+        note: A csoport `kretaAzonosito` értéke.
+    response: EadminTanulo[]
     errors: []
 usage:
   - app: ellenorzo
     method: GET
-    state: unchecked
+    state: called
+    how: Egy kiválasztott csoport tanulóit tölti be (`getStudentsOrParents`).
     evidence:
       - file: src/app/_services/administration.service.ts
         line: 72
+      - file: src/app/_services/administration.service.ts
+        line: 563
   - app: naplo
     method: GET
-    state: unchecked
+    state: called
+    how: Egy kiválasztott csoport tanulóit tölti be.
     evidence:
       - file: src/app/_services/kreta-eugy.service.ts
         line: 65
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 470
 sources: []

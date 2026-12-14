@@ -61,18 +61,18 @@ export function loadManual(dataDir: string): Manual {
   return result.data;
 }
 
-/** An entry of any kind that names an excluded file is an error: such a file is never read or cited. */
+/** An entry of any kind that names an excluded file is an error. A base file is only read to check the path, never cited. */
 function refuseExcluded(manual: Manual, dataDir: string) {
   const excluded = new Set(readExcludedSources(dataDir).map((x) => `${x.app}\0${x.file}`));
   if (excluded.size === 0) return;
   const problems: string[] = [];
-  const lists: [string, { app: string; file: string; baseFile?: string }[]][] = [
+  const lists: [string, { app: string; file: string }[]][] = [
     ["add", manual.add], ["ignore", manual.ignore], ["ignoreFiles", manual.ignoreFiles],
     ["docFiles", manual.docFiles], ["appFiles", manual.appFiles],
   ];
   for (const [kind, entries] of lists)
     entries.forEach((e, i) => {
-      if (excluded.has(`${e.app}\0${e.file}`) || (e.baseFile !== undefined && excluded.has(`${e.app}\0${e.baseFile}`)))
+      if (excluded.has(`${e.app}\0${e.file}`))
         problems.push(`manual.yaml: ${kind}[${i}] (${e.app}): points to an excluded source`);
     });
   if (problems.length) throw new DataError(problems);

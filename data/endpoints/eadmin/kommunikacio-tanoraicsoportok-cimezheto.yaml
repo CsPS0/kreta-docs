@@ -2,26 +2,43 @@ id: eadmin/kommunikacio-tanoraicsoportok-cimezheto
 group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kommunikacio/tanoraicsoportok/cimezheto
-address: assumed
-quirks: []
+address: confirmed
+title: Címezhető tanórai csoportok
+summary: Azokat a tanórai csoportokat adja, amelyeknek a felhasználó üzenetet írhat; a `cimzettKod` szűri, hogy gondviselőknek vagy tanulóknak.
+why:
+  text: A csoportnak szóló üzenet címzettjeit ebből a listából lehet választani.
+  origin: our-reading
+quirks:
+  - Az `osztalyKretaAzonosito` mező az ellenorzo szerint csak a csoportok kérésénél van meg, az osztályokénál nem.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: cimzettKod
+        in: query
+        required: unknown
+        note: "GONDVISELOK vagy TANULOK. Az ellenorzo és a naplo mindig a TANULOK értéket küldi: a függvény a `tutelaries` szót várja, a hívó kód viszont a GONDVISELOK kódot adja át, ezért a gondviselői ág sosem fut le."
+    response: EadminCsoport[]
     errors: []
 usage:
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A csoportok választólistáját tölti be (`getAddresseeGroups`, `groups`).
     evidence:
       - file: src/app/_services/administration.service.ts
         line: 64
+      - file: src/app/_services/administration.service.ts
+        line: 374
   - app: naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A csoportok választólistáját tölti be.
     evidence:
       - file: src/app/_services/kreta-eugy.service.ts
         line: 57
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 385
 sources: []

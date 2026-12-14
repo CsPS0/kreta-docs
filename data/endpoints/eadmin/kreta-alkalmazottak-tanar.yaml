@@ -3,81 +3,113 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kreta/alkalmazottak/tanar
 address: confirmed
-quirks: []
+title: Tanárok címzettlistája
+summary: "Az iskola tanárainak listája: azonosító, név és titulus."
+why:
+  text: A küldő kliensek ebből töltik a tanár címzettek választóját.
+  origin: our-reading
+quirks:
+  - A tinta jegyzete szerint azokban az iskolákban, ahol a diák csak válaszolhat, a lista 403-at ad („Címzett konfiguráció nem engedélyezett”).
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    response: EadminAlkalmazott[]
     errors: []
 usage:
   - app: app-legacy
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A tanár címzettek listáját tölti be az új üzenethez.
     evidence:
       - file: refilc_kreta_api/lib/client/api.dart
         line: 136
+      - file: refilc_kreta_api/lib/providers/message_provider.dart
+        line: 151
   - app: bru02-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: Csak definíció (`recipientTeachers`); a kód nem hívja.
     evidence:
       - file: lib/client/api.dart
         line: 75
   - app: ellenorzo
     method: GET
-    state: unchecked
+    state: called
+    how: A tanár címzettek listáját tölti be (`getAddresseeListByCategory`).
     evidence:
       - file: src/app/_services/administration.service.ts
         line: 60
+      - file: src/app/_services/administration.service.ts
+        line: 534
   - app: folio
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A tanár címzettek listáját tölti be az új üzenethez.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 156
+      - file: folio_kreta_api/lib/providers/message_provider.dart
+        line: 140
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "A könyvtár `EAdminApi.getTeachers` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: EAdminApi.cs
         line: 182
   - app: kreta-js
     method: GET
-    state: unchecked
+    state: called
+    how: "A könyvtár `EAdminApiV1.getTeachers` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/api.ts
         line: 22
+      - file: src/lib/EAdminApiV1.ts
+        line: 361
   - app: naplo
     method: GET
-    state: unchecked
+    state: called
+    how: A tanár címzettek listáját tölti be.
     evidence:
       - file: src/app/_services/kreta-eugy.service.ts
         line: 53
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 460
   - app: novynaplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: Csak definíció; az `AdminEndpoints` osztályt a kód sehol sem használja.
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 65
   - app: pala
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az üzenetíró nézet címzettlistáját tölti vele (`getTeachers`).
     evidence:
       - file: lib/api/api.dart
         line: 158
+      - file: lib/api/client.dart
+        line: 852
   - app: radir
     method: GET
-    state: unchecked
+    state: called
+    how: A tanárok és az igazgatóság listáját tölti be (`MessagingService.recipients`).
     evidence:
       - file: RadirKit/Sources/RadirKit/Messaging/Messaging.swift
         line: 155
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A tanár címzettek listáját tölti be az új üzenethez.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 226
+      - file: folio_kreta_api/lib/providers/message_provider.dart
+        line: 267
 sources:
   - ekreta-docs-v3
   - nzx
