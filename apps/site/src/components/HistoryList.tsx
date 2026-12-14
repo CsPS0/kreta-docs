@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { currentQuery, replaceQuery, subscribeToQuery } from "@/lib/address-bar";
-import { byYear, kindCounts, readKinds, writeKinds, type HistoryItem } from "@/lib/history";
+import { byYear, kindCounts, readKinds, writeKinds, yearAnchor, type HistoryItem } from "@/lib/history";
 import { AddressWatch } from "./AddressWatch";
 import { HistoryEntry } from "./HistoryEntry";
 import { HISTORY_TOPICS, Mark } from "./Label";
@@ -41,8 +41,6 @@ export function HistoryList({ items, readDay }: { items: readonly HistoryItem[];
   );
 }
 
-const anchorOf = (year: string) => `ev-${year}`;
-
 /** The entries under their years, and links to these years. */
 export function Timeline({ years, readDay }: { years: ReturnType<typeof byYear>; readDay?: string }) {
   return (
@@ -51,7 +49,7 @@ export function Timeline({ years, readDay }: { years: ReturnType<typeof byYear>;
         <ul className="-mx-1.5 flex flex-wrap">
           {years.map(({ year }) => (
             <li key={year}>
-              <a href={`#${anchorOf(year)}`} className="inline-flex min-h-touch min-w-touch items-center justify-center px-1.5 tabular-nums">
+              <a href={`#${yearAnchor(year)}`} className="inline-flex min-h-touch min-w-touch items-center justify-center px-1.5 tabular-nums">
                 {year}
               </a>
             </li>
@@ -61,7 +59,7 @@ export function Timeline({ years, readDay }: { years: ReturnType<typeof byYear>;
       <ol className="relative mt-6 before:absolute before:bottom-0 before:left-[11px] before:top-0 before:w-0.5 before:bg-line lg:before:left-[calc(12rem+11px)]">
         {years.map(({ year, items }) => (
           <li key={year}>
-            <h2 id={anchorOf(year)} className="relative mb-6 scroll-mt-4 w-fit rounded-control bg-board px-3 py-1 tabular-nums text-chalk lg:ml-[12.75rem] lg:-translate-x-1/2">
+            <h2 id={yearAnchor(year)} className="relative mb-6 scroll-mt-4 w-fit rounded-control bg-board px-3 py-1 tabular-nums text-chalk lg:ml-[12.75rem] lg:-translate-x-1/2">
               {year}
             </h2>
             <ol>{items.map((item) => <HistoryEntry key={item.date + item.title} item={item} readDay={readDay} />)}</ol>

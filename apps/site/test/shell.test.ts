@@ -9,8 +9,6 @@ import { isOtherHost, requestsInCss, requestsInHtml, requestsInJs } from "./requ
 
 /** Task 8 builds these pages and removes this exception from the link test. */
 const ENDPOINT_PAGES = new Set(getData().endpoints.map((e) => `/vegpontok/${e.id}`));
-/** Task 9 builds these pages; the history links to them. */
-const APP_PAGES = new Set(getData().apps.map((a) => `/alkalmazasok/${a.slug}`));
 
 const FOOTER = "Nem hivatalos oldal. Nincs kapcsolatban a KRÉTA üzemeltetőivel.";
 
@@ -64,7 +62,7 @@ describe.each(builtRoutes())("built page %s", (route) => {
     for (const { attributes } of tags.filter((t) => t.name === "a")) {
       const href = attributes.href ?? "";
       if (isOtherHost(href)) expect(attributes.rel).toContain("noreferrer");
-      else if (href.startsWith("/") && !ENDPOINT_PAGES.has(href) && !APP_PAGES.has(href)) expect(builtPage(href.replace(/[?#].*$/, ""))).not.toBe("");
+      else if (href.startsWith("/") && !ENDPOINT_PAGES.has(href)) expect(builtPage(href.replace(/[?#].*$/, ""))).not.toBe("");
     }
   });
 

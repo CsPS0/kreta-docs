@@ -9,7 +9,7 @@ import { Mark, wordsOf } from "./Label";
 type State = Usage["state"] | null;
 type Props = { data: CompareData; apps: string[]; onlyDifferent: boolean };
 
-/** What the comparison says in one sentence, and the table, if there is anything to show in it. */
+/** What the signs mean, what the comparison says in one sentence, and the table, if there is anything to show in it. */
 export function CompareTable({ data, apps, onlyDifferent }: Props) {
   const refused = apps.length > MOST_APPS;
   const all = refused ? [] : compare(data, apps);
@@ -18,7 +18,8 @@ export function CompareTable({ data, apps, onlyDifferent }: Props) {
   const rows = narrowed ? different : all;
   return (
     <>
-      <p role="status" className={refused ? "font-bold" : ""}>
+      {all.length > 0 && <Legend states={new Set(all.flatMap((row) => row.states))} />}
+      <p role="status" className={`mt-4 ${refused ? "font-bold" : ""}`}>
         {refused ? `${TOO_MANY}. Vegyél ki közülük.` : summaryOf(apps.length, all.length, different.length, narrowed)}
       </p>
       {rows.length > 0 && <Table data={data} apps={apps} rows={rows} />}
@@ -125,11 +126,11 @@ const LEGEND: [State, string][] = [
   [null, "az olvasott változatban nem bukkantunk a címre"],
 ];
 
-/** What the signs in the table mean. */
-export function CompareLegend() {
+/** What the signs mean, only those that the chosen apps have. */
+function Legend({ states }: { states: ReadonlySet<State> }) {
   return (
-    <dl className="grid gap-x-8 gap-y-1.5 text-small lg:grid-cols-2">
-      {LEGEND.map(([state, meaning]) => (
+    <dl className="mb-6 mt-4 grid gap-x-8 gap-y-1.5 text-small lg:grid-cols-2">
+      {LEGEND.filter(([state]) => states.has(state)).map(([state, meaning]) => (
         <div key={state} className="flex gap-x-2.5">
           <dt className="contents">
             <Sign state={state} />

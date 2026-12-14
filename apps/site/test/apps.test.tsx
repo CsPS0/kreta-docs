@@ -38,6 +38,11 @@ const ds = {
     { ...fixture.apps[3]!, url: base.url, status: "retired" as const, statusReason: "A README szerint megszűnt.", summary: "Saját kérést nem küld.", lastActive: "2020-01" },
   ],
   sources: [{ slug: "leiras", name: "Óraleírás", url: "https://example.org/ora", license: null, readOn: "", family: "orak", covers: "", era: "current" as const }],
+  history: [
+    { date: "2019-11-07", title: "Elindul az Óra", apps: ["ora", "kek"] },
+    { date: "2020", title: "Új kiadás", apps: ["old-docs", "ora"] },
+    { date: "2021", title: "Másról szól", apps: ["kek"] },
+  ].map((event) => ({ ...event, kind: "app" as const, text: "Szöveg.", sources: [{ title: "S", url: "https://example.org/s", readOn: "2026-12-14" }] })),
 };
 const page = (slug: string) => renderToStaticMarkup(<AppPage ds={ds} app={ds.apps.find((a) => a.slug === slug)!} />);
 
@@ -113,9 +118,9 @@ describe("the page of an app", () => {
   });
 
   test("says how it signs in only when that is known", () => {
-    expect(headingsOf(page("ora"), 2)).toEqual(["Bejelentkezés", "Rokon projektek", "Végpontok"]);
+    expect(headingsOf(page("ora"), 2)).toEqual(["Bejelentkezés", "Rokon projektek", "Történet", "Végpontok"]);
     expect(page("ora")).toContain("Webnézetben lép be.");
-    expect(headingsOf(page("kek"), 2)).toEqual(["Rokon projektek", "Végpontok"]);
+    expect(headingsOf(page("kek"), 2)).toEqual(["Rokon projektek", "Történet", "Végpontok"]);
   });
 
   test("links the related projects and documents, not itself", () => {
@@ -132,6 +137,16 @@ describe("the page of an app", () => {
     expect(hrefsOf(page("ora"))).toContain("/vegpontok/idp/connect-token");
     expect(textOf(page("ora"))).toContain("még nem néztük meg");
     expect(hrefsOf(page("ora"))).not.toContain("/vegpontok/mobile/lista-osszes");
+  });
+
+  test("lists the history entries that name it, each with a link to its year", () => {
+    const html = page("ora");
+    expect(headingsOf(html, 2)).toContain("Történet");
+    expect(hrefsOf(html).filter((href) => href.startsWith("/tortenet"))).toEqual(["/tortenet#ev-2019", "/tortenet#ev-2020"]);
+    expect(textOf(html)).toContain("2019. november 7.");
+    expect(textOf(html)).toContain("Elindul az Óra");
+    expect(html).not.toContain("Másról szól");
+    expect(headingsOf(page("szurke-ora"), 2)).not.toContain("Történet");
   });
 
   test("without endpoints says so and offers no comparison", () => {
@@ -174,6 +189,14 @@ describe("the comparison", () => {
       .map((m) => /sr-only">([^<]*)</.exec(m[1]!)?.[1]);
     expect(cells("web/egyforma")).toEqual(["hívja", "hívja"]);
     expect(cells("mobile/lista")).toEqual(["még nem néztük meg", "nem találtuk"]);
+  });
+
+  test("explains only the signs that the chosen apps have, also while rows are hidden", () => {
+    const legend = (html: string) => [...(/<dl.*?<\/dl>/s.exec(html)?.[0] ?? "").matchAll(/sr-only">([^<]*)</g)].map((m) => m[1]);
+    expect(legend(table(["ora", "kek"]))).toEqual(["hívja", "még nem néztük meg", "nem találtuk"]);
+    expect(legend(table(["ora", "kek"], true))).toEqual(["hívja", "még nem néztük meg", "nem találtuk"]);
+    expect(legend(table(["ora"]))).toEqual(["hívja", "még nem néztük meg"]);
+    expect(legend(table([]))).toEqual([]);
   });
 
   test("can hide the rows where all apps agree", () => {
@@ -219,6 +242,13 @@ describe("the built pages", () => {
     const used = data.endpoints.filter((e) => e.usage.some((u) => u.app === slug)).map((e) => `/vegpontok/${e.id}`);
     const links = hrefsOf(builtPage(`/alkalmazasok/${slug}`)).filter((href) => href.startsWith("/vegpontok/"));
     expect(links.toSorted()).toEqual(used.toSorted());
+  });
+
+  test("links to the history lead to a year that is there", () => {
+    const history = builtPage("/tortenet");
+    const links = data.apps.flatMap((app) => hrefsOf(builtPage(`/alkalmazasok/${app.slug}`))).filter((href) => href.startsWith("/tortenet#"));
+    expect(links.length).toBeGreaterThan(0);
+    for (const href of new Set(links)) expect(history).toContain(`id="${href.split("#")[1]}"`);
   });
 
   test("the list has every app without scripts", () => {

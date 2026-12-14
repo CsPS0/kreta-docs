@@ -4,7 +4,7 @@ import { useMemo, useRef, useState, useSyncExternalStore, type FormEvent } from 
 import { currentQuery, replaceQuery, subscribeToQuery } from "@/lib/address-bar";
 import { MOST_APPS, readChoice, TOO_MANY, writeChoice, type Choice, type CompareData } from "@/lib/compare";
 import { AddressWatch } from "./AddressWatch";
-import { CompareLegend, CompareTable } from "./CompareTable";
+import { CompareTable } from "./CompareTable";
 
 /** The comparison with the choice of apps, which lives in the address. The built page has the first choice. */
 export function Comparison({ data }: { data: CompareData }) {
@@ -80,7 +80,6 @@ export function Comparison({ data }: { data: CompareData }) {
           Csak azok a sorok, ahol eltérnek
         </label>
       </div>
-      <div className="mb-6 mt-4"><CompareLegend /></div>
       <CompareTable data={data} {...choice} />
     </>
   );

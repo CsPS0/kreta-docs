@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { relativesOf } from "@/lib/apps";
 import { huDate } from "@/lib/dates";
 import { GROUPS, GROUP_ORDER } from "@/lib/groups";
+import { historyOf, yearAnchor, yearOf } from "@/lib/history";
 import { licenseName } from "@/lib/license";
 import { repoLink } from "@/lib/repo-link";
 import { buildIndex, groupOf, pageOf, type SearchEntry } from "@/lib/search";
@@ -47,6 +48,7 @@ export function AppPage({ ds, app }: { ds: Dataset; app: App }) {
       )}
 
       <Relatives ds={ds} app={app} />
+      <AppHistory ds={ds} app={app} />
       <UsedEndpoints app={app} used={used} />
     </article>
   );
@@ -87,6 +89,27 @@ function Relatives({ ds, app }: { ds: Dataset; app: App }) {
           ))}
         </ul>
       )}
+    </section>
+  );
+}
+
+/** The entries of the history page that name the app. Each leads to its year there. */
+function AppHistory({ ds, app }: { ds: Dataset; app: App }) {
+  const items = historyOf(ds).filter((item) => item.apps.some(({ slug }) => slug === app.slug));
+  if (items.length === 0) return null;
+  return (
+    <section className="mt-10">
+      <h2>Történet</h2>
+      <ul className="mt-2">
+        {items.map(({ date, title }) => (
+          <li key={date + title} className="grid items-baseline gap-x-6 border-b border-line py-1.5 sm:grid-cols-[11rem_minmax(0,1fr)]">
+            <time dateTime={date} className="tabular-nums text-soft">{huDate(date)}</time>
+            <Link href={`/tortenet#${yearAnchor(yearOf(date))}`} prefetch={false} className="inline-flex min-h-touch items-center lg:min-h-0">
+              {title}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
