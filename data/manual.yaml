@@ -1,5 +1,5 @@
 # Addresses the pattern search cannot find (written relative to a base) and lines it finds that are no request.
-# Read by import and evidence; the dataset loader ignores this file.
+# Read by import and evidence; the dataset loader only reads which files it names.
 add:
   - {"app":"app-legacy","group":"mobile","host":"school","path":"/ellenorzo/V3/Sajat/HaziFeladatok/Megoldva","method":"unknown","file":"refilc_kreta_api/lib/client/api.dart","line":119,"commented":true}
   - {"app":"app-legacy","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kommunikacio/postaladaelemek/sajat","method":"GET","file":"refilc_kreta_api/lib/client/api.dart","line":128,"commented":true}
