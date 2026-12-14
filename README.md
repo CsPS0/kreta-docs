@@ -31,7 +31,7 @@ bun run collect evidence                 # a bizonyíték-sorok ellenőrzése
 bun run collect report --only <tároló>   # mi változott a tárolók legújabb kódjában
 ```
 
-A `fetch` és a `report` csak olyan mappát ír felül, amelyet ez az eszköz hozott létre (a `.git` mappájában ott a jelölője). Más, nem üres mappához nem nyúl, ezt ki is írja.
+A `fetch` és a `report` csak olyan mappát ír felül, amelyet ez az eszköz hozott létre (a `.git` mappájában ott a jelölője). Más, nem üres mappához nem nyúl, ezt ki is írja. Ha régebbi, jelölő nélküli letöltésed van, futtasd le egyszer a `bun run collect fetch` parancsot a fő mappából: ott az alapértelmezett `.cache/repos` mappában felismeri és megjelöli őket.
 
 A `report` parancs csak kiír: új címeket, már nem található címeket és elmozdult sorokat. A `data/` mappához nem nyúl, és a rögzített letöltésekhez sem (a legújabb kód a `.cache/newest` mappába kerül). A kézzel felvett címek (`data/manual.yaml`) változását csak részben látja.
 

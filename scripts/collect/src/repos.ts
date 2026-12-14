@@ -26,10 +26,15 @@ export const isRefusedCommit = (message: string): boolean =>
   /not our ref|unadvertised object|couldn't find remote ref|did not match any|no such remote ref|allowReachableSHA1InWant/i
     .test(message);
 
-/** Ends git. On Windows its network helper would go on alone and keep the folder busy, so that one is ended too. */
+/**
+ * Ends git. On Windows its network helper would go on alone and keep the folder busy, so that one is ended too.
+ * On Linux the helper lives on for a while with git's output open: without closing our side the wait would not end.
+ */
 function stop(git: ChildProcess) {
   if (process.platform === "win32") spawnSync("taskkill", ["/F", "/T", "/PID", String(git.pid)], { stdio: "ignore" });
   else git.kill();
+  git.stdout?.destroy();
+  git.stderr?.destroy();
 }
 
 /** A git runner for the repository in `dir`, with hooks, LFS, symlinks and submodules switched off. */
@@ -67,6 +72,15 @@ function gitIn(dir: string, timeoutMs: number) {
 
 type Git = ReturnType<typeof gitIn>;
 
+/** What git itself says about a failure: its last message, or the error's own text. */
+const gitReason = (e: unknown): string => {
+  const { stderr = "", message } = e as Error & { stderr?: string };
+  return stderr.split("\n").findLast((line) => /^(fatal|error):/.test(line)) ?? message;
+};
+
+/** True when a run that was cut off left a lock file behind, so that git refuses to work in the folder. */
+const isLocked = (e: unknown): boolean => /Unable to create '.*\.lock'/.test((e as { stderr?: string }).stderr ?? "");
+
 /** The longest time for one git command. */
 const TIMEOUT_MS = 5 * 60 * 1000;
 const ROOT = join(import.meta.dir, "..", "..", "..");
@@ -83,6 +97,7 @@ async function inCheckout(entry: RepoEntry, cacheDir: string, timeoutMs: number,
     return dir;
   } catch (e) {
     undo();
+    if (isLocked(e)) throw new Error(`Egy félbeszakadt futás zárolása maradt itt. Ha más futás nem dolgozik benne, töröld ezt a mappát, és indítsd újra: ${dir}`);
     throw e;
   }
 }
@@ -109,8 +124,9 @@ export async function fetchRepo(entry: RepoEntry, cacheDir: string, { root = ROO
     }
     try {
       await git("checkout", "-q", "--force", "--detach", entry.commit);
-    } catch {
-      throw new Error(`commit ${entry.commit} not found in ${entry.url}`);
+    } catch (e) {
+      if (isLocked(e)) throw e;
+      throw new Error(`commit ${entry.commit} not found in ${entry.url} (${gitReason(e)})`);
     }
   });
 }

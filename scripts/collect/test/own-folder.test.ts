@@ -298,3 +298,15 @@ test("a server that never answers does not hold the run up for ever", async () =
     server.close();
   }
 }, 20_000);
+
+test.each(["index.lock", "shallow.lock"])("a %s left by a run that was cut off is named, with what to do", async (lock) => {
+  const cache = join(base, "cache");
+  const dir = await fetchRepo(entry(first), cache);
+  writeFileSync(join(dir, ".git", lock), "");
+  await expect(fetchRepo(entry(second), cache)).rejects.toThrow(/zárolása maradt itt.*töröld ezt a mappát/);
+  expect(git(dir, "rev-parse", "HEAD")).toBe(first);
+});
+
+test("a commit that the repository does not have is named, with git's own reason", async () => {
+  await expect(fetchRepo(entry("1".repeat(40)), join(base, "cache"))).rejects.toThrow(/commit 1{40} not found in .+ \((fatal|error): /);
+});
