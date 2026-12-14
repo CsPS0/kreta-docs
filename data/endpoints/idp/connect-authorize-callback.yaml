@@ -126,6 +126,8 @@ usage:
       - file: KretaStudent/App/Authentication/OIDCAuthenticator.swift
         line: 180
       - file: KretaStudent/App/Authentication/OIDCAuthenticator.swift
+        line: 186
+      - file: KretaStudent/App/Authentication/OIDCAuthenticator.swift
         line: 206
       - file: api-docs/authentication.md
         line: 48
