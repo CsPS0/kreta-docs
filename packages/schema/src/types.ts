@@ -98,6 +98,19 @@ export const FieldListSchema = obj({
 
 export const LeftOutSchema = obj({ path: z.string(), reason: z.string() });
 
+export const HistoryEventSchema = obj({
+  /** YYYY, YYYY-MM or YYYY-MM-DD */
+  date: z.string(),
+  kind: z.enum(["kreta", "api", "app"]),
+  title: z.string(),
+  text: z.string(),
+  /** Slugs of apps, or the repository names of documentation projects from sources.yaml. */
+  apps: z.array(z.string()).optional(),
+  sources: z.array(obj({ title: z.string(), url: z.string(), readOn: z.string() })).min(1),
+  /** Shown to readers. */
+  note: z.string().optional(),
+});
+
 export type Group = z.infer<typeof GroupSchema>;
 export type Method = z.infer<typeof MethodSchema>;
 export type Evidence = z.infer<typeof EvidenceSchema>;
@@ -110,6 +123,7 @@ export type App = z.infer<typeof AppSchema>;
 export type Source = z.infer<typeof SourceSchema>;
 export type FieldList = z.infer<typeof FieldListSchema>;
 export type LeftOut = z.infer<typeof LeftOutSchema>;
+export type HistoryEvent = z.infer<typeof HistoryEventSchema>;
 export type Dataset = {
   endpoints: Endpoint[];
   apps: App[];
@@ -118,4 +132,6 @@ export type Dataset = {
   /** field list name -> the file it was read from, e.g. "fields/web.yaml" */
   fieldFiles?: Record<string, string>;
   leftOut: LeftOut[];
+  /** oldest first; loadDataset always sets it */
+  history?: HistoryEvent[];
 };

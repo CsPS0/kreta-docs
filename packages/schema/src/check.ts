@@ -1,3 +1,4 @@
+import { checkHistory, HISTORY_FILE } from "./check-history.ts";
 import type { Dataset, Endpoint, FieldList, Group, Why } from "./types.ts";
 
 export type Problem = { file: string; message: string };
@@ -105,7 +106,13 @@ function checkWhy(why: Why | undefined, hasEvidence: boolean, at: string, file: 
   return [{ file, message: `${at}: why.origin is "author" but there is no link${at === "why" ? "" : " or evidence"}` }];
 }
 
-export function checkDataset(ds: Dataset): Problem[] {
+/** The day here, not in UTC, or an entry written just after midnight would be in the future. */
+function localToday(): string {
+  const now = new Date();
+  return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
+}
+
+export function checkDataset(ds: Dataset, today = localToday()): Problem[] {
   const problems: Problem[] = [];
   const apps = new Set(ds.apps.map((a) => a.slug));
   const sources = new Set(ds.sources.map((s) => s.slug));
@@ -149,6 +156,7 @@ export function checkDataset(ds: Dataset): Problem[] {
   }
 
   problems.push(...checkFieldLists(ds));
+  problems.push(...checkHistory(ds, today));
 
   const emoji = (file: string, value: unknown) =>
     forEachText(value, "", (text, path) => {
@@ -159,6 +167,7 @@ export function checkDataset(ds: Dataset): Problem[] {
   emoji("sources.yaml", ds.sources);
   for (const list of ds.fields) emoji(ds.fieldFiles?.[list.name] ?? "fields", list);
   emoji("left-out.yaml", ds.leftOut);
+  emoji(HISTORY_FILE, ds.history ?? []);
 
   return problems;
 }
