@@ -3,18 +3,30 @@ group: web
 host: school
 path: /Layout/DashboardUzenetPopup
 address: assumed
+addressNote: Csak az iOS app dokumentációjában szerepel (endpoints.md:44); kód nem hívja.
+title: Kezdőlap üzenet-felugró
+summary: A kezdőlapon megjelenő közlemény-felugró HTML-részlete.
+why:
+  text: A dokumentáció szerint a portál ezzel tölti be a kezdőlapi közleményt; az iOS app nem használja.
+  origin: our-reading
 quirks: []
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: POST
+    effect: read
+    params:
+      - name: (űrlapadatok)
+        in: body
+        required: unknown
+        note: A dokumentáció "Form data"-t említ, a mezők nincsenek felsorolva.
+    responseNote: HTML-részlet (felugró közlemény), mezői nem ismertek.
     errors: []
 usage:
   - app: kreta-student-ios-app
-    method: unknown
+    method: POST
     state: docs-only
+    how: Csak a dokumentációban szerepel; kód nem hívja.
     evidence:
       - file: api-docs/endpoints.md
         line: 44

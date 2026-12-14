@@ -3,26 +3,30 @@ group: web
 host: school
 path: /Adminisztracio/Login
 address: confirmed
-quirks: []
+title: Belépési oldal
+summary: Az iskolai portál bejelentkező oldala. A Novy Napló arra használja, hogy lássa, elérhető-e az iskola portálja.
+why:
+  text: A Novy Napló lekéri, és a válaszkódból dönti el, hogy a KRÉTA frissítés alatt áll-e, mert az idp működhet akkor is, ha az iskola oldala nem.
+  origin: our-reading
+quirks:
+  - A Novy Napló kódjának megjegyzése szerint az idp működhet akkor is, ha az iskola oldala nem.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
     errors: []
+    responseNote: "HTML-oldal; a Novy Napló csak a státuszkódot nézi: 200-tól eltérő válasznál frissítésnek veszi."
 usage:
-  - app: neo-naplo
-    method: unknown
-    state: unchecked
-    evidence:
-      - file: resources/views/skeleton.blade.php
-        line: 15
   - app: novynaplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "A frissítési állapot ellenőrzése: nem 200-as válasz esetén (egyszer megismételve) frissítést jelez a felhasználónak."
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 34
+      - file: lib/API/requestHandler.dart
+        line: 178
 sources:
   - webapi-documentation

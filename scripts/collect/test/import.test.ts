@@ -1,10 +1,10 @@
 import { afterAll, beforeEach, describe, expect, test } from "bun:test";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { loadDataset } from "@kreta-docs/schema";
 import { parse, stringify } from "yaml";
-import { cacheRoot, importEndpoints, slugFor, toYaml, type Research, type ResearchEndpoint } from "../src/import.ts";
+import { cacheRoot, importEndpoints, parseArgs, UsageError, slugFor, toYaml, type Research, type ResearchEndpoint } from "../src/import.ts";
 
 const work = mkdtempSync(join(tmpdir(), "collect-import-"));
 afterAll(() => rmSync(work, { recursive: true, force: true }));
@@ -660,5 +660,51 @@ describe("cacheRoot", () => {
   test("KRETA_DOCS_CACHE wins, otherwise .cache in the repository", () => {
     expect(cacheRoot({ KRETA_DOCS_CACHE: "D:/x/cache" })).toBe("D:/x/cache");
     expect(cacheRoot({})).toMatch(/[\\/]\.cache$/);
+  });
+});
+
+describe("guard details", () => {
+  const r = () => research({ [KEY]: ep({ code: { o_alpha: ["x.js:1"] } }) });
+  const prepare = () => {
+    setup({ repos: [{ slug: "alpha", files: { "x.js": js(`get("${url(PATH)}");`) } }] });
+    call(r());
+    return join(dataDir, "endpoints/mobile/sajat-ertekelesek.yaml");
+  };
+  test("--out that is the data folder itself does not get around it", () => {
+    const file = prepare();
+    writeFileSync(file, stringify({ ...parse(readFileSync(file, "utf8")), title: "T" }));
+    expect(() => call(r(), { out: join(dataDir, "..", basename(dataDir)) })).toThrow(/kézzel írt címe/);
+  });
+  test("a broken YAML file is named", () => {
+    const file = prepare();
+    writeFileSync(file, "title: [unclosed\n");
+    expect(() => call(r(), {})).toThrow(/endpoints\/mobile\/sajat-ertekelesek\.yaml/);
+  });
+});
+
+describe("command line", () => {
+  test("--force and --out on import", () => {
+    const a = parseArgs(["import", "--force", "--out", "x"]);
+    expect([a.force, a.out]).toEqual([true, "x"]);
+    expect(parseArgs(["import"]).force).toBe(false);
+  });
+  test("--group on evidence, and an unknown group is an error", () => {
+    expect(parseArgs(["evidence", "--group", "idp"]).group).toBe("idp");
+    expect(() => parseArgs(["evidence", "--group", "nope"])).toThrow(/Ismeretlen csoport/);
+  });
+  test("an option on a command that does not use it is an error", () => {
+    expect(() => parseArgs(["fetch", "--group", "idp"])).toThrow(UsageError);
+    expect(() => parseArgs(["import", "--group", "idp"])).toThrow(/nem használható/);
+    expect(() => parseArgs(["evidence", "--out", "x"])).toThrow(/nem használható/);
+    expect(() => parseArgs(["evidence", "--force"])).toThrow(/nem használható/);
+    expect(() => parseArgs(["import", "--only", "x"])).toThrow(/nem használható/);
+  });
+  test("collect evidence --group runs only that group", () => {
+    const root = join(import.meta.dir, "..", "..", "..");
+    const cache = process.env.KRETA_DOCS_CACHE ?? join(root, ".cache");
+    if (!existsSync(join(cache, "repos"))) return;
+    const p = Bun.spawnSync(["bun", "run", join(root, "scripts/collect/src/import.ts"), "evidence", "--group", "idp"], { env: { ...process.env, KRETA_DOCS_CACHE: cache } });
+    expect(p.exitCode).toBe(0);
+    expect(p.stdout.toString()).toMatch(/Végpont: 12,/);
   });
 });

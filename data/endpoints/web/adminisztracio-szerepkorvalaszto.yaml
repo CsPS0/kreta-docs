@@ -3,32 +3,35 @@ group: web
 host: school
 path: /Adminisztracio/SzerepkorValaszto
 address: confirmed
-quirks: []
+title: Szerepkör-választó lap
+summary: A szerepkörök választására szolgáló oldal. A régi Coware alkalmazások bejelentkezés után egyszer lekérnék.
+why:
+  text: "A régi belépési folyamat lépése volt: a Coware alkalmazások belépés után egyszer lekérték volna. A szerzők nem írják le, miért."
+  origin: our-reading
+quirks:
+  - A Coware ellenorzo kódja a 302 választ nem naplózza hibaként.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
     errors: []
+    responseNote: HTML-oldal, a kliensek a tartalmát nem olvassák; a 302 átirányítást nem tekintik hibának.
 usage:
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A WebApiService belépés után hívná, de a példányosítása ki van kommentezve, így nem fut le.
     evidence:
       - file: src/app/_services/web-api.service.ts
         line: 107
   - app: naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A KretaWebService hívná, de a szolgáltatást semmi nem használja.
     evidence:
       - file: src/app/_services/kreta-web.service.ts
         line: 48
-  - app: neo-naplo
-    method: unknown
-    state: unchecked
-    evidence:
-      - file: resources/views/skeleton.blade.php
-        line: 28
 sources:
   - webapi-documentation

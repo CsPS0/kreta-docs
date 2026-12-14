@@ -3,31 +3,55 @@ group: web
 host: school
 path: /Adminisztracio/Profil/SajatAdatlapPopUp
 address: confirmed
-quirks: []
+title: Saját adatlap
+summary: "A tanuló saját adatlapjának HTML-részlete: alapadatok, osztály, osztályfőnök, értesítési elérhetőségek."
+why:
+  text: A webkreta és a bővítmények ebből olvassák ki a tanuló nevét, születési adatait és elérhetőségeit.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
+  - A webkreta POST-tal kéri üres űrlappal, a bővítmények egyszerű GET-tel (`fetch`).
+  - Személyes és pénzügyi adatot tartalmaz (bankszámlaszám, TAJ-szám, adóazonosító jel).
+  - A webkreta a `token`, `password` és `verification` nevű mezőket kiszűri az eredményből.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: POST
+    effect: read
+    params:
+      - name: Content-Type
+        in: header
+        required: unknown
+        note: Üres űrlaptörzzsel küldi a webkreta (application/x-www-form-urlencoded).
+    responseNote: "HTML-részlet. A webkreta a `displayfor` attribútumú elemekből és az űrlapmezőkből olvassa: AlapAdat_Utonev, AlapAdat_CsaladiNev, AlapAdat_SzuletesiIdo_SDATE, AlapAdat_SzuletesiHely, AlapAdat_OsztalyNev, AlapAdat_OsztalyfonokNev, AlapAdat_BelepesiNev, Elerhetosegek.ErtesitesiEmail.EmailCim, Elerhetosegek.ErtesitesiTelefon.TelefonSzam."
+    errors: []
+  - method: GET
+    effect: read
     params: []
+    responseNote: "HTML-részlet. A bővítmények a Bankszámla (BankszamlaSzam, SzamlavezetoBank, BankszamlaTulajdonosNeve) és a diákigazolvány (TanuloIgazolvany_Igazolvanyszam, _AdoazonositoJel, _DiakigazolvanySzam, _TajSzam) mezőit is kiolvassák: az oldal bankszámla-, TAJ- és adóazonosító-adatot tartalmaz."
     errors: []
 usage:
   - app: firka-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A profiloldal átalakításához tölti be az adatlapot.
     evidence:
       - file: profile/profile.js
         line: 16
   - app: folio-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A profiloldal átalakításához tölti be az adatlapot.
     evidence:
       - file: profile/profile.js
         line: 16
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: "Könyvtári metódus. A `profile()` hívás: üres űrlappal kéri, majd a mezőkből összerakja a tanuló adatlapját."
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 16
+      - file: src/gradebook/student/profile.ts
+        line: 11
 sources: []
