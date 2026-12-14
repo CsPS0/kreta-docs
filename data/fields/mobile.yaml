@@ -38,7 +38,6 @@
       type: MobilLeiro
     - name: SortIndex
       type: integer?
-      note: Csak az ekreta-rs olvassa.
   sample:
     Uid: "200045"
     Nev: matematika
@@ -199,7 +198,6 @@
       type: string
     - name: Tipus
       type: string?
-      note: Az órák csatolmányainál nem szerepel a kliensek leírásában.
   sample:
     Uid: "700010"
     Nev: feladatlap.pdf
@@ -578,7 +576,6 @@
       type: integer
     - name: Tagsagok
       type: MobilTagsag[]?
-      note: Csak az ekreta-rs olvassa.
   sample:
     Uid: "400123"
     Nev: "9.A"
@@ -606,9 +603,9 @@
     - name: Nev
       type: string
     - name: EmailCim
-      type: string
+      type: string?
     - name: Telefonszam
-      type: string
+      type: string?
     - name: IsTorvenyesKepviselo
       type: boolean
     - name: IsNincsFelugyeletiJoga

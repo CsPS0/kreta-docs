@@ -2,7 +2,8 @@ id: mobile/sajat-hazifeladatok-id-kommentek
 group: mobile
 host: school
 path: /ellenorzo/v3/sajat/HaziFeladatok/{}/Kommentek
-address: confirmed
+address: assumed
+addressNote: Csak az ellenorzo kódjában szerepel, és ott sem hívja semmi. Nem ismert, hogy a cím létezik-e.
 title: Hozzászólások egy házi feladathoz
 summary: Egy házi feladat alatti hozzászólásokat kérné le.
 why:

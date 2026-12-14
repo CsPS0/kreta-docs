@@ -2,14 +2,15 @@ id: mobile/sajat-hazifeladatok-megoldva
 group: mobile
 host: school
 path: /ellenorzo/V3/Sajat/HaziFeladatok/Megoldva
-address: confirmed
+address: assumed
+addressNote: Több kliens kódjában szerepel, de egyik sem hívja. Négy projekt megjegyzése szerint a cím kikerült az API-ból, ezért nem ismert, hogy működik-e még.
 title: Házi feladat késznek jelölése
 summary: Egy házi feladatot jelöl késznek, vagy visszavonja a jelölést.
 why:
   text: Több kliens kódjában ott a cím, de ma egyik sem hívja; az ellenorzo a hozzá tartozó jelölőnégyzetet megjegyzésbe tette.
   origin: our-reading
 quirks:
-  - A tinta szerzőjének megjegyzése szerint a cím kikerült az API-ból.
+  - Az app-legacy, a bru02-kreten, a folio és a tinta kódjában a cím megjegyzésbe van téve, azzal, hogy kikerült az API-ból.
   - Egyedül az ellenorzo kódja mutatja a kérés tartalmát, a többi kliensben csak a cím van meg.
 reviewed: false
 verified: null
@@ -31,14 +32,14 @@ usage:
   - app: app-legacy
     method: POST
     state: defined-only
-    how: Csak a cím szerepel a kódban, semmi nem hívja.
+    how: Megjegyzésbe tett sor; a szerzője szerint a cím kikerült az API-ból.
     evidence:
       - file: refilc_kreta_api/lib/client/api.dart
         line: 119
   - app: bru02-kreten
     method: POST
     state: defined-only
-    how: Csak a cím szerepel a kódban, semmi nem hívja.
+    how: Megjegyzésbe tett sor; a szerzője szerint a cím kikerült az API-ból.
     evidence:
       - file: lib/client/api.dart
         line: 63
@@ -65,7 +66,7 @@ usage:
   - app: folio
     method: POST
     state: defined-only
-    how: Csak a cím szerepel a kódban, semmi nem hívja.
+    how: Megjegyzésbe tett sor; a szerzője szerint a cím kikerült az API-ból.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 133

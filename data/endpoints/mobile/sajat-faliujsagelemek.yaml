@@ -11,7 +11,7 @@ why:
 quirks:
   - Az app-legacy, a bru02-kreten, a folio, a novynaplo és a tinta kódjában `events` a neve.
   - A micr0softstore-kreten és a tinta-naplo `TartalomText` mezőt is keres a `Tartalom` mellett; a többi kliens ilyet nem olvas.
-  - "Dátummal kevés kliens szűr: a firka, a grafit és a kr-ta-api-try küld vagy küldhet kezdő napot. Nem ismert, hogy a szerver figyelembe veszi-e."
+  - Kezdő napot csak a firka, a grafit, a kr-ta-api-try, a kreten-desktop és a micr0softstore-kreten küld vagy küldhet, a többi kliens szűrés nélkül kérdez. Nem ismert, hogy a szerver figyelembe veszi-e.
 reviewed: false
 verified: null
 operations:
