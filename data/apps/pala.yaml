@@ -5,7 +5,7 @@ commit: "9ba285215c069c92c2fbf1e2cedcc9c0b3e9b917"
 name: Pala
 kind: app
 family: pala
-familyReason: A README szerint a Pala a nyilvánosan dokumentált API alapján, a felsorolt projektektől függetlenül készült.
+familyReason: A README szerint a Pala a nyilvánosan dokumentált API alapján készült, más kliensek kódját nem vette át.
 status: working
 statusReason: A változásnapló 2.0.0 kiadása 2026-11-05-re datált.
 license: MIT

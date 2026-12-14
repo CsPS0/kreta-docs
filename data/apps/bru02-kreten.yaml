@@ -7,7 +7,7 @@ kind: library
 family: filc-firka
 familyReason: Közös kód a reFilc Kréta-moduljával (azonos mappaszerkezet és függvénynevek); ugyanaz a készítő (bru02) írta az eFilcet és a Neo Naplót is, az erősebb kapcsolat, a közös kód szerint soroltuk ide.
 status: unknown
-statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik vagy hogy megszűnt; a régi utolsó változtatás dátuma önmagában nem bizonyíték.
+statusReason: Nem találtunk 2026-os kiadást vagy változásnaplót, és a README sem írja, hogy működik-e.
 license: BSD-3-Clause
 lastActive: "2021-09-29"
 login: Jelszavas belépés egyszer használatos értékkel. Megújítás helyett a tárolt adatokkal lép be újra.
