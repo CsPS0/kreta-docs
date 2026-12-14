@@ -27,6 +27,8 @@ usage:
     evidence:
       - file: scripts/check-kreta-connection.mjs
         line: 4
+      - file: scripts/check-kreta-connection.mjs
+        line: 7
   - app: webkreta
     method: GET
     state: called

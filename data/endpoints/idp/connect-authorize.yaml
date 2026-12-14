@@ -171,6 +171,8 @@ usage:
     how: Webnézetben nyitja meg ezt a címet, ahonnan a Kréta belépő oldala jelenik meg.
     evidence:
       - file: lib/ui/screens/login/kreta_oauth_webview.dart
+        line: 67
+      - file: lib/ui/screens/login/kreta_oauth_webview.dart
         line: 69
   - app: pala
     method: GET
@@ -230,6 +232,8 @@ usage:
     evidence:
       - file: backend/kreta/auth.go
         line: 87
+      - file: backend/kreta/auth.go
+        line: 104
   - app: uzenofuzet
     method: GET
     state: called

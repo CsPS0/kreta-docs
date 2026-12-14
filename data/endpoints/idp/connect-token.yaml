@@ -27,8 +27,8 @@ operations:
     params:
       - name: grant_type
         in: body
-        required: true
-        note: authorization_code, refresh_token vagy password
+        required: unknown
+        note: authorization_code, refresh_token vagy password; minden kliens küldi.
       - name: client_id
         in: body
         required: unknown
@@ -275,10 +275,14 @@ usage:
         line: 21
       - file: android/core/src/main/kotlin/hu/kretaora/core/net/KretaApi.kt
         line: 73
+      - file: android/core/src/main/kotlin/hu/kretaora/core/net/KretaApi.kt
+        line: 82
       - file: apple/KretaKit/Sources/KretaKit/Auth/TokenResponse.swift
         line: 3
       - file: apple/KretaKit/Sources/KretaKit/Net/KretaAPI.swift
         line: 70
+      - file: apple/KretaKit/Sources/KretaKit/Net/KretaAPI.swift
+        line: 77
   - app: kreta-plusz
     method: POST
     state: called
@@ -293,7 +297,7 @@ usage:
   - app: kreta-recap
     method: POST
     state: called
-    how: A belépéskor kapott kódot váltja tokenre; megújítást nem kér, minden összefoglalóhoz új belépés kell.
+    how: A belépéskor kapott kódot váltja tokenre; megújítást nem kér.
     evidence:
       - file: src/lib/kreta/api.ts
         line: 121
@@ -412,13 +416,21 @@ usage:
       - file: extension/shared/kreta_api.js
         line: 902
       - file: extension/shared/kreta_api.js
+        line: 911
+      - file: extension/shared/kreta_api.js
         line: 961
+      - file: extension/shared/kreta_api.js
+        line: 970
       - file: lib/api/api.dart
         line: 135
       - file: lib/api/client.dart
         line: 291
       - file: lib/api/client.dart
+        line: 292
+      - file: lib/api/client.dart
         line: 929
+      - file: lib/api/client.dart
+        line: 931
       - file: website/src/app/docs/page.tsx
         line: 2857
   - app: proxy
@@ -440,7 +452,7 @@ usage:
   - app: rm2-vellum-packages
     method: POST
     state: called
-    how: A belépéskor kapott kódot váltja tokenre, a Tinta csomag pedig minden indulás után ezzel kér újat. Az új frissítő tokent használat előtt menti.
+    how: A belépéskor kapott kódot váltja tokenre, a Tinta csomag pedig hiányzó vagy lejárt hozzáférési tokennél újat kér. Az új frissítő tokent használat előtt menti.
     evidence:
       - file: tinta/backend/login.go
         line: 113
@@ -503,6 +515,8 @@ usage:
         line: 5
       - file: wear/src/main/kotlin/hu/mlnlbrt/tintanaplo/wear/data/KretaWearApiClient.kt
         line: 66
+      - file: wear/src/main/kotlin/hu/mlnlbrt/tintanaplo/wear/data/KretaWearApiClient.kt
+        line: 103
   - app: toll
     method: POST
     state: called
@@ -510,6 +524,8 @@ usage:
     evidence:
       - file: backend/kreta/auth.go
         line: 201
+      - file: backend/kreta/auth.go
+        line: 209
       - file: backend/kreta/client.go
         line: 13
   - app: uzenofuzet

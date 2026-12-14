@@ -65,6 +65,8 @@ usage:
     evidence:
       - file: e_kreta/api/idp_api.py
         line: 63
+      - file: e_kreta/api/idp_api.py
+        line: 64
   - app: e-kreta-hun0r-2-0
     method: GET
     state: called
@@ -165,6 +167,8 @@ usage:
     evidence:
       - file: kreta_utils.py
         line: 136
+      - file: kreta_utils.py
+        line: 216
   - app: nexus-chat
     method: GET
     state: called

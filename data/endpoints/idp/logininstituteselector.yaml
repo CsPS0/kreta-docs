@@ -32,6 +32,8 @@ usage:
     evidence:
       - file: src/lib/kreta/institutions.ts
         line: 20
+      - file: src/lib/kreta/institutions.ts
+        line: 21
   - app: kreta-tui
     method: GET
     state: called

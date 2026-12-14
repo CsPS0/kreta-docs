@@ -4,12 +4,11 @@ host: idp.e-kreta.hu
 path: /Account/Logout
 address: confirmed
 title: Kijelentkezés a belépési oldalról
-summary: A belépési szolgáltatás saját munkamenetét zárja le a böngészőben.
+summary: A belépési szolgáltatás kijelentkező oldala, amelyet az iskola webes felületéről való kilépés után nyitnak meg.
 why:
-  text: Az iskola webes felületéről kilépve a belépési szolgáltatás munkamenete külön él tovább, ezért azt is le kell zárni.
+  text: A szerzők nem írják le, miért. A kód sorrendjéből az látszik, hogy az iskola felületén való kilépést önmagában nem tartják elégnek.
   origin: our-reading
-quirks:
-  - A neo-naplo csupa kisbetűvel, /account/logout alakban írja.
+quirks: []
 reviewed: false
 verified: null
 operations:
@@ -37,11 +36,4 @@ usage:
         line: 194
       - file: roleselect/roleselect.js
         line: 196
-  - app: neo-naplo
-    method: GET
-    state: defined-only
-    how: Egy próbaoldal kérné le a webes belépés után, de arra az oldalra semmi nem hivatkozik.
-    evidence:
-      - file: resources/views/skeleton.blade.php
-        line: 27
 sources: []

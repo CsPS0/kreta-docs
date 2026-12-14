@@ -53,7 +53,7 @@ operations:
         in: body
         required: unknown
         note: Az oldalból kiolvasott ellenőrző érték.
-    responseNote: Jó kód esetén átirányítás a /connect/authorize/callback címre, különben újra a kódot kérő oldal.
+    responseNote: Jó kód esetén átirányítás a /connect/authorize/callback címre. A kreta-api olyan HTML oldalra is felkészült, amely csak hivatkozást tartalmaz erre a címre, vagy hibaüzenetet ad.
     errors:
       - Elutasított kódnál nem jön átirányítás; a kreta-api és a webkreta ilyenkor hibát jelez.
 usage:
@@ -93,4 +93,6 @@ usage:
         line: 39
       - file: src/auth/login.ts
         line: 53
+      - file: src/auth/login.ts
+        line: 55
 sources: []

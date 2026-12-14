@@ -29,6 +29,8 @@ usage:
     evidence:
       - file: profile/profile.js
         line: 461
+      - file: profile/profile.js
+        line: 462
   - app: folio-extension
     method: GET
     state: called
@@ -36,4 +38,6 @@ usage:
     evidence:
       - file: profile/profile.js
         line: 461
+      - file: profile/profile.js
+        line: 462
 sources: []
