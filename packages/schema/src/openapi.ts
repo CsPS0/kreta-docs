@@ -10,7 +10,10 @@ const SCHOOL_SERVER = {
 };
 
 const BLANK = /\{[^}]*\}/g;
-const CONTENT_TYPE = /^[a-z]+\/[a-z0-9.+-]+/i;
+/** A media type anywhere in a sentence, without the full stop after it. */
+const CONTENT_TYPE = /\b(?:application|audio|image|multipart|text|video)\/[a-z0-9.+-]*[a-z0-9]/i;
+/** OpenAPI has its own places for these headers and ignores them as parameters. */
+const OWN_PLACE = ["content-type", "accept", "authorization"];
 const isHeader = (p: Param, name: string) => p.in === "header" && p.name.toLowerCase() === name;
 /** A name in brackets, such as "(törzs)", describes the whole body and is not a field. */
 const isWholeBody = (p: Param) => /^\(.*\)$/.test(p.name);
@@ -33,11 +36,11 @@ function schemaOf(type: string): Json {
   return optional ? { anyOf: [ref, { type: "null" }] } : ref;
 }
 
-const fieldListSchema = ({ fields, sample }: FieldList): Json => compact({
+/** Nobody has seen enough answers to say which fields are always there, so no field is called required. */
+const fieldListSchema = ({ fields, sample }: FieldList): Json => ({
   type: "object",
   properties: Object.fromEntries(fields.map(({ name, type, note }) =>
     [name, note === undefined ? schemaOf(type) : { ...schemaOf(type), description: note }])),
-  required: fields.some((f) => !f.type.endsWith("?")) ? fields.filter((f) => !f.type.endsWith("?")).map((f) => f.name) : undefined,
   examples: [sample],
 });
 
@@ -67,9 +70,8 @@ function parametersOf(op: Operation, blanks: string[]): Json[] | undefined {
   const inPath = op.params.filter((p) => p.in === "path");
   const path = blanks.map((name, i) =>
     compact({ name, in: "path", required: true, description: inPath[i]?.note, schema: {} }));
-  // OpenAPI has its own places for these two headers and ignores them as parameters.
   const rest = op.params.filter((p) =>
-    (p.in === "query" || p.in === "header") && !isHeader(p, "content-type") && !isHeader(p, "accept"));
+    (p.in === "query" || p.in === "header") && !OWN_PLACE.some((name) => isHeader(p, name)));
   const all = [...path, ...rest.map(parameter)];
   return all.length > 0 ? all : undefined;
 }
@@ -109,6 +111,7 @@ function answerOf(op: Operation): Json {
 
 function operationOf(e: Endpoint, op: Operation, blanks: string[], ds: Dataset): Json {
   const confidence = confidenceOf(e, ds);
+  const token = op.params.find((p) => isHeader(p, "authorization"))?.note;
   return compact({
     operationId: `${op.method.toLowerCase()}-${e.id.replaceAll("/", "-")}`,
     tags: [e.group],
@@ -117,6 +120,7 @@ function operationOf(e: Endpoint, op: Operation, blanks: string[], ds: Dataset):
       e.summary,
       e.address === "assumed" ? `A teljes cím feltételezés. ${e.addressNote ?? ""}`.trim() : undefined,
       ...e.quirks,
+      token && `Authorization: ${token}`,
     ),
     deprecated: confidence === "old" ? true : undefined,
     servers: e.host === "school" ? undefined : [{ url: `https://${e.host}` }],
@@ -133,6 +137,7 @@ function operationOf(e: Endpoint, op: Operation, blanks: string[], ds: Dataset):
 
 const infoText = (leftOut: number) => paragraphs(
   "Nem hivatalos leírás, nyilvános projektek kódjából és leírásokból összegyűjtve. Nincs kapcsolatban a KRÉTA üzemeltetőivel.",
+  "A mobil API hívásaihoz hozzáférési token kell (Authorization: Bearer). Hogy egy adott művelet kéri-e, azt az adatok nem mindig mondják meg.",
   leftOut > 0 ? `Kimaradt ${leftOut} művelet, mert nem ismert a módszere, OpenAPI-fájlban pedig módszer nélkül nem írható le művelet.` : undefined,
   [
     "Saját mezők minden műveletnél:",
@@ -182,7 +187,14 @@ export function toOpenApi(ds: Dataset): object {
       version: ds.sources.map((s) => s.readOn).sort().at(-1) ?? "0",
     },
     servers: [SCHOOL_SERVER],
+    // With or without the token: which operation needs it is not in the data.
+    security: [{}, { token: [] }],
     paths,
-    components: { schemas: Object.fromEntries(ds.fields.map((f) => [f.name, fieldListSchema(f)])) },
+    components: {
+      schemas: Object.fromEntries(ds.fields.map((f) => [f.name, fieldListSchema(f)])),
+      securitySchemes: {
+        token: { type: "http", scheme: "bearer", description: "Hozzáférési token. A /connect/token címen lehet kérni." },
+      },
+    },
   };
 }

@@ -53,6 +53,15 @@ describe("the real data", () => {
     expect(operationsOf(doc)).toHaveLength(known.length);
   });
 
+  test("no operation has a parameter that OpenAPI ignores", () => {
+    const names = operationsOf(doc).flatMap(({ op }) => (op.parameters ?? []).filter((p: Json) => p.in === "header").map((p: Json) => p.name.toLowerCase()));
+    for (const name of ["accept", "authorization", "content-type"]) expect(names).not.toContain(name);
+  });
+
+  test("the token request is a form", () => {
+    expect(Object.keys(doc.paths["/connect/token"].post.requestBody.content)).toEqual(["application/x-www-form-urlencoded"]);
+  });
+
   test("each operation says how sure it is, what it does and who has it", () => {
     for (const { op } of operationsOf(doc)) {
       expect(["verified", "multiple", "single", "old"]).toContain(op["x-confidence"]);
@@ -161,10 +170,24 @@ test("body parameters become a request body, with the content type where it is k
   });
   expect(Object.keys(of(body, header("application/json; charset=UTF-8, űrlap is lehet")).requestBody.content)).toEqual(["application/json"]);
   expect(of(body, header("application/json"))).not.toHaveProperty("parameters");
+  expect(Object.keys(of(body, header("application/json.")).requestBody.content)).toEqual(["application/json"]);
+  expect(Object.keys(of(header("Üres törzzsel és/vagy anélkül (application/x-www-form-urlencoded).")).requestBody.content))
+    .toEqual(["application/x-www-form-urlencoded"]);
   // A name in brackets describes the whole body, it is not a field.
   const whole = of({ name: "(törzs)", in: "body", required: "unknown", note: "Üres űrlap." }).requestBody;
   expect(whole.description).toContain("Üres űrlap.");
   expect(whole.content["*/*"].schema).not.toHaveProperty("properties");
+});
+
+test("the token is a security scheme, offered everywhere and demanded nowhere", () => {
+  const header = { name: "Authorization", in: "header" as const, required: "unknown" as const, note: "Csak az egyik módban küldik." };
+  const doc = output({ endpoints: [endpoint({ summary: "Lista.", operations: [op({ params: [header] })] })] });
+  expect(doc.components.securitySchemes.token).toMatchObject({ type: "http", scheme: "bearer" });
+  expect(doc.security).toEqual([{}, { token: [] }]);
+  expect(doc.info.description).toContain("Authorization: Bearer");
+  // OpenAPI ignores a parameter of this name, so what the data says about it stands in the description.
+  expect(doc.paths["/a"].get).not.toHaveProperty("parameters");
+  expect(doc.paths["/a"].get.description).toBe("Lista.\n\nAuthorization: Csak az egyik módban küldik.");
 });
 
 test("field lists become schemas, and answers point to them", async () => {
@@ -182,6 +205,7 @@ test("field lists become schemas, and answers point to them", async () => {
       endpoint({ id: "mobile/c", path: "/c", operations: [op()] }),
     ],
   });
+  // Which fields an answer always has is not known, so none is said to be required.
   expect(doc.components.schemas.Jegy).toEqual({
     type: "object",
     properties: {
@@ -191,7 +215,6 @@ test("field lists become schemas, and answers point to them", async () => {
       Mas: {},
       Cimkek: { type: ["array", "null"], items: { type: "string" } },
     },
-    required: ["Datum", "Tanar", "Mas"],
     examples: [{ Ertek: 5, Datum: "2026-11-09", Tanar: { Nev: "Minta Márta" }, Mas: 1 }],
   });
   const answer = doc.paths["/a"].get.responses.default;
