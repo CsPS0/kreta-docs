@@ -19,7 +19,7 @@ export function AddressSearch({ index, example }: Props) {
   return (
     <div className="mt-8">
       <form action="/vegpontok" className="needs-script mb-7">
-        <input type="hidden" name="q" value={shareableQuery(q)} />
+        <input type="hidden" name="q" value={shareableQuery(index, q)} />
         <label htmlFor="cim" className="mb-2 block">Illessz be egy címet, vagy írj be egy szót</label>
         <input
           id="cim"
@@ -50,8 +50,8 @@ export function Found({ index, example, q }: Props & { q: string }) {
   const headline = nothing ? "Nincs találat. Próbáld a cím utolsó részével."
     : asked ? `${ids.length} találat${ids.length > 1 ? ", a legjobb" : ""}:`
     : best && "Így áll össze egy cím:";
-  // Empty also when the question holds something that may not stand in an address: then the link is the whole list.
-  const all = ids.length > 1 ? writeFilters({ ...NO_FILTERS, q }) : "";
+  // Empty also when nothing of the question may stand in an address, as with a school's host: then the link is the whole list.
+  const all = ids.length > 1 ? writeFilters(index, { ...NO_FILTERS, q }) : "";
 
   return (
     <div className="min-h-36">

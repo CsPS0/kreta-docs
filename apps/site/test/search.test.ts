@@ -131,6 +131,11 @@ describe("pasted code", () => {
     expect(search(ix, code)[0]).toBe("mobile/sajat-ertekelesek");
     expect(search(ix, code)).toEqual(search(ix, GRADES));
   });
+  test("<name> stands for an id", () => {
+    for (const code of [`${GRADES}/<id>`, `dio.get("${GRADES}/<tanulo id>")`, `${GRADES}/%3Cid%3E`])
+      expect({ code, found: search(ix, code) }).toEqual({ code, found: search(ix, `${GRADES}/123`) });
+    expect(search(ix, `<b>${GRADES}</b>`)).toEqual(search(ix, GRADES));
+  });
   test("a file name in an address stays when the endpoint has it", () =>
     expect(search(ix, "/configuration/ConfigurationDescriptor.json")[0]).toBe("config/configuration-configurationdescriptor-json"));
   test("without an address is searched as words", () => {
@@ -143,51 +148,57 @@ describe("what may stand in the page's address", () => {
   const PRIVATE = /anna|kiss|titok|abc|eyj|123|456|2026|4f1c|bearer|authorization|code|token=/i;
 
   test.each([
-    [`${GRADES}?code=abc&nev=Kiss%20Anna#token=eyJ0`, "x.e-kreta.hu/ellenorzo/v3/sajat/Ertekelesek"],
-    ["https://anna:titok@x.e-kreta.hu/connect/token", "x.e-kreta.hu/connect/token"],
-    ["https://anna:ti%2Ftok%3F@x.e-kreta.hu/connect/token", "x.e-kreta.hu/connect/token"],
-    ["anna:titok@x.e-kreta.hu/connect/token", "x.e-kreta.hu/connect/token"],
+    [`${GRADES}?code=abc&nev=Kiss%20Anna#token=eyJ0`, "/ellenorzo/v3/sajat/Ertekelesek"],
+    ["https://anna:titok@x.e-kreta.hu/connect/token", "/connect/token"],
+    ["https://anna:ti%2Ftok%3F@x.e-kreta.hu/connect/token", "/connect/token"],
+    ["anna:titok@x.e-kreta.hu/connect/token", "/connect/token"],
     ["https://anna:ti?tok@x.e-kreta.hu/connect/token", ""],
-    ["https%3A%2F%2Fx.e-kreta.hu%2Fconnect%2Ftoken%3Fcode%3Dabc", "x.e-kreta.hu/connect/token"],
+    ["https%3A%2F%2Fx.e-kreta.hu%2Fconnect%2Ftoken%3Fcode%3Dabc", "/connect/token"],
+    ["https://anna:titok@IDP.e-kreta.hu/connect/token", "IDP.e-kreta.hu/connect/token"],
+    ["idp.e-kreta.hu", "idp.e-kreta.hu"],
+    ["x.e-kreta.hu", ""],
     ["/connect/token%253Fcode%253Dabc", "/connect/token"],
     ["/connect/token;jsessionid=abc", "/connect/token"],
     ["/connect/token&code=abc", "/connect/token"],
-    ["/a/123456/b/8842123,TanitasiOra/c", "/a/{}/b/{}/c"],
-    ["/a/4f1c2b3a-0d1e-4f5a-8b9c-0d1e2f3a4b5c/b", "/a/{}/b"],
-    ["/a/eyJhbGciOiJIUzI1NiJ9.eyJzdWIi.abc/b", "/a/{}/b"],
-    ["/a/aBcDeFgHiJkLmNoPqRsT/b", "/a/{}/b"],
-    ["/a/code=abc/anna@x.hu", "/a/{}/{}"],
-    ["/a/{Kiss Anna}/${getKiss}/:kissId", "/a/{}/{}/{}"],
-    ["/ellenorzo/v3/sajat/Lista/123.json", "/ellenorzo/v3/sajat/Lista/{}"],
-    [`curl -H "Authorization: Bearer abc" -u anna:titok ${GRADES}`, "x.e-kreta.hu/ellenorzo/v3/sajat/Ertekelesek"],
+    ["/connect/123456/token/8842123,TanitasiOra/connect", "/connect/{}/token/{}/connect"],
+    ["/connect/4f1c2b3a-0d1e-4f5a-8b9c-0d1e2f3a4b5c", "/connect/{}"],
+    ["/connect/eyJhbGciOiJIUzI1NiJ9.eyJzdWIi.abc/token", "/connect/{}/token"],
+    ["/connect/kJHGfdsaQWERtyuiopLK/kdjfhgkjsdhfgkjhsdfgkj", "/connect/{}/{}"],
+    ["/connect/anna/Kiss Anna", "/connect/{}/{}"],
+    ["/connect/code=abc/anna@x.hu", "/connect/{}/{}"],
+    ["/connect/{Kiss Anna}/${getKiss}/:kissId/<kissId>", "/connect/{}/{}/{}/{}"],
+    ["/ellenorzo/v3/sajat/Ertekelesek/123.json", "/ellenorzo/v3/sajat/Ertekelesek/{}"],
+    ["/ellenorzo/v3/sajat/Ertekelesek.json", "/ellenorzo/v3/sajat/Ertekelesek.json"],
+    ["/ellenorzo/v3/sajat/Ertek", "/ellenorzo/v3/sajat/Ertek"],
+    [`curl -H "Authorization: Bearer abc" -u anna:titok ${GRADES}`, "/ellenorzo/v3/sajat/Ertekelesek"],
     ["GET /connect/token?code=abc HTTP/1.1\nAuthorization: Bearer eyJ0\nCookie: id=123", "/connect/token"],
     ["Kiss Anna {{baseUrl}}/connect/token 123", "/connect/token"],
     ["sajat/Ertekelesek/123?code=abc", "sajat/Ertekelesek/{}"],
-    ["x.e-kreta.hu", "x.e-kreta.hu"],
   ])("%p", (input, shared) => {
-    expect(shareableQuery(input)).toBe(shared);
+    expect(shareableQuery(ix, input)).toBe(shared);
     expect(shared).not.toMatch(PRIVATE);
-    expect(shareableQuery(shared)).toBe(shared);
+    expect(shareableQuery(ix, shared)).toBe(shared);
   });
 
   test("a half typed address never shows the user part or a query", () => {
     const whole = "https://anna:titok@x.e-kreta.hu/connect/token?code=abc#123";
-    for (let end = 1; end <= whole.length; end++) expect(shareableQuery(whole.slice(0, end))).not.toMatch(PRIVATE);
+    for (let end = 1; end <= whole.length; end++) expect(shareableQuery(ix, whole.slice(0, end))).not.toMatch(PRIVATE);
   });
 
-  test.each(["kJHGfdsaQWERtyuiopLK", "QWxhZGRpbjpvcGVuIHNl", "dGhpcylzQVRva", "mXbQrTzzpLKwqNvB", "kdjfhgkjsdhfgkjhsdfgkj", "XKQZPWMVBNRTYHGF"])(
-    "a code of letters alone is no name: %s", (code) => {
-      expect(shareableQuery(`https://x.e-kreta.hu/a/${code}/b`)).toBe("x.e-kreta.hu/a/{}/b");
-      expect(shareableQuery(code)).toBe("");
-    });
+  test("words stay, without what follows ?, when the index has all of them", () => {
+    expect(shareableQuery(ix, "  Házi  feladat ")).toBe("Házi feladat");
+    expect(shareableQuery(ix, "ertekelesek?a=1 atlag")).toBe("ertekelesek atlag");
+    expect(shareableQuery(small, "OSZI belépő")).toBe("OSZI belépő");
+    for (const input of ["token titok", "Kiss Anna", "HttpClientFactory", "XKQZPWMVBNRTYHGF", "token eyJhbGciOiJIUzI1NiJ9.eyJzdWIi",
+      "token anna@x.hu", "code=abc", 'curl -H "Authorization: Bearer abc"'])
+      expect({ input, shared: shareableQuery(ix, input) }).toEqual({ input, shared: "" });
+  });
 
-  test("words stay, without what follows ?, unless something among them is no plain word", () => {
-    expect(shareableQuery("  Házi  feladat ")).toBe("Házi feladat");
-    expect(shareableQuery("ertekelesek?a=1 atlag")).toBe("ertekelesek atlag");
-    expect(shareableQuery("Napló+")).toBe("Napló+");
-    expect(shareableQuery("api/v1/x/y/z megszentségteleníthetetlen")).toBe("api/v1/x/y/z megszentségteleníthetetlen");
-    for (const input of ["token eyJhbGciOiJIUzI1NiJ9.eyJzdWIi", "token anna@x.hu", "code=abc", 'curl -H "Authorization: Bearer abc"'])
-      expect({ input, shared: shareableQuery(input) }).toEqual({ input, shared: "" });
+  test("the name of every app stays", () => {
+    for (const name of [...ix.apps.map((app) => app.name), "e-kreta-hun0r-2.0", "(ÚJ) Kréta API"])
+      expect({ name, found: search(ix, shareableQuery(ix, name)) }).toEqual({ name, found: search(ix, name) });
+    expect(shareableQuery(ix, "e-kreta-hun0r-2.0")).toBe("e-kreta-hun0r-2.0");
+    expect(shareableQuery(ix, "(ÚJ) Kréta API")).toBe("ÚJ) Kréta API");
   });
 
   test("finds the same endpoint when it is opened", () => {
@@ -199,7 +210,7 @@ describe("what may stand in the page's address", () => {
     for (const e of getData().endpoints)
       for (const way of write) {
         const pasted = way(e.host === "school" ? "klik000000000.e-kreta.hu" : e.host, e.path);
-        const shared = shareableQuery(pasted);
+        const shared = shareableQuery(ix, pasted);
         expect({ shared, best: search(ix, shared)[0] }).toEqual({ shared, best: e.id });
       }
   });

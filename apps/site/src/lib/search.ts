@@ -68,9 +68,9 @@ function decodeOnce(text: string): string {
   });
 }
 
-/** Undoes what code does to an address: escapes, up to three deep, and variables, which all become {}. */
+/** Undoes what code does to an address: escapes, up to three deep, and variables and <names> in a path, which become {}. */
 const readable = (text: string): string =>
-  decodeOnce(decodeOnce(decodeOnce(text))).replaceAll("\\/", "/").replace(/\$?\{\{?[^{}"'`/]*\}?\}/g, "{}");
+  decodeOnce(decodeOnce(decodeOnce(text))).replaceAll("\\/", "/").replace(/\$?\{\{?[^{}"'`/]*\}?\}|(?<=\/)<[^<>"'`/]+>/g, "{}");
 
 /** "name:password@", and the first part of an e-mail address. */
 const USER = /(^|[\s"'`<>(=]|:\/\/)[^\s"'`<>/?#(=]*@/g;
@@ -101,10 +101,9 @@ function addressIn(input: string): string | undefined {
     if (!isAddress) continue;
 
     const host = first.replace(/^.*@/, "").replace(/[.:]+$/, "");
-    const hidesUser = /^[^/]*[?#][^/]*@/.test(rest);
     const path = cut.slice(first.length).replace(/[.:!]+$/, "").split("/").filter((segment) => segment !== "");
-    const address = (PROPER_HOST.test(host) && !hidesUser ? host : "") + path.map((segment) => `/${segment}`).join("");
-    if (address !== "" && !hidesUser) return address.slice(0, LONGEST_QUERY);
+    const address = (PROPER_HOST.test(host) ? host : "") + path.map((segment) => `/${segment}`).join("");
+    if (address !== "") return address.slice(0, LONGEST_QUERY);
     begun ||= scheme !== undefined;
   }
   return begun ? "" : undefined;
@@ -127,41 +126,25 @@ function wordsIn(input: string): string[] {
 export const cleanQuery = (input: string): string => fold(addressIn(input) ?? wordsIn(input).join(" "));
 
 /**
- * Whether letters alone look like a random code. In the names of the API a capital starts a word of some
- * length, at least every fourth letter or so is a vowel, and no more than five consonants follow each other.
+ * What may stand in the page's own address, where it gets into the history, into links and into logs: nothing
+ * that the index does not know. Of an address only the path, with {} for unknown parts, and a host that all
+ * schools share. Words only if all of them occur in an address, an id, a title or an app's name.
  */
-function looksRandom(text: string): boolean {
-  if (text.length < 12) return false;
-  const letters = fold(text).replace(/[^a-z]/g, "");
-  const words = text.split(/(?<=\p{Ll})(?=\p{Lu})|(?<=\p{Lu})(?=\p{Lu}\p{Ll})|[^\p{L}]/u).filter((word) => word !== "");
-  const vowels = letters.match(/[aeiouy]/g)?.length ?? 0;
-  return text.length < words.length * 3.2 || vowels < letters.length * 0.27 || /[^aeiouy]{6}/.test(letters);
-}
+export function shareableQuery({ endpoints, apps }: SearchIndex, input: string): string {
+  const parts = new Set(endpoints.flatMap((e) => fold(e.path).split("/")));
+  const isKnown = (part: string, last: boolean) =>
+    parts.has(part.replace(/\.json$/, "")) || parts.has(part) || (last && [...parts].some((known) => known.startsWith(part)));
+  const cleanPath = (path: string) =>
+    path.split("/").map((part, i, all) => (isKnown(fold(part), i === all.length - 1) ? part : "{}")).join("/");
 
-/** Puts {} in place of every part of a path that is no plain word: numbers, ids, codes, name=value. */
-const withoutIds = (path: string): string =>
-  path.split("/").map((segment) =>
-    /^v\d+$/i.test(segment) || (/^[\p{L}\p{M}{}._~-]{0,64}$/u.test(segment) && !looksRandom(segment)) ? segment : "{}",
-  ).join("/");
-
-const isPlainWord = (word: string): boolean =>
-  /^[\p{L}\p{M}\p{N}{}()/.,+!_-]+$/u.test(word)
-  // The parts of a path are looked at one by one, in withoutIds().
-  && (word.includes("/") || (!(word.length >= 16 && /\d/.test(word)) && !looksRandom(word)));
-
-/**
- * What may stand in the page's own address, where it gets into the history, into links and into logs.
- * Of an address only its host and path, without ids. Words only if all of them are plain ones.
- * Searching for it finds what the input finds.
- */
-export function shareableQuery(input: string): string {
   const address = addressIn(input);
   if (address !== undefined) {
-    const slash = address.indexOf("/");
-    return slash < 0 ? address : address.slice(0, slash) + withoutIds(address.slice(slash));
+    const host = address.split("/", 1)[0]!;
+    return (endpoints.some((e) => e.host === fold(host)) ? host : "") + cleanPath(address.slice(host.length));
   }
-  const words = wordsIn(input);
-  return words.every(isPlainWord) ? words.map((word) => (word.includes("/") ? withoutIds(word) : word)).join(" ") : "";
+  const known = fold([...endpoints.flatMap((e) => [e.id, e.path, e.title]), ...apps.flatMap((app) => [app.slug, app.name])].join("\n"));
+  const words = wordsIn(input).map((word) => (word.includes("/") ? cleanPath(word) : word));
+  return words.every((word) => known.includes(fold(word))) ? words.join(" ") : "";
 }
 
 /** Words of a question that say nothing about what is asked. */

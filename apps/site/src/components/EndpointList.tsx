@@ -27,7 +27,7 @@ export function EndpointList({ index }: { index: SearchIndex }) {
 
   const change = (part: Partial<Filters>) => {
     const next = { ...filters, ...part };
-    replaceQuery(keepFilters(next), writeFilters(next));
+    replaceQuery(keepFilters(next), writeFilters(index, next));
   };
   const clear = useCallback(() => {
     replaceQuery("", "");

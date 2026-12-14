@@ -37,14 +37,13 @@ describe("what is found", () => {
     expect(textOf(found("lista sajat"))).toContain("Mind a 3 találat");
     expect(linksOf(found("lista sajat")).at(-1)).toBe("/vegpontok?q=lista+sajat");
     expect(linksOf(found("https://anna:titok@x.e-kreta.hu/ellenorzo/v3/sajat/Lista?code=abc")).at(-1))
-      .toBe("/vegpontok?q=x.e-kreta.hu%2Fellenorzo%2Fv3%2Fsajat%2FLista");
+      .toBe("/vegpontok?q=%2Fellenorzo%2Fv3%2Fsajat%2FLista");
     expect(linksOf(found("belépő")).at(-1)).toBe("/vegpontok");
   });
 
   test("promises no hits behind a link that cannot carry the question", () => {
-    const colon = { ...ix, endpoints: ix.endpoints.map((e) => ({ ...e, title: "Lista: minden" })) };
-    const html = found("lista: minden", colon);
-    expect(textOf(html)).toContain(`${ix.endpoints.length} találat`);
+    const html = found("https://klik123.e-kreta.hu");
+    expect(textOf(html)).toContain("3 találat");
     expect(linksOf(html).at(-1)).toBe("/vegpontok");
     expect(textOf(html)).toContain(`Mind a ${ix.endpoints.length} végpont`);
   });

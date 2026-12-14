@@ -46,7 +46,8 @@ export function keepFilters({ q, app, confidence, effect, groups }: Filters): st
 }
 
 /** The filters for the page's address and for links. */
-export const writeFilters = (filters: Filters): string => keepFilters({ ...filters, q: shareableQuery(filters.q) });
+export const writeFilters = (index: SearchIndex, filters: Filters): string =>
+  keepFilters({ ...filters, q: shareableQuery(index, filters.q) });
 
 /** What is left, and how many each group would have if no group were chosen. */
 export function applyFilters(index: SearchIndex, { q, app, confidence, effect, groups }: Filters):

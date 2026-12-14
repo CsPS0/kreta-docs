@@ -8,13 +8,13 @@ const choices = choicesOf(ix);
 const ids = (filters: Partial<Filters>) => applyFilters(ix, { ...NO_FILTERS, ...filters }).endpoints.map((e) => e.id);
 
 describe("the address", () => {
-  const all: Filters = { q: "Őszi lista, más", app: "ora", confidence: "multiple", effect: "write", groups: ["mobile", "idp"] };
+  const all: Filters = { q: "Őszi lista", app: "ora", confidence: "multiple", effect: "write", groups: ["mobile", "idp"] };
 
-  test("keeps every filter", () => expect(readFilters(writeFilters(all), choices)).toEqual(all));
+  test("keeps every filter", () => expect(readFilters(writeFilters(ix, all), choices)).toEqual(all));
   test("uses the agreed names", () =>
-    expect(writeFilters({ ...all, q: "ora" })).toBe("?q=ora&app=ora&forras=multiple&hatas=write&csoport=mobile,idp"));
+    expect(writeFilters(ix, { ...all, q: "ora" })).toBe("?q=ora&app=ora&forras=multiple&hatas=write&csoport=mobile,idp"));
   test("is bare without filters", () => {
-    expect(writeFilters(NO_FILTERS)).toBe("");
+    expect(writeFilters(ix, NO_FILTERS)).toBe("");
     expect(readFilters("", choices)).toEqual(NO_FILTERS);
   });
   test("ignores what it does not know", () => {
@@ -22,12 +22,12 @@ describe("the address", () => {
     expect(readFilters("?csoport=nope,idp,idp,mobile&app=never-used", choices)).toEqual({ ...NO_FILTERS, groups: ["mobile", "idp"] });
   });
   test("gets only the clean part of a pasted address, while the list keeps it whole", () => {
-    const q = "https://anna:titok@klik123.e-kreta.hu/a/77?b=1&c=2#d, 100%";
-    expect(writeFilters({ ...all, q })).toBe("?q=klik123.e-kreta.hu%2Fa%2F%7B%7D&app=ora&forras=multiple&hatas=write&csoport=mobile,idp");
+    const q = "https://anna:titok@klik123.e-kreta.hu/ellenorzo/77?b=1&c=2#d, 100%";
+    expect(writeFilters(ix, { ...all, q })).toBe("?q=%2Fellenorzo%2F%7B%7D&app=ora&forras=multiple&hatas=write&csoport=mobile,idp");
     expect(readFilters(keepFilters({ ...all, q }), choices)).toEqual({ ...all, q });
   });
   test("does not break on half a character or a bad escape", () => {
-    expect(() => writeFilters({ ...NO_FILTERS, q: "\ud83d" })).not.toThrow();
+    expect(() => writeFilters(ix, { ...NO_FILTERS, q: "\ud83d" })).not.toThrow();
     expect(() => readFilters("?q=%E0%A4%A&csoport=%", choices)).not.toThrow();
   });
 });

@@ -91,7 +91,7 @@ describe("a change in the list", () => {
   test("with pasted code leaves the code in the field, and only a clean address in the page's address", async () => {
     await type("kereses", GRADES);
     expect(field("kereses").value).toBe(GRADES);
-    expect(new URLSearchParams(browser.location.search).get("q")).toBe("x.e-kreta.hu/ellenorzo/v3/sajat/Lista/{}");
+    expect(new URLSearchParams(browser.location.search).get("q")).toBe("/ellenorzo/v3/sajat/Lista/{}");
     expect(page.all("a")[0]!.getAttribute("href")).toBe("/vegpontok/mobile/lista-id");
     await choose("app", "ora");
     expect(field("kereses").value).toBe(GRADES);
@@ -171,7 +171,7 @@ describe("the field of the home page", () => {
     expect(sent()).toEqual([["q", ""]]);
     await type("cim", GRADES);
     expect(field("cim").value).toBe(GRADES);
-    expect(sent()).toEqual([["q", "x.e-kreta.hu/ellenorzo/v3/sajat/Lista/{}"]]);
+    expect(sent()).toEqual([["q", "/ellenorzo/v3/sajat/Lista/{}"]]);
     expect(page.all("a")[0]!.getAttribute("href")).toBe("/vegpontok/mobile/lista-id");
   });
 });
