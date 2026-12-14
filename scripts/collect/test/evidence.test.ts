@@ -240,10 +240,10 @@ describe("checkApps", () => {
 });
 
 describe("excluded files", () => {
-  const excluded = [{ app: "alpha", file: "Secret/data.js", reason: "r" }];
+  const excluded = [{ app: "alpha", file: "skipped/data.js", reason: "r" }];
   test("an excluded file is never opened: a folder at its path does not throw", () => {
-    mkdirSync(join(repoDir, "alpha", "secret", "data.js"), { recursive: true });
-    const d = { ...ds(endpoint([{ file: "secret/data.js", line: 1 }])), excluded };
+    mkdirSync(join(repoDir, "alpha", "skipped", "data.js"), { recursive: true });
+    const d = { ...ds(endpoint([{ file: "skipped/data.js", line: 1 }])), excluded: [{ ...excluded[0]!, file: "Skipped/data.js" }] };
     expect(() => checkEvidence(d, repoDir, [{ slug: "alpha", repo: "o/alpha", commit: "a".repeat(40) }])).not.toThrow();
   });
   test("an excluded file that is not in the checkout is reported, by app and index", () => {

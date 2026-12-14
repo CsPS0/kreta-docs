@@ -1,6 +1,6 @@
 import { afterAll, describe, expect, test } from "bun:test";
 import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { loadDataset, type Dataset, type Endpoint } from "@kreta-docs/schema";
@@ -162,10 +162,25 @@ describe("command line", () => {
     expect(() => parseArgs(["evidence", "--newest", "x"])).toThrow(/nem használható/);
     const repos = join(cacheRoot(), "repos");
     for (const bad of [
-      repos, join(repos, "pala"), repos.toUpperCase(), repos.replaceAll("\\", "/"), repos.replaceAll("/", "\\"),
-      join(repos, "..", "repos", "x"), `${repos}/./a/../b`,
+      repos, join(repos, "pala"), repos.toUpperCase(), repos.replaceAll("\\", "/"), join(repos, "..", "repos", "x"), `${repos}/./a/../b`,
+      ...(process.platform === "win32" ? [repos.replaceAll("/", "\\")] : []), // elsewhere a backslash is a letter like any other
     ]) expect(() => parseArgs(["report", "--newest", bad])).toThrow(/repos/);
     expect(parseArgs(["report", "--newest", join(cacheRoot(), "elsewhere")]).newest).toContain("elsewhere");
+  });
+
+  test("--newest may not lead to the pinned checkouts through a link", async () => {
+    const { parseArgs } = await import("../src/import.ts");
+    const work = mkdtempSync(join(tmpdir(), "collect-args-"));
+    try {
+      mkdirSync(join(work, "repos"));
+      symlinkSync(work, join(work, "link"), "junction");
+      const args = (newest: string) => ["report", "--cache", join(work, "repos"), "--newest", newest];
+      expect(() => parseArgs(args(join(work, "link", "repos")))).toThrow(/repos/);
+      expect(() => parseArgs(args(join(work, "link", "repos", "new")))).toThrow(/repos/);
+      expect(parseArgs(args(join(work, "link", "newest"))).newest).toContain("newest");
+    } finally {
+      rmSync(work, { recursive: true, force: true });
+    }
   });
 });
 
