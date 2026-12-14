@@ -40,6 +40,12 @@ export function AddressSearch({ index, example }: Props) {
 }
 
 const MORE = 4;
+const NOTHING = (
+  <>
+    Nincs találat. Hagyd el a cím végéről az azonosítót, vagy keress egy szóra, például: órarend. Lehet, hogy a cím
+    a <Link href="/kimaradt" prefetch={false} className="font-bold text-chalk">kimaradtak között van</Link>.
+  </>
+);
 
 /** The best hit taken apart and the next few below it, or the example while there is no question. */
 export function Found({ index, example, q }: Props & { q: string }) {
@@ -47,7 +53,7 @@ export function Found({ index, example, q }: Props & { q: string }) {
   const ids = asked ? search(index, q) : [];
   const [best = example, ...more] = ids.slice(0, MORE + 1).map((id) => index.endpoints.find((e) => e.id === id)!);
   const nothing = asked && ids.length === 0;
-  const headline = nothing ? "Nincs találat. Próbáld a cím utolsó részével."
+  const headline = nothing ? NOTHING
     : asked ? `${ids.length} találat${ids.length > 1 ? ", a legjobb" : ""}:`
     : best && "Így áll össze egy cím:";
   // Empty also when nothing of the question may stand in an address, as with a school's host: then the link is the whole list.

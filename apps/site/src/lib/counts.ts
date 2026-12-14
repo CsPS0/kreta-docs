@@ -1,10 +1,10 @@
 import type { Dataset, Group } from "@kreta-docs/schema";
 import { GROUP_ORDER } from "@/lib/groups";
 
-/** A project is an app with at least one known usage. */
+/** Every project was read, also one without an endpoint. A description counts when an endpoint comes from it. */
 export function siteCounts(ds: Dataset): { endpoints: number; projects: number; sources: number } {
-  const projects = new Set(ds.endpoints.flatMap((e) => e.usage.map((u) => u.app)));
-  return { endpoints: ds.endpoints.length, projects: projects.size, sources: ds.sources.length };
+  const cited = new Set(ds.endpoints.flatMap((e) => e.sources));
+  return { endpoints: ds.endpoints.length, projects: ds.apps.length, sources: cited.size };
 }
 
 /** Groups that have endpoints, in the site's order. */

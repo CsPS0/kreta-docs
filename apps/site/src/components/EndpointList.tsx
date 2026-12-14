@@ -84,6 +84,9 @@ export function EndpointList({ index }: { index: SearchIndex }) {
           {endpoints.length === 0 && <p className="mt-8 rounded-t-control bg-sheet px-6 pt-6">Nincs találat ezekkel a szűrőkkel.</p>}
         </div>
         <Results endpoints={endpoints} q={shown.q} onClear={clear} />
+        <p className="mt-8">
+          Az egész lista <a href="/openapi.json">OpenAPI-fájlként</a> is letölthető.
+        </p>
       </div>
     </div>
   );

@@ -45,12 +45,34 @@ describe.each(TEXT_PAGES)("%s", (route) => {
   });
 });
 
+describe("the first steps of a new reader", () => {
+  test("the home page says where to begin, and its numbers are those of the data", () => {
+    const { text, links } = read("/");
+    expect(text).toContain("Első klienst írsz? Kezdd a Bejelentkezés oldallal");
+    expect(links).toContain("/bejelentkezes");
+    expect(links).toContain("/vegpontok/mobile/sajat-ertekelesek");
+    expect(text.replaceAll("\u00a0", " ")).toContain(`${ds.endpoints.length} végpont, ${ds.apps.length} nyilvános projekt`);
+  });
+
+  test("the list of endpoints links the OpenAPI file", () => expect(read("/vegpontok").links).toContain("/openapi.json"));
+
+  test("the list of apps says what a missing licence means", () =>
+    expect(read("/alkalmazasok").text).toContain("Ha egy projektnél nincs licenc megadva"));
+});
+
 test("the menu leads to the login, rules and source pages, in this order", () => {
   expect(PAGES.map((p) => p.href).slice(-3)).toEqual(["/bejelentkezes", "/szabalyok", "/forrasok"]);
 });
 
 describe("/bejelentkezes", () => {
   const { text, links } = read("/bejelentkezes");
+
+  test("says first that nobody can log in here, also in a search result", () => {
+    expect(text).toMatch(/^\s*Bejelentkezés\s*Itt nem lehet belépni a Krétába/);
+    const html = builtPage("/bejelentkezes");
+    expect(html).toMatch(/<title>Hogyan lép be egy alkalmazás \|/);
+    expect(html).toMatch(/<meta name="description" content="Nem hivatalos leírás fejlesztőknek/);
+  });
 
   test("explains the way from the login page to a token and its end", () => {
     for (const word of ["PKCE", "code_verifier", "code_challenge", "state", "expires_in", "refresh_token"]) expect(text).toContain(word);

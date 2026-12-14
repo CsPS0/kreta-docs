@@ -45,7 +45,7 @@ export function AppPage({ ds, app }: { ds: Dataset; app: App }) {
           <a href={repoLink(app)} rel="noreferrer">
             {app.repo} (<span className="font-mono">{app.commit.slice(0, 7)}</span>)
           </a>
-          , utolsó változtatása: {huDate(app.lastActive)}
+          , az olvasott változat kelte: {huDate(app.lastActive)}
         </Fact>
       </dl>
 

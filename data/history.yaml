@@ -406,7 +406,7 @@
     - title: reFilc a GitHubon (README)
       url: https://github.com/jkristof07/refilc
       readOn: 2026-12-14
-    - title: "reFilc (app-legacy) commit: filcnaplo helyett refilc (2024. 02. 24.)"
+    - title: "Firka - reFilc legacy commit: filcnaplo helyett refilc (2024. 02. 24.)"
       url: https://github.com/QwIT-Development/app-legacy/commit/1171e3aaaf60d25887c2cd38548b68ece56e4504
       readOn: 2026-12-14
 - date: 2023-06-07
@@ -486,10 +486,10 @@
     - app-legacy
     - novynaplo
   sources:
-    - title: "reFilc (app-legacy) commit: a webes belépés működik (2024. 08. 12.)"
+    - title: "Firka - reFilc legacy commit: a webes belépés működik (2024. 08. 12.)"
       url: https://github.com/QwIT-Development/app-legacy/commit/148a43663cbaf79706167b42bc20f2e0b6a7a9e3
       readOn: 2026-12-14
-    - title: "reFilc (app-legacy) commit: a belépés frissítő tokennel is működik (2024. 08. 15.)"
+    - title: "Firka - reFilc legacy commit: a belépés frissítő tokennel is működik (2024. 08. 15.)"
       url: https://github.com/QwIT-Development/app-legacy/commit/a673d3f1b30b1e2eac3b7df3ad234a469f1bdf8a
       readOn: 2026-12-14
     - title: "Novy Napló, 43. issue: Új kréta login rendszer (2024. 09. 01.)"
@@ -503,10 +503,10 @@
   apps:
     - app-legacy
   sources:
-    - title: app-legacy a GitHubon (README)
+    - title: Firka - reFilc legacy a GitHubon (README)
       url: https://github.com/QwIT-Development/app-legacy
       readOn: 2026-12-14
-    - title: app-legacy kiadások
+    - title: Firka - reFilc legacy kiadások
       url: https://github.com/QwIT-Development/app-legacy/releases
       readOn: 2026-12-14
 - date: 2025-03-13

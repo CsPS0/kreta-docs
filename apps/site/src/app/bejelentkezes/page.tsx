@@ -9,8 +9,8 @@ import { getData } from "@/lib/data";
 import { loginWays } from "@/lib/login-ways";
 
 export const metadata: Metadata = {
-  title: "Bejelentkezés",
-  description: "Hogyan jut egy alkalmazás Kréta-tokenhez, meddig él a token, hogyan újítható meg, és melyik projekt hogyan lép be.",
+  title: "Hogyan lép be egy alkalmazás",
+  description: "Nem hivatalos leírás fejlesztőknek: hogyan jut egy alkalmazás Kréta-tokenhez, meddig él a token, hogyan újítható meg, és melyik projekt hogyan lép be.",
 };
 
 const TOKEN = <EndpointLink id="idp/connect-token" path="/connect/token" />;
@@ -331,11 +331,17 @@ export default function Login() {
     <TextPage
       title="Bejelentkezés"
       lead={
-        <p>
-          A mobil API csak hozzáférési tokennel adja ki a tanuló adatait. Ez az oldal azt írja le, hogyan jut hozzá egy
-          alkalmazás, mi történik, amikor lejár, és melyik projekt melyik utat választotta. A leírás nyilvános
-          projektek kódján és leírásain alapul, nem hivatalos dokumentáción.
-        </p>
+        <>
+          <p>
+            Itt nem lehet belépni a Krétába: ez fejlesztőknek szóló, nem hivatalos leírás. Ha a jegyeidet keresed, az iskolád
+            Kréta-címén vagy a hivatalos alkalmazásban lépj be.
+          </p>
+          <p>
+            A mobil API csak hozzáférési tokennel adja ki a tanuló adatait. Ez az oldal azt írja le, hogyan jut hozzá egy
+            alkalmazás, mi történik, amikor lejár, és melyik projekt melyik utat választotta. A leírás nyilvános
+            projektek kódján és leírásain alapul, nem hivatalos dokumentáción.
+          </p>
+        </>
       }
       sections={sections()}
     />
