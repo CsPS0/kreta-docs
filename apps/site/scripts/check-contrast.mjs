@@ -10,7 +10,7 @@ const PAIRS = [
   ["ink", "paper", TEXT], ["soft", "paper", TEXT], ["link", "paper", TEXT], ["red", "paper", TEXT],
   ["ink", "sheet", TEXT], ["soft", "sheet", TEXT], ["link", "sheet", TEXT], ["red", "sheet", TEXT],
   ["chalk", "board", TEXT], ["chalk-soft", "board", TEXT],
-  ["chalk", "board-well", TEXT], ["chalk-soft", "board-well", TEXT],
+  ["chalk", "board-well", TEXT], ["chalk-soft", "board-well", TEXT], // also code in a text on the board
   ["mark-ink", "mark", TEXT],
   ["mark", "board", SHAPE], ["mark", "board-well", SHAPE], // focus outline
 ];

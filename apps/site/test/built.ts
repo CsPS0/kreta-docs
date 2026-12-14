@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, sep } from "node:path";
 
 const OUT = join(import.meta.dir, "..", "out");
@@ -28,5 +28,10 @@ export const builtRoutes = (): string[] =>
 export const builtFiles = (ending: ".css" | ".js"): { file: string; text: string }[] =>
   filesEndingIn(ending).map((file) => ({ file, text: readFileSync(join(OUT, file), "utf8") }));
 
-/** Whether an address such as "/icon.svg?x" names a file that was built. */
-export const isBuilt = (address: string): boolean => existsSync(join(OUT, address.replace(/[?#].*$/, "")));
+/** Whether an address such as "/vegpontok?x" or "/icon.svg" names a page or a file that was built. */
+export function isBuilt(address: string): boolean {
+  requireBuild();
+  const path = address.replace(/[?#].*$/, "");
+  const names = path === "/" ? ["index.html"] : [`${path}.html`, path];
+  return names.some((name) => statSync(join(OUT, name), { throwIfNoEntry: false })?.isFile());
+}
