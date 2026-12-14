@@ -284,3 +284,11 @@ describe("excluded sources", () => {
     expect(checkDataset(ds)).toEqual([{ file: "manual.yaml", message: "ignoreFiles[2] (a): points to an excluded source" }]);
   });
 });
+
+test("one app may have a usage for each method of an endpoint", () => {
+  const ds = dataset({
+    apps: [app("a", "f")],
+    endpoints: [endpoint({ usage: [usage("a", { method: "GET" }), usage("a", { method: "POST" })] })],
+  });
+  expect(checkDataset(ds)).toEqual([]);
+});

@@ -95,6 +95,12 @@ describe("checkEvidence: state against the lines", () => {
   const live: Evidence = { file: "live.js", line: 1 };
   const dead: Evidence = { file: "dead.js", line: 1 };
 
+  test("one app may have a usage for each method, each with its own evidence", () => {
+    const e = endpoint([live]);
+    e.usage.push({ app: "alpha", method: "POST", state: "called", evidence: [live] });
+    expect(checkEvidence(ds(e), repoDir, [{ slug: "alpha", repo: "o/alpha", commit: "a".repeat(40) }]).filter((p) => !p.message.includes("commit"))).toEqual([]);
+  });
+
   test("a code state with no evidence", () => {
     expect(withState("unchecked", [])).toEqual([expect.stringContaining("evidence is empty")]);
     expect(withState("defined-only", [])).toEqual([expect.stringContaining("evidence is empty")]);
