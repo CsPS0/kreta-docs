@@ -1,15 +1,36 @@
 import type { App, Dataset, Source } from "@kreta-docs/schema";
 
-/** What the app list knows about an app. `endpoints` is how many it has. */
+/** How many endpoints an app has, how many of them it calls, and for how many that is not known yet. */
+export type Counts = { endpoints: number; called: number; unchecked: number };
+
+export function countsOf(endpoints: Dataset["endpoints"], slug: string): Counts {
+  const used = endpoints
+    .map((e) => e.usage.filter((u) => u.app === slug).map((u) => u.state))
+    .filter((states) => states.length > 0);
+  const rest = used.filter((states) => !states.includes("called"));
+  return {
+    endpoints: used.length,
+    called: used.length - rest.length,
+    unchecked: rest.filter((states) => states.includes("unchecked")).length,
+  };
+}
+
+/** The bare number would read as if the app used them all. */
+export function countText({ endpoints, called, unchecked }: Counts): string {
+  if (endpoints === 0) return "0 végpont";
+  return `${endpoints} végpont (hívja: ${called}${unchecked > 0 ? `, még nem néztük meg: ${unchecked}` : ""})`;
+}
+
+/** What the app list knows about an app. */
 export type AppEntry =
-  Pick<App, "slug" | "name" | "repo" | "kind" | "status" | "statusReason" | "license" | "summary"> & { endpoints: number };
+  Pick<App, "slug" | "name" | "repo" | "kind" | "status" | "statusReason" | "license" | "summary"> & Counts;
 
 /** Every app, the one with the most endpoints first. */
 export function appList(ds: Dataset): AppEntry[] {
   return ds.apps
     .map(({ slug, name, repo, kind, status, statusReason, license, summary }) => ({
       slug, name, repo, kind, status, statusReason, license, summary,
-      endpoints: ds.endpoints.filter((e) => e.usage.some((u) => u.app === slug)).length,
+      ...countsOf(ds.endpoints, slug),
     }))
     .sort((a, b) => b.endpoints - a.endpoints || a.name.localeCompare(b.name, "hu"));
 }

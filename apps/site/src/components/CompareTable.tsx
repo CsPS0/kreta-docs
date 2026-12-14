@@ -1,7 +1,8 @@
 import type { Usage } from "@kreta-docs/schema";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { agree, compare, MOST_APPS, TOO_MANY, type CompareData, type CompareRow } from "@/lib/compare";
+import { countText } from "@/lib/apps";
+import { agree, compare, MOST_APPS, TOO_MANY, type CompareData, type CompareRow, type Use } from "@/lib/compare";
 import { GROUPS, GROUP_ORDER } from "@/lib/groups";
 import { EndpointName } from "./EndpointName";
 import { Mark, wordsOf } from "./Label";
@@ -13,13 +14,13 @@ type Props = { data: CompareData; apps: string[]; onlyDifferent: boolean };
 export function CompareTable({ data, apps, onlyDifferent }: Props) {
   const refused = apps.length > MOST_APPS;
   const all = refused ? [] : compare(data, apps);
-  const different = all.filter(({ states }) => !agree(states));
+  const different = all.filter((row) => !agree(row));
   const narrowed = onlyDifferent && apps.length > 1;
   const rows = narrowed ? different : all;
   return (
     <>
-      {all.length > 0 && <Legend states={new Set(all.flatMap((row) => row.states))} />}
-      <p role="status" className={`mt-4 ${refused ? "font-bold" : ""}`}>
+      {all.length > 0 && <Legend rows={all} />}
+      <p role="status" className={`mt-6 ${refused ? "font-bold" : ""}`}>
         {refused ? `${TOO_MANY}. Vegyél ki közülük.` : summaryOf(apps.length, all.length, different.length, narrowed)}
       </p>
       {rows.length > 0 && <Table data={data} apps={apps} rows={rows} />}
@@ -68,7 +69,7 @@ function Table({ data, apps, rows }: { data: CompareData; apps: string[]; rows: 
                   <Link href={`/alkalmazasok/${slug}`} prefetch={false} className="inline-flex min-h-touch items-end leading-tight max-sm:text-small">
                     {app.name}
                   </Link>
-                  <span className="block text-small font-normal tabular-nums text-soft">{app.endpoints} végpont</span>
+                  <span className="block text-small font-normal tabular-nums text-soft">{countText(app)}</span>
                 </th>
               );
             })}
@@ -83,7 +84,7 @@ function Table({ data, apps, rows }: { data: CompareData; apps: string[]; rows: 
                   <span className="sticky left-2 inline-block sm:left-3">{GROUPS[group].name}</span>
                 </th>
               </tr>
-              {ofGroup.map(({ endpoint, states }) => (
+              {ofGroup.map(({ endpoint, cells }) => (
                 <tr key={endpoint} className="group/row">
                   <th scope="row" className={`${CELL} sticky left-0 z-1 bg-paper font-normal group-hover/row:bg-sheet`}>
                     <Link
@@ -94,10 +95,9 @@ function Table({ data, apps, rows }: { data: CompareData; apps: string[]; rows: 
                       <EndpointName {...entries.get(endpoint)!} />
                     </Link>
                   </th>
-                  {states.map((state, i) => (
-                    <td key={apps[i]} title={wordsFor(state)} className={`${CELL} group-hover/row:bg-sheet`}>
-                      <Sign state={state} />
-                      <span className="sr-only">{wordsFor(state)}</span>
+                  {cells.map((uses, i) => (
+                    <td key={apps[i]} className={`${CELL} group-hover/row:bg-sheet`}>
+                      {uses.length === 0 ? <UseSign state={null} /> : uses.map((use) => <UseSign key={use.method ?? ""} {...use} />)}
                     </td>
                   ))}
                 </tr>
@@ -118,6 +118,17 @@ const Sign = ({ state }: { state: State }) => (
   </span>
 );
 
+/** A sign with its method, if it has one, and the same in words. */
+const UseSign = ({ method, state }: { method?: Use["method"]; state: State }) => (
+  <span className="flex items-center gap-1">
+    <Sign state={state} />
+    {method && <span aria-hidden="true" className="font-mono text-label font-bold">{method === "unknown" ? "?" : method}</span>}
+    <span className="sr-only">
+      {method && `${method === "unknown" ? "ismeretlen módszer" : method}: `}{wordsFor(state)}
+    </span>
+  </span>
+);
+
 const LEGEND: [State, string][] = [
   ["called", "a kódja elküldi a kérést"],
   ["defined-only", "a cím megvan a kódjában, de semmi nem használja"],
@@ -126,19 +137,31 @@ const LEGEND: [State, string][] = [
   [null, "az olvasott változatban nem bukkantunk a címre"],
 ];
 
-/** What the signs mean, only those that the chosen apps have. */
-function Legend({ states }: { states: ReadonlySet<State> }) {
+/** What the cells mean, only what the chosen apps have. */
+function Legend({ rows }: { rows: CompareRow[] }) {
+  const cells = rows.flatMap((row) => row.cells);
+  const uses = cells.flat();
+  const states = new Set<State>(uses.map((use) => use.state));
+  if (cells.some((cell) => cell.length === 0)) states.add(null);
   return (
-    <dl className="mb-6 mt-4 grid gap-x-8 gap-y-1.5 text-small lg:grid-cols-2">
-      {LEGEND.filter(([state]) => states.has(state)).map(([state, meaning]) => (
-        <div key={state} className="flex gap-x-2.5">
-          <dt className="contents">
-            <Sign state={state} />
-            <span className="sr-only">{wordsFor(state)}</span>
-          </dt>
-          <dd><strong aria-hidden="true">{wordsFor(state)}: </strong>{meaning}</dd>
-        </div>
-      ))}
-    </dl>
+    <>
+      <dl className="mt-4 grid gap-x-8 gap-y-1.5 text-small lg:grid-cols-2">
+        {LEGEND.filter(([state]) => states.has(state)).map(([state, meaning]) => (
+          <div key={state} className="flex gap-x-2.5">
+            <dt className="contents">
+              <Sign state={state} />
+              <span className="sr-only">{wordsFor(state)}</span>
+            </dt>
+            <dd><strong aria-hidden="true">{wordsFor(state)}: </strong>{meaning}</dd>
+          </div>
+        ))}
+      </dl>
+      {uses.some((use) => use.method) && (
+        <p className="mt-3 max-w-[76ch] text-small">
+          Ahol egy címnek több módszere is van, a jel mellett az áll, amelyiket az alkalmazásnál feljegyeztük.
+          {uses.some((use) => use.method === "unknown") && " A kérdőjel azt jelzi, hogy a módszert nem ismerjük."}
+        </p>
+      )}
+    </>
   );
 }

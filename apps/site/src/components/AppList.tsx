@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef, useSyncExternalStore } from "react";
 import { currentQuery, replaceQuery, subscribeToQuery } from "@/lib/address-bar";
-import { filterApps, kindsOf, readAppFilters, statusesOf, writeAppFilters, type AppEntry, type AppFilters } from "@/lib/apps";
+import { countText, filterApps, kindsOf, readAppFilters, statusesOf, writeAppFilters, type AppEntry, type AppFilters } from "@/lib/apps";
 import { licenseName } from "@/lib/license";
 import { AddressWatch } from "./AddressWatch";
 import { Choice, Field } from "./EndpointList";
@@ -64,7 +64,7 @@ export function AppList({ apps }: { apps: readonly AppEntry[] }) {
 
 function AppRow({ app }: { app: AppEntry }) {
   return (
-    <li className="grid gap-x-8 border-b border-line py-3 lg:grid-cols-[17rem_minmax(0,1fr)_7rem]">
+    <li className="grid gap-x-8 border-b border-line py-3 lg:grid-cols-[17rem_minmax(0,1fr)_8rem]">
       <div>
         <Link
           href={`/alkalmazasok/${app.slug}`}
@@ -84,7 +84,7 @@ function AppRow({ app }: { app: AppEntry }) {
           <strong className="text-ink"><Label kind="status" value={app.status} /></strong>: {app.statusReason}
         </p>
       </div>
-      <p className="whitespace-nowrap tabular-nums max-lg:mt-2 lg:pt-0.5 lg:text-right">{app.endpoints} végpont</p>
+      <p className="tabular-nums max-lg:mt-2 lg:pt-0.5 lg:text-right">{countText(app)}</p>
     </li>
   );
 }

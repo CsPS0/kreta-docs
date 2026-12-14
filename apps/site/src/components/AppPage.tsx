@@ -1,7 +1,8 @@
 import type { App, Dataset, Usage } from "@kreta-docs/schema";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { relativesOf } from "@/lib/apps";
+import { countsOf, countText, relativesOf } from "@/lib/apps";
+import { inUseOrder } from "@/lib/compare";
 import { huDate } from "@/lib/dates";
 import { GROUPS, GROUP_ORDER } from "@/lib/groups";
 import { historyOf, yearAnchor, yearOf } from "@/lib/history";
@@ -49,7 +50,7 @@ export function AppPage({ ds, app }: { ds: Dataset; app: App }) {
 
       <Relatives ds={ds} app={app} />
       <AppHistory ds={ds} app={app} />
-      <UsedEndpoints app={app} used={used} />
+      <UsedEndpoints app={app} count={countText(countsOf(ds.endpoints, app.slug))} used={used} />
     </article>
   );
 }
@@ -114,7 +115,7 @@ function AppHistory({ ds, app }: { ds: Dataset; app: App }) {
   );
 }
 
-function UsedEndpoints({ app, used }: { app: App; used: UsedEndpoint[] }) {
+function UsedEndpoints({ app, count, used }: { app: App; count: string; used: UsedEndpoint[] }) {
   const usages = used.flatMap((u) => u.usages);
   return (
     <section className="mt-10">
@@ -123,7 +124,7 @@ function UsedEndpoints({ app, used }: { app: App; used: UsedEndpoint[] }) {
         <p className="mt-3">Nem találtunk végpontot a kódjában. Az okát a fenti összefoglaló írja le.</p>
       ) : (
         <p className="mt-3">
-          {used.length} végpont.{" "}
+          {count}.{" "}
           <Link href={`/alkalmazasok/osszehasonlitas?app=${app.slug}`} prefetch={false}>
             Összehasonlítás más alkalmazásokkal
           </Link>
@@ -157,19 +158,23 @@ function UsedEndpoints({ app, used }: { app: App; used: UsedEndpoint[] }) {
 }
 
 function UsedRow({ entry, usages }: UsedEndpoint) {
+  const sorted = usages.toSorted(inUseOrder);
+  const uses = sorted.filter((u, i) => u.method !== sorted[i - 1]?.method || u.state !== sorted[i - 1]?.state);
   return (
     <li>
       <Link
         href={pageOf(entry)}
         prefetch={false}
-        className="group grid grid-cols-[4.4rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1 border-b border-line px-1 py-2.5 text-inherit no-underline hover:bg-sheet sm:grid-cols-[4.4rem_minmax(0,1fr)_12rem] sm:px-4"
+        className="group grid items-center gap-x-4 gap-y-1 border-b border-line px-1 py-2.5 text-inherit no-underline hover:bg-sheet sm:grid-cols-[minmax(0,1fr)_17rem] sm:px-4"
       >
-        <span className="flex flex-col items-start gap-1">
-          {[...new Set(usages.map((u) => u.method))].map((method) => <Label key={method} kind="method" value={method} />)}
-        </span>
-        <span className="max-sm:col-span-full max-sm:row-start-1"><EndpointName path={entry.path} title={entry.title} /></span>
-        <span className="flex flex-col items-start gap-1">
-          {[...new Set(usages.map((u) => u.state))].map((state) => <Label key={state} kind="state" value={state} />)}
+        <span><EndpointName path={entry.path} title={entry.title} /></span>
+        <span className="flex flex-col gap-1">
+          {uses.map(({ method, state }) => (
+            <span key={method + state} className="flex items-center gap-4">
+              <Label kind="method" value={method} />
+              <Label kind="state" value={state} />
+            </span>
+          ))}
         </span>
       </Link>
     </li>

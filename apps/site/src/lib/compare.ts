@@ -1,4 +1,5 @@
-import type { App, Dataset, Endpoint, Usage } from "@kreta-docs/schema";
+import type { App, Dataset, Endpoint, Method, Operation, Usage } from "@kreta-docs/schema";
+import { countsOf, type Counts } from "./apps";
 import { buildIndex } from "./search";
 
 type State = Usage["state"];
@@ -6,54 +7,80 @@ type State = Usage["state"];
 /** What a comparison reads. The whole data fits, and so does the small part of it that travels to the browser. */
 type Comparable = {
   apps: readonly Pick<App, "slug">[];
-  endpoints: readonly (Pick<Endpoint, "id"> & { usage: readonly Pick<Usage, "app" | "state">[] })[];
+  endpoints: readonly (Pick<Endpoint, "id"> & {
+    operations: readonly Pick<Operation, "method">[];
+    usage: readonly Pick<Usage, "app" | "method" | "state">[];
+  })[];
 };
 
-export type CompareRow = { endpoint: string; states: (State | null)[] };
+/** One way an app uses an endpoint. The method is there only if the endpoint has more than one. */
+export type Use = { method?: Method; state: State };
+/** A cell for each app; an empty one where the app does not have the endpoint. */
+export type CompareRow = { endpoint: string; cells: Use[][] };
 
 export const MOST_APPS = 6;
 export const TOO_MANY = `Legfeljebb ${MOST_APPS} alkalmazás hasonlítható össze`;
 
-/** For an app that uses an endpoint in several ways: what could be a call counts before what is known to be none. */
+const METHODS: Method[] = ["GET", "POST", "PUT", "PATCH", "DELETE", "unknown"];
+
+/** For an app that uses a method in several ways: what could be a call counts before what is known to be none. */
 const STRONGEST_FIRST: State[] = ["called", "unchecked", "defined-only", "docs-only"];
 
 /** The names that stand for an app, each once, in the order they were chosen. */
 const knownApps = (slugs: readonly string[], apps: Comparable["apps"]): string[] =>
   [...new Set(slugs)].filter((slug) => apps.some((app) => app.slug === slug));
 
-/** One row for each endpoint that at least one of the apps has; `null` where an app does not have it. */
+/** In one fixed order, so that equal uses make equal cells. */
+export const inUseOrder = (a: Pick<Usage, "method" | "state">, b: Pick<Usage, "method" | "state">): number =>
+  METHODS.indexOf(a.method) - METHODS.indexOf(b.method) || STRONGEST_FIRST.indexOf(a.state) - STRONGEST_FIRST.indexOf(b.state);
+
+function cellOf(usages: Comparable["endpoints"][number]["usage"], namesMethods: boolean): Use[] {
+  if (namesMethods) {
+    const sorted = usages.toSorted(inUseOrder);
+    return sorted.filter((u, i) => u.method !== sorted[i - 1]?.method).map(({ method, state }) => ({ method, state }));
+  }
+  const state = STRONGEST_FIRST.find((s) => usages.some((u) => u.state === s));
+  return state === undefined ? [] : [{ state }];
+}
+
+/** One row for each endpoint that at least one of the apps has. */
 export function compare(ds: Comparable, apps: readonly string[]): CompareRow[] {
   const chosen = knownApps(apps, ds.apps);
   if (chosen.length > MOST_APPS) throw new Error(TOO_MANY);
   return ds.endpoints
-    .map(({ id, usage }) => ({
-      endpoint: id,
-      states: chosen.map((slug) => {
-        const states = usage.filter((u) => u.app === slug).map((u) => u.state);
-        return STRONGEST_FIRST.find((state) => states.includes(state)) ?? null;
-      }),
-    }))
-    .filter(({ states }) => states.some((state) => state !== null));
+    .map(({ id, operations, usage }) => {
+      const methods = new Set([...operations, ...usage].map((x) => x.method).filter((method) => method !== "unknown"));
+      return {
+        endpoint: id,
+        cells: chosen.map((slug) => cellOf(usage.filter((u) => u.app === slug), methods.size > 1)),
+      };
+    })
+    .filter(({ cells }) => cells.some((uses) => uses.length > 0));
 }
 
-export const agree = (states: CompareRow["states"]): boolean => states.every((state) => state === states[0]);
+/** Whether the same stands in every cell. */
+export const agree = ({ cells }: CompareRow): boolean => new Set(cells.map((uses) => JSON.stringify(uses))).size < 2;
 
 export type CompareData = {
-  /** By name. `endpoints` is how many the app has. */
-  apps: { slug: string; name: string; endpoints: number }[];
+  /** By name. */
+  apps: (Pick<App, "slug" | "name" | "repo"> & Counts)[];
   /** In the order of the endpoint list. */
-  endpoints: (Pick<Endpoint, "id" | "path" | "title"> & { usage: Pick<Usage, "app" | "state">[] })[];
+  endpoints: (Pick<Endpoint, "id" | "path" | "title"> & Comparable["endpoints"][number])[];
 };
 
 export function compareData(ds: Dataset): CompareData {
   const byId = new Map(ds.endpoints.map((e) => [e.id, e]));
   return {
     apps: ds.apps
-      .map(({ slug, name }) => ({ slug, name, endpoints: compare(ds, [slug]).length }))
+      .map(({ slug, name, repo }) => ({ slug, name, repo, ...countsOf(ds.endpoints, slug) }))
       .sort((a, b) => a.name.localeCompare(b.name, "hu")),
     endpoints: buildIndex(ds).endpoints.map(({ id }) => {
-      const { path, title, usage } = byId.get(id)!;
-      return { id, path, title, usage: usage.map(({ app, state }) => ({ app, state })) };
+      const { path, title, operations, usage } = byId.get(id)!;
+      return {
+        id, path, title,
+        operations: operations.map(({ method }) => ({ method })),
+        usage: usage.map(({ app, method, state }) => ({ app, method, state })),
+      };
     }),
   };
 }

@@ -1,18 +1,18 @@
 import { describe, expect, test } from "bun:test";
-import type { App } from "@kreta-docs/schema";
+import type { App, Usage } from "@kreta-docs/schema";
 import { renderToStaticMarkup } from "react-dom/server";
 import { AppList } from "@/components/AppList";
 import { AppPage } from "@/components/AppPage";
 import { CompareTable } from "@/components/CompareTable";
 import { Comparison } from "@/components/Comparison";
-import { appList, filterApps, readAppFilters, relativesOf, writeAppFilters } from "@/lib/apps";
+import { appList, countsOf, countText, filterApps, readAppFilters, relativesOf, writeAppFilters } from "@/lib/apps";
 import { compareData } from "@/lib/compare";
 import { getData } from "@/lib/data";
 import { huDate } from "@/lib/dates";
 import { licenseName } from "@/lib/license";
 import { repoLink } from "@/lib/repo-link";
 import { builtPage } from "./built";
-import { endpoint, fixture } from "./fixture";
+import { endpoint, fixture, operation } from "./fixture";
 
 const textOf = (html: string) => html.replace(/<wbr\/?>/g, "").replace(/<[^>]*>/g, "|").replace(/(\|\s*)+/g, "|");
 function hrefsOf(html: string): string[] {
@@ -56,6 +56,25 @@ test("the filters of the app list live in the address, and values that do not oc
   for (const filters of [{ kind: "", status: "" }, { kind: "library", status: "working" }] as const)
     expect(readAppFilters(writeAppFilters(filters), apps)).toEqual(filters);
   expect(writeAppFilters({ kind: "", status: "" })).toBe("");
+});
+
+/** Four methods of one address: Óra uses two, one of them in two ways, and Kék another one. */
+const withMethods = {
+  ...ds,
+  endpoints: [...ds.endpoints, endpoint("web/tobb", "/Tobb", [], {
+    operations: [operation("GET", "read"), operation("POST", "write"), operation("DELETE", "write")],
+    usage: ([["ora", "DELETE", "called"], ["ora", "GET", "called"], ["ora", "GET", "docs-only"], ["kek", "POST", "docs-only"], ["szurke-ora", "unknown", "called"]] as const)
+      .map(([app, method, state]): Usage => ({ app, method, state, evidence: [] })),
+  })],
+};
+
+test("an endpoint counts once for an app, whatever methods it uses, and as called if one of them is", () => {
+  expect(countsOf(withMethods.endpoints, "ora")).toEqual({ endpoints: 4, called: 1, unchecked: 3 });
+  expect(countsOf(withMethods.endpoints, "kek")).toEqual({ endpoints: 4, called: 0, unchecked: 3 });
+  expect(appList(withMethods).find((a) => a.slug === "ora")).toMatchObject({ endpoints: 4, called: 1 });
+  expect(countText({ endpoints: 56, called: 24, unchecked: 0 })).toBe("56 végpont (hívja: 24)");
+  expect(countText({ endpoints: 8, called: 0, unchecked: 7 })).toBe("8 végpont (hívja: 0, még nem néztük meg: 7)");
+  expect(countText({ endpoints: 0, called: 0, unchecked: 0 })).toBe("0 végpont");
 });
 
 test("dates are in Hungarian form, as exact as they are known", () => {
@@ -139,6 +158,15 @@ describe("the page of an app", () => {
     expect(hrefsOf(page("ora"))).not.toContain("/vegpontok/mobile/lista-osszes");
   });
 
+  test("shows each method next to its own state, and counts the endpoint once", () => {
+    const html = renderToStaticMarkup(<AppPage ds={withMethods} app={ora} />);
+    expect(hrefsOf(html).filter((href) => href === "/vegpontok/web/tobb")).toHaveLength(1);
+    expect(textOf(html)).toContain("4 végpont (hívja: 1, még nem néztük meg: 3)");
+    const row = html.split("<li").find((part) => part.includes("/vegpontok/web/tobb"))!;
+    const uses = html.slice(html.indexOf(row)).split("</section>")[0]!;
+    expect(textOf(uses)).toMatch(/\|GET\|hívja\|GET\|csak a leírásában\|DELETE\|hívja\|/);
+  });
+
   test("lists the history entries that name it, each with a link to its year", () => {
     const html = page("ora");
     expect(headingsOf(html, 2)).toContain("Történet");
@@ -178,7 +206,7 @@ describe("the comparison", () => {
   test("has a column for each app in the chosen order, and the groups in the site's order", () => {
     const html = table(["ora", "never-used"]);
     expect([...html.matchAll(/<th scope="col"[^>]*>(.*?)<\/th>/g)].map((m) => textOf(m[1]!)))
-      .toEqual(["Végpont", "|Kréta Óra|4 végpont|", "|Senkié|0 végpont|"]);
+      .toEqual(["Végpont", "|Kréta Óra|4 végpont (hívja: 1, még nem néztük meg: 3)|", "|Senkié|0 végpont|"]);
     expect([...html.matchAll(/<th scope="rowgroup"[^>]*>(.*?)<\/th>/g)].map((m) => textOf(m[1]!).replaceAll("|", "")))
       .toEqual(["Mobil API", "Bejelentkezés", "Webes napló"]);
   });
@@ -189,6 +217,16 @@ describe("the comparison", () => {
       .map((m) => /sr-only">([^<]*)</.exec(m[1]!)?.[1]);
     expect(cells("web/egyforma")).toEqual(["hívja", "hívja"]);
     expect(cells("mobile/lista")).toEqual(["még nem néztük meg", "nem találtuk"]);
+  });
+
+  test("names the methods where an endpoint has more than one", () => {
+    const html = renderToStaticMarkup(<CompareTable data={compareData(withMethods)} apps={["ora", "kek", "szurke-ora"]} onlyDifferent />);
+    const row = html.split("<tr").find((part) => part.includes("/vegpontok/web/tobb"))!;
+    const cells = [...row.matchAll(/<td[^>]*>(.*?)<\/td>/g)].map((m) => [...m[1]!.matchAll(/sr-only">([^<]*)</g)].map((w) => w[1]));
+    expect(cells).toEqual([["GET: hívja", "DELETE: hívja"], ["POST: csak a leírásában"], ["ismeretlen módszer: hívja"]]);
+    expect(textOf(html)).toContain("Ahol egy címnek több módszere is van");
+    const oneMethod = compareData({ ...ds, endpoints: [ds.endpoints[0]!] });
+    expect(textOf(renderToStaticMarkup(<CompareTable data={oneMethod} apps={["ora", "kek"]} onlyDifferent={false} />))).not.toContain("több módszere");
   });
 
   test("explains only the signs that the chosen apps have, also while rows are hidden", () => {
@@ -221,7 +259,7 @@ describe("the comparison", () => {
   });
 
   test("refuses a seventh app with a message instead of a table", () => {
-    const many = { ...data, apps: "abcdefg".split("").map((slug) => ({ slug, name: slug, endpoints: 0 })) };
+    const many = { ...data, apps: "abcdefg".split("").map((slug) => ({ slug, name: slug, repo: slug, endpoints: 0, called: 0, unchecked: 0 })) };
     const html = renderToStaticMarkup(<CompareTable data={many} apps={"abcdefg".split("")} onlyDifferent={false} />);
     expect(html).toContain("Legfeljebb 6 alkalmazás hasonlítható össze");
     expect(html).not.toContain("<table");
