@@ -346,8 +346,8 @@ usage:
     state: called
     how: A kezdőképernyőhöz kéri le a szerver, alapesetben 60 nappal korábbi kezdettel.
     evidence:
-      - file: zsirkreta/config.py
-        line: 66
+      - file: zsirkreta/kreta.py
+        line: 438
       - file: zsirkreta/blueprints/data.py
         line: 68
 sources:

@@ -10,6 +10,7 @@ why:
   origin: our-reading
 quirks:
   - A `TanevUid` tanévenként változik; a sulihub csak ezt olvassa ki, hogy észrevegye a tanévváltást.
+  - "A tanév neve tanulói fiókkal nem kérhető le: a sulihub megjegyzése szerint a `/Sajat/Tanevek` és a `/Sajat/Tanulo` cím 403-as választ ad."
   - Az oktatási azonosító és az osztály neve nincs benne (kreta-homeassistant), ezek a TovabbiAdatok címen vannak.
   - Az `Intezmeny.Rendszermodulok` mutatja, be van-e kapcsolva például a `LEP`, a `NEP` vagy az `Eugyintezes`; a tinta ettől teszi függővé a hozzájuk tartozó kéréseket.
   - A `Bankszamla.IsReadOnly` és az `IsElerhetosegSzerkesztheto` jelzi, hogy a tanuló módosíthatja-e ezeket az adatokat.
@@ -355,8 +356,8 @@ usage:
     state: called
     how: A kezdőképernyő adatai között kéri le a szerver.
     evidence:
-      - file: zsirkreta/config.py
-        line: 61
+      - file: zsirkreta/kreta.py
+        line: 438
       - file: zsirkreta/blueprints/data.py
         line: 68
 sources:

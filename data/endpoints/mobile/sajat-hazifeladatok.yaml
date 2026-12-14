@@ -10,7 +10,7 @@ why:
   origin: our-reading
 quirks:
   - "`datumTol` nélkül a pala leírása szerint 500, a kr-ta-api-try megjegyzése szerint 400 vagy 500 a válasz. A `datumIg` elhagyható: több kliens csak kezdő napot küld."
-  - A kreta, az okos-kreta és a micr0softstore-kreten legfeljebb háromhetes részletekben kérdez. A kreten-desktop a tanév kezdetétől is lekéri záró dátum nélkül, és tartalékként 21 napos részleteket is kér.
+  - A kreta, az okos-kreta és a micr0softstore-kreten legfeljebb háromhetes részletekben kérdez. A kreten-desktop a tanév kezdetétől is lekéri záró dátum nélkül, és tartalékként 21 napos részleteket is kér. Az ellenorzo kódja három hétnél hosszabb időszakra hibát dob, de ezt az ágát semmi nem hívja.
   - Több kliens (app-legacy, bru02-kreten, folio, novynaplo, tinta) a lista minden elemét külön is lekéri, mert a listában a szöveg hiányozhat. A radir csak akkor teszi ezt, ha tényleg nincs szöveg.
   - A `Szoveg` HTML-t tartalmazhat, megjelenítés előtt tisztítani kell.
   - A válaszban nincs módosítási dátum, ezért a szerkesztett feladatot csak a korábbi szöveggel összevetve lehet észrevenni.
@@ -340,8 +340,8 @@ usage:
     state: called
     how: A kezdőképernyőhöz kéri le a szerver, alapesetben 21 nappal korábbi kezdettel.
     evidence:
-      - file: zsirkreta/config.py
-        line: 65
+      - file: zsirkreta/kreta.py
+        line: 438
       - file: zsirkreta/blueprints/data.py
         line: 68
 sources:

@@ -80,8 +80,6 @@ usage:
     state: called
     how: A könyvtár `fetch_note_msgs` függvénye kéri le; a kódban az üzenetek között szerepel.
     evidence:
-      - file: src/endpoints/messages.rs
-        line: 89
       - file: src/account.rs
         line: 121
   - app: ellenorzo
@@ -269,8 +267,8 @@ usage:
     state: called
     how: A kezdőképernyő adatai között kéri le a szerver, dátum nélkül.
     evidence:
-      - file: zsirkreta/config.py
-        line: 67
+      - file: zsirkreta/kreta.py
+        line: 438
       - file: zsirkreta/blueprints/data.py
         line: 68
 sources:

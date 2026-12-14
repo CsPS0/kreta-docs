@@ -9,6 +9,7 @@ why:
   text: A kliensek ebből mutatják a jegyeket, és a legtöbb saját átlagot is számol belőle.
   origin: our-reading
 quirks:
+  - Az okos-kreta megjegyzése szerint egy kérés legfeljebb egy hónapot fedhet le, ezért 28 napos részletekben kérdez. Más kliensek dátum nélkül kérik le az egész listát.
   - "A `SzamErtek` nem mindig osztályzat. Százalékos értékelésnél a százalék áll benne, és ez 1 és 5 közé is eshet (a pala leírása szerint „4%” mellett `4`). Az `ErtekFajta` mondja meg, mit jelent a szám: csak `Osztalyzat` esetén számít jegynek."
   - Ha a `SulySzazalekErteke` hiányzik, az ekreta-rs, a pala, az ellenorzo és a proxy 100%-nak veszi. Az app-legacy, a bru02-kreten, a folio és a tinta 0-nak olvassa. A 0%-os súlyú jegyet a pala kihagyja az átlagból.
   - A félévi, év végi és negyedéves értékelések ugyanebben a listában jönnek; a `Tipus.Nev` különbözteti meg őket, például `felevi_jegy_ertekeles` és `evvegi_jegy_ertekeles`.
@@ -385,8 +386,8 @@ usage:
     state: called
     how: A kezdőképernyőhöz kéri le a szerver, dátum nélkül.
     evidence:
-      - file: zsirkreta/config.py
-        line: 62
+      - file: zsirkreta/kreta.py
+        line: 438
       - file: zsirkreta/blueprints/data.py
         line: 68
 sources:

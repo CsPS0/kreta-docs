@@ -134,9 +134,7 @@ usage:
     how: Akkor kéri le, ha egy órához tartozó feladat nincs benne a listában; az azonosítót a vesszőnél levágja.
     evidence:
       - file: lib/services/kreta_client.dart
-        line: 1592
-      - file: lib/services/kreta_client.dart
-        line: 1609
+        line: 1611
       - file: lib/screens/timetable_screen.dart
         line: 1050
       - file: lib/services/kreta_client.dart

@@ -11,7 +11,7 @@ why:
 quirks:
   - A lista nem csak órákat tartalmaz. A `Tipus.Nev` értéke óránál `TanitasiOra` vagy `OrarendiOra`, naptári eseménynél `TanevRendjeEsemeny`; a kreta-homeassistant és a kretasync csak az első kettőt tartja meg.
   - Az olyan elem, amelynek a kezdete és a vége azonos, nem óra, hanem a nap felirata (ekreta-rs).
-  - "Az időszak leghosszabb megengedett hossza forrásonként eltér: a kreta, a kr-ta-api-try és az okos-kreta egy hónapot ír, a kreta-ora és a kreten-desktop 42 napot. A kr-ta-api-try megjegyzése szerint a túl hosszú kérésre 400 a válasz."
+  - "Az időszak leghosszabb megengedett hossza forrásonként eltér: a kreta, a kr-ta-api-try és az okos-kreta egy hónapot ír, a kreta-ora és a kreten-desktop 42 napot. Az ellenorzo három hétnél hosszabb időszakra már a kérés előtt hibát dob. A kr-ta-api-try megjegyzése szerint a túl hosszú kérésre 400 a válasz."
   - Nem egyértelmű, hogy a `datumIg` napja beleszámít-e. A kreta szerzője a saját fiókjával azt látta, hogy nem (2026. február), a kreta-ora megjegyzése szerint igen.
   - Az időpontok UTC-ben vannak. A sulihub megjegyzése szerint a szűrés is az UTC szerinti napot nézi, ezért az első nap egész napos eseménye kimaradhat; a sulihub egy nappal korábbról kérdez.
   - Elmaradt óránál az `Allapot.Nev` értéke `Elmaradt`, hiányzásnál a `TanuloJelenlet.Nev` értéke `Hianyzas`. Helyettesítésnél a `HelyettesTanarNeve` van kitöltve.
@@ -382,8 +382,8 @@ usage:
     state: called
     how: A kezdőképernyőhöz kéri le a szerver, alapesetben az aktuális hétre.
     evidence:
-      - file: zsirkreta/config.py
-        line: 63
+      - file: zsirkreta/kreta.py
+        line: 438
       - file: zsirkreta/blueprints/data.py
         line: 68
 sources:
