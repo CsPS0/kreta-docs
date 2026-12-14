@@ -105,6 +105,13 @@ usage:
         line: 125
       - file: IDP.cs
         line: 139
+  - app: tinta
+    method: POST
+    state: defined-only
+    how: A korábbi, saját űrlapos belépés kitöltené ezt az oldalt is, de azt az űrlapot már semmi nem nyitja meg.
+    evidence:
+      - file: folio_mobile_ui/lib/screens/login/kreten_login.dart
+        line: 508
   - app: webkreta
     method: POST
     state: called

@@ -77,6 +77,7 @@ add:
   - {"app":"firka-extension","group":"idp","host":"idp.e-kreta.hu","path":"/Account/Login","method":"POST","file":"manifest.json","line":87}
   - {"app":"firka-extension","group":"idp","host":"idp.e-kreta.hu","path":"/account/loginwithtwofactor","method":"POST","file":"manifest.json","line":99}
   - {"app":"firka-extension","group":"idp","host":"idp.e-kreta.hu","path":"/account/loginwithrecoverycode","method":"POST","file":"login/twofactor.js","line":71}
+  - {"app":"folio","group":"idp","host":"idp.e-kreta.hu","path":"/Account/Login","method":"POST","file":"folio_mobile_ui/lib/screens/login/kreten_login.dart","line":568,"wordsNotChecked":"the hidden web view gets to the page by a redirect, the code never names it"}
   - {"app":"folio","group":"idp","host":"idp.e-kreta.hu","path":"/account/loginwithtwofactor","method":"POST","file":"folio_mobile_ui/lib/screens/login/kreten_login.dart","line":448}
   - {"app":"folio","group":"global","host":"kretaglobalmobileapi2.ekreta.hu","path":"/api/v3/Registration","method":"DELETE","file":"folio/lib/helpers/notification_helper.dart","line":127,"baseFile":"folio_kreta_api/lib/client/api.dart","baseLine":113}
   - {"app":"folio","group":"global","host":"kretaglobalmobileapi2.ekreta.hu","path":"/api/v3/Registration","method":"POST","file":"folio/lib/helpers/notification_helper.dart","line":154,"baseFile":"folio_kreta_api/lib/client/api.dart","baseLine":113}
@@ -330,6 +331,7 @@ add:
   - {"app":"study-nest","group":"idp","host":"idp.e-kreta.hu","path":"/Account/Login","method":"GET","file":"lib/services/login.dart","line":70,"baseFile":"lib/services/login.dart","baseLine":29}
   - {"app":"sulihub","group":"idp","host":"idp.e-kreta.hu","path":"/connect/authorize/callback","method":"GET","file":"kreta_api.py","line":72,"baseFile":"kreta_api.py","baseLine":37}
   - {"app":"sulihub","group":"mobile","host":"school","path":"/ellenorzo/v3/sajat/Igazolasok","method":"GET","file":"kreta_api.py","line":658,"baseFile":"kreta_api.py","baseLine":587}
+  - {"app":"tinta","group":"idp","host":"idp.e-kreta.hu","path":"/account/loginwithtwofactor","method":"POST","file":"folio_mobile_ui/lib/screens/login/kreten_login.dart","line":508}
   - {"app":"tinta","group":"mobile","host":"school","path":"/ellenorzo/v3/sajat/Fogadoorak/{}","method":"GET","file":"folio_kreta_api/lib/client/api.dart","line":62,"baseFile":"folio_kreta_api/lib/client/api.dart","baseLine":183}
   - {"app":"tinta","group":"mobile","host":"school","path":"/ellenorzo/v3/sajat/Fogadoorak/Idopontok/Jelentkezesek/{}","method":"POST","file":"folio_kreta_api/lib/client/api.dart","line":64,"baseFile":"folio_kreta_api/lib/client/api.dart","baseLine":185}
   - {"app":"tinta","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/ugy/kerelmek/{}","method":"GET","file":"folio_kreta_api/lib/client/api.dart","line":133,"baseFile":"folio_kreta_api/lib/client/api.dart","baseLine":233}

@@ -145,6 +145,15 @@ usage:
         line: 203
       - file: manifest.json
         line: 87
+  - app: folio
+    method: POST
+    state: called
+    how: A rejtett webnézetben megjelenő űrlapot a saját űrlapján megadott névvel, jelszóval és iskolával tölti ki, és rákattint az elküldésre. A cím nincs a kódban, a belépés átirányítása vezet ide.
+    evidence:
+      - file: folio_mobile_ui/lib/screens/login/kreten_login.dart
+        line: 568
+      - file: folio_mobile_ui/lib/screens/login/kreten_login.dart
+        line: 584
   - app: folio-extension
     method: POST
     state: called
