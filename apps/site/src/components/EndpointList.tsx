@@ -85,7 +85,7 @@ export function EndpointList({ index }: { index: SearchIndex }) {
         </div>
         <Results endpoints={endpoints} q={shown.q} onClear={clear} />
         <p className="mt-8">
-          Az egész lista <a href="/openapi.json">OpenAPI-fájlként</a> is letölthető.
+          A végpontok <a href="/openapi.json">OpenAPI-fájlként</a> is letölthetők.
         </p>
       </div>
     </div>
