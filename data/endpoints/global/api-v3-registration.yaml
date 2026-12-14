@@ -106,14 +106,24 @@ usage:
       - file: folio/lib/app.dart
         line: 129
       - file: folio/lib/helpers/notification_helper.dart
+        line: 154
+    how: A `NotificationHelper.initialize` bejelentkezéskor (`login.dart:129`) és induláskor (`app.dart:129`) feliratkozik.
+  - app: folio
+    method: PUT
+    state: called
+    evidence:
+      - file: folio/lib/helpers/notification_helper.dart
+        line: 199
+    how: Azonosítócserénél módosítja a feliratkozást.
+  - app: folio
+    method: DELETE
+    state: defined-only
+    evidence:
+      - file: folio/lib/helpers/notification_helper.dart
         line: 116
       - file: folio/lib/helpers/notification_helper.dart
         line: 127
-      - file: folio/lib/helpers/notification_helper.dart
-        line: 154
-      - file: folio/lib/helpers/notification_helper.dart
-        line: 199
-    how: A `NotificationHelper.initialize` bejelentkezéskor (`login.dart:129`) és induláskor (`app.dart:129`) feliratkozik (POST), azonosítócserénél módosít (PUT). A leiratkozást (DELETE) az `unsubscribe` függvény végezné, de egyetlen helyen sem hívják.
+    how: A leiratkozást az `unsubscribe` függvény végezné, de egyetlen helyen sem hívják.
   - app: kreta-js
     method: unknown
     state: defined-only

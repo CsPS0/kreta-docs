@@ -66,25 +66,35 @@ usage:
       - file: src/kreta/mobile/endpoints.py
         line: 454
   - app: kreta-api
-    method: POST
+    method: GET
     state: called
-    how: A könyvtár `postTeszekRegistration` függvénye küldi el a gondviselő adatait JSON-ban, a `getTeszekRegistration` pedig GET kéréssel kéri le a meglévő regisztrációt.
+    how: A könyvtár `getTeszekRegistration` függvénye kéri le a meglévő regisztrációt.
     evidence:
       - file: MobileApi.cs
         line: 190
+  - app: kreta-api
+    method: POST
+    state: called
+    how: A könyvtár `postTeszekRegistration` függvénye küldi el a gondviselő adatait JSON-ban.
+    evidence:
       - file: MobileApi.cs
         line: 240
   - app: kreta-js
-    method: POST
+    method: GET
     state: called
-    how: A könyvtár `postTeszekRegistration` függvénye küldi el a gondviselő adatait JSON-ban, a `getTeszekRegistration` pedig GET kéréssel kéri le a meglévő regisztrációt.
+    how: A könyvtár `getTeszekRegistration` függvénye kéri le a meglévő regisztrációt.
     evidence:
       - file: src/api.ts
         line: 68
-      - file: src/api.ts
-        line: 73
       - file: src/lib/MobileApiV3.ts
         line: 492
+  - app: kreta-js
+    method: POST
+    state: called
+    how: A könyvtár `postTeszekRegistration` függvénye küldi el a gondviselő adatait JSON-ban.
+    evidence:
+      - file: src/api.ts
+        line: 73
       - file: src/lib/MobileApiV3.ts
         line: 602
 sources:

@@ -28,14 +28,34 @@ usage:
   - app: firka-extension
     method: GET
     state: called
-    how: A menü kijelentkezés pontja és a lejárati számláló nullánál az automatikus kijelentkezés (GET); a szerepválasztón POST is.
+    how: A menü kijelentkezés pontja és a lejárati számláló nullánál az automatikus kijelentkezés.
     evidence:
       - file: global/navigation.js
         line: 58
       - file: roleselect/roleselect.js
         line: 14
+      - file: tools/createTemplate.js
+        line: 80
+      - file: tools/createTemplate.js
+        line: 123
+      - file: tools/createTemplate.js
+        line: 143
+  - app: firka-extension
+    method: POST
+    state: called
+    how: A szerepválasztón a kijelentkezés kéréssel is elküldi.
+    evidence:
       - file: roleselect/roleselect.js
         line: 192
+  - app: folio-extension
+    method: GET
+    state: called
+    how: A menü kijelentkezés pontja és a lejárati számláló nullánál az automatikus kijelentkezés.
+    evidence:
+      - file: global/navigation.js
+        line: 58
+      - file: roleselect/roleselect.js
+        line: 14
       - file: tools/createTemplate.js
         line: 80
       - file: tools/createTemplate.js
@@ -43,20 +63,10 @@ usage:
       - file: tools/createTemplate.js
         line: 143
   - app: folio-extension
-    method: GET
+    method: POST
     state: called
-    how: A menü kijelentkezés pontja és a lejárati számláló nullánál az automatikus kijelentkezés (GET); a szerepválasztón POST is.
+    how: A szerepválasztón a kijelentkezés kéréssel is elküldi.
     evidence:
-      - file: global/navigation.js
-        line: 58
-      - file: roleselect/roleselect.js
-        line: 14
       - file: roleselect/roleselect.js
         line: 192
-      - file: tools/createTemplate.js
-        line: 80
-      - file: tools/createTemplate.js
-        line: 123
-      - file: tools/createTemplate.js
-        line: 143
 sources: []

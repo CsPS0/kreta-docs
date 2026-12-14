@@ -72,14 +72,19 @@ operations:
       - "429: túl sok kérés, a nexus-chat ilyenkor várakozást kér."
 usage:
   - app: e-kreta-hun0r
-    method: POST
+    method: GET
     state: called
-    how: Lekéri a belépő oldalt, kiolvassa belőle az ellenőrző értéket, majd elküldi az űrlapot.
+    how: Lekéri a belépő oldalt, és kiolvassa belőle az ellenőrző értéket.
     evidence:
       - file: e_kreta/api/idp_api.py
         line: 41
       - file: e_kreta/api/idp_api.py
         line: 42
+  - app: e-kreta-hun0r
+    method: POST
+    state: called
+    how: Elküldi a kitöltött belépési űrlapot.
+    evidence:
       - file: e_kreta/api/idp_api.py
         line: 47
       - file: e_kreta/api/idp_api.py
@@ -87,14 +92,19 @@ usage:
       - file: e_kreta/api/idp_api.py
         line: 60
   - app: e-kreta-hun0r-2-0
-    method: POST
+    method: GET
     state: called
-    how: Lekéri a belépő oldalt, kiolvassa belőle az ellenőrző értéket, majd elküldi az űrlapot; csak a 200-as választ fogadja el.
+    how: Lekéri a belépő oldalt, és kiolvassa belőle az ellenőrző értéket.
     evidence:
       - file: src/kreta/idp/login.py
         line: 12
       - file: src/kreta/idp/login.py
         line: 14
+  - app: e-kreta-hun0r-2-0
+    method: POST
+    state: called
+    how: Elküldi a kitöltött belépési űrlapot; csak a 200-as választ fogadja el.
+    evidence:
       - file: src/kreta/idp/login.py
         line: 31
       - file: src/kreta/idp/login.py
@@ -240,14 +250,19 @@ usage:
       - file: src/lib/kreta/api.ts
         line: 99
   - app: kreta-student-ios-app
-    method: POST
+    method: GET
     state: called
-    how: Az iskola webes felülete irányítja ide; az űrlapot a benne megadott címre küldi el, ennek hiányában erre.
+    how: Az iskola webes felülete irányítja ide; az átirányítások követése után kapott belépő oldalt tölti be.
     evidence:
       - file: KretaStudent/App/Authentication/OIDCAuthenticator.swift
         line: 83
       - file: KretaStudent/App/Authentication/OIDCAuthenticator.swift
         line: 84
+  - app: kreta-student-ios-app
+    method: POST
+    state: called
+    how: Az űrlapot a benne megadott címre küldi el, ennek hiányában erre.
+    evidence:
       - file: KretaStudent/App/Authentication/OIDCAuthenticator.swift
         line: 151
       - file: KretaStudent/App/Authentication/OIDCAuthenticator.swift

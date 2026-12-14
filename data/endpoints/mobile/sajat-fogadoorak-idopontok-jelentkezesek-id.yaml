@@ -38,16 +38,21 @@ usage:
   - app: e-kreta-hun0r
     method: POST
     state: called
-    how: A könyvtár `postReservation` függvénye foglalja le az időpontot, törzs nélkül, a `deleteReservation` pedig DELETE kéréssel mondja le.
+    how: A könyvtár `postReservation` függvénye foglalja le az időpontot, törzs nélkül.
+    evidence:
+      - file: e_kreta/api/kreta_api.py
+        line: 282
+      - file: e_kreta/api/kreta_api.py
+        line: 285
+  - app: e-kreta-hun0r
+    method: DELETE
+    state: called
+    how: A könyvtár `deleteReservation` függvénye mondja le a foglalást.
     evidence:
       - file: e_kreta/api/kreta_api.py
         line: 79
       - file: e_kreta/api/kreta_api.py
         line: 82
-      - file: e_kreta/api/kreta_api.py
-        line: 282
-      - file: e_kreta/api/kreta_api.py
-        line: 285
   - app: e-kreta-hun0r-2-0
     method: DELETE
     state: called
@@ -60,36 +65,53 @@ usage:
   - app: kreta-api
     method: POST
     state: called
-    how: A könyvtár `postReservation` függvénye foglalja le az időpontot, törzs nélkül, a `deleteReservation` pedig DELETE kéréssel mondja le.
+    how: A könyvtár `postReservation` függvénye foglalja le az időpontot, törzs nélkül.
+    evidence:
+      - file: MobileApi.cs
+        line: 234
+  - app: kreta-api
+    method: DELETE
+    state: called
+    how: A könyvtár `deleteReservation` függvénye mondja le a foglalást.
     evidence:
       - file: MobileApi.cs
         line: 30
-      - file: MobileApi.cs
-        line: 234
   - app: kreta-js
     method: POST
     state: called
-    how: A könyvtár `postReservation` függvénye foglalja le az időpontot, törzs nélkül, a `deleteReservation` pedig DELETE kéréssel mondja le.
+    how: A könyvtár `postReservation` függvénye foglalja le az időpontot, törzs nélkül.
     evidence:
-      - file: src/api.ts
-        line: 124
       - file: src/api.ts
         line: 132
       - file: src/lib/MobileApiV3.ts
-        line: 89
-      - file: src/lib/MobileApiV3.ts
         line: 591
+  - app: kreta-js
+    method: DELETE
+    state: called
+    how: A könyvtár `deleteReservation` függvénye mondja le a foglalást.
+    evidence:
+      - file: src/api.ts
+        line: 124
+      - file: src/lib/MobileApiV3.ts
+        line: 89
   - app: tinta
     method: POST
     state: called
-    how: Lefoglalja a kiválasztott időpontot, törzs nélkül; lemondani DELETE kéréssel lehet.
+    how: Lefoglalja a kiválasztott időpontot, törzs nélkül.
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 64
+      - file: folio_kreta_api/lib/providers/consulting_provider.dart
+        line: 141
+  - app: tinta
+    method: DELETE
+    state: called
+    how: Lemondja a foglalást.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 64
       - file: folio_kreta_api/lib/providers/consulting_provider.dart
         line: 151
-      - file: folio_kreta_api/lib/providers/consulting_provider.dart
-        line: 141
 sources:
   - ekreta-api-2023
   - nzx

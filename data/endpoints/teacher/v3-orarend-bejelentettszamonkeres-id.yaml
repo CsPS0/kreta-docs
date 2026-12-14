@@ -31,23 +31,33 @@ usage:
     state: called
     evidence:
       - file: src/api.ts
-        line: 136
-      - file: src/api.ts
         line: 141
       - file: src/lib/NaploApiV3.ts
         line: 318
+    how: A könyvtár `getAnnouncedTest` metódusa hívja.
+  - app: kreta-js
+    method: DELETE
+    state: called
+    evidence:
+      - file: src/api.ts
+        line: 136
       - file: src/lib/NaploApiV3.ts
         line: 330
-    how: "Könyvtár: a `getAnnouncedTest` (GET) és a `deleteAnnouncedTest` (DELETE) metódus hívja."
+    how: A könyvtár `deleteAnnouncedTest` metódusa hívja.
+  - app: weboldal
+    method: GET
+    state: called
+    evidence:
+      - file: tanar/kreta_tanar/providers/kreta.py
+        line: 438
+    how: A kiadás és a törlés ellenőrzésére használja (`kreta.py:438`).
   - app: weboldal
     method: DELETE
     state: called
     evidence:
       - file: tanar/kreta_tanar/providers/kreta.py
         line: 394
-      - file: tanar/kreta_tanar/providers/kreta.py
-        line: 438
-    how: A számonkérés törlését (DELETE) küldi; a kiadás és a törlés ellenőrzésére a GET-et használja.
+    how: A számonkérés törlését küldi (`kreta.py:394`).
 sources: []
 title: Bejelentett számonkérés azonosító szerint
 summary: Egy bejelentett számonkérést olvas vagy töröl az azonosítója alapján.

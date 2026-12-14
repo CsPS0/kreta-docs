@@ -196,6 +196,15 @@ describe("hand-added entries", () => {
     expect(checkManual(dataset(), manual, repoDir).map((p) => p.message)).toEqual([expect.stringContaining("tests_gone.py: the file does not exist")]);
   });
 
+  test("checkManual: the line may be evidence of any usage of the app, one per method", () => {
+    const d = dataset();
+    d.endpoints[0]!.usage = [
+      { app: "gamma", method: "GET", state: "called", evidence: [{ file: "api.js", line: 1 }] },
+      { app: "gamma", method: "POST", state: "called", evidence: [{ file: "api.js", line: 2 }] },
+    ];
+    expect(checkManual(d, { add: [added()], ignore: [], ignoreFiles: [], docFiles: [], appFiles: [] }, repoDir)).toEqual([]);
+  });
+
   test("checkManual: an entry with no endpoint or no evidence, and an ignored line that is gone", () => {
     const d = dataset();
     const manual: Manual = {
