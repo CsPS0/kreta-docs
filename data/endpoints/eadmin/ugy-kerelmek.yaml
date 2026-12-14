@@ -3,38 +3,98 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/ugy/kerelmek
 address: confirmed
-quirks: []
+title: Ügyek és kérelem beküldése
+summary: GET-tel a felhasználó ügyeinek (kérelmeinek) listáját adja; POST-tal új kérelmet, a kliensek szerint mulasztásigazolást (TMGI-ügyet) küld be.
+why:
+  text: A kliensek az igazolások állapotát ebből mutatják, és ezen keresztül küldik be az új igazolást.
+  origin: our-reading
+quirks:
+  - "A mobilkliensek (kreta-api, kreta-js és tinta) Bearer-tokennel hívják ezt a címet; webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
+  - A GET `isLezartakIs=true` paramétere a lezárt ügyeket is hozza (tinta, kreta-js, webkreta); nélküle csak a nyitottak jönnek.
+  - "Beküldés: POST; ez hivatalos ügyintézési lépés, a kérelem az iskolához kerül."
+  - A tinta jegyzete szerint a mulasztásigazolás (TMGI-ügy) a gondviselői fiók funkciója.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
+    effect: read
+    params:
+      - name: isLezartakIs
+        in: query
+        required: unknown
+        note: "true: a lezárt ügyek is."
+    response: EadminUgy[]
+    responseNote: "A tinta külön modellt használ a listához és a részletekhez: a lezárt ügyek a listában a hiányzási dátumok nélkül jönnek, azokat csak az egy ügyet adó cím adja (tinta, justification.dart 88-89. sor). Hogy a lista más mezőket is kihagy-e, nem ismert."
     errors: []
   - method: POST
-    effect: unknown
-    params: []
-    errors: []
+    effect: write
+    params:
+      - name: tanuloCsaladiNev
+        in: body
+        required: unknown
+      - name: tanuloKeresztNev
+        in: body
+        required: unknown
+      - name: tanuloOktatasiAzonosito
+        in: body
+        required: unknown
+      - name: tanuloOsztaly
+        in: body
+        required: unknown
+      - name: tipus
+        in: body
+        required: unknown
+      - name: igazolasTipus
+        in: body
+        required: unknown
+      - name: tipusKod
+        in: body
+        required: unknown
+      - name: igazoltTavolletKezdeteDatum
+        in: body
+        required: unknown
+      - name: igazoltTavolletVegeDatum
+        in: body
+        required: unknown
+      - name: indoklas
+        in: body
+        required: unknown
+      - name: kerelemKotelezoDokumentumLista
+        in: body
+        required: unknown
+      - name: csatolmanyok
+        in: body
+        required: unknown
+    responseNote: A tinta csak a válasz állapotát és az `uzenet` vagy `hibakod` mezőt nézi; sikeres válasz törzse nem ismert.
+    errors:
+      - A tinta a válasz `uzenet` vagy `hibakod` mezőjét mutatja a felhasználónak; nem JSON-os 2xx válasznál nem biztos a sikerben, és nem ajánlja az újraküldést.
 usage:
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "A könyvtár `EAdminApi.getCases` (GET) és `createTmgiCase` (POST) függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: EAdminApi.cs
         line: 36
       - file: EAdminApi.cs
         line: 110
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "A könyvtár `EAdminApiV1.getCases` (GET, `isLezartakIs`) és `EAdminApiV1.createTmgiCase` (POST) függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/api.ts
         line: 3
       - file: src/api.ts
         line: 12
+      - file: src/lib/EAdminApiV1.ts
+        line: 222
+      - file: src/lib/EAdminApiV1.ts
+        line: 86
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az igazolások listáját tölti be, és ide küldi be az új igazolást POST-tal (`CaseProvider.load`, `submit`).
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 233
@@ -44,11 +104,18 @@ usage:
         line: 49
       - file: folio_kreta_api/lib/models/justification.dart
         line: 126
+      - file: folio_kreta_api/lib/providers/case_provider.dart
+        line: 139
+      - file: folio_kreta_api/lib/providers/case_provider.dart
+        line: 174
   - app: webkreta
     method: GET
-    state: unchecked
+    state: called
+    how: "A könyvtár `requests` függvénye (`includeClosed`) (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 23
+      - file: src/eugyintezes/cases.ts
+        line: 13
 sources:
   - nzx

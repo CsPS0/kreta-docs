@@ -3,7 +3,18 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kommunikacio/postaladaelemek/{}
 address: confirmed
-quirks: []
+title: Egy üzenet részletei
+summary: "Egy postaládaelem teljes tartalma: az üzenet szövege, a címzettek és a csatolmányok jegyzéke. A cím végén a postaládaelem azonosítója áll."
+why:
+  text: A listák nem adják a teljes szöveget és a csatolmányokat, ezért az olvasó nézethez minden üzenetet külön le kell kérni.
+  origin: our-reading
+quirks:
+  - "A mobilkliensek (app-legacy, bru02-kreten, ekreta-rs, ellenorzo, folio, kreta-api, kreta-js, kreten-desktop, micr0softstore-kreten, naplo, pala, radir, sulihub, tinta és tinta-naplo) Bearer-tokennel hívják ezt a címet; firka-extension, folio-extension és webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
+  - "Figyelem: lehet, hogy a lekérés olvasottnak jelöli az üzenetet. A radir egyik kódkommentje szerint megnyitáskor a KRÉTA olvasottnak jelölheti az üzenetet (Messaging.swift 130. sor), egy másik kommentje (MessagesModel.swift 35. sor) és a weboldala viszont tényként írja, hogy olvasottnak jelöli; a radir külön `olvasott` hívást nem küld; az ellenorzo, a naplo, a tinta és a firka-extension külön `olvasott` hívással jelöl. Hogy a szerver maga jelöl-e, nem bizonyított; aki az összes elemet végigkéri (pl. sulihub), olvasottra állíthatja őket."
+  - A kreten-desktop dokumentációja szerint a naplós mobil User-Agent kapcsolatmegszakadást okoz ennél a szolgáltatásnál.
+  - Az azonosító a postaládaelem azonosítója (a lista `azonosito` mezője), nem az üzenet `uzenetAzonosito` értéke.
+  - Ugyanennek a szolgáltatásnak van régi mobil változata is, `/integration-kretamobile-api/v1/...` előtaggal (legacy csoport). A tinta-naplo ezt az `/api/v1` címet és a régi mobil előtagút is kéri.
+  - "kreta-api, kreta-js, sulihub, kreten-desktop és micr0softstore-kreten `X-Uzenet-Lokalizacio: hu-HU` fejlécet is küld; hogy a szerver megköveteli-e, nem ismert."
 reviewed: false
 verified: null
 operations:
@@ -13,138 +24,178 @@ operations:
       - name: id
         in: path
         required: true
+        note: A postaládaelem azonosítója.
+    response: EadminPostaladaelem
+    responseNote: A hatás azért nem ismert, mert nem bizonyított, hogy a lekérés olvasottnak jelöli-e az üzenetet; lásd a figyelmeztetést a megjegyzések között.
     errors: []
 usage:
   - app: app-legacy
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A mappa listájának minden elemét egyenként lekéri a teljes szöveghez.
     evidence:
       - file: refilc_kreta_api/lib/client/api.dart
         line: 131
       - file: refilc_kreta_api/lib/client/api.dart
         line: 133
+      - file: refilc_kreta_api/lib/providers/message_provider.dart
+        line: 84
   - app: bru02-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A mappa listájának minden elemét egyenként lekéri a teljes szöveghez.
     evidence:
       - file: lib/client/api.dart
         line: 71
       - file: lib/client/api.dart
         line: 72
+      - file: lib/providers/message_provider.dart
+        line: 58
   - app: ekreta-rs
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "A könyvtár `fetch_full_msg` függvénye; azonosító nélkül a `sajat` címet adja (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
-      - file: src/endpoints/messages.rs
-        line: 25
+      - file: src/account.rs
+        line: 113
   - app: ellenorzo
     method: GET
-    state: unchecked
+    state: called
+    how: Üzenet megnyitásakor kéri le (`getMessage`).
     evidence:
       - file: src/app/_services/administration.service.ts
         line: 247
+      - file: src/app/_services/administration.service.ts
+        line: 246
   - app: firka-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Üzenet megnyitásakor kéri le a bővítményes üzenetoldalon.
     evidence:
       - file: messages/messages.js
         line: 207
   - app: folio
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A mappa listájának minden elemét egyenként lekéri a teljes szöveghez.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 151
       - file: folio_kreta_api/lib/client/api.dart
         line: 153
+      - file: folio_kreta_api/lib/providers/message_provider.dart
+        line: 84
   - app: folio-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Üzenet megnyitásakor kéri le a bővítményes üzenetoldalon.
     evidence:
       - file: messages/messages.js
         line: 207
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "A könyvtár `EAdminApi.getMessage` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: EAdminApi.cs
         line: 146
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "A könyvtár `EAdminApiV1.getMessage` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/api.ts
         line: 117
+      - file: src/lib/EAdminApiV1.ts
+        line: 293
   - app: kreten-desktop
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Üzenet megnyitásakor kéri le, és az eredményt elmenti a gyorsítótárba (`message_detail`).
     evidence:
       - file: crates/kreten-core/src/lib.rs
         line: 260
-      - file: crates/kreten-core/src/sync.rs
-        line: 139
   - app: micr0softstore-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Üzenet megnyitásakor kéri le (`get_message_details`).
     evidence:
       - file: kreta_utils.py
         line: 89
+      - file: kreta_utils.py
+        line: 402
   - app: naplo
     method: GET
-    state: unchecked
+    state: called
+    how: Üzenet megnyitásakor kéri le.
     evidence:
       - file: src/app/_services/kreta-eugy.service.ts
         line: 47
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 307
   - app: novynaplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: Csak definíció; az `AdminEndpoints` osztályt a kód sehol sem használja.
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 60
       - file: lib/API/apiEndpoints.dart
         line: 62
   - app: pala
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Üzenet megnyitásakor kéri le a teljes szöveghez és a csatolmányokhoz.
     evidence:
       - file: extension/shared/kreta_api.js
         line: 1398
       - file: lib/api/api.dart
         line: 155
+      - file: lib/api/client.dart
+        line: 844
   - app: radir
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Üzenet megnyitásakor kéri le (`MessagingService.detail`).
     evidence:
-      - file: RadirKit/Sources/RadirKit/Messaging/Messaging.swift
-        line: 125
       - file: RadirKit/Sources/RadirKit/Messaging/Messaging.swift
         line: 132
   - app: sulihub
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az üzenetszinkron minden új elemhez lekéri a szöveget és a csatolmányok jegyzékét (`fetch_message_detail`).
     evidence:
       - file: kreta_api.py
         line: 710
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A mappa listájának minden elemét egyenként lekéri a teljes szöveghez.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 221
       - file: folio_kreta_api/lib/client/api.dart
         line: 223
+      - file: folio_kreta_api/lib/providers/message_provider.dart
+        line: 95
   - app: tinta-naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A részletek lekérésekor a régi mobil címmel próbálkozik elsőként; ezt tartalékként használja, ha nem objektum jön.
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 95
+      - file: lib/services/kreta_client.dart
+        line: 2135
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "A könyvtár `message` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 16
+      - file: src/eugyintezes/messages.ts
+        line: 33
 sources:
   - ekreta-docs-v3
   - nzx

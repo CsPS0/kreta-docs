@@ -2,43 +2,59 @@ id: eadmin/root-ideiglenesfajlok
 group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /ideiglenesfajlok
-address: confirmed
-quirks: []
+address: assumed
+addressNote: "Csak definíciók: a kliensek az `/api/v1` nélküli címet írták le, de egyik sem hívja; az üzenetekhez és ügyekhez a hívott kód az `/api/v1/ideiglenesfajlok` címet használja."
+title: Ideiglenes fájl (előtag nélkül)
+summary: Az ideiglenes feltöltés `/api/v1` előtag nélküli címe; hívó kliens nincs.
+why:
+  text: A szerzők nem írják le, miért.
+  origin: our-reading
+quirks:
+  - A kliensek ugyanazt a feltöltést az `/api/v1/ideiglenesfajlok` címen hívják.
 reviewed: false
 verified: null
 operations:
   - method: POST
-    effect: unknown
-    params: []
+    effect: write
+    params:
+      - name: fajl
+        in: body
+        required: unknown
+    responseNote: Egy kliens sem hívja, ezért a válasz nem ismert; a hívott változat az `EadminIdeiglenesFajl` alakot adja.
     errors: []
 usage:
   - app: app-legacy
     method: POST
-    state: unchecked
+    state: defined-only
+    how: Csak definíció (`uploadAttachment`); a kód nem hívja.
     evidence:
       - file: refilc_kreta_api/lib/client/api.dart
         line: 138
   - app: bru02-kreten
     method: POST
-    state: unchecked
+    state: defined-only
+    how: Csak definíció (`uploadAttachment`); a kód nem hívja.
     evidence:
       - file: lib/client/api.dart
         line: 76
   - app: folio
     method: POST
-    state: unchecked
+    state: defined-only
+    how: Csak definíció (`uploadAttachment`); a kód nem hívja.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 158
   - app: novynaplo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: defined-only
+    how: Csak definíció; az `AdminEndpoints` osztályt a kód sehol sem használja.
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 66
   - app: tinta
     method: POST
-    state: unchecked
+    state: defined-only
+    how: Csak definíció (`uploadAttachment`); csak egy teszt hivatkozik rá.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 228

@@ -3,60 +3,93 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kommunikacio/postaladaelemek/olvasott
 address: confirmed
-quirks: []
+title: Olvasottnak jelölés
+summary: Postaládaelemeket olvasottnak vagy olvasatlannak jelöl.
+why:
+  text: Az üzenet megnyitásakor és a „mind olvasott” műveletnél a kliensek így tartják egyben a szerveren az olvasottságot.
+  origin: our-reading
+quirks:
+  - "A mobilkliensek (ellenorzo, kreta-api, kreta-js, naplo és tinta) Bearer-tokennel hívják ezt a címet; firka-extension és folio-extension a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
+  - "Úgy néz ki, mint egy lekérdezés, de változtat: POST, és az üzenet olvasottsági jelzőjét írja."
+  - "Más a törzs, mint a `kommunikacio/uzenetek/olvasott` címen: itt `postaladaElemAzonositoLista` van, ott `uzenetAzonositoLista`."
+  - "kreta-api, kreta-js és tinta `X-Uzenet-Lokalizacio: hu-HU` fejlécet is küld; hogy a szerver megköveteli-e, nem ismert."
 reviewed: false
 verified: null
 operations:
   - method: POST
-    effect: unknown
-    params: []
+    effect: write
+    params:
+      - name: isOlvasott
+        in: body
+        required: unknown
+        note: "true: olvasott, false: olvasatlan."
+      - name: postaladaElemAzonositoLista
+        in: body
+        required: unknown
+        note: A postaládaelemek azonosítói (a lista `azonosito` mezője).
+    responseNote: A kliensek csak az állapotkódot nézik; a válasz törzsének alakja nem ismert.
     errors: []
 usage:
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Olvasottnak vagy olvasatlannak jelöl (`changeMessageState`).
     evidence:
       - file: src/app/_services/administration.service.ts
         line: 57
+      - file: src/app/_services/administration.service.ts
+        line: 346
   - app: firka-extension
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Üzenet megnyitásakor és a tömeges jelölésnél hívja (`markMessageAsRead`, `markMessagesRead`).
     evidence:
       - file: messages/messages.js
         line: 103
       - file: messages/messages.js
         line: 501
   - app: folio-extension
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Üzenet megnyitásakor és a tömeges jelölésnél hívja (`markMessageAsRead`, `markMessagesRead`).
     evidence:
       - file: messages/messages.js
         line: 103
       - file: messages/messages.js
         line: 501
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: "A könyvtár `EAdminApi.readMessage` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: EAdminApi.cs
         line: 201
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: "A könyvtár `EAdminApiV1.readMessage` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/api.ts
         line: 25
+      - file: src/lib/EAdminApiV1.ts
+        line: 395
   - app: naplo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Olvasottnak vagy olvasatlannak jelöl (`changeMessageState`).
     evidence:
       - file: src/app/_services/kreta-eugy.service.ts
         line: 50
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 373
   - app: tinta
     method: POST
-    state: unchecked
+    state: called
+    how: Megnyitáskor olvasottnak jelöli az üzenetet a hivatalos alkalmazás hívása szerint (`markSeen`).
     evidence:
       - file: folio_kreta_api/lib/providers/message_provider.dart
         line: 129
+      - file: folio_kreta_api/lib/providers/message_provider.dart
+        line: 128
 sources:
   - nzx

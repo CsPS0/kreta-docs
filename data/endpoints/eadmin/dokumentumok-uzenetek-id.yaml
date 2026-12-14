@@ -3,89 +3,127 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/dokumentumok/uzenetek/{}
 address: confirmed
-quirks: []
+title: Üzenet csatolmánya
+summary: Egy üzenetcsatolmány letöltése a csatolmány azonosítója alapján (az üzenet `csatolmanyok` listájából).
+why:
+  text: A kliensek a csatolt fájlok megnyitásához és mentéséhez használják.
+  origin: our-reading
+quirks:
+  - "A mobilkliensek (app-legacy, ekreta-rs, ellenorzo, folio, naplo, pala, radir, sulihub, tinta és tinta-naplo) Bearer-tokennel hívják ezt a címet; firka-extension, folio-extension és webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
+  - "A válasz átirányítás is lehet: a sulihub és a firka-extension szerint 302 a `files.e-kreta.hu` címre, ahonnan a fájl egyszer használatos `nonce` hivatkozással tölthető le; a sulihub ehhez külön, token nélküli kérést küld, hogy a token ne kerüljön a fájlszolgáltatóhoz."
+  - A pala kódkommentje szerint a bájtokat maga az e-ügyintézés adja, a fájlszolgáltató csak feltöltést fogad. A két állítás ellentmond; hogy mikor melyik igaz, nem ismert.
+  - Az app-legacy, a folio és a tinta a tartalmat gyorsítótárazza, és az azonosítóra épülő kulcsot használ.
+  - A tinta-naplo ezt az `/api/v1` címet és a legacy csoport régi mobil előtagú címét is próbálja, sorban.
+  - A firka-extension `x-uzenet-lokalizacio` és `x-uzenet-verzio-szam` fejlécet is küld.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
       - name: id
         in: path
         required: true
-    errors: []
+        note: A csatolmány azonosítója.
+    responseNote: Fájl bájtjai, vagy átirányítás a fájlszolgáltatóra; JSON nem.
+    errors:
+      - "401: a pala egyszer megújítja a tokent és újra próbálja."
 usage:
   - app: app-legacy
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A csatolmány megnyitása és mentése az üzenet nézetben.
     evidence:
       - file: refilc_kreta_api/lib/client/api.dart
         line: 140
+      - file: refilc/lib/helpers/attachment_helper.dart
+        line: 25
   - app: bru02-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: Csak definíció (`downloadAttachment`); a kód nem tölt le csatolmányt.
     evidence:
       - file: lib/client/api.dart
         line: 77
   - app: ekreta-rs
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "A könyvtár `download_attachment_to` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
-      - file: src/endpoints/messages.rs
-        line: 137
+      - file: src/account.rs
+        line: 139
   - app: ellenorzo
     method: GET
-    state: unchecked
+    state: called
+    how: A csatolmány letöltése és gyorsítótárazása (`getAttachment`).
     evidence:
       - file: src/app/_services/administration.service.ts
         line: 817
+      - file: src/app/_services/administration.service.ts
+        line: 816
   - app: firka-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A csatolmány letöltése a háttérszkriptben; átirányításnál a címet külön kéri.
     evidence:
       - file: tools/background.js
         line: 99
   - app: folio
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A csatolmány megnyitása és mentése az üzenet nézetben.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 160
+      - file: folio/lib/helpers/attachment_helper.dart
+        line: 25
   - app: folio-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A csatolmány letöltése a háttérszkriptben; átirányításnál a címet külön kéri.
     evidence:
       - file: tools/background.js
         line: 99
   - app: naplo
     method: GET
-    state: unchecked
+    state: called
+    how: A csatolmány letöltése és gyorsítótárazása.
     evidence:
       - file: src/app/_services/kreta-eugy.service.ts
         line: 71
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 603
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 604
   - app: novynaplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: Csak definíció; az `AdminEndpoints` osztályt a kód sehol sem használja.
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 68
   - app: pala
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A csatolmány letöltése az üzenet nézetben (bővítmény és Dart kliens).
     evidence:
       - file: extension/shared/kreta_api.js
         line: 1413
       - file: lib/api/api.dart
         line: 156
+      - file: lib/api/client.dart
+        line: 614
   - app: radir
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A csatolmány letöltése (`MessagingService.attachment`).
     evidence:
       - file: RadirKit/Sources/RadirKit/Messaging/Messaging.swift
         line: 136
   - app: sulihub
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Böngésző nélkül tölti le a csatolmányokat, az átirányítást követve (`download_attachment`).
     evidence:
       - file: kreta_api.py
         line: 717
@@ -96,22 +134,31 @@ usage:
       - file: kreta_playwright.py
         line: 901
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A csatolmány megnyitása és mentése az üzenet nézetben.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 235
+      - file: folio/lib/helpers/attachment_helper.dart
+        line: 73
   - app: tinta-naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "A csatolmány letöltése: előbb ezt a címet, hibánál a régi mobil előtagút (`downloadMessageAttachment`)."
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 110
+      - file: lib/services/kreta_client.dart
+        line: 2304
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "A könyvtár `attachment` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 19
+      - file: src/eugyintezes/messages.ts
+        line: 41
 sources:
   - ekreta-docs-v3
