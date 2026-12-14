@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { breakable, shownHost, splitPath } from "@/lib/address";
+import { breakable, namedPath, shownHost, splitPath } from "@/lib/address";
+import { operation } from "./fixture";
 
 describe("splitPath", () => {
   test.each([
@@ -64,4 +65,19 @@ describe("breakable", () => {
     expect(breakable("{iskola}.e-kreta.hu")[0]).toEqual([
       { text: "iskola", blank: true }, { text: ".", blank: false },
     ]));
+});
+
+describe("namedPath", () => {
+  const inPath = (...names: string[]) => names.map((name) => ({ name, in: "path", required: true }) as const);
+  const named = (...params: ReturnType<typeof inPath>[]) =>
+    namedPath({ path: "/api/{}/fajlok/{}", operations: params.map((p) => ({ ...operation("GET", "read"), params: p })) });
+
+  test("fills the blanks in order", () => {
+    expect(named(inPath("beadas", "fajl"))).toBe("/api/{beadas}/fajlok/{fajl}");
+    expect(named(inPath("a", "b"), inPath("a", "b"))).toBe("/api/{a}/fajlok/{b}");
+  });
+  test("leaves them empty where the names are missing or the methods differ", () => {
+    for (const path of [named(), named(inPath("a")), named(inPath("a", "b", "c")), named(inPath("a", "b"), inPath("a", "c"))])
+      expect(path).toBe("/api/{}/fajlok/{}");
+  });
 });

@@ -11,7 +11,7 @@ export function EndpointSources({ slugs, sources }: { slugs: readonly string[]; 
         if (!source) throw new Error(`There is no source "${slug}"`);
         return (
           <li key={slug}>
-            <a href={source.url} rel="noreferrer" className="font-bold">{source.name}</a>
+            <a href={source.url} rel="noreferrer" className="font-bold max-sm:inline-flex max-sm:min-h-touch max-sm:items-center">{source.name}</a>
             <span className="text-soft"> (olvasva: {huDate(source.readOn)})</span>
             <p className="max-w-[68ch]"><DataText text={source.covers} /></p>
           </li>

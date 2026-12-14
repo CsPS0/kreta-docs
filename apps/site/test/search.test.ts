@@ -313,5 +313,7 @@ describe("buildIndex", () => {
     const [entry] = buildIndex({ ...fixture, endpoints: [endpoint("web/x", "/x", ["ora", "ora"])] }).endpoints;
     expect(entry!.apps).toEqual([0]);
   });
+  test("says nothing of sources where there are none", () =>
+    expect(small.endpoints.find((e) => e.id === "mobile/lista-osszes")).not.toHaveProperty("confidence"));
   test("survives the way to the browser", () => expect(JSON.parse(JSON.stringify(ix))).toEqual(ix));
 });

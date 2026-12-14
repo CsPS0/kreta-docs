@@ -11,7 +11,8 @@ export type SearchEntry = Pick<Endpoint, "path" | "title"> & {
   host?: string;
   methods: Method[];
   effects: Operation["effect"][];
-  confidence: Confidence;
+  /** Left out when there is nothing to count. */
+  confidence?: Confidence;
   /** The apps that use it, as places in SearchIndex.apps. */
   apps: number[];
 };
@@ -23,6 +24,10 @@ export const groupOf = (entry: SearchEntry): Group => entry.id.slice(0, entry.id
 
 export const pageOf = (entry: SearchEntry) => `/vegpontok/${entry.id}` as const;
 
+/** How well supported an endpoint is, or undefined where no project and no description is known. */
+const supportOf = (e: Endpoint, ds: Dataset): Confidence | undefined =>
+  e.verified || e.usage.length > 0 || e.sources.length > 0 ? confidenceOf(e, ds) : undefined;
+
 export function buildIndex(ds: Dataset): SearchIndex {
   const used = new Set(ds.endpoints.flatMap((e) => e.usage.map((u) => u.app)));
   const apps = ds.apps
@@ -31,16 +36,19 @@ export function buildIndex(ds: Dataset): SearchIndex {
     .sort((a, b) => a.name.localeCompare(b.name, "hu"));
   const place = new Map(apps.map(({ slug }, i) => [slug, i]));
 
-  const endpoints = ds.endpoints.map((e): SearchEntry => ({
-    id: e.id,
-    path: e.path,
-    ...(e.host !== "school" && { host: e.host }),
-    ...(e.title !== undefined && { title: e.title.normalize("NFC") }),
-    methods: [...new Set(e.operations.map((o) => o.method))],
-    effects: [...new Set(e.operations.map((o) => o.effect))],
-    confidence: confidenceOf(e, ds),
-    apps: [...new Set(e.usage.map((u) => u.app))].flatMap((slug) => place.get(slug) ?? []),
-  }));
+  const endpoints = ds.endpoints.map((e): SearchEntry => {
+    const confidence = supportOf(e, ds);
+    return {
+      id: e.id,
+      path: e.path,
+      ...(e.host !== "school" && { host: e.host }),
+      ...(e.title !== undefined && { title: e.title.normalize("NFC") }),
+      methods: [...new Set(e.operations.map((o) => o.method))],
+      effects: [...new Set(e.operations.map((o) => o.effect))],
+      ...(confidence && { confidence }),
+      apps: [...new Set(e.usage.map((u) => u.app))].flatMap((slug) => place.get(slug) ?? []),
+    };
+  });
   endpoints.sort((a, b) =>
     GROUP_ORDER.indexOf(groupOf(a)) - GROUP_ORDER.indexOf(groupOf(b))
     || b.apps.length - a.apps.length

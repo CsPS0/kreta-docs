@@ -1,7 +1,5 @@
 import type { Endpoint } from "@kreta-docs/schema";
 
-const MOST = 8;
-
 /** Blanks are equal however they are named, and so are spellings that differ only in case. */
 const partsOf = (path: string): string[] => path.toLowerCase().replace(/\{[^}]*\}/g, "{}").split("/").filter(Boolean);
 
@@ -17,5 +15,5 @@ export function oneStepAway(e: Endpoint, all: readonly Endpoint[]): Endpoint[] {
   const above = others.filter(({ parts }) => startsWith(own, parts)).sort((a, b) => b.parts.length - a.parts.length);
   const below = others.filter(({ parts }) => startsWith(parts, own))
     .sort((a, b) => a.parts.length - b.parts.length || a.endpoint.path.localeCompare(b.endpoint.path, "hu"));
-  return [...above.slice(0, 1), ...below].slice(0, MOST).map(({ endpoint }) => endpoint);
+  return [...above.slice(0, 1), ...below].map(({ endpoint }) => endpoint);
 }

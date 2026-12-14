@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { App, Usage } from "@kreta-docs/schema";
+import { shortNames } from "@/lib/file-names";
 import { DataText } from "./DataText";
 import { EvidenceLink } from "./EvidenceLink";
 import { Label } from "./Label";
@@ -39,13 +40,13 @@ export function UsageTable({ usage, apps }: { usage: readonly Usage[]; apps: rea
         return (
           <section key={state} className="mt-6">
             <h3 className="mb-2">{heading} ({own.length})</h3>
-            <StackedTable columns={columnsFor(shown)} rows={shown} />
+            <StackedTable columns={columnsFor(shown, state)} rows={shown} />
             {folded.length > 0 && (
               <details className="mt-2">
                 <summary className="w-fit cursor-pointer py-2.5 font-bold text-link hover:underline">
                   További {folded.length} projekt
                 </summary>
-                <StackedTable columns={columnsFor(folded)} rows={folded} />
+                <StackedTable columns={columnsFor(folded, state)} rows={folded} />
               </details>
             )}
           </section>
@@ -55,15 +56,16 @@ export function UsageTable({ usage, apps }: { usage: readonly Usage[]; apps: rea
   );
 }
 
-/** A column that would be empty in every row is left out. */
-function columnsFor(rows: readonly Row[]): Column<Row>[] {
+/** A column that would be empty in every row is left out. What only a description holds is neither code nor use. */
+function columnsFor(rows: readonly Row[], state: Usage["state"]): Column<Row>[] {
+  const [use, place] = state === "docs-only" ? ["Megjegyzés", "Hol a leírásban"] : ["Mire használja", "Hol a kódban"];
   const methods = rows.some(({ usage }) => usage.method !== "unknown");
   const uses = rows.some(({ usage }) => usage.how !== undefined || usage.why !== undefined);
   return [
     { head: "Projekt", width: uses ? "sm:w-[24%]" : "sm:w-[40%]", cell: ({ app }) => <Project app={app} /> },
     ...(methods ? [{ head: "Módszer", width: "sm:w-[6.5rem]", cell: ({ usage }: Row) => usage.method !== "unknown" && <Label kind="method" value={usage.method} /> }] : []),
-    ...(uses ? [{ head: "Mire használja", wide: true, cell: ({ usage }: Row) => <Use usage={usage} /> }] : []),
-    { head: "Hol a kódban", width: uses ? "sm:w-[27%]" : "", wide: true, cell: ({ usage, app }) => <Places usage={usage} app={app} /> },
+    ...(uses ? [{ head: use, wide: true, cell: ({ usage }: Row) => <Use usage={usage} /> }] : []),
+    { head: place, width: uses ? "sm:w-[27%]" : "", wide: true, cell: ({ usage, app }) => <Places usage={usage} app={app} /> },
   ];
 }
 
@@ -88,9 +90,10 @@ function Use({ usage }: { usage: Usage }) {
 }
 
 function Places({ usage, app }: Row) {
+  const names = shortNames(usage.evidence.flatMap((e) => ("file" in e ? [e.file] : [])));
   return (
     <ul className="max-sm:flex max-sm:flex-wrap max-sm:gap-x-5">
-      {usage.evidence.map((evidence, i) => <li key={i}><EvidenceLink app={app} evidence={evidence} /></li>)}
+      {usage.evidence.map((evidence, i) => <li key={i}><EvidenceLink app={app} evidence={evidence} names={names} /></li>)}
     </ul>
   );
 }

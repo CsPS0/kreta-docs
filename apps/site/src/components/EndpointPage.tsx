@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { confidenceOf, type Dataset, type Endpoint } from "@kreta-docs/schema";
-import { shownHost } from "@/lib/address";
+import type { Dataset, Endpoint } from "@kreta-docs/schema";
+import { namedPath, shownHost } from "@/lib/address";
 import { headingOf } from "@/lib/endpoint-metadata";
 import { GROUPS } from "@/lib/groups";
 import { oneStepAway } from "@/lib/related";
@@ -15,13 +15,18 @@ import { EndpointSources } from "./EndpointSources";
 import { UsageTable } from "./UsageTable";
 import { WhyText } from "./WhyText";
 
+const MOST_RELATIVES = 8;
+
 /** Everything the data knows about one endpoint. */
 export function EndpointPage({ endpoint, data }: { endpoint: Endpoint; data: Dataset }) {
-  const { host, path, group, address, addressNote, summary, why, operations, quirks, usage, sources, reviewed } = endpoint;
+  const { id, host, group, address, addressNote, summary, why, operations, quirks, usage, sources, reviewed } = endpoint;
+  const path = namedPath(endpoint);
   const fullAddress = `https://${shownHost(host)}${path}`;
   const effects = [...new Set(operations.map(({ effect }) => effect))];
-  const near = oneStepAway(endpoint, data.endpoints);
-  const rows = new Map(buildIndex({ ...data, endpoints: near }).endpoints.map((entry) => [entry.id, entry]));
+  const relatives = oneStepAway(endpoint, data.endpoints);
+  const near = relatives.slice(0, MOST_RELATIVES);
+  const entries = new Map(buildIndex({ ...data, endpoints: [endpoint, ...near] }).endpoints.map((entry) => [entry.id, entry]));
+  const confidence = entries.get(id)?.confidence;
 
   return (
     <article>
@@ -45,7 +50,7 @@ export function EndpointPage({ endpoint, data }: { endpoint: Endpoint; data: Dat
           {(address === "assumed" || addressNote) && (
             <p className="mt-5 max-w-[68ch]">
               {address === "assumed" && <strong>A teljes cím feltételezés. </strong>}
-              {addressNote && <DataText text={addressNote} />}
+              {addressNote && <DataText text={addressNote} on="board" />}
             </p>
           )}
         </div>
@@ -53,7 +58,7 @@ export function EndpointPage({ endpoint, data }: { endpoint: Endpoint; data: Dat
 
       <div className="wrap">
         <div className="flex flex-wrap gap-x-7 gap-y-2.5 border-b border-line py-4">
-          <Label kind="confidence" value={confidenceOf(endpoint, data)} />
+          {confidence && <Label kind="confidence" value={confidence} />}
           {effects.map((effect) => <Label key={effect} kind="effect" value={effect} />)}
           {!reviewed && <Label kind="review" value={reviewed} />}
         </div>
@@ -74,7 +79,7 @@ export function EndpointPage({ endpoint, data }: { endpoint: Endpoint; data: Dat
               key={operation.method}
               operation={operation}
               fields={data.fields}
-              withEffect={operations.length > 1}
+              several={operations.length > 1}
               called={usage.some(({ state, method }) => state === "called" && method === operation.method && method !== "unknown")}
             />
           ))}
@@ -103,7 +108,15 @@ export function EndpointPage({ endpoint, data }: { endpoint: Endpoint; data: Dat
           {near.length > 0 && (
             <section>
               <h2 className="mb-3">Egy lépéssel arrébb</h2>
-              <ul>{near.map(({ id }) => <EndpointRow key={id} entry={rows.get(id)!} />)}</ul>
+              <ul>{near.map(({ id }) => <EndpointRow key={id} entry={entries.get(id)!} />)}</ul>
+              {relatives.length > near.length && (
+                <p className="mt-3">
+                  További {relatives.length - near.length} rokon végpont van.{" "}
+                  <Link href={`/vegpontok?csoport=${group}`} prefetch={false} className="inline-flex min-h-touch items-center">
+                    A csoport összes végpontja
+                  </Link>
+                </p>
+              )}
             </section>
           )}
         </div>

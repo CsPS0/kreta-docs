@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { readdirSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import type { App, Dataset, Endpoint, FieldList, Source, Usage } from "@kreta-docs/schema";
+import type { App, Dataset, Endpoint, FieldList, Operation, Source, Usage } from "@kreta-docs/schema";
 import { EndpointPage } from "@/components/EndpointPage";
 import { dataRoot, getData } from "@/lib/data";
 import { endpointMetadata } from "@/lib/endpoint-metadata";
@@ -73,11 +73,35 @@ describe("operations", () => {
       expect(textOf(x({ ...get, usage: [u] }))).toContain("Paraméterek Nem ismert.");
   });
 
-  test("a parameter named after a field list stands for the fields of that list", () => {
-    const html = htmlOf(x({ operations: [{ ...operation("GET", "read"), params: [{ name: "Sor", in: "query", required: "unknown" }], response: "Lap" }] }));
-    expect(html).toMatch(/<a [^>]*href="#get-param-Sor"/);
-    expect(count(html, 'id="get-param-Sor"')).toBe(1);
-    expect(count(html, "<tbody")).toBe(4);
+  test("where nobody is known to call it, there may be more than the parts of its path", () => {
+    const MORE = "További paramétere nem ismert.";
+    const inPath = { name: "id", in: "path", required: true } as const;
+    const inQuery = { name: "datumTol", in: "query", required: false } as const;
+    const called = [usage("ora", "called", { method: "GET" })];
+    const textWith = (params: Operation["params"], u: Usage[] = []) =>
+      textOf(x({ operations: [{ ...operation("GET", "read"), params }], usage: u }));
+    expect(textWith([inPath])).toContain(MORE);
+    expect(textWith([inPath, inQuery])).not.toContain(MORE);
+    expect(textWith([])).not.toContain(MORE);
+    expect(textWith([inPath], called)).not.toContain(MORE);
+  });
+
+  test("a parameter named after a field list is no parameter itself, but the fields of that list", () => {
+    const grid: Operation["params"][number] = { name: "Sor", in: "query", required: "unknown", note: "Lásd a Sor listát." };
+    const htmlWith = (params: Operation["params"]) => htmlOf(x({ operations: [{ ...operation("GET", "read"), params, response: "Lap" }] }));
+    const params = (html: string) => html.slice(html.indexOf("Paraméterek"), html.indexOf("A válasz mezői"));
+    const both = params(htmlWith([{ name: "id", in: "path", required: true }, grid]));
+    expect(read(both)).toMatch(/id .*Közös rácsparaméterek .*lekérdezés.* Nev /);
+    expect(read(both)).not.toMatch(/Sor .*nem ismert/);
+    expect(count(both, "<tbody")).toBe(2);
+    expect(count(params(htmlWith([grid])), "<tbody")).toBe(1);
+  });
+
+  test("the samples of several methods have different names for screen readers", () => {
+    const names = (...methods: ("GET" | "POST")[]) =>
+      [...htmlOf(x({ operations: methods.map((m) => ({ ...operation(m, "read"), response: "Sor" })) })).matchAll(/aria-label="(Minta[^"]*)"/g)].map((m) => m[1]);
+    expect(names("GET")).toEqual(["Minta"]);
+    expect(names("GET", "POST")).toEqual(["Minta (GET)", "Minta (POST)"]);
   });
 
   test("errors and what is known about the answer are shown", () => {
@@ -174,6 +198,23 @@ describe("apps", () => {
     expect(htmlOf(x({ usage: [usage("ora", "called")] }))).not.toContain("Módszer");
   });
 
+  test("what only a description holds is not called code or use", () => {
+    const html = htmlOf(x({ usage: [usage("ora", "docs-only", { how: "Felsorolja." })] }));
+    expect(read(html)).toContain("Hol a leírásban");
+    expect(read(html)).toContain("Megjegyzés");
+    for (const wrong of ["Hol a kódban", "Mire használja"]) expect(read(html)).not.toContain(wrong);
+    expect(textOf(x({ usage: [usage("ora", "called", { how: "Felsorolja." })] }))).toMatch(/Mire használja .*Hol a kódban/);
+  });
+
+  test("files of one project that share a name have their folder too", () => {
+    const at = (...files: string[]) => files.map((file) => ({ file, line: 7 }));
+    const html = htmlOf(x({ usage: [
+      usage("ora", "called", { evidence: at("src/a/api.ts", "src/b/api.ts", "src/b/ui.ts") }), usage("kek", "called", { evidence: at("x/api.ts") }),
+    ] }));
+    const names = [...html.matchAll(/<a [^>]*title="[^"]*sor"[^>]*>(.*?)<\/a>/g)].map((m) => read(m[1]!).trim());
+    expect(names).toEqual(["api.ts:7", "a/api.ts:7", "b/api.ts:7", "ui.ts:7"]);
+  });
+
   test("a missing app or source stops the build", () => {
     expect(() => htmlOf(x({ usage: [usage("nincs-ilyen", "called")] }))).toThrow("nincs-ilyen");
     expect(() => htmlOf(x({ sources: ["nincs-forras"] }))).toThrow("nincs-forras");
@@ -186,6 +227,11 @@ describe("evidence", () => {
     expect(evidenceUrl(github, e)).toBe(`https://github.com/a/ora/blob/${COMMIT}/src/%5Bid%5D/f%C5%91%20%231.ts#L12`));
   test("on Codeberg", () =>
     expect(evidenceUrl(codeberg, { file: "src/a.rs", line: 3 })).toBe(`https://codeberg.org/a/kek/src/commit/${COMMIT}/src/a.rs#L3`));
+  test("a line of Markdown on GitHub is in its plain text, as the drawn page has no lines", () => {
+    const doc = { file: "docs/API.md", line: 68 };
+    expect(evidenceUrl(github, doc)).toBe(`https://github.com/a/ora/blob/${COMMIT}/docs/API.md?plain=1#L68`);
+    expect(evidenceUrl(codeberg, doc)).toBe(`https://codeberg.org/a/kek/src/commit/${COMMIT}/docs/API.md#L68`);
+  });
   test("on a page", () =>
     expect(evidenceUrl(github, { url: "https://example.org/x", readOn: "2026-12-13" })).toBe("https://example.org/x"));
   test("on a host whose addresses we do not know stops the build", () =>
@@ -198,6 +244,21 @@ describe("address", () => {
     expect(text).toContain("A teljes cím feltételezés");
     expect(text).toContain("A gép neve hiányzik.");
     expect(textOf(x())).not.toContain("feltételezés");
+  });
+
+  test("code in the note has the board's colours, and code elsewhere the paper's", () => {
+    const html = htmlOf(x({ addressNote: "A `gep` neve.", summary: "A `lista` eleme." }));
+    expect(/<code class="([^"]*)">gep/.exec(html)![1]!.split(" ")).toContain("bg-board-well");
+    expect(/<code class="([^"]*)">gep/.exec(html)![1]!.split(" ")).not.toContain("bg-sheet");
+    expect(/<code class="([^"]*)">lista/.exec(html)![1]!.split(" ")).toContain("bg-sheet");
+  });
+
+  test("the blanks have the names of the parameters, also in the copied address", () => {
+    const params = [{ name: "beadas", in: "path", required: true } as const];
+    const html = htmlOf(x({ operations: [{ ...operation("GET", "read"), params }] }));
+    expect(/<dl.*<\/dl>/s.exec(html)![0]).toContain(">beadas<");
+    expect(builtPage("/vegpontok/eadmin/ugy-alkalmazott-id-id"))
+      .toContain("https://eugyintezes.e-kreta.hu/api/v1/ugy/alkalmazott/{ugyId}/{kretaAzonosito}");
   });
 
   test("the last fixed part names an endpoint without a title", () => {
@@ -218,6 +279,29 @@ test("parent and children are one step away", () => {
   expect(headingsOf(html)).toContain("Egy lépéssel arrébb");
   expect([...html.matchAll(/href="\/vegpontok\/([^"?]+)"/g)].map((m) => m[1])).toEqual(["mobile/lista-id", "mobile/lista-osszes"]);
   expect(headingsOf(htmlOf(data.endpoints.find((e) => e.id === "idp/connect-token")!))).not.toContain("Egy lépéssel arrébb");
+});
+
+test("more relatives than eight are counted, with a way to the group", () => {
+  const family = (n: number): Endpoint[] => [
+    endpoint("mobile/x", "/a/Lista"), ...Array.from({ length: n }, (_, i) => endpoint(`mobile/x-${i}`, `/a/Lista/${i}`)),
+  ];
+  const near = (n: number) => {
+    const html = htmlOf(family(n)[0]!, { ...data, endpoints: family(n) });
+    return html.slice(html.indexOf("Egy lépéssel arrébb"));
+  };
+  expect(read(near(8))).not.toContain("További");
+  expect(near(8)).not.toContain("csoport=");
+  expect(count(near(11), 'href="/vegpontok/mobile/')).toBe(8);
+  expect(read(near(11))).toContain("További 3 rokon végpont");
+  expect(near(11)).toContain('href="/vegpontok?csoport=mobile"');
+});
+
+test("how many sources there are is said only where there is one", () => {
+  const alone = { ...data, endpoints: [] };
+  expect(textOf(x(), alone)).not.toContain("forrás");
+  expect(textOf(x({ usage: [usage("ora", "called")] }), alone)).toContain("egy forrás");
+  expect(textOf(x({ sources: ["leiras"] }), alone)).toContain("egy forrás");
+  expect(textOf(x({ verified: { date: "2026-12-13", accounts: 1 } }), alone)).toContain("ellenőrzött");
 });
 
 test("text from the data appears as text", () => {
