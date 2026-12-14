@@ -3,13 +3,21 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kommunikacio/uzenetek/sajat
 address: assumed
-quirks: []
+addressNote: Egyetlen kliens sem hívja ezt a címet. A neo-naplo `KretaApi.php:463` sora a régi `/integration-kretamobile-api/v1/kommunikacio/uzenetek/sajat` címet éri el, az a legacy csoportban van.
+title: Saját üzenetek (régi)
+summary: A régi mobil előtagú változat nevével azonos cím az új API-n; hívó kliens nincs.
+why:
+  text: A szerzők nem írják le, miért.
+  origin: our-reading
+quirks:
+  - Az új API-n a lista a `kommunikacio/postaladaelemek/sajat` címen érhető el.
 reviewed: false
 verified: null
 operations:
   - method: unknown
     effect: unknown
     params: []
+    responseNote: Nincs olyan kliens, amely ezt a címet hívná, ezért a metódus és a válasz nem ismert.
     errors: []
 usage: []
 sources: []

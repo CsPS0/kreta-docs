@@ -2,37 +2,49 @@ id: eadmin/intezmenyek-sajat-modulok
 group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/intezmenyek/sajat/modulok
-address: assumed
-quirks: []
+address: confirmed
+title: Az iskola moduljai
+summary: Az iskolában bekapcsolt e-ügyintézési modulok nevét adja szövegek tömbjeként (pl. Ugy, Uzenetek).
+why:
+  text: A kliens ebből tudja, mely funkciók (üzenetek, ügyintézés) érhetők el az iskolában.
+  origin: our-reading
+quirks:
+  - "A legtöbb kliens Bearer-tokennel hívja ezt a címet; webkreta ugyanezt a `bff` munkamenet-sütivel és `X-CSRF: 1` fejléccel éri el."
+  - A kreta-student-ios-app dokumentációja a címet a böngészős munkamenetből rögzített kérésként írja le.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
+    responseNote: Szövegek tömbje, pl. ["Ugy", "Uzenetek", ...] (kreta-student-ios-app dokumentációja). Mezős objektum nincs benne.
     errors: []
 usage:
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A könyvtár `EAdminApi.getCurrentInstitutionModules` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: EAdminApi.cs
         line: 134
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A könyvtár `EAdminApiV1.getCurrentInstitutionModules` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: src/api.ts
         line: 16
   - app: kreta-student-ios-app
-    method: unknown
+    method: GET
     state: docs-only
+    how: A dokumentáció a böngészős munkamenetből rögzítve „ellenőrzöttnek” jelöli; az alkalmazás kódja nem hívja.
     evidence:
       - file: api-docs/endpoints.md
         line: 119
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A könyvtár `capabilities` függvénye (a funkciójogosultságokkal együtt); magában a tárban nem hívja semmi.
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 6

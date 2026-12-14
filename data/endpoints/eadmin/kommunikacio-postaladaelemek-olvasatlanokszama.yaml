@@ -3,30 +3,42 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kommunikacio/postaladaelemek/olvasatlanokszama
 address: assumed
-quirks: []
+addressNote: Csak a két könyvtár és a webkreta definiálja, egyik sem hívja belül; a címet más forrás nem erősíti meg. (A böngészős felület olvasatlan-számlálója a tanulói portál `/Home/EUgyUzenetekRecheck` címét hívja a kreta-student-ios-app dokumentációja szerint.)
+title: Olvasatlan üzenetek száma
+summary: Az olvasatlan üzenetek számát adja.
+why:
+  text: A kliensek a postaláda jelvényének számát innen vehetik.
+  origin: our-reading
+quirks:
+  - "A legtöbb kliens Bearer-tokennel hívja ezt a címet; webkreta ugyanezt a `bff` munkamenet-sütivel és `X-CSRF: 1` fejléccel éri el."
+  - A kreta-api és a kreta-js egyetlen egész számot vár; a webkreta számot vagy olvasatlanokSzama, darabszam, count mezős objektumot is elfogad.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    responseNote: Egyetlen egész szám (kreta-api, kreta-js); a webkreta szerint objektum is jöhet. Mintát egyik forrás sem ad.
     errors: []
 usage:
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A könyvtár `EAdminApi.getUnreadMessagesCount` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: EAdminApi.cs
         line: 194
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A könyvtár `EAdminApiV1.getUnreadMessagesCount` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: src/api.ts
         line: 24
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A könyvtár `unreadCount` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 17

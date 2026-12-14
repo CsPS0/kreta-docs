@@ -3,28 +3,42 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kreta/gondviselok/tanoraicsoport/{}
 address: confirmed
-quirks: []
+title: Egy csoport gondviselői
+summary: Egy tanórai csoport tanulóinak gondviselőit adja. A cím végén a csoport `kretaAzonosito` értéke áll.
+why:
+  text: Egy csoport szüleinek üzenet küldéséhez.
+  origin: our-reading
+quirks:
+  - A cím neve `tanoraicsoport` egyes számban, a tanulóké `tanoraicsoportok` többes számban.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
       - name: id
         in: path
         required: true
+        note: A csoport `kretaAzonosito` értéke.
+    response: EadminGondviselo[]
     errors: []
 usage:
   - app: ellenorzo
     method: GET
-    state: unchecked
+    state: called
+    how: Egy kiválasztott csoport gondviselőit tölti be (`getStudentsOrParents`).
     evidence:
       - file: src/app/_services/administration.service.ts
         line: 68
+      - file: src/app/_services/administration.service.ts
+        line: 563
   - app: naplo
     method: GET
-    state: unchecked
+    state: called
+    how: Egy kiválasztott csoport gondviselőit tölti be.
     evidence:
       - file: src/app/_services/kreta-eugy.service.ts
         line: 61
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 470
 sources: []

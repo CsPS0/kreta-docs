@@ -2,42 +2,57 @@ id: eadmin/kommunikacio-szmkkepviselok-cimezheto
 group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kommunikacio/szmkkepviselok/cimezheto
-address: assumed
-quirks: []
+address: confirmed
+title: Címezhető SZMK-képviselők
+summary: A szülői munkaközösség (SZMK) képviselői, akiknek üzenet írható.
+why:
+  text: Az SZMK-nak szóló üzenet címzettjeit ebből lehet választani.
+  origin: our-reading
+quirks:
+  - "A kreta-js ugyanezt a címet két különböző modellel olvassa (`getAddressableSzmkRepesentative`: `GuardianEAdmin`, `getSzmk`: `Guardian`, nagy kezdőbetűs mezőkkel); a kreta-api is két függvényt köt rá. Melyik helyes, nem ismert."
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
+    response: EadminGondviselo[]
     errors: []
 usage:
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az SZMK címzettek listáját tölti be (`getAddresseeListByCategory`, `szmk`).
     evidence:
       - file: src/app/_services/administration.service.ts
         line: 66
+      - file: src/app/_services/administration.service.ts
+        line: 534
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A könyvtár `EAdminApi.getAddressableSzmkRepesentative` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: EAdminApi.cs
         line: 74
       - file: EAdminApi.cs
         line: 176
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A könyvtár `EAdminApiV1.getAddressableSzmkRepesentative` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: src/api.ts
         line: 7
       - file: src/api.ts
         line: 21
   - app: naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az SZMK címzettek listáját tölti be.
     evidence:
       - file: src/app/_services/kreta-eugy.service.ts
         line: 59
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 460
 sources: []

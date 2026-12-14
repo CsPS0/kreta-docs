@@ -2,23 +2,34 @@ id: eadmin/dokumentumok-kerelmek-id
 group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/dokumentumok/kerelmek/{}
-address: assumed
-quirks: []
+address: confirmed
+title: Kérelem nyomtatható példánya
+summary: Egy beküldött kérelem iktatott dokumentumának letöltése. A cím végén az iktatott kérelem azonosítója áll.
+why:
+  text: Az igazolás részletein a felhasználó ezzel nyithatja meg a hivatalos dokumentumot.
+  origin: our-reading
+quirks:
+  - Az azonosító nem az ügy azonosítója, hanem az ügy `iktatottKerelem` vagy a határozat `iktatottHatarozat` mezőjének `azonosito` értéke (tinta).
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params:
       - name: id
         in: path
         required: true
+        note: Az iktatott kérelem azonosítója.
+    responseNote: Letölthető dokumentum bájtjai; a kliens fájlként menti és megnyitja. A formátuma a kódból nem derül ki.
     errors: []
 usage:
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az igazolás részletein a nyomtatható dokumentumot tölti le és nyitja meg.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 137
+      - file: folio_mobile_ui/lib/pages/absences/justification/justification_detail.dart
+        line: 139
 sources: []

@@ -3,37 +3,51 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/ugy/alkalmazott/{}/{}
 address: confirmed
-quirks: []
+title: Ügy aláírója
+summary: "Egy ügyhöz tartozó alkalmazott (a határozat aláírója) adatait adja. A cím két azonosítót kér: az ügyét és az alkalmazottét."
+why:
+  text: Az igazolás részletein a határozatot aláíró nevét ebből jelenítik meg.
+  origin: our-reading
+quirks:
+  - A tinta első azonosítóként az ügy azonosítóját, másodikként a határozat `alairoKretaAzonosito` értékét adja; a kreta-api és a kreta-js az első paramétert `kerelemAzonosito`-nak hívja.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
-      - name: id
+      - name: ugyId
         in: path
         required: true
-      - name: id2
+        note: Az ügy azonosítója.
+      - name: kretaAzonosito
         in: path
         required: true
+        note: Az alkalmazott azonosítója.
+    response: EadminAlairo
     errors: []
 usage:
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A könyvtár `EAdminApi.getSigner` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: EAdminApi.cs
         line: 164
   - app: kreta-js
     method: GET
-    state: unchecked
+    state: defined-only
+    how: A könyvtár `EAdminApiV1.getSigner` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: src/api.ts
         line: 118
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A határozat aláírójának nevét kéri le az igazolás részletein (`signerName`).
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 135
+      - file: folio_kreta_api/lib/providers/case_provider.dart
+        line: 216
 sources: []

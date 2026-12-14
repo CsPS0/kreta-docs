@@ -3,21 +3,32 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kommunikacio/adatbekerok/visszajelzesek/{}
 address: assumed
-quirks: []
+addressNote: Csak a webkreta definiálja és nem hívja belül; az azonosító jelentése (adatbekérés vagy visszajelzés) a kódból nem derül ki, a webkreta az adatbekérés azonosítóját adja át.
+title: Adatbekérés részletei
+summary: Egy adatbekérés űrlapját és a hozzá adott visszajelzéseket adja.
+why:
+  text: A kérdőív kitöltéséhez és a korábbi válaszok megtekintéséhez kell.
+  origin: our-reading
+quirks:
+  - "webkreta a címet a `bff` munkamenet-sütivel és `X-CSRF: 1` fejléccel éri el."
+  - Az `urlapDefinicio` és az `urlapValasz` JSON-ként értelmezendő szöveg (webkreta).
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params:
       - name: id
         in: path
         required: true
+        note: Az adatbekérés azonosítója a webkreta szerint.
+    response: EadminWebAdatbekeresReszlet
     errors: []
 usage:
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A könyvtár `dataRequest` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 22

@@ -2,32 +2,44 @@ id: eadmin/adatszotarak-tmgiigazolastipusok
 group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/adatszotarak/tmgiigazolastipusok
-address: assumed
-quirks: []
+address: confirmed
+title: Igazolástípusok szótára
+summary: A mulasztás igazolásának típusai (pl. orvosi, hivatalos távollét) kóddal és névvel.
+why:
+  text: A mulasztásigazolás űrlapján ebből választ a felhasználó, és a választott típus kódja szabja meg, melyik kötelező dokumentumot kell csatolni.
+  origin: our-reading
+quirks:
+  - A tinta jegyzete szerint a mulasztásigazolás (TMGI-ügy) a gondviselői fiók funkciója.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
+    response: EadminTipus[]
     errors: []
 usage:
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A könyvtár `EAdminApi.getTmgiCaseTypes` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: EAdminApi.cs
         line: 188
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A könyvtár `EAdminApiV1.getTmgiCaseTypes` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: src/api.ts
         line: 23
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az igazolás-beküldő nézet betöltésekor kéri le, ebből áll elő az igazolástípus választó.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 230
+      - file: folio_kreta_api/lib/providers/case_provider.dart
+        line: 136
 sources: []

@@ -3,82 +3,111 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kommunikacio/postaladaelemek/sajat
 address: confirmed
-quirks: []
+title: Teljes postaláda
+summary: "A felhasználó postaládaelemei egyben, teljes elemalakkal: típus, olvasottság, törölt jelző és beágyazott üzenet. A szövegnek a pala szerint csak az eleje van benne."
+why:
+  text: Egyetlen kéréssel adja az összes mappa elemeit; az egyszerű kliensek ebből szűrnek (pl. csak a `BEERKEZETT` típusúakat).
+  origin: our-reading
+quirks:
+  - Az okos-kreta kódkommentje szerint ez a cím üres listát adhat akkor is, ha a mappákban van üzenet, ezért a hivatalos webes kliens mappánkénti címeit követi; a pala is a `beerkezett` címhez fordul, ha ez üres.
+  - A sulihub a `isToroltElem` mezővel és a `tipus.kod` értékkel szűri ki a törölteket és az elküldötteket.
+  - A pala kódkommentje szerint a lista az üzenetszövegnek csak az első 100 karakterét hordozza, a teljeset az egyenkénti lekérés adja.
+  - A Filc-rokon alkalmazások (app-legacy, bru02-kreten, folio, novynaplo, tinta) kódjában a címet kikommentezték, a mappánkénti címeket használják.
+  - Ugyanennek a szolgáltatásnak van régi mobil változata is, `/integration-kretamobile-api/v1/...` előtaggal (legacy csoport). A tinta-naplo ezt az `/api/v1` címet és a régi mobil előtagút is kéri.
+  - "A(z) kreta-api, kreta-js és sulihub kliens `X-Uzenet-Lokalizacio: hu-HU` fejlécet is küld ide; hogy a szerver megköveteli-e, nem ismert."
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    response: EadminPostaladaelem[]
     errors: []
 usage:
   - app: app-legacy
     method: GET
     state: defined-only
+    how: Csak kikommentezett definíció; a kód a mappánkénti címeket hívja.
     evidence:
       - file: refilc_kreta_api/lib/client/api.dart
         line: 128
   - app: bru02-kreten
     method: GET
     state: defined-only
+    how: Csak kikommentezett definíció; a kód a mappánkénti címeket hívja.
     evidence:
       - file: lib/client/api.dart
         line: 69
   - app: folio
     method: GET
     state: defined-only
+    how: Csak kikommentezett definíció; a kód a mappánkénti címeket hívja.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 148
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A könyvtár `EAdminApi.getMessages` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: EAdminApi.cs
         line: 158
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A könyvtár `EAdminApiV1.getMessages` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: src/api.ts
         line: 19
   - app: novynaplo
     method: GET
     state: defined-only
+    how: Csak kikommentezett definíció; az `AdminEndpoints` osztályt a kód sehol sem használja.
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 57
   - app: okos-kreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A Home Assistant-integráció üzenetérzékelőjének adatait ebből frissíti.
     evidence:
       - file: custom_components/okos_kreta/api.py
         line: 46
+      - file: custom_components/okos_kreta/api.py
+        line: 373
   - app: pala
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Elsőként ezt kéri az üzenetlistához (bővítmény és Dart kliens egyaránt); üres válasznál a bővítmény a `beerkezett` címre vált.
     evidence:
       - file: extension/shared/kreta_api.js
         line: 1353
       - file: lib/api/api.dart
         line: 154
+      - file: lib/api/client.dart
+        line: 832
   - app: sulihub
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az üzenetszinkron ebből veszi a beérkezett, nem törölt elemeket (`fetch_messages`).
     evidence:
       - file: kreta_api.py
         line: 702
   - app: tinta
     method: GET
     state: defined-only
+    how: Csak kikommentezett definíció; a kód a mappánkénti címeket hívja.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 218
   - app: tinta-naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az üzenetek lekérésekor ezt kéri elsőként (a régi mobil előtaggal is, párhuzamosan); a háttérszinkron is.
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 74
+      - file: lib/services/kreta_client.dart
+        line: 2035
 sources:
   - nzx

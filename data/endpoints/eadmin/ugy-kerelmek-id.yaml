@@ -3,44 +3,75 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/ugy/kerelmek/{}
 address: confirmed
-quirks: []
+title: Egy ügy és hiánypótlás
+summary: GET-tel egy ügy teljes adatait adja (állapot, határozatok, csatolmányok); POST-tal hiánypótlást küld be az ügyhöz.
+why:
+  text: Az igazolás részletes nézetéhez és a hiánypótlás beküldéséhez kell.
+  origin: our-reading
+quirks:
+  - "A legtöbb kliens Bearer-tokennel hívja ezt a címet; webkreta ugyanezt a `bff` munkamenet-sütivel és `X-CSRF: 1` fejléccel éri el."
+  - "Hiánypótlás: POST, a csatolmányok kimennek az iskolának. A törzs az ügy `azonosito`, `tipus`, `tipusKod`, `statusz` mezőit visszaküldi, és a `csatolmanyok` listát bővíti (tinta)."
+  - A tinta az ügy `statusz.kod` értéke szerint dönti el, hogy hiánypótlás kell-e (a kód `HIANYPOTLAS`-sal kezdődik).
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
       - name: id
         in: path
         required: true
+        note: Az ügy azonosítója.
+    response: EadminUgy
     errors: []
   - method: POST
-    effect: unknown
+    effect: write
     params:
       - name: id
         in: path
         required: true
-    errors: []
+        note: Az ügy azonosítója.
+      - name: azonosito
+        in: body
+        required: unknown
+      - name: tipus
+        in: body
+        required: unknown
+      - name: tipusKod
+        in: body
+        required: unknown
+      - name: csatolmanyok
+        in: body
+        required: unknown
+      - name: statusz
+        in: body
+        required: unknown
+    responseNote: A tinta csak az állapotot és az `uzenet` vagy `hibakod` mezőt nézi; a sikeres válasz törzse nem ismert.
+    errors:
+      - A tinta a válasz `uzenet` vagy `hibakod` mezőjét mutatja a felhasználónak; nem JSON-os 2xx válasznál nem biztos a sikerben, és nem ajánlja az újraküldést.
 usage:
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A könyvtár `EAdminApi.getCase` (GET) és `createRectification` (POST) függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: EAdminApi.cs
         line: 30
       - file: EAdminApi.cs
         line: 98
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A könyvtár `EAdminApiV1.getCase` (GET) és `createRectification` (POST) függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: src/api.ts
         line: 114
       - file: src/api.ts
         line: 116
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az igazolás részletes nézetéhez kéri le, és ide POST-tal küldi a hiánypótlást (`loadDetail`, `submitRectification`).
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 133
@@ -50,9 +81,12 @@ usage:
         line: 354
       - file: folio_kreta_api/lib/providers/case_provider.dart
         line: 226
+      - file: folio_kreta_api/lib/providers/case_provider.dart
+        line: 210
   - app: webkreta
     method: GET
-    state: unchecked
+    state: defined-only
+    how: A könyvtár `request` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 24

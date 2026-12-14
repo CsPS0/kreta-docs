@@ -3,104 +3,145 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kommunikacio/postaladaelemek/beerkezett
 address: confirmed
-quirks: []
+title: Beérkezett üzenetek
+summary: A bejelentkezett felhasználó beérkezett üzeneteinek listája. Egy elem a feladót, a tárgyat, a küldés idejét és az olvasottságot adja, a szöveget nem.
+why:
+  text: A kliensek a postaláda beérkezett mappáját és az olvasatlan értesítéseket ebből építik fel.
+  origin: our-reading
+quirks:
+  - "A legtöbb kliens Bearer-tokennel hívja ezt a címet; firka-extension, folio-extension és webkreta ugyanezt a `bff` munkamenet-sütivel és `X-CSRF: 1` fejléccel éri el."
+  - Az elem `azonosito` mezője a postaládaelem azonosítója, az `uzenetAzonosito` az üzeneté; az egyenkénti lekérdezés az előbbit várja (ellenorzo, naplo, tinta kódja szerint).
+  - A kreten-desktop dokumentációja szerint a naplós mobil User-Agent ennél a szolgáltatásnál kapcsolatmegszakadást okoz, ezért a kliens semleges User-Agentet küld.
+  - "A firka-extension és a folio-extension `x-uzenet-json-formatum: CamelCase` fejlécet is küld."
+  - Ugyanennek a szolgáltatásnak van régi mobil változata is, `/integration-kretamobile-api/v1/...` előtaggal (legacy csoport). A tinta-naplo ezt az `/api/v1` címet és a régi mobil előtagút is kéri.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
-    errors: []
+    response: EadminPostaladaelemLista[]
+    errors:
+      - A böngészős bővítmények 401-nél újratöltik az oldalt (firka-extension, folio-extension).
 usage:
   - app: app-legacy
     method: GET
-    state: unchecked
+    state: called
+    how: A Filc régi változatának üzenetek képernyő ezt a mappát tölti be listaként, majd az elemeket egyenként lekéri.
     evidence:
       - file: refilc_kreta_api/lib/providers/message_provider.dart
         line: 70
+      - file: refilc_kreta_api/lib/providers/message_provider.dart
+        line: 74
   - app: bru02-kreten
     method: GET
-    state: unchecked
+    state: called
+    how: A Kreten üzenetek képernyő ezt a mappát tölti be listaként, majd az elemeket egyenként lekéri.
     evidence:
       - file: lib/providers/message_provider.dart
         line: 43
+      - file: lib/providers/message_provider.dart
+        line: 50
   - app: ekreta-rs
     method: GET
-    state: unchecked
+    state: defined-only
+    how: A könyvtár `fetch_msg_oview_of_kind` függvénye kéri le mappánként; magában a tárban nem hívja semmi.
     evidence:
       - file: src/endpoints/messages.rs
         line: 63
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A beérkezett mappa megnyitásakor tölti be (`getMessageList`).
     evidence:
       - file: src/app/_services/administration.service.ts
         line: 51
+      - file: src/app/_services/administration.service.ts
+        line: 217
   - app: firka-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az üzenetoldal bővítményi változata ezzel tölti fel a beérkezett mappát.
     evidence:
       - file: messages/messages.js
         line: 51
   - app: folio
     method: GET
-    state: unchecked
+    state: called
+    how: A Folio üzenetek képernyő ezt a mappát tölti be listaként, majd az elemeket egyenként lekéri.
     evidence:
       - file: folio_kreta_api/lib/providers/message_provider.dart
         line: 70
+      - file: folio_kreta_api/lib/providers/message_provider.dart
+        line: 74
   - app: folio-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az üzenetoldal bővítményi változata ezzel tölti fel a beérkezett mappát.
     evidence:
       - file: messages/messages.js
         line: 51
   - app: kreten-desktop
     method: GET
-    state: unchecked
+    state: called
+    how: Szinkronizáláskor `messagesInbox` néven kéri le a többi adat mellett.
     evidence:
       - file: crates/kreten-core/src/sync.rs
         line: 139
   - app: micr0softstore-kreten
     method: GET
-    state: unchecked
+    state: called
+    how: Az üzenetek oldalon a kiválasztott mappa listáját ezzel tölti be (`get_messages`).
     evidence:
       - file: kreta_utils.py
         line: 398
   - app: naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A beérkezett mappa megnyitásakor tölti be.
     evidence:
       - file: src/app/_services/kreta-eugy.service.ts
         line: 44
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 282
   - app: pala
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A böngészőbővítmény akkor kéri, ha a `sajat` lista üres.
     evidence:
       - file: extension/shared/kreta_api.js
         line: 1355
   - app: radir
     method: GET
-    state: unchecked
+    state: called
+    how: Az üzenetek képernyő mappalistájához tölti be (`MessagingService.list`).
     evidence:
       - file: RadirKit/Sources/RadirKit/Messaging/Messaging.swift
         line: 125
   - app: tinta
     method: GET
-    state: unchecked
+    state: called
+    how: A Tinta üzenetek képernyő ezt a mappát tölti be listaként, majd az elemeket egyenként lekéri.
     evidence:
       - file: folio_kreta_api/lib/providers/message_provider.dart
         line: 80
+      - file: folio_kreta_api/lib/providers/message_provider.dart
+        line: 84
   - app: tinta-naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az üzenetek lekérésekor a régi mobil címmel párhuzamosan ezt is kéri, az eredményeket összefésüli; a háttérszinkron is ezt használja tartaléknak.
     evidence:
       - file: android/app/src/main/kotlin/hu/mlnlbrt/tintanaplo/KretaSyncWorker.kt
         line: 157
       - file: kreta_api/lib/src/endpoints.dart
         line: 86
+      - file: lib/services/kreta_client.dart
+        line: 2040
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A könyvtár `messages` függvénye (`inbox` mappa); magában a tárban nem hívja semmi.
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 12

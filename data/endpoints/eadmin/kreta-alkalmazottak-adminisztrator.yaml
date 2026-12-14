@@ -3,38 +3,52 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kreta/alkalmazottak/adminisztrator
 address: confirmed
+title: Adminisztrátorok címzettlistája
+summary: Az iskolai adminisztrátorok listája.
+why:
+  text: A küldő kliensek ebből töltik az adminisztrátor címzettek választóját.
+  origin: our-reading
 quirks: []
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    response: EadminAlkalmazott[]
     errors: []
 usage:
   - app: ellenorzo
     method: GET
-    state: unchecked
+    state: called
+    how: Az adminisztrátor címzettek listáját tölti be (`getAddresseeListByCategory`).
     evidence:
       - file: src/app/_services/administration.service.ts
         line: 63
+      - file: src/app/_services/administration.service.ts
+        line: 534
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A könyvtár `EAdminApi.getAdministrators` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: EAdminApi.cs
         line: 92
   - app: kreta-js
     method: GET
-    state: unchecked
+    state: defined-only
+    how: A könyvtár `EAdminApiV1.getAdministrators` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: src/api.ts
         line: 10
   - app: naplo
     method: GET
-    state: unchecked
+    state: called
+    how: Az adminisztrátor címzettek listáját tölti be.
     evidence:
       - file: src/app/_services/kreta-eugy.service.ts
         line: 56
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 460
 sources:
   - nzx

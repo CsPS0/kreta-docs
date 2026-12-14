@@ -3,38 +3,53 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kreta/alkalmazottak/oszalyfonok
 address: confirmed
-quirks: []
+title: Osztályfőnökök címzettlistája
+summary: Az osztályfőnökök listája.
+why:
+  text: A küldő kliensek ebből töltik az osztályfőnök címzettek választóját.
+  origin: our-reading
+quirks:
+  - A cím neve `oszalyfonok`, ékezet nélkül és elírva; így szerepel mindhárom kódban.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    response: EadminAlkalmazott[]
     errors: []
 usage:
   - app: ellenorzo
     method: GET
-    state: unchecked
+    state: called
+    how: Az osztályfőnök címzettek listáját tölti be (`getAddresseeListByCategory`).
     evidence:
       - file: src/app/_services/administration.service.ts
         line: 61
+      - file: src/app/_services/administration.service.ts
+        line: 534
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A könyvtár `EAdminApi.getClassMasters` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: EAdminApi.cs
         line: 122
   - app: kreta-js
     method: GET
-    state: unchecked
+    state: defined-only
+    how: A könyvtár `EAdminApiV1.getClassMasters` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: src/api.ts
         line: 14
   - app: naplo
     method: GET
-    state: unchecked
+    state: called
+    how: Az osztályfőnök címzettek listáját tölti be.
     evidence:
       - file: src/app/_services/kreta-eugy.service.ts
         line: 54
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 460
 sources:
   - nzx

@@ -3,33 +3,45 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/status
 address: confirmed
-quirks: []
+title: Szolgáltatás állapota
+summary: Az e-ügyintézés verziója, bekapcsolt funkciói és fájlkezelői.
+why:
+  text: A kliensek a fájlkezelők címét és a funkciókat ellenőrizhetik belőle.
+  origin: our-reading
+quirks:
+  - A kreta-student-ios-app dokumentációja szerint a válasz `fileHandlers` mezője említi a `files.e-kreta.hu` fájlszolgáltatót; a fájlletöltést nem rögzítették.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    response: EadminStatus
     errors: []
 usage:
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A könyvtár `EAdminApi.getStatus` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: EAdminApi.cs
         line: 170
   - app: kreta-js
     method: GET
-    state: unchecked
+    state: defined-only
+    how: A könyvtár `EAdminApiV1.getStatus` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: src/api.ts
         line: 20
   - app: kreta-student-ios-app
-    method: unknown
-    state: unchecked
+    method: GET
+    state: docs-only
+    how: A dokumentáció az átirányításos belépés utáni ellenőrzött hívásként sorolja fel; az alkalmazás kódja nem hívja.
     evidence:
       - file: api-tester/kreta_tester/runner.py
         line: 18
+      - file: api-docs/endpoints.md
+        line: 116
 sources:
   - kreta-student-ios-docs
   - nzx

@@ -2,84 +2,149 @@ id: eadmin/kommunikacio-uzenetek
 group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kommunikacio/uzenetek
-address: assumed
-quirks: []
+address: confirmed
+title: Üzenet küldése
+summary: Új üzenetet küld, vagy választ egy meglévőre. A törzs adja a tárgyat, a szöveget, a címzetteket és a csatolmányok ideiglenes azonosítóit.
+why:
+  text: A kliensek ezen keresztül írnak a tanároknak és az iskolának.
+  origin: our-reading
+quirks:
+  - "Küldés: POST, az üzenet kimegy a címzetteknek. Nem visszavonható."
+  - Az ellenorzo és a naplo választ úgy küld, hogy `elozoUzenetAzonosito` az előző üzenet azonosítója és a `cimzettLista` üres; új üzenetnél az előbbi null.
+  - A Filc-rokon kliensek (app-legacy, folio, tinta, radir) a törzsbe még `azonosito` (véletlen szám), `feladoNev`, `feladoTitulus` és `kuldesDatum` mezőt is tesznek.
+  - "Ha az iskola nem engedi a küldést, a Filc-rokon kliensek és a radir szerint a válaszban `hibakod: UzenetKuldesEngedelyRule` áll."
+  - "A tinta jegyzete szerint sok iskolában a diák csak válaszolhat: ilyenkor a címezhető típusok listája üres, a tanárok és az igazgatóság listája pedig 403-at ad („Címzett konfiguráció nem engedélyezett”)."
+  - "A pala csak tanár címzettet küld (`tipus.kod: TANAR`)."
+  - A kreta-js a `kommunikacio/uzenetek` címen kívül `kommunikacio/uzenetek/kuldhetok/korlat` lekérdezést is kínál a napi korlát megtekintésére.
+  - Ugyanennek a szolgáltatásnak van régi mobil változata is, `/integration-kretamobile-api/v1/...` előtaggal (legacy csoport).
 reviewed: false
 verified: null
 operations:
   - method: POST
-    effect: unknown
-    params: []
-    errors: []
+    effect: write
+    params:
+      - name: targy
+        in: body
+        required: unknown
+      - name: szoveg
+        in: body
+        required: unknown
+        note: HTML is lehet.
+      - name: cimzettLista
+        in: body
+        required: unknown
+        note: "Elemei: azonosito, kretaAzonosito, nev, tipus."
+      - name: csatolmanyok
+        in: body
+        required: unknown
+        note: "Elemei: fajlNev, fajl.ideiglenesFajlAzonosito, iktatoszam."
+      - name: elozoUzenetAzonosito
+        in: body
+        required: unknown
+        note: Válasznál az előző üzenet azonosítója.
+      - name: Content-Type
+        in: header
+        required: unknown
+        note: application/json.
+    responseNote: A sikeres küldés törzse üres is lehet (tinta); hibánál a törzs `hibakod` mezője jelzi az okot. Más alakja nem ismert.
+    errors:
+      - "UzenetKuldesEngedelyRule: az iskola nem engedi a diáknak az üzenetküldést (app-legacy, radir, tinta)."
 usage:
   - app: app-legacy
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Új üzenet küldése a diák nézetből (`sendMessage`).
     evidence:
       - file: refilc_kreta_api/lib/client/api.dart
         line: 129
+      - file: refilc_kreta_api/lib/providers/message_provider.dart
+        line: 266
   - app: bru02-kreten
-    method: unknown
-    state: unchecked
+    method: POST
+    state: defined-only
+    how: Csak definíció (`sendMessage`); a kód nem hívja.
     evidence:
       - file: lib/client/api.dart
         line: 70
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Új üzenet és válasz küldése (`sendNewMessage`, `replyToMessage`).
     evidence:
       - file: src/app/_services/administration.service.ts
         line: 76
+      - file: src/app/_services/administration.service.ts
+        line: 415
+      - file: src/app/_services/administration.service.ts
+        line: 468
   - app: folio
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Új üzenet küldése (`sendMessage`).
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 149
+      - file: folio_kreta_api/lib/providers/message_provider.dart
+        line: 232
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: POST
+    state: defined-only
+    how: A könyvtár `EAdminApi.sendMessage` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: EAdminApi.cs
         line: 207
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: POST
+    state: defined-only
+    how: A könyvtár `EAdminApiV1.sendMessage` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: src/api.ts
         line: 26
   - app: naplo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Új üzenet és válasz küldése (`sendNewMessage`, `replyToMessage`).
     evidence:
       - file: src/app/_services/kreta-eugy.service.ts
         line: 69
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 413
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 439
   - app: novynaplo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: defined-only
+    how: Csak definíció; az `AdminEndpoints` osztályt a kód sehol sem használja.
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 58
   - app: pala
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Az üzenetíró nézet küldés gombja (bővítmény és Dart kliens).
     evidence:
       - file: extension/shared/kreta_api.js
         line: 1471
       - file: lib/api/api.dart
         line: 159
+      - file: lib/api/client.dart
+        line: 867
   - app: radir
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Üzenet küldése a kiválasztott tanároknak vagy az igazgatóságnak (`MessagingService.send`).
     evidence:
       - file: RadirKit/Sources/RadirKit/Messaging/Messaging.swift
         line: 171
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Új üzenet küldése csatolmányokkal (`sendMessage`).
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 219
+      - file: folio_kreta_api/lib/providers/message_provider.dart
+        line: 361
 sources:
   - ekreta-docs-v3
   - nzx

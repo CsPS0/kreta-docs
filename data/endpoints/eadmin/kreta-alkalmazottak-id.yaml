@@ -3,7 +3,14 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kreta/alkalmazottak/{}
 address: assumed
-quirks: []
+addressNote: Egyetlen kliens sem hívja. A gyűjtő a radir `alkalmazottak/\(path)` sablonját (`tanar` vagy `igazgatosag`) azonosítónak olvasta; a radir ténylegesen a `tanar` és az `igazgatosag` címet kéri.
+title: Alkalmazott azonosító alapján
+summary: Egy alkalmazott lekérése azonosító alapján; hívó kliens nincs.
+why:
+  text: A szerzők nem írják le, miért.
+  origin: our-reading
+quirks:
+  - A radir egyetlen usage-át a gyűjtő tévesen ide sorolta; az a `kreta-alkalmazottak-tanar` és `kreta-alkalmazottak-igazgatosag` végponthoz tartozik.
 reviewed: false
 verified: null
 operations:
@@ -13,12 +20,7 @@ operations:
       - name: id
         in: path
         required: true
+    responseNote: Egy kliens sem hívja, ezért a metódus és a válasz nem ismert.
     errors: []
-usage:
-  - app: radir
-    method: unknown
-    state: unchecked
-    evidence:
-      - file: RadirKit/Sources/RadirKit/Messaging/Messaging.swift
-        line: 155
+usage: []
 sources: []

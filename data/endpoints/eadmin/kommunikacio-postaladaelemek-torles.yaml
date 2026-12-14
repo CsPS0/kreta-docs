@@ -2,70 +2,102 @@ id: eadmin/kommunikacio-postaladaelemek-torles
 group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kommunikacio/postaladaelemek/torles
-address: assumed
-quirks: []
+address: confirmed
+title: Üzenet végleges törlése
+summary: Postaládaelemeket töröl véglegesen, a kuka tartalmából.
+why:
+  text: A kuka ürítésénél használják a kliensek.
+  origin: our-reading
+quirks:
+  - "Nem visszavonható: a törölt elemek nem állíthatók vissza."
+  - "Az azonosítókat a kliensek különbözőképp adják át: az ellenorzo, a naplo és a tinta a `postaladaElemAzonositok` paramétert ismétli elemenként; a kreta-api vesszővel elválasztott értéket készít, de a ciklusa a tömböt fűzi hozzá az elem helyett; a kreta-js tömbként adja át az HTTP-könyvtárnak."
+  - A tinta és a kreta-api `isKuka` paramétert is küld, az ellenorzo és a naplo nem.
 reviewed: false
 verified: null
 operations:
   - method: DELETE
-    effect: unknown
-    params: []
+    effect: write
+    params:
+      - name: postaladaElemAzonositok
+        in: query
+        required: unknown
+        note: Az azonosítók; ismételt paraméterként.
+      - name: isKuka
+        in: query
+        required: unknown
+        note: A tinta true-val küldi; az ellenorzo nem.
+    responseNote: A kliensek csak az állapotkódot nézik; a válasz törzsének alakja nem ismert.
     errors: []
 usage:
   - app: app-legacy
-    method: unknown
-    state: unchecked
+    method: DELETE
+    state: defined-only
+    how: Csak definíció (`deleteMessage`); a kód nem hívja.
     evidence:
       - file: refilc_kreta_api/lib/client/api.dart
         line: 142
   - app: bru02-kreten
-    method: unknown
-    state: unchecked
+    method: DELETE
+    state: defined-only
+    how: Csak definíció (`deleteMessage`); a kód nem hívja.
     evidence:
       - file: lib/client/api.dart
         line: 79
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: DELETE
+    state: called
+    how: A kuka kiürítése, véglegesen töröl (`deleteMessages`).
     evidence:
       - file: src/app/_services/administration.service.ts
         line: 56
+      - file: src/app/_services/administration.service.ts
+        line: 309
   - app: folio
-    method: unknown
-    state: unchecked
+    method: DELETE
+    state: defined-only
+    how: Csak definíció (`deleteMessage`); a kód nem hívja.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 162
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: DELETE
+    state: defined-only
+    how: A könyvtár `EAdminApi.deleteMessagePermanently` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: EAdminApi.cs
         line: 46
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: DELETE
+    state: defined-only
+    how: A könyvtár `EAdminApiV1.deleteMessagePermanently` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: src/api.ts
         line: 4
   - app: naplo
-    method: unknown
-    state: unchecked
+    method: DELETE
+    state: called
+    how: A kuka kiürítése, véglegesen töröl (`deleteMessages`).
     evidence:
       - file: src/app/_services/kreta-eugy.service.ts
         line: 49
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 352
   - app: novynaplo
-    method: unknown
-    state: unchecked
+    method: DELETE
+    state: defined-only
+    how: Csak definíció; az `AdminEndpoints` osztályt a kód sehol sem használja.
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 70
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: DELETE
+    state: called
+    how: Végleges törlés a kukából (`deletePermanently`), utána frissíti a kuka mappát.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 237
+      - file: folio_kreta_api/lib/providers/message_provider.dart
+        line: 190
 sources:
   - ekreta-docs-v3
   - nzx

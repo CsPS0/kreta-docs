@@ -3,34 +3,47 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kreta/gyerekemadatok
 address: confirmed
-quirks: []
+title: A gyermek adatai
+summary: A gondviselői fiókhoz tartozó gyermek neve, oktatási azonosítója és osztálya.
+why:
+  text: A mulasztásigazolás űrlapja ebből tölti elő a tanuló adatait.
+  origin: our-reading
+quirks:
+  - A tinta jegyzete szerint a mulasztásigazolás (TMGI-ügy) a gondviselői fiók funkciója.
+  - A kreta-js az oktatási azonosítót számnak írja, a tinta szövegként kezeli.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    response: EadminGyerekAdat
     errors: []
 usage:
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A könyvtár `EAdminApi.getChildData` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: EAdminApi.cs
         line: 116
   - app: kreta-js
     method: GET
-    state: unchecked
+    state: defined-only
+    how: A könyvtár `EAdminApiV1.getChildData` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: src/api.ts
         line: 13
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az igazolás-beküldő nézet a gyermek adatait ebből tölti elő.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 232
       - file: folio_kreta_api/lib/models/justification.dart
         line: 31
+      - file: folio_kreta_api/lib/providers/case_provider.dart
+        line: 138
 sources:
   - nzx

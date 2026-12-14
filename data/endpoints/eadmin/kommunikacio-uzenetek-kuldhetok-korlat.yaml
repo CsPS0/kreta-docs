@@ -3,24 +3,34 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kommunikacio/uzenetek/kuldhetok/korlat
 address: assumed
-quirks: []
+addressNote: Csak a két könyvtár (kreta-api, kreta-js) definiálja, egyik sem hívja; a címet más forrás nem erősíti meg.
+title: Küldési korlát
+summary: Megadja, hogy a felhasználó csak egy címzettnek írhat-e, van-e napi korlátja, és még hány üzenetet küldhet aznap.
+why:
+  text: A küldő felület ebből tudhatja, mennyit és kinek engedhet írni.
+  origin: our-reading
+quirks:
+  - "A(z) kreta-api és kreta-js kliens `X-Uzenet-Lokalizacio: hu-HU` fejlécet is küld ide; hogy a szerver megköveteli-e, nem ismert."
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
+    response: EadminKuldesiKorlat
     errors: []
 usage:
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A könyvtár `EAdminApi.getMessageLimitations` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: EAdminApi.cs
         line: 152
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A könyvtár `EAdminApiV1.getMessageLimitations` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: src/api.ts
         line: 18

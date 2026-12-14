@@ -2,27 +2,41 @@ id: eadmin/kommunikacio-adatbekerok-kitolto
 group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kommunikacio/adatbekerok/kitolto
-address: assumed
-quirks: []
+address: confirmed
+title: Kitöltendő adatbekérések
+summary: A felhasználónak kiküldött adatbekérések (kérdőívek) listája, állapottal, határidővel és a visszajelzés állapotával.
+why:
+  text: A kliensek a kérdőívek listáját és határidejét jelenítik meg.
+  origin: our-reading
+quirks:
+  - "A legtöbb kliens Bearer-tokennel hívja ezt a címet; webkreta ugyanezt a `bff` munkamenet-sütivel és `X-CSRF: 1` fejléccel éri el."
+  - Az `isLezartakIs=true` lekérdezési paraméter a lezárt adatbekéréseket is hozza; a pala előbb azzal, aztán nélküle kéri, és az első nem üres választ használja.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: isLezartakIs
+        in: query
+        required: unknown
+        note: "true: a lezártak is."
+    response: EadminWebAdatbekeres[]
     errors: []
 usage:
   - app: pala
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kérdőívek lap listáját tölti vele (`getQuestionnaires`).
     evidence:
       - file: extension/shared/kreta_api.js
         line: 1500
       - file: extension/shared/kreta_api.js
         line: 1503
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A könyvtár `dataRequests` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 20

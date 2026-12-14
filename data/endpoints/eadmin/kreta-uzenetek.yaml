@@ -3,20 +3,22 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kreta/uzenetek
 address: assumed
-quirks: []
+addressNote: A cím egyetlen kódban vagy dokumentációban sem szerepel `/api/v1` előtaggal. A kreta-student-ios-app dokumentációja csak a `https://eugyintezes.e-kreta.hu/kreta/uzenetek` weboldalt említi (átirányítás bejelentkezéskor); a gyűjtő ezt olvasta API-címnek.
+title: Üzenetek oldala (téves)
+summary: "Nem API-cím: a dokumentáció egyetlen weboldal-átirányítást ír le; hívó kliens nincs."
+why:
+  text: A szerzők nem írják le, miért.
+  origin: our-reading
+quirks:
+  - A gyűjtő téves olvasatából maradt végpont; a valódi oldal a `/uzenetek` (eadmin-web csoport).
 reviewed: false
 verified: null
 operations:
   - method: unknown
     effect: unknown
     params: []
+    responseNote: Nincs ilyen API-cím, ezért a metódus és a válasz nem ismert.
     errors: []
-usage:
-  - app: kreta-student-ios-app
-    method: unknown
-    state: docs-only
-    evidence:
-      - file: api-docs/authentication.md
-        line: 68
+usage: []
 sources:
   - kreta-student-ios-docs

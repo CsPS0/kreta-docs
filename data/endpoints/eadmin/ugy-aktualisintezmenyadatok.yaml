@@ -3,42 +3,57 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/ugy/aktualisIntezmenyAdatok
 address: confirmed
-quirks: []
+title: Az iskola adatai
+summary: "Az e-ügyintézés szerinti aktuális intézmény: neve, OM-azonosítója, címe, tankerülete és hogy az üzenetkezelés elérhető-e."
+why:
+  text: A kliensek az iskola nevét és az üzenetkezelés elérhetőségét ebből jelenítik meg.
+  origin: our-reading
+quirks:
+  - "A legtöbb kliens Bearer-tokennel hívja ezt a címet; webkreta ugyanezt a `bff` munkamenet-sütivel és `X-CSRF: 1` fejléccel éri el."
+  - Az `IsUzenetKezelesElerheto` mező nagy kezdőbetűvel jön.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    response: EadminIntezmenyAdat
     errors: []
 usage:
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A könyvtár `EAdminApi.getCurrentInstitutionDetails` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: EAdminApi.cs
         line: 128
   - app: kreta-js
     method: GET
-    state: unchecked
+    state: defined-only
+    how: A könyvtár `EAdminApiV1.getCurrentInstitutionDetails` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: src/api.ts
         line: 15
   - app: kreta-student-ios-app
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az alkalmazás repójának `api-tester` kliense kéri le a munkamenet-sütivel; az iskola adatait a profilnézethez dokumentálják.
     evidence:
       - file: api-tester/kreta_tester/client.py
         line: 357
   - app: naplo
     method: GET
-    state: unchecked
+    state: called
+    how: Belépéskor lekéri és elmenti az iskola e-ügyintézési adatait (`getInstituteDetails`).
     evidence:
       - file: src/app/_services/kreta-eugy.service.ts
         line: 43
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 253
   - app: webkreta
     method: GET
-    state: unchecked
+    state: defined-only
+    how: A könyvtár `institution` függvénye; magában a tárban nem hívja semmi.
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 8
