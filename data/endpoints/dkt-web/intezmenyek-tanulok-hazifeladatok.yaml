@@ -41,7 +41,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "Nyilvános könyvtári metódus: A feladatlista lekérdezése (api.homework); az all beállítással mindkét fajtát lekéri (assignments.ts:27)."
+    how: "Nyilvános könyvtári metódus: a feladatlista lekérdezése (api.homework); az all beállítással mindkét fajtát lekéri (assignments.ts:27)."
     evidence:
       - file: src/dkt/assignments.ts
         line: 27

@@ -27,7 +27,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "Nyilvános könyvtári metódus: A tanár üzenőfalát kéri le (api.board, client.ts:16); a hírfolyam is ezt hívja, ha a tanárnak nincs ismert üzenőfal-azonosítója (messaging.ts:72, teachers.ts:11)."
+    how: "Nyilvános könyvtári metódus: a tanár üzenőfalát kéri le (api.board, client.ts:16); a hírfolyam is ezt hívja, ha a tanárnak nincs ismert üzenőfal-azonosítója (messaging.ts:72, teachers.ts:11)."
     evidence:
       - file: src/dkt/client.ts
         line: 16

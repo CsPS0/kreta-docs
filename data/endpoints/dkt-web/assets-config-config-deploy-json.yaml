@@ -23,7 +23,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "Nyilvános könyvtári metódus: A DKT-munkamenet kiépítésének első kérése (sign-in.ts:20)."
+    how: "A webkreta könyvtár belső belépési lépése: a DKT-munkamenet kiépítésének első kérése (sign-in.ts:20)."
     evidence:
       - file: src/dkt/endpoints.ts
         line: 12

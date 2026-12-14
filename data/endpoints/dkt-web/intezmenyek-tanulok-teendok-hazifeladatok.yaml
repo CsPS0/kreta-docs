@@ -23,7 +23,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "Nyilvános könyvtári metódus: A teendők házi feladat fajtája (api.todos, assignments.ts:84)."
+    how: "Nyilvános könyvtári metódus: a teendők házi feladat fajtája (api.todos, assignments.ts:84)."
     evidence:
       - file: src/dkt/assignments.ts
         line: 84

@@ -38,7 +38,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "Nyilvános könyvtári metódus: A tanuló adatlapja (api.me, profile.ts:7)."
+    how: "Nyilvános könyvtári metódus: a tanuló adatlapja (api.me, profile.ts:7)."
     evidence:
       - file: src/dkt/endpoints.ts
         line: 16

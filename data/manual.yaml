@@ -415,8 +415,8 @@ ignore:
   - {"app":"kreta-tui","file":"src/api/client.rs","line":193,"reason":"the line is evidence of /dktapi/intezmenyek/tanulok/oraifeladatok/beadasok/id/fajlok/id, not of intezmenyek-tanulok-id-beadasok-id-fajlok-id"}
   - {"app":"kreta-tui","file":"src/api/client.rs","line":257,"reason":"A manual test at the end of the client, not part of the app; the real requests are the ones the audit lists."}
   - {"app":"kreta-tui","file":"src/api/client.rs","line":263,"reason":"A manual test at the end of the client, not part of the app; the real requests are the ones the audit lists."}
-  - {"app":"kreta-tui","file":"src/app.rs","line":1051,"reason":"the line is evidence of /dktapi/intezmenyek/tanulok/oraifeladatok/id/fajlok/id, not of intezmenyek-tanulok-id-id-fajlok-id"}
-  - {"app":"kreta-tui","file":"src/app.rs","line":1052,"reason":"the line is evidence of /dktapi/intezmenyek/tanulok/oraifeladatok/beadasok/id/fajlok/id, not of intezmenyek-tanulok-id-beadasok-id-fajlok-id"}
+  - {"app":"kreta-tui","file":"src/app.rs","line":1051,"reason":"the line builds an address prefix only; the request goes to the /url endpoint"}
+  - {"app":"kreta-tui","file":"src/app.rs","line":1052,"reason":"the line builds an address prefix only; the request goes to the /url endpoint"}
   - {"app":"kreten-desktop","file":"crates/kreten-core/src/auth.rs","line":66,"reason":"The callback path is only inside the ReturnUrl parameter of the login page here; the line is evidence of /Account/Login."}
   - {"app":"micr0softstore-kreten","file":"kreta_utils.py","line":136,"reason":"The callback path is only the ReturnUrl value of the login page here; the line is evidence of /Account/Login."}
   - {"app":"naplo","file":"src/app/_services/kreta-eugy.service.ts","line":65,"reason":"The code requests the form with the id appended; the extractor reads the map entry without it."}

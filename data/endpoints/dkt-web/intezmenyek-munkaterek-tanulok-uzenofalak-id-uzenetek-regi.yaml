@@ -33,7 +33,7 @@ usage:
   - app: webkreta
     method: POST
     state: called
-    how: "Nyilvános könyvtári metódus: A munkatér üzeneteinek lapozása (api.workspaceMessages); a kérést a history() küldi (messaging.ts:31 és :57)."
+    how: "Nyilvános könyvtári metódus: a munkatér üzeneteinek lapozása (api.workspaceMessages); a kérést a history() küldi (messaging.ts:31 és :57)."
     evidence:
       - file: src/dkt/endpoints.ts
         line: 57

@@ -35,7 +35,7 @@ usage:
   - app: webkreta
     method: POST
     state: called
-    how: "Nyilvános könyvtári metódus: A hírfolyam lapozása (messaging.ts:31 és :74)."
+    how: "Nyilvános könyvtári metódus: a hírfolyam lapozása (messaging.ts:31 és :74)."
     evidence:
       - file: src/dkt/endpoints.ts
         line: 53
