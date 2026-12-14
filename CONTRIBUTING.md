@@ -4,56 +4,63 @@ Az oldal szövege magyar, a kód, az azonosítók, a fájlnevek és az adatkulcs
 
 ## Egy adatfájl
 
-Egy végpont egy fájl: `data/endpoints/<csoport>/<név>.yaml`. Rövid példa:
+Egy végpont egy fájl: `data/endpoints/<csoport>/<név>.yaml`. Ez a valódi `data/endpoints/mobile/profil-aktiv.yaml` fájl:
 
 ```yaml
-id: mobile/sajat-ertekelesek
+id: mobile/profil-aktiv
 group: mobile
 host: school
-path: /ellenorzo/V3/Sajat/Ertekelesek
+path: /ellenorzo/v3/profil/aktiv
 address: confirmed
-title: Értékelések
-summary: A bejelentkezett diák jegyei.
-quirks: []
+title: Alkalmazáshasználat jelzése
+summary: A neve szerint azt jelzi a szervernek, hogy a felhasználó éppen használja az alkalmazást.
+why:
+  text: A vizsgált kliensek közül csak a kreta-api könyvtárban szerepel. Nem ismert, hogy valamelyik alkalmazás használja-e.
+  origin: our-reading
+quirks:
+  - A kreta-api `postAppUsage` néven, törzs nélkül küldi. Hogy a szerver mire használja, nem ismert.
 reviewed: false
 verified: null
 operations:
-  - method: GET
-    effect: read
+  - method: POST
+    effect: write
     params: []
+    responseNote: Nem ismert; egyik kliens sem olvas ki belőle adatot.
     errors: []
 usage:
-  - app: pelda-app
-    method: GET
+  - app: kreta-api
+    method: POST
     state: called
-    how: A `getGrades` függvény hívja.
+    how: A könyvtár `postAppUsage` függvénye küldi el, törzs nélkül.
     evidence:
-      - file: lib/api/client.dart
-        line: 120
-sources: []
+      - file: MobileApi.cs
+        line: 200
+sources:
+  - nzx
 ```
 
-A szerkezetet a `packages/schema/src/types.ts` írja le, és a `bun run check` ellenőrzi. A sorrend és a kulcsok neve kötött.
+A szerkezetet a `packages/schema/src/types.ts` írja le, és a `bun run check` ellenőrzi. A `usage.app` értéke egy létező program neve a `data/apps/` mappából. A `sources` a `data/sources.yaml` forrásainak nevét sorolja fel. A `verified` csak akkor nem `null`, ha valaki saját fiókkal ellenőrizte, és megadja a dátumot és a fiókok számát (`date`, `accounts`). A `bun run check --complete` kéri a `why` mezőt, és a válaszhoz vagy egy `response` mezőlistát (a `data/fields/` mappából), vagy egy `responseNote` magyarázatot.
 
 ## Állapotok és hatás
 
-- `usage.state`: `called` (a kód meghívja), `defined-only` (megvan, de semmi nem hívja), `docs-only` (csak dokumentáció említi), `unchecked` (az import találta, még senki nem nézte meg).
-- `operations.effect`: `read` (csak olvas), `write` (módosít vagy küld valamit), `unknown` (nem ismert). Ha bizonytalan vagy, `unknown`; ne tippelj.
-- Ami nem ismert, azt hagyd üresen vagy `unknown`-ra: az oldal `Nem ismert`-et ír ki.
+- `usage.state`: `called` (a kód meghívja), `defined-only` (megvan, de semmi nem hívja, vagy ki van kommentezve), `docs-only` (csak dokumentáció említi), `unchecked` (az import találta, még senki nem nézte meg).
+- `operations.effect`: `read` (csak olvas), `write` (módosít vagy küld valamit), `unknown` (nem ismert).
+- Ha valami nem ismert, ne találd ki: a módszer és a hatás lehet `unknown`, de a `responseNote`-ban röviden írd le, mit nem tudunk. A `bun run check --complete` ezt kéri. Az oldal ilyenkor `Nem ismert`-et ír ki.
 
 ## Bizonyíték
 
-- Minden hívásnak van `file` és `line` bizonyítéka a rögzített commitban (`data/repos.yaml`). A sornak magát a címet kell tartalmaznia; az ellenőrzés a `bun run collect evidence` paranccsal fut.
+- Egy hívás bizonyítékai (`file` és `line`) a rögzített commitban (`data/repos.yaml`) vannak, és legalább az egyik sornak magát a címet kell tartalmaznia. Az ellenőrzés a `bun run collect evidence` paranccsal fut.
 - Dokumentációra webcímmel (`url`, `readOn` dátummal) hivatkozz.
 - A megbízhatóságot nem írjuk be: a függetlenül dolgozó forráscsaládok számából számolja az oldal. Ugyanannak a családnak két programja egy erősségnek számít.
-- A `verified` csak akkor nem `null`, ha valaki saját fiókkal, dátummal ellenőrizte.
+- A `data/history.yaml` eseményeihez (`date`, `kind`, `title`, `text`) legalább egy forrás kell, `url` és teljes dátumú `readOn` mezővel, és az eseményeknek időrendben kell állniuk.
+- A `data/manual.yaml` a mintakereső által nem talált címeket és a kihagyandó sorokat sorolja fel, a `data/corrections.yaml` a téves olvasatok javításait. Mindegyik bejegyzés indoklást kér.
 
 ## Szabályok
 
 - Nem másolunk szöveget, kódot vagy mintaválaszt licenc nélküli forrásból. A Firka és a tinta-naplo (CC BY-NC-SA) is csak tényforrás. Saját szavaiddal írj.
 - Nem írunk valódi személyre vonatkozó adatot: se nevet, se jegyet, se azonosítót, se jelszót, se tokent. A mintaértékek kitaláltak.
 - Valódi iskolakód nem kerül be, csak közismert példa (például `klik123`).
-- Az `data/excluded-sources.yaml` azokat a fájlokat sorolja fel, amelyekre nem hivatkozunk (belépési adat, captcha-megoldó kód, valódi személy tesztadatai). Ilyen fájlt nem olvasunk, nem linkelünk és nem használunk bizonyítéknak. Az indoklás nem idéz értéket.
+- A `data/excluded-sources.yaml` azokat a fájlokat sorolja fel, amelyekre nem hivatkozunk (belépési adat, captcha-megoldó kód, valódi személy tesztadatai). Ilyen fájlt nem olvasunk, nem linkelünk és nem használunk bizonyítéknak. Az indoklás nem idéz értéket. A lista fájlútvonalakra szól: ha egy tároló új commitra kerül, és egy ilyen fájl átnevezése után más néven jelenik meg, a listát frissíteni kell.
 - Nincs Kréta-logó, és nem készítünk a belépő oldalhoz hasonlót.
 - Nem küldünk kérést KRÉTA-szervernek, és letöltött tárolóból semmit nem futtatunk.
 
@@ -71,7 +78,7 @@ bun test
 node apps/site/scripts/check-contrast.mjs
 ```
 
-A CI (`.github/workflows/ci.yml`) ugyanezt futtatja, titok és hálózati hozzáférés nélkül a KRÉTA felé. A letöltött tárolókat igénylő tesztek a `.cache` nélkül kihagyják magukat.
+A `bun test` előtt futtasd le a `bun run build` parancsot: az oldal tesztjei az elkészült oldalt olvassák. A CI (`.github/workflows/ci.yml`) ugyanezt futtatja. A CI nem használ titkot, és nem küld kérést KRÉTA-szervernek. A letöltött tárolókat igénylő tesztek a `.cache` mappa nélkül korán visszatérnek, és sikeresnek számítanak.
 
 ## Commit
 

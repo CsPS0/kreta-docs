@@ -2,11 +2,11 @@
 
 Magyar nyelvű, statikus referenciaoldal a KRÉTA iskolai rendszer nem hivatalos, ismert végpontjairól: melyik cím mire való, milyen paramétert vár, mit ad vissza, és melyik nyílt forrású program hívja meg.
 
-Nem hivatalos oldal. Nincs kapcsolatban a KRÉTA üzemeltetőivel. Az oldal nem tárol és nem közvetít KRÉTA-adatot: nem kér bejelentkezést, nem hív KRÉTA-szervert, nincs benne követés, fiók vagy süti.
+Nem hivatalos oldal. Nincs kapcsolatban a KRÉTA üzemeltetőivel. Az oldal nem tárol és nem közvetít KRÉTA-adatot: nem kér bejelentkezést, nem hív KRÉTA-szervert, nincs benne követés, fiók vagy süti. A téma választását a böngésző helyben tárolja.
 
 ## Honnan származnak az adatok
 
-Minden állítás mellett ott van, hogy melyik nyílt forrású program melyik fájljának melyik sorában látszik (rögzített commit mellett), vagy melyik dokumentáció írja. Amit senki nem erősít meg, azt az oldal így jelzi: `Nem ismert`. A megbízhatóság a függetlenül dolgozó forráscsaládok számából jön, nem becslésből.
+A hívásoknál odaírjuk, melyik nyílt forrású program melyik fájljának melyik sorában látszik a cím (rögzített commit mellett), a leírásoknál pedig azt a dokumentációt, amelyik írja. Az összefoglalókat és a magyarázatokat mi írtuk, nem idézetek. Ahol a módszer, a paraméterek vagy a válasz nem ismert, ott az oldal ezt `Nem ismert` felirattal jelzi, és nem találgat. A megbízhatóság a függetlenül dolgozó forráscsaládok számából jön, nem becslésből.
 
 ## Futtatás
 
@@ -16,7 +16,7 @@ Kell hozzá a [bun](https://bun.sh) 1.4.5 (lásd `.bun-version`) és a Node.
 bun install
 bun run dev          # fejlesztői szerver
 bun run build        # statikus oldal az apps/site/out mappába
-bun test             # tesztek
+bun test             # tesztek (előtte futtasd a bun run build parancsot)
 bun run typecheck    # típusellenőrzés
 bun run lint         # kódellenőrzés
 bun run check        # az adatfájlok ellenőrzése
@@ -41,6 +41,9 @@ A `data/` mappában, YAML fájlokban:
 - `data/apps/<név>.yaml`: a vizsgált programok
 - `data/repos.yaml`: a tárolók és a rögzített commitok
 - `data/sources.yaml`: dokumentációs források
+- `data/history.yaml`: a Történet oldal eseményei; mindegyikhez kell legalább egy forrás és olvasási dátum
+- `data/fields/`: a válaszok mezőlistái, kitalált mintával
+- `data/manual.yaml`, `data/corrections.yaml`: kézzel javított vagy kihagyott címek az importhoz
 - `data/left-out.yaml`: ami nem végpont, indoklással
 - `data/excluded-sources.yaml`: fájlok, amelyekre nem hivatkozunk
 
