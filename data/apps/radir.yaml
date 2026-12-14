@@ -10,4 +10,5 @@ status: unknown
 statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik; az utolsó változtatás dátuma önmagában nem bizonyíték.
 license: AGPL-3.0
 lastActive: "2026-12-08"
+login: Webnézetben nyitja meg a Kréta belépő oldalát, és PKCE értékkel váltja tokenre a kapott kódot. A tokent a frissítő tokennel újítja meg. Kijelentkezéskor vissza is vonja.
 summary: Natív iOS Kréta-kliens SwiftUI-ban jegyekkel, átlagokkal, órarenddel, házi feladatokkal és üzenetekkel.

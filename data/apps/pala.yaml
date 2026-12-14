@@ -10,4 +10,5 @@ status: working
 statusReason: A változásnapló 2.0.0 kiadása 2026-11-05-re datált.
 license: MIT
 lastActive: "2026-11-19"
+login: A felhasználó a Kréta oldalán, böngészőben vagy webnézetben lép be, vagy a saját űrlapon adja meg a nevét és a jelszavát. A tokent megújítja, kijelentkezéskor visszavonja.
 summary: Ingyenes, nyílt forráskódú Kréta-kliens böngészőbővítményként, mobil-, terminál- és asztali alkalmazásként.

@@ -10,4 +10,5 @@ status: working
 statusReason: A v0.2.1 kiadás 2026-12-07-én jelent meg.
 license: MIT
 lastActive: "2026-12-07"
+login: Saját űrlapján kéri a nevet és a jelszót, majd ezekkel végigmegy a Kréta belépő oldalán, és PKCE értékkel kap tokent. A tokent a frissítő tokennel újítja meg. Kijelentkezéskor vissza is vonja.
 summary: Rustban írt, gyors terminálos Kréta-kliens áttekintéssel, jegyekkel, órarenddel, hiányzásokkal és teendőkkel.

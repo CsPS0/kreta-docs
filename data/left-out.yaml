@@ -26,3 +26,13 @@
   reason: Csak a sulihub megjegyzéseiben szerepel, amelyek szerint tanulói fiókkal 403-as választ ad; a kód nem kéri le.
 - path: "{school}/ellenorzo/v3/sajat/tanulo"
   reason: Csak a sulihub megjegyzéseiben szerepel, amelyek szerint tanulói fiókkal 403-as választ ad; a kód nem kéri le.
+- path: eugyintezes.e-kreta.hu/api/v1/kreta/alkalmazottak/{}
+  reason: "Csak egy sablon a radir kódjában: az alkalmazott neve helyén a `tanar` vagy az `igazgatosag` szó áll, azonosító nem. Ezt a két címet külön végpont írja le."
+- path: eugyintezes.e-kreta.hu/api/v1/kreta/uzenetek
+  reason: "Nem adatcím: a kreta-student-ios-app dokumentációja a belépés után a `/kreta/uzenetek` weboldalra irányító átirányítást írja le."
+- path: eugyintezes.e-kreta.hu/api/v1/kommunikacio/uzenetek/{}
+  reason: "Egyetlen kliens sem kéri le ezt a címet az új e-ügyintézési API-n; a régi mobil előtagú változatot a neo-naplo használja, az más csoportban van."
+- path: eugyintezes.e-kreta.hu/api/v1/kommunikacio/uzenetek/sajat
+  reason: "Egyetlen kliens sem kéri le ezt a címet az új e-ügyintézési API-n; a régi mobil előtagú változatot a neo-naplo használja, az más csoportban van."
+- path: eugyintezes.e-kreta.hu/api/v1/kommunikacio/postaladaelemek
+  reason: "Önmagában senki nem kéri le: a kliensek ehhez fűzik hozzá a mappa nevét vagy az azonosítót, a dokumentáció csak közös gyökérként említi."

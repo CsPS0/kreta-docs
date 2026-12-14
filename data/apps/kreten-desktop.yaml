@@ -10,4 +10,5 @@ status: unknown
 statusReason: A README maga figyelmeztet, hogy éles fiókos és Windows-futtatási ellenőrzés nem történt; a 2026-11-13-i kiadás ezt nem pótolja.
 license: null
 lastActive: "2026-11-13"
+login: Külön ablakban nyitja meg a Kréta belépő oldalát, és PKCE értékkel váltja tokenre a kapott kódot. A tokent a frissítő tokennel újítja meg.
 summary: Linuxon, Windowson és macOS-en futó, helyi adattárolású Kréta-kliens (Rust és Tauri).

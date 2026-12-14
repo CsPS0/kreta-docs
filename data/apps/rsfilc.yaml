@@ -10,4 +10,5 @@ status: working
 statusReason: A v0.13.4 kiadás 2026-11-01-én jelent meg a Codebergen.
 license: MIT
 lastActive: "2026-11-01"
+login: "Az ekreta-rs könyvtárral lép be: a terminálban bekért jelszóval megy végig a Kréta belépő oldalán. A tokent a frissítő tokennel újítja meg."
 summary: Rustban írt konzolos Kréta-kliens; a Kréta felé csak az ekreta-rs könyvtáron át kérdez, ezért a végpontoknál nem szerepel.

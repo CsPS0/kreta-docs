@@ -5,9 +5,10 @@ commit: "8f6997c5197a46cc1c85a7f7535850e64329d6ad"
 name: (ÚJ) Kréta API
 kind: tool
 family: filc-firka
-familyReason: Ugyanaz a készítő (B3ni15), mint a Radír alkalmazásé; a README három dokumentációt sorol fel (boapps, nzx.hu, ekreta-docs-v3), ezek közül egyik családjához sem soroltuk külön.
+familyReason: Ugyanaz a készítő (B3ni15), mint a Radíré, amely a README-je szerint a Filc, a reFilc és a Firka munkájára épül.
 status: unknown
 statusReason: Az utolsó kiadása 2025-02-13-án volt, 2026-ból nincs kiadás vagy változásnapló; az utolsó változtatás dátuma önmagában nem bizonyíték.
 license: null
 lastActive: "2025-11-03"
-summary: Node.js szerver, amely böngészőt utánozva szerez hozzáférési tokent a Kréta bejelentkezésből.
+login: A belépést a saját szervere végzi. A megújításhoz külön útvonala van.
+summary: Node.js szerver, amely a Kréta API-hoz ad hozzáférési tokent, és meg is újítja.
