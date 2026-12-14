@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { loadDataset, type Dataset, type Problem } from "@kreta-docs/schema";
+import { loadDataset, type Dataset, type Group, type Problem } from "@kreta-docs/schema";
 import { canonical } from "./canonical.ts";
 import { extract, repoText, type Hit } from "./extract.ts";
 import { keyOf, loadCorrections, type Correction } from "./import.ts";
@@ -191,18 +191,20 @@ export function checkManual(ds: Dataset, manual: Manual, repoDir: string): Probl
   return problems;
 }
 
-export function runEvidence(args: { data: string; cache: string }) {
+export function runEvidence(args: { data: string; cache: string; group?: Group }) {
   const ds = loadDataset(args.data);
   const pins = loadRepos(args.data);
   const keys = JSON.parse(readFileSync(join(import.meta.dir, "..", "research-keys.json"), "utf8")) as string[];
   const manual = loadManual(args.data);
+  const g = args.group;
+  const scoped = g ? { ...ds, endpoints: ds.endpoints.filter((e) => e.group === g) } : ds;
   const problems = [
     ...checkApps(ds, pins),
-    ...checkEvidence(ds, args.cache, pins, manual),
-    ...checkManual(ds, manual, args.cache),
-    ...checkAccounted(ds, keys, loadCorrections(args.data)),
+    ...checkEvidence(scoped, args.cache, pins, manual),
+    ...checkManual(ds, g ? { ...manual, add: manual.add.filter((a) => a.group === g) } : manual, args.cache),
+    ...(g ? [] : checkAccounted(ds, keys, loadCorrections(args.data))),
   ].map((p) => `${p.file}: ${p.message}`);
-  console.log(`Végpont: ${ds.endpoints.length}, kihagyott: ${ds.leftOut.length}, kutatási cím: ${keys.length}`);
+  console.log(`Végpont: ${scoped.endpoints.length}, kihagyott: ${ds.leftOut.length}, kutatási cím: ${keys.length}`);
   if (problems.length > 0) {
     console.error(problems.join("\n"));
     console.error(`${problems.length} hiba a bizonyítékokban.`);

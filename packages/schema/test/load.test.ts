@@ -30,7 +30,7 @@ test("unknown keys are errors and name the key", () => {
 
 test("a missing folder is an empty dataset", () => {
   const ds = loadDataset(fixture("does-not-exist"));
-  expect(ds).toEqual({ endpoints: [], apps: [], sources: [], fields: [], leftOut: [] });
+  expect(ds).toEqual({ endpoints: [], apps: [], sources: [], fields: [], fieldFiles: {}, leftOut: [] });
 });
 
 test("the group must match the folder", () => {
@@ -62,5 +62,17 @@ test("repos.yaml is not part of the dataset and is ignored", () => {
 test("a file that does not end in .yaml is reported, not skipped", () => {
   expect(() => loadDataset(fixture("unexpected-file"))).toThrow(
     /endpoints\/mobile\/a\.yml[\s\S]*apps\/b\.yml/,
+  );
+});
+
+test("field lists are read from fields/*.yaml", () => {
+  const ds = loadDataset(fixture("valid"));
+  expect(ds.fields.map((f) => f.name)).toEqual(["Demo"]);
+  expect(ds.fieldFiles).toEqual({ Demo: "fields/mobile.yaml" });
+});
+
+test("a field list name used in two files is an error naming both files", () => {
+  expect(() => loadDataset(fixture("dup-fields"))).toThrow(
+    /fields\/mobile\.yaml: Same.*fields\/legacy\.yaml/,
   );
 });

@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { parse } from "yaml";
 import { z } from "zod";
 import {
-  AppSchema, EndpointSchema, FieldListSchema, LeftOutSchema, SourceSchema,
+  AppSchema, EndpointSchema, FieldListSchema, type FieldList, LeftOutSchema, SourceSchema,
   type Dataset,
 } from "./types.ts";
 
@@ -92,12 +92,27 @@ export function loadDataset(root: string): Dataset {
   }
 
   const sources = readList("sources.yaml", SourceSchema).sort((a, b) => byCode(a.slug, b.slug));
-  const fields = readList("fields.yaml", FieldListSchema).sort((a, b) => byCode(a.name, b.name));
+  const fields: FieldList[] = [];
+  const fieldFiles: Record<string, string> = {};
+  for (const f of listDir(join(root, "fields"))) {
+    const rel = `fields/${f.name}`;
+    if (!isYamlFile(f, rel)) continue;
+    for (const list of readYaml(join(root, rel), rel, z.array(FieldListSchema)) ?? []) {
+      const other = fieldFiles[list.name];
+      if (other !== undefined) {
+        problems.push(`${rel}: ${list.name}: field list name is also used in ${other}`);
+        continue;
+      }
+      fieldFiles[list.name] = rel;
+      fields.push(list);
+    }
+  }
+  fields.sort((a, b) => byCode(a.name, b.name));
   const leftOut = readList("left-out.yaml", LeftOutSchema).sort((a, b) => byCode(a.path, b.path));
 
   if (problems.length) throw new DataError(problems);
 
   endpoints.sort((a, b) => byCode(a.id, b.id));
   apps.sort((a, b) => byCode(a.slug, b.slug));
-  return { endpoints, apps, sources, fields, leftOut };
+  return { endpoints, apps, sources, fields, fieldFiles, leftOut };
 }

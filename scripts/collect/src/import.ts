@@ -186,11 +186,35 @@ type Candidate2 = {
   quirks: Set<string>;
 };
 
+/** Refuses to write over a data folder in which someone has already described an endpoint. */
+export function assertNoHandWrittenText(dataDir: string): void {
+  const described: string[] = [];
+  const root = join(dataDir, "endpoints");
+  if (existsSync(root)) {
+    for (const group of readdirSync(root, { withFileTypes: true })) {
+      if (!group.isDirectory()) continue;
+      for (const f of readdirSync(join(root, group.name)).filter((n) => n.endsWith(".yaml")).sort()) {
+        const doc = parse(readFileSync(join(root, group.name, f), "utf8")) as { title?: unknown } | null;
+        if (typeof doc?.title === "string" && doc.title.trim() !== "") described.push(`${group.name}/${f}`);
+      }
+    }
+  }
+  if (described.length === 0) return;
+  throw new DataError([
+    `${described.length} végpontnak már van kézzel írt címe (például ${described.slice(0, 3).join(", ")}): az import nem ír a ${dataDir} mappába.`,
+    "Használd az --out <mappa> kapcsolót másik mappához, vagy a --force kapcsolót, ha biztosan ide akarsz írni.",
+  ]);
+}
+
 /**
  * Endpoints and usages come from the addresses the extractor finds in every checkout.
  * The research adds the nzx source, the known methods, and the entries only docs or nzx know.
  */
-export function importEndpoints(research: Research, repoDir: string, dataDir: string): ImportSummary {
+export function importEndpoints(
+  research: Research, repoDir: string, dataDir: string, options: { out?: string; force?: boolean } = {},
+): ImportSummary {
+  const outDir = options.out ?? dataDir;
+  if (options.out === undefined && !options.force) assertNoHandWrittenText(dataDir);
   const repos = loadRepos(dataDir);
   const bySlug = new Map(repos.map((r) => [r.slug, r]));
   const slugOf = new Map(repos.map((r) => [r.repo.replace("/", "_"), r.slug]));
@@ -419,7 +443,7 @@ export function importEndpoints(research: Research, repoDir: string, dataDir: st
       operations, usage: usages, sources: [...sources].sort(byCode),
     };
     summary.byGroup[c.group] = (summary.byGroup[c.group] ?? 0) + 1;
-    writeEndpoint(join(dataDir, c.rel), endpoint, summary);
+    writeEndpoint(join(outDir, c.rel), endpoint, summary);
   }
   summary.notFetched = [...missing].sort(byCode);
   return summary;
@@ -480,7 +504,11 @@ function writeEndpoint(file: string, endpoint: { usage: Usage[] }, summary: Impo
 // ---- command line
 
 const ROOT = join(import.meta.dir, "..", "..", "..");
-const USAGE = "Használat: bun run collect <fetch [--only <tároló>] | import [--research <fájl>] | evidence> [--data <mappa>] [--cache <mappa>]";
+const USAGE = "Használat: bun run collect <fetch [--only <tároló>] | import [--research <fájl>] [--out <mappa>] [--force] | evidence [--group <csoport>]> [--data <mappa>] [--cache <mappa>]";
+
+/** The folder that holds repos/ (and research.json): KRETA_DOCS_CACHE, or .cache in the repository. */
+export const cacheRoot = (env: Record<string, string | undefined> = process.env): string =>
+  env.KRETA_DOCS_CACHE?.trim() ? env.KRETA_DOCS_CACHE : join(ROOT, ".cache");
 const MIN_FREE_BYTES = 2e9;
 
 function fail(lines: string[]): never {
@@ -492,20 +520,29 @@ function parseArgs(argv: string[]) {
   const [command, ...rest] = argv;
   const options = {
     data: join(ROOT, "data"),
-    cache: join(ROOT, ".cache", "repos"),
-    research: join(ROOT, ".cache", "research.json"),
+    cache: join(cacheRoot(), "repos"),
+    research: join(cacheRoot(), "research.json"),
     only: undefined as string | undefined,
+    out: undefined as string | undefined,
+    group: undefined as string | undefined,
   };
+  let force = false;
   if (!["fetch", "import", "evidence"].includes(command ?? "")) fail([USAGE]);
   for (let i = 0; i < rest.length; i++) {
     const arg = rest[i]!;
+    if (arg === "--force") {
+      force = true;
+      continue;
+    }
     const key = arg.slice(2) as keyof typeof options;
     if (!arg.startsWith("--") || !(key in options)) fail([`Ismeretlen kapcsoló: ${arg}`, USAGE]);
     const value = rest[++i];
     if (value === undefined) fail([`Hiányzik az érték: ${arg}`, USAGE]);
     options[key] = value;
   }
-  return { command: command as "fetch" | "import" | "evidence", ...options };
+  if (options.group !== undefined && !GroupSchema.safeParse(options.group).success)
+    fail([`Ismeretlen csoport: ${options.group}`, `Csoportok: ${GroupSchema.options.join(", ")}`, USAGE]);
+  return { command: command as "fetch" | "import" | "evidence", ...options, force };
 }
 
 type Args = ReturnType<typeof parseArgs>;
@@ -524,7 +561,7 @@ async function runFetch(args: Args) {
 function runImport(args: Args) {
   if (!existsSync(args.research)) fail([`Nincs kutatási fájl: ${args.research}`, USAGE]);
   const research = ResearchSchema.parse(JSON.parse(readFileSync(args.research, "utf8")));
-  const s = importEndpoints(research, args.cache, args.data);
+  const s = importEndpoints(research, args.cache, args.data, { out: args.out, force: args.force });
   console.log(`Új fájl: ${s.created}, bővített: ${s.extended}, változatlan: ${s.unchanged}, kihagyott: ${s.leftOut}`);
   console.log("Csoportonként:", Object.entries(s.byGroup).sort(([a], [b]) => byCode(a, b)).map(([g, n]) => `${g} ${n}`).join(", "));
   for (const t of s.ties) console.log(`Egyenlő írásmód: ${t.id}: ${t.spellings.join(" | ")}`);
@@ -539,7 +576,7 @@ if (import.meta.main) {
     else if (args.command === "import") runImport(args);
     else {
       const { runEvidence } = await import("./evidence.ts");
-      runEvidence(args);
+      runEvidence({ ...args, group: args.group as Group | undefined });
     }
   } catch (e) {
     if (e instanceof DataError) fail([e.message]);

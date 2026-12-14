@@ -1,0 +1,6 @@
+- name: Same
+  fields:
+    - name: id
+      type: number
+  sample:
+    id: 1

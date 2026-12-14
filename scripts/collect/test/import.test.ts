@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { loadDataset } from "@kreta-docs/schema";
 import { parse, stringify } from "yaml";
-import { importEndpoints, slugFor, toYaml, type Research, type ResearchEndpoint } from "../src/import.ts";
+import { cacheRoot, importEndpoints, slugFor, toYaml, type Research, type ResearchEndpoint } from "../src/import.ts";
 
 const work = mkdtempSync(join(tmpdir(), "collect-import-"));
 afterAll(() => rmSync(work, { recursive: true, force: true }));
@@ -76,7 +76,7 @@ const setup = ({ repos, leftOut }: Setup) => {
   if (leftOut) write(dataDir, "left-out.yaml", stringify(leftOut));
   for (const r of repos) if (r.files) for (const [f, t] of Object.entries(r.files)) write(repoDir, `${r.slug}/${f}`, t);
 };
-const call = (r: Research) => importEndpoints(r, repoDir, dataDir);
+const call = (r: Research, options: { out?: string; force?: boolean } = { force: true }) => importEndpoints(r, repoDir, dataDir, options);
 const read = (id: string) => parse(readFileSync(join(dataDir, "endpoints", `${id}.yaml`), "utf8"));
 const url = (path: string) => `https://klik.e-kreta.hu${path}`;
 const js = (...lines: string[]) => lines.join("\n") + "\n";
@@ -618,5 +618,47 @@ describe("the hand-kept file", () => {
     setup({ repos: [{ slug: "alpha", files: { "api.js": base } }] });
     manual("add:\n  - {app: nope, group: mobile, host: school, path: /x, method: GET, file: api.js, line: 2}\n");
     expect(() => call(research({}))).toThrow(/unknown app/);
+  });
+});
+
+describe("writing over hand-written text", () => {
+  const r = () => research({ [KEY]: ep({ code: { o_alpha: ["x.js:1"] } }) });
+  const withTitle = () => {
+    setup({ repos: [{ slug: "alpha", files: { "x.js": js(`get("${url(PATH)}");`) } }] });
+    call(r());
+    const file = join(dataDir, "endpoints/mobile/sajat-ertekelesek.yaml");
+    writeFileSync(file, stringify({ ...parse(readFileSync(file, "utf8")), title: "T" }));
+    return file;
+  };
+
+  test("is refused when an endpoint has a title", () => {
+    const file = withTitle();
+    const before = readFileSync(file, "utf8");
+    expect(() => call(r(), {})).toThrow(/kézzel írt címe.*--force/s);
+    expect(readFileSync(file, "utf8")).toBe(before);
+  });
+  test("--force writes anyway", () => {
+    withTitle();
+    expect(call(r(), { force: true }).unchanged).toBe(1);
+  });
+  test("--out is always allowed and leaves the data folder alone", () => {
+    const file = withTitle();
+    const before = readFileSync(file, "utf8");
+    const out = join(work, `out${n}`);
+    expect(call(r(), { out }).created).toBe(1);
+    expect(existsSync(join(out, "endpoints/mobile/sajat-ertekelesek.yaml"))).toBe(true);
+    expect(readFileSync(file, "utf8")).toBe(before);
+  });
+  test("a data folder without titles is not refused", () => {
+    setup({ repos: [{ slug: "alpha", files: { "x.js": js(`get("${url(PATH)}");`) } }] });
+    expect(call(r(), {}).created).toBe(1);
+    expect(call(r(), {}).unchanged).toBe(1);
+  });
+});
+
+describe("cacheRoot", () => {
+  test("KRETA_DOCS_CACHE wins, otherwise .cache in the repository", () => {
+    expect(cacheRoot({ KRETA_DOCS_CACHE: "D:/x/cache" })).toBe("D:/x/cache");
+    expect(cacheRoot({})).toMatch(/[\\/]\.cache$/);
   });
 });

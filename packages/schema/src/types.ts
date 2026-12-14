@@ -115,5 +115,7 @@ export type Dataset = {
   apps: App[];
   sources: Source[];
   fields: FieldList[];
+  /** field list name -> the file it was read from, e.g. "fields/web.yaml" */
+  fieldFiles?: Record<string, string>;
   leftOut: LeftOut[];
 };
