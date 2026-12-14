@@ -20,11 +20,11 @@ operations:
     params:
       - name: datumTol
         in: query
-        required: false
-        note: Több kliens nem küldi.
+        required: unknown
+        note: A kreten-desktop és a micr0softstore-kreten nem küldi.
       - name: datumIg
         in: query
-        required: false
+        required: unknown
     response: MobilTanarFogadoorai[]
     errors:
       - "403: a kreten-desktop tanulói fióknál üres listának veszi."
@@ -114,6 +114,8 @@ usage:
         line: 41
       - file: folio_kreta_api/lib/providers/consulting_provider.dart
         line: 122
+      - file: folio/lib/api/providers/sync.dart
+        line: 143
       - file: folio/lib/helpers/update_notifier.dart
         line: 371
   - app: uzenofuzet

@@ -1225,7 +1225,7 @@
       type: string
     - name: Tipus
       type: string
-      note: "`Grade` esetén 1 és 5 közötti szám, `Text` esetén szöveg a válasz."
+      note: A tinta szerint `Grade` esetén 1 és 5 közötti szám, `Text` esetén szöveg a válasz.
   sample:
     Id: 1
     Text: Mennyire érthetőek az órák?
@@ -1303,7 +1303,7 @@
       note: Melyik nap órarendje szerint tanítanak, ha nem a szokásos szerint.
     - name: OrarendiNapHetirendje
       type: MobilLeiro?
-      note: Az A vagy B hét; `MindegyikHet`, ha nincs ilyen beosztás.
+      note: Melyik hét órarendje érvényes, például A vagy B hét.
   sample:
     Uid: "970001"
     Datum: 2026-10-22T22:00:00Z
@@ -1312,9 +1312,9 @@
       Nev: unnepnap
       Leiras: Ünnepnap
     OrarendiNapHetirendje:
-      Uid: 1,MindegyikHet
-      Nev: MindegyikHet
-      Leiras: Minden héten
+      Uid: 1,A_het
+      Nev: A_het
+      Leiras: A hét
 - name: MobilHetirend
   fields:
     - name: Uid
@@ -1328,7 +1328,7 @@
       note: A tanév hányadik hete.
     - name: Tipus
       type: MobilLeiro?
-      note: A `Leiras` a kiírható név; `MindegyikHet`, ha az iskolában nincs A és B hét.
+      note: A `Leiras` a kiírható név. A pala szerint `Minden héten`, ha nincs váltakozó hét.
   sample:
     Uid: "980001"
     KezdoNapDatuma: 2026-10-04T22:00:00Z
