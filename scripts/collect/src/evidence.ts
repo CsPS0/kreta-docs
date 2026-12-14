@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { excludedKey, loadDataset, type Dataset, type Group, type Problem } from "@kreta-docs/schema";
 import { canonical } from "./canonical.ts";
 import { extract, repoText, type Hit } from "./extract.ts";
-import { keyOf, loadCorrections, type Correction } from "./import.ts";
+import { keyOf, loadCorrections, type Correction } from "./addresses.ts";
 import { appFilesOf, checkAdd, excludedFilesOf, loadManual, type Manual } from "./manual.ts";
 import { loadRepos, type RepoEntry } from "./repos.ts";
 

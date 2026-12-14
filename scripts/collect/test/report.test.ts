@@ -1,12 +1,13 @@
 import { afterAll, describe, expect, test } from "bun:test";
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { Dataset, Endpoint } from "@kreta-docs/schema";
+import { loadDataset, type Dataset, type Endpoint } from "@kreta-docs/schema";
 import type { Hit } from "../src/extract.ts";
-import { report, reportText, scanNewest, type Found } from "../src/report.ts";
-import { fetchNewest } from "../src/repos.ts";
+import { loadManual } from "../src/manual.ts";
+import { report, reportRules, reportText, runReport, scanNewest, type Found } from "../src/report.ts";
+import { fetchNewest, loadRepos } from "../src/repos.ts";
 
 const endpoint = (path: string, evidence: { file: string; line: number }[], over: Partial<Endpoint> = {}): Endpoint => ({
   id: "mobile/x", group: "mobile", host: "school", path, address: "confirmed", quirks: [], reviewed: false, verified: null,
@@ -29,7 +30,7 @@ describe("report", () => {
       hit(url("/ellenorzo/V3/Sajat/Ertekelesek"), "api.js", 2),
       hit(url("/ellenorzo/V3/Sajat/Uj"), "api.js", 9),
     ));
-    expect(r.added).toEqual(["alpha: mobile school/ellenorzo/V3/Sajat/Uj"]);
+    expect(r.added).toEqual(["alpha: mobile {school}/ellenorzo/v3/sajat/uj"]);
     expect(r.gone).toEqual([]);
   });
 
@@ -42,18 +43,48 @@ describe("report", () => {
 
   test("a path no longer in the newest code is gone", () => {
     const r = report(old, found(hit(url("/ellenorzo/V3/Sajat/Mas"), "api.js", 2)));
-    expect(r.gone).toEqual(["alpha: mobile school/ellenorzo/V3/Sajat/Ertekelesek"]);
+    expect(r.gone).toEqual(["alpha: mobile {school}/ellenorzo/v3/sajat/ertekelesek"]);
   });
 
-  test("a commented-out address does not count as new or as still there", () => {
+  test("a commented-out address is new like the importer takes it, but does not keep a live usage", () => {
     const r = report(old, found(hit(url("/ellenorzo/V3/Sajat/Ertekelesek"), "api.js", 2, true), hit(url("/ellenorzo/V3/Sajat/Uj"), "api.js", 3, true)));
-    expect(r.added).toEqual([]);
-    expect(r.gone).toEqual(["alpha: mobile school/ellenorzo/V3/Sajat/Ertekelesek"]);
+    expect(r.added).toEqual(["alpha: mobile {school}/ellenorzo/v3/sajat/uj"]);
+    expect(r.gone).toEqual(["alpha: mobile {school}/ellenorzo/v3/sajat/ertekelesek"]);
   });
 
-  test("a moved line is changed", () => {
-    const r = report(old, found(hit(url("/ellenorzo/V3/Sajat/Ertekelesek"), "api.js", 7)));
-    expect(r.changed).toEqual(["alpha: mobile school/ellenorzo/V3/Sajat/Ertekelesek api.js:2"]);
+  test("a defined-only usage is gone only when no line at all, commented or not, holds the address", () => {
+    const only = ds(endpoint("/ellenorzo/V3/Sajat/Ertekelesek", [{ file: "api.js", line: 2 }], {
+      usage: [{ app: "alpha", method: "unknown", state: "defined-only", evidence: [{ file: "api.js", line: 2 }] }],
+    }));
+    expect(report(only, found(hit(url("/ellenorzo/V3/Sajat/Ertekelesek"), "api.js", 2, true)))).toEqual({ added: [], gone: [], changed: [] });
+    expect(report(only, found(hit(url("/ellenorzo/V3/Sajat/Mas"), "api.js", 2)), undefined).gone).toHaveLength(1);
+  });
+
+  test("a hit the importer skips is no new address, but still holds a hand-written usage", () => {
+    const skipped = hit(url("/ellenorzo/V3/Sajat/Ertekelesek"), "api.js", 2);
+    expect(report(old, [{ app: "alpha", repo: "o/alpha", hits: [], ignored: [skipped] }])).toEqual({ added: [], gone: [], changed: [] });
+    const fresh = hit(url("/ellenorzo/V3/Sajat/Uj"), "api.js", 9);
+    expect(report(old, [{ app: "alpha", repo: "o/alpha", hits: [skipped], ignored: [fresh] }]).added).toEqual([]);
+  });
+
+  test("a left-out address is not new", () => {
+    const rules = { leftOut: new Set(["{school}/ellenorzo/v3/sajat/uj"]), corrections: [] };
+    expect(report(old, found(hit(url("/ellenorzo/V3/Sajat/Ertekelesek"), "api.js", 2), hit(url("/ellenorzo/V3/Sajat/Uj"), "api.js", 9)), rules).added).toEqual([]);
+  });
+
+  test("a corrected address is not new, and counts as the endpoints it went to", () => {
+    const fixedTo = ds(endpoint("/ellenorzo/V3/Sajat/Ertekelesek", [{ file: "api.js", line: 2 }], { id: "mobile/sajat-ertekelesek" }));
+    const rules = { leftOut: new Set<string>(), corrections: [{ from: "{school}/ellenorzo/v3/sajat/cut", to: ["mobile/sajat-ertekelesek"], reason: "r" }] };
+    expect(report(fixedTo, found(hit(url("/ellenorzo/V3/Sajat/Cut"), "api.js", 2)), rules)).toEqual({ added: [], gone: [], changed: [] });
+  });
+
+  test("moved lines are one line per file with the count", () => {
+    const two = ds(
+      endpoint("/ellenorzo/V3/Sajat/Ertekelesek", [{ file: "api.js", line: 2 }]),
+      endpoint("/ellenorzo/V3/Sajat/Mas", [{ file: "api.js", line: 3 }], { id: "mobile/y" }),
+    );
+    const r = report(two, found(hit(url("/ellenorzo/V3/Sajat/Ertekelesek"), "api.js", 7), hit(url("/ellenorzo/V3/Sajat/Mas"), "api.js", 8)));
+    expect(r.changed).toEqual(["alpha: api.js: 2 cím sora elmozdult"]);
     expect(r.gone).toEqual([]);
   });
 
@@ -76,15 +107,16 @@ describe("report", () => {
 });
 
 describe("reportText", () => {
-  test("groups by app in Hungarian and says when nothing changed", () => {
-    const text = reportText({ added: ["alpha: mobile school/a"], gone: [], changed: ["beta: mobile school/b x.js:3"] }, []);
-    expect(text).toContain("alpha");
-    expect(text).toContain("Új címek");
-    expect(text).toContain("Mozgott sorok");
+  test("groups by app, then by kind, in Hungarian, and says when nothing changed", () => {
+    const text = reportText({ added: ["alpha: mobile school/a"], gone: ["alpha: mobile school/g"], changed: ["beta: x.js: 1 cím sora elmozdult"] }, []);
+    expect(text.indexOf("alpha")).toBeLessThan(text.indexOf("Új címek"));
+    expect(text.indexOf("Új címek")).toBeLessThan(text.indexOf("Már nem található"));
+    expect(text.indexOf("Már nem található")).toBeLessThan(text.indexOf("beta"));
+    expect(text).toContain("Elmozdult sorok");
     expect(reportText({ added: [], gone: [], changed: [] }, [])).toContain("Nincs változás");
   });
 
-  test("names a repository that could not be read", () => {
+  test("names a repository that could not be read, and does not claim there was no change when nothing was read", () => {
     expect(reportText({ added: [], gone: [], changed: [] }, [{ slug: "gone-app", reason: "x" }])).toContain("gone-app");
   });
 });
@@ -123,6 +155,18 @@ describe("command line", () => {
     expect(a.newest).not.toBe(a.cache);
     expect(a.newest).toContain("newest");
   });
+
+  test("--newest is only for report, and never at or inside <cache>/repos", async () => {
+    const { parseArgs, UsageError, cacheRoot } = await import("../src/import.ts");
+    expect(() => parseArgs(["fetch", "--newest", "x"])).toThrow(UsageError);
+    expect(() => parseArgs(["evidence", "--newest", "x"])).toThrow(/nem használható/);
+    const repos = join(cacheRoot(), "repos");
+    for (const bad of [
+      repos, join(repos, "pala"), repos.toUpperCase(), repos.replaceAll("\\", "/"), repos.replaceAll("/", "\\"),
+      join(repos, "..", "repos", "x"), `${repos}/./a/../b`,
+    ]) expect(() => parseArgs(["report", "--newest", bad])).toThrow(/repos/);
+    expect(parseArgs(["report", "--newest", join(cacheRoot(), "elsewhere")]).newest).toContain("elsewhere");
+  });
 });
 
 describe("fetchNewest", () => {
@@ -150,5 +194,68 @@ describe("fetchNewest", () => {
   test("refuses an unsafe slug or address", async () => {
     await expect(fetchNewest({ slug: "../x", repo: "o/x", url: "u", commit: "a".repeat(40) }, work)).rejects.toThrow(/slug/);
     await expect(fetchNewest({ slug: "x", repo: "o/x", url: "--upload-pack=x", commit: "a".repeat(40) }, work)).rejects.toThrow(/url/);
+  });
+});
+
+
+const root = join(import.meta.dir, "..", "..", "..");
+const cacheRepos = join(process.env.KRETA_DOCS_CACHE?.trim() ? process.env.KRETA_DOCS_CACHE : join(root, ".cache"), "repos");
+
+describe("nothing changed", () => {
+  test("the pinned checkouts taken as the newest code give an empty report", () => {
+    if (!existsSync(cacheRepos)) return;
+    const data = join(root, "data");
+    const dataset = loadDataset(data);
+    const repos = loadRepos(data).filter((r) => existsSync(join(cacheRepos, r.slug)));
+    expect(repos.length).toBeGreaterThan(0);
+    expect(report(dataset, scanNewest(dataset, repos, cacheRepos, loadManual(data)), reportRules(data, dataset)))
+      .toEqual({ added: [], gone: [], changed: [] });
+  }, 60_000);
+});
+
+describe("runReport", () => {
+  const work = mkdtempSync(join(tmpdir(), "collect-run-"));
+  afterAll(() => rmSync(work, { recursive: true, force: true }));
+  const snapshot = (dir: string): string =>
+    readdirSync(dir, { recursive: true, withFileTypes: true }).filter((e) => e.isFile())
+      .map((e) => join(e.parentPath, e.name)).sort().map((f) => `${f}\n${readFileSync(f, "utf8")}`).join("\n");
+
+  test("fetches into its own folder, leaves data/ and the pinned checkouts alone, prints and exits 0", async () => {
+    const data = join(work, "data");
+    cpSync(join(root, "data"), data, { recursive: true });
+    mkdirSync(join(work, "cache", "repos", "pala"), { recursive: true });
+    writeFileSync(join(work, "cache", "repos", "pala", "marker.txt"), "pinned\n");
+    const before = snapshot(data) + snapshot(join(work, "cache", "repos"));
+    const lines: string[] = [];
+    const code = await runReport(
+      { data, newest: join(work, "cache", "newest"), only: "pala" },
+      { fetchOne: async (e, dir) => { mkdirSync(join(dir, e.slug), { recursive: true }); return join(dir, e.slug); }, log: (l) => lines.push(l) },
+    );
+    expect(code).toBe(0);
+    expect(existsSync(join(work, "cache", "newest", "pala"))).toBe(true);
+    expect(snapshot(data) + snapshot(join(work, "cache", "repos"))).toBe(before);
+    expect(lines.join("\n")).toContain("Már nem található");
+  });
+
+  test("a repository that cannot be fetched is reported and the run goes on", async () => {
+    const data = join(work, "data");
+    const lines: string[] = [];
+    const code = await runReport(
+      { data, newest: join(work, "cache2") },
+      { fetchOne: async (e, dir) => { if (e.slug === "pala") throw new Error("gone"); mkdirSync(join(dir, e.slug), { recursive: true }); return dir; }, log: (l) => lines.push(l) },
+    );
+    expect(code).toBe(0);
+    expect(lines.join("\n")).toContain("Nem olvasható tároló: pala");
+  }, 60_000);
+
+  test("when no repository could be read it says so and exits non-zero", async () => {
+    const lines: string[] = [];
+    const code = await runReport(
+      { data: join(work, "data"), newest: join(work, "cache3"), only: "pala" },
+      { fetchOne: async () => { throw new Error("offline"); }, log: (l) => lines.push(l) },
+    );
+    expect(code).not.toBe(0);
+    expect(lines.join("\n")).toContain("Nem olvastunk be egy tárolót sem.");
+    expect(lines.join("\n")).not.toContain("Nincs változás");
   });
 });
