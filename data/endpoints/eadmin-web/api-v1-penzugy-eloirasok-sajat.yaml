@@ -9,7 +9,7 @@ why:
   text: A befizetések és a hátralék megtekintéséhez.
   origin: our-reading
 quirks:
-  - "webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja (az e-ügyintézés böngészős bejelentkezése után); hogy Bearer-tokennel is elérhető-e, nem ismert."
+  - "A böngészős e-ügyintézés címe: a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet várja (forrás: webkreta); hogy Bearer-tokennel is elérhető-e, nem ismert."
   - Csak a webkreta ismeri; más forrás nem erősíti meg. A kód több lehetséges mezőnevet is megpróbál olvasni (`megnevezes` vagy `eloirasTipusNev`), így a pontos alak nem biztos.
   - Az iskolaév a `tanev` lekérdezési paraméterrel szűrhető (webkreta).
 reviewed: false
@@ -21,7 +21,7 @@ operations:
       - name: X-CSRF
         in: header
         required: unknown
-        note: Értéke 1 (webkreta, kreta-student-ios-app).
+        note: Értéke 1 (webkreta).
       - name: tanev
         in: query
         required: unknown
@@ -36,4 +36,6 @@ usage:
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 25
+      - file: src/eugyintezes/cases.ts
+        line: 28
 sources: []

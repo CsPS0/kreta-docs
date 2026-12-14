@@ -9,7 +9,7 @@ why:
   text: A kliens ezekkel jeleníti meg az üzemeltető közleményeit.
   origin: our-reading
 quirks:
-  - "kreta-student-ios-app és webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja (az e-ügyintézés böngészős bejelentkezése után); hogy Bearer-tokennel is elérhető-e, nem ismert."
+  - "A böngészős e-ügyintézés címe: a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet várja (forrás: kreta-student-ios-app és webkreta); hogy Bearer-tokennel is elérhető-e, nem ismert."
   - A kreta-student-ios-app dokumentációja szerint a rögzítésben a lista üres volt, ezért a mezők alakja nem megerősített; a webkreta több lehetséges mezőnevet is olvas.
   - Nem tévesztendő össze a tanulói portál `Rendszeruzenetek` címével.
 reviewed: false
@@ -41,5 +41,7 @@ usage:
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 10
+      - file: src/eugyintezes/institution.ts
+        line: 24
 sources:
   - kreta-student-ios-docs

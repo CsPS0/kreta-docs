@@ -10,7 +10,7 @@ why:
   origin: our-reading
 quirks:
   - "A mobilkliensek (kreta-api, kreta-js és tinta) Bearer-tokennel hívják ezt a címet; webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
-  - "Hiánypótlás: POST, a csatolmányok kimennek az iskolának. A törzs az ügy `azonosito`, `tipus`, `tipusKod`, `statusz` mezőit visszaküldi, és a `csatolmanyok` listát bővíti (tinta)."
+  - "Hiánypótlás: POST; ez hivatalos ügyintézési lépés, a csatolmányok az iskolához kerülnek. A törzs az ügy `azonosito`, `tipus`, `tipusKod` és `statusz` mezőjét visszaküldi, a `csatolmanyok` listában pedig csak az újonnan feltöltött fájlok vannak (tinta, justification.dart 355-363. sor)."
   - A tinta az ügy `statusz.kod` értéke szerint dönti el, hogy hiánypótlás kell-e (a kód `HIANYPOTLAS`-sal kezdődik).
 reviewed: false
 verified: null
@@ -62,12 +62,16 @@ usage:
   - app: kreta-js
     method: GET
     state: called
-    how: "A könyvtár `EAdminApiV1.getCase` (GET) és `createRectification` (POST) függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: "A könyvtár `EAdminApiV1.getCase` (GET) és `EAdminApiV1.createRectification` (POST) függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/api.ts
         line: 114
       - file: src/api.ts
         line: 116
+      - file: src/lib/EAdminApiV1.ts
+        line: 199
+      - file: src/lib/EAdminApiV1.ts
+        line: 74
   - app: tinta
     method: GET
     state: called
@@ -90,5 +94,7 @@ usage:
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 24
+      - file: src/eugyintezes/cases.ts
+        line: 20
 sources:
   - nzx

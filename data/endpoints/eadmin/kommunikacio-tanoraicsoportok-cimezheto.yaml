@@ -19,7 +19,7 @@ operations:
       - name: cimzettKod
         in: query
         required: unknown
-        note: Az ellenorzo és a naplo GONDVISELOK vagy TANULOK értéket küld.
+        note: GONDVISELOK vagy TANULOK; az ellenorzo és a naplo mindig TANULOK-at küld (a hívó kód átadott kategóriáját nem a függvény várt szövegeihez hasonlítja, ezért a GONDVISELOK ág sosem fut le).
     response: EadminCsoport[]
     errors: []
 usage:

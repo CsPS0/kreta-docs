@@ -42,6 +42,8 @@ usage:
     evidence:
       - file: src/api.ts
         line: 14
+      - file: src/lib/EAdminApiV1.ts
+        line: 248
   - app: naplo
     method: GET
     state: called

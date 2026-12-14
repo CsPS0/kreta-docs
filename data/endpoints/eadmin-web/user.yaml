@@ -9,7 +9,7 @@ why:
   text: A kliensek ebből látják, él-e még a munkamenet, és ki a felhasználó.
   origin: our-reading
 quirks:
-  - "kreta-student-ios-app és webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja (az e-ügyintézés böngészős bejelentkezése után); hogy Bearer-tokennel is elérhető-e, nem ismert."
+  - "A böngészős e-ügyintézés címe: a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet várja (forrás: kreta-student-ios-app és webkreta); hogy Bearer-tokennel is elérhető-e, nem ismert."
   - Az állítások között a `bff:session_expires_in` és a `bff:logout_url` is szerepel (kreta-student-ios-app dokumentációja).
   - "A webkreta a listát az érvényes munkamenet jelének veszi: üres vagy nem lista válasznál lejártnak tekinti a munkamenetet."
 reviewed: false
@@ -38,7 +38,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: Minden e-ügyintézési kérés előtt megnézi, él-e a munkamenet (`authenticate`), és a profil adatait is ebből olvassa (`me`).
+    how: Az első e-ügyintézési kérés előtt, és lejárt munkamenet után újra megnézi, él-e a munkamenet (`authenticate`; az eredményt egy közös ígéretben tartja), a profil adatait is ebből olvassa (`me`).
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 5

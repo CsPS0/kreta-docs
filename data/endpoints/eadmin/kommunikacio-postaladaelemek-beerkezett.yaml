@@ -10,6 +10,7 @@ why:
   origin: our-reading
 quirks:
   - "A mobilkliensek (app-legacy, bru02-kreten, ekreta-rs, ellenorzo, folio, kreten-desktop, micr0softstore-kreten, naplo, pala, radir, tinta és tinta-naplo) Bearer-tokennel hívják ezt a címet; firka-extension, folio-extension és webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
+  - "kreten-desktop és micr0softstore-kreten `X-Uzenet-Lokalizacio: hu-HU` fejlécet is küld; hogy a szerver megköveteli-e, nem ismert."
   - Az elem `azonosito` mezője a postaládaelem azonosítója, az `uzenetAzonosito` az üzeneté; az egyenkénti lekérdezés az előbbit várja (ellenorzo, naplo, tinta kódja szerint).
   - A kreten-desktop dokumentációja szerint a naplós mobil User-Agent ennél a szolgáltatásnál kapcsolatmegszakadást okoz, ezért a kliens semleges User-Agentet küld.
   - "A firka-extension és a folio-extension `x-uzenet-json-formatum: CamelCase` fejlécet is küld."
@@ -27,7 +28,7 @@ usage:
   - app: app-legacy
     method: GET
     state: called
-    how: A Filc régi változatának üzenetek képernyő ezt a mappát tölti be listaként, majd az elemeket egyenként lekéri.
+    how: A Filc régi változata üzenetek képernyője ezt a mappát tölti be listaként, majd az elemeket egyenként lekéri.
     evidence:
       - file: refilc_kreta_api/lib/providers/message_provider.dart
         line: 70
@@ -36,7 +37,7 @@ usage:
   - app: bru02-kreten
     method: GET
     state: called
-    how: A Kreten üzenetek képernyő ezt a mappát tölti be listaként, majd az elemeket egyenként lekéri.
+    how: "Az adattár könyvtár, képernyője nincs: a `MessageProvider` mappánként lekéri a listát, de a repón belül semmi nem használja."
     evidence:
       - file: lib/providers/message_provider.dart
         line: 43
@@ -47,8 +48,8 @@ usage:
     state: called
     how: "A könyvtár `fetch_msg_oview_of_kind` függvénye kéri le mappánként (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
-      - file: src/endpoints/messages.rs
-        line: 63
+      - file: src/account.rs
+        line: 124
   - app: ellenorzo
     method: GET
     state: called
@@ -68,7 +69,7 @@ usage:
   - app: folio
     method: GET
     state: called
-    how: A Folio üzenetek képernyő ezt a mappát tölti be listaként, majd az elemeket egyenként lekéri.
+    how: A Folio üzenetek képernyője ezt a mappát tölti be listaként, majd az elemeket egyenként lekéri.
     evidence:
       - file: folio_kreta_api/lib/providers/message_provider.dart
         line: 70
@@ -123,7 +124,7 @@ usage:
   - app: tinta
     method: GET
     state: called
-    how: A Tinta üzenetek képernyő ezt a mappát tölti be listaként, majd az elemeket egyenként lekéri.
+    how: A Tinta üzenetek képernyője ezt a mappát tölti be listaként, majd az elemeket egyenként lekéri.
     evidence:
       - file: folio_kreta_api/lib/providers/message_provider.dart
         line: 80
@@ -132,7 +133,7 @@ usage:
   - app: tinta-naplo
     method: GET
     state: called
-    how: Az üzenetek lekérésekor a régi mobil címmel párhuzamosan ezt is kéri, az eredményeket összefésüli; a háttérszinkron is ezt használja tartaléknak.
+    how: Az üzenetek lekérésekor a régi mobil címmel párhuzamosan ezt is kéri, az eredményeket összefésüli; a háttérszinkron (`KretaSyncWorker.kt`) a régi mobil `sajat` cím után ezt használja tartaléknak.
     evidence:
       - file: android/app/src/main/kotlin/hu/mlnlbrt/tintanaplo/KretaSyncWorker.kt
         line: 157
@@ -147,4 +148,6 @@ usage:
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 12
+      - file: src/eugyintezes/messages.ts
+        line: 23
 sources: []

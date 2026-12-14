@@ -35,6 +35,8 @@ usage:
     evidence:
       - file: src/api.ts
         line: 24
+      - file: src/lib/EAdminApiV1.ts
+        line: 383
   - app: webkreta
     method: GET
     state: called
@@ -42,5 +44,7 @@ usage:
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 17
+      - file: src/eugyintezes/messages.ts
+        line: 37
 sources:
   - nzx

@@ -11,8 +11,10 @@ why:
 quirks:
   - "Küldés: POST, az üzenet kimegy a címzetteknek."
   - Az ellenorzo és a naplo választ úgy küld, hogy `elozoUzenetAzonosito` az előző üzenet azonosítója és a `cimzettLista` üres; új üzenetnél az előbbi null.
-  - A Filc-rokon kliensek (app-legacy, folio, tinta, radir) a törzsbe még `azonosito` (véletlen szám), `feladoNev`, `feladoTitulus` és `kuldesDatum` mezőt is tesznek.
-  - "Ha az iskola nem engedi a küldést, a Filc-rokon kliensek és a radir szerint a válaszban `hibakod: UzenetKuldesEngedelyRule` áll."
+  - Az app-legacy, a folio, a tinta és a radir a törzsbe még `azonosito` (véletlen szám), `feladoNev`, `feladoTitulus` és `kuldesDatum` mezőt is tesz.
+  - 'A csatolmány elemében az ellenorzo, a naplo és a tinta `fajl.fileHandler: "Local"` értéket küld; a tinta még `azonosito: "0"` és (ha a feltöltés válaszában volt) `utvonal` mezőt, az ellenorzo és a naplo `fajl.utvonal: ""` és `azonosito: null` mezőt is.'
+  - "Az `X-Uzenet-Lokalizacio: hu-HU` fejlécet az app-legacy, a folio, a tinta, a radir, a kreta-api és a kreta-js küldi; az ellenorzo, a naplo és a pala nem."
+  - "Ha az iskola nem engedi a küldést, az app-legacy, a folio, a tinta és a radir szerint a válaszban `hibakod: UzenetKuldesEngedelyRule` áll."
   - "A tinta jegyzete szerint sok iskolában a diák csak válaszolhat: ilyenkor a címezhető típusok listája üres, a tanárok és az igazgatóság listája pedig 403-at ad („Címzett konfiguráció nem engedélyezett”)."
   - "A pala csak tanár címzettet küld (`tipus.kod: TANAR`)."
   - A kreta-js a `kommunikacio/uzenetek` címen kívül `kommunikacio/uzenetek/kuldhetok/korlat` lekérdezést is kínál a napi korlát megtekintésére.
@@ -46,6 +48,10 @@ operations:
         in: header
         required: unknown
         note: application/json.
+      - name: X-Uzenet-Lokalizacio
+        in: header
+        required: unknown
+        note: hu-HU; több kliens küldi, az ellenorzo, a naplo és a pala nem.
     responseNote: A sikeres küldés törzse üres is lehet (tinta); hibánál a törzs `hibakod` mezője jelzi az okot. Más alakja nem ismert.
     errors:
       - "UzenetKuldesEngedelyRule: az iskola nem engedi a diáknak az üzenetküldést (app-legacy, radir, tinta)."
@@ -100,6 +106,8 @@ usage:
     evidence:
       - file: src/api.ts
         line: 26
+      - file: src/lib/EAdminApiV1.ts
+        line: 407
   - app: naplo
     method: POST
     state: called

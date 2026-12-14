@@ -33,6 +33,8 @@ usage:
     evidence:
       - file: src/api.ts
         line: 23
+      - file: src/lib/EAdminApiV1.ts
+        line: 372
   - app: tinta
     method: GET
     state: called

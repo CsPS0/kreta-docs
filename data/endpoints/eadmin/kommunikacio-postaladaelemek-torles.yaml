@@ -10,7 +10,7 @@ why:
   origin: our-reading
 quirks:
   - "Az azonosítókat a kliensek különbözőképp adják át: az ellenorzo, a naplo és a tinta a `postaladaElemAzonositok` paramétert ismétli elemenként; a kreta-api vesszővel elválasztott értéket készít, de a ciklusa a tömböt fűzi hozzá az elem helyett; a kreta-js tömbként adja át az HTTP-könyvtárnak."
-  - A tinta és a kreta-api `isKuka` paramétert is küld, az ellenorzo és a naplo nem.
+  - A tinta, a kreta-api és a kreta-js `isKuka` paramétert is küldhet, az ellenorzo és a naplo nem.
 reviewed: false
 verified: null
 operations:
@@ -72,6 +72,8 @@ usage:
     evidence:
       - file: src/api.ts
         line: 4
+      - file: src/lib/EAdminApiV1.ts
+        line: 99
   - app: naplo
     method: DELETE
     state: called

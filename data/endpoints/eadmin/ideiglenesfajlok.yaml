@@ -11,7 +11,7 @@ why:
 quirks:
   - "Feltöltés: POST, a fájl multipart űrlapmezőben megy. A mező neve `fajl` (ellenorzo, naplo, tinta, kreta-api); a kreta-js `file` néven küldi."
   - A DELETE `fajlAzonosito` és `utvonal` lekérdezési paramétert küld (ellenorzo, naplo); a kliens ezt a feltöltött, de még el nem küldött csatolmány törlésére használja.
-  - A Filc-rokon kliensek (app-legacy, bru02-kreten, folio, novynaplo, tinta) `/api/v1` nélküli `/ideiglenesfajlok` címet is definiálnak, de nem hívják; lásd a `root-ideiglenesfajlok` végpontot.
+  - Az app-legacy, a bru02-kreten, a folio, a novynaplo és a tinta `/api/v1` nélküli `/ideiglenesfajlok` címet is definiálnak, de nem hívják; lásd a `root-ideiglenesfajlok` végpontot.
 reviewed: false
 verified: null
 operations:
@@ -66,6 +66,8 @@ usage:
     evidence:
       - file: src/api.ts
         line: 2
+      - file: src/lib/EAdminApiV1.ts
+        line: 59
   - app: naplo
     method: POST
     state: called
@@ -80,7 +82,7 @@ usage:
   - app: tinta
     method: POST
     state: called
-    how: A mulasztásigazolás csatolmányait tölti fel (`CaseProvider.upload`).
+    how: A mulasztásigazolás és az üzenet csatolmányait tölti fel (`CaseProvider.upload`, üzenetíró nézet).
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 141

@@ -5,7 +5,7 @@
       note: A kreta-js szövegnek írja a típusát, az ellenorzo és az ekreta-rs számnak.
     - name: kod
       type: string
-      note: Pl. TANAR, IGAZGATOSAG (címzett típusok), BEERKEZETT (postaládaelem típusa).
+      note: Két külön lista adja a címzett típusokat, eltérő kóddal és azonosítóval; lásd a `kommunikacio/cimezhetotipusok` és az `adatszotarak/cimzetttipusok` végpontot. A minta az utóbbi (TANAR, 9); a postaládaelem `tipus` mezőjében a sulihub a BEERKEZETT kódot ismeri.
     - name: rovidNev
       type: string
     - name: nev
@@ -13,7 +13,7 @@
     - name: leiras
       type: string
   sample:
-    azonosito: 1
+    azonosito: 9
     kod: TANAR
     rovidNev: Tanár
     nev: Tanár
@@ -33,7 +33,7 @@
     kretaAzonosito: 1001
     nev: Minta Márta
     tipus:
-      azonosito: 1
+      azonosito: 9
       kod: TANAR
       rovidNev: Tanár
       nev: Tanár
@@ -74,7 +74,7 @@
       note: Csak a webkreta olvassa.
     - name: hibaCorrellationId
       type: string?
-      note: Csak az ellenorzo modelljében szerepel, így írva.
+      note: Az ellenorzo és a naplo modelljében is szerepel, így írva.
   sample:
     azonosito: 7001
     kuldesDatum: "2026-09-14T08:15:00"
@@ -160,7 +160,7 @@
       type: boolean
     - name: uzenetCimzettLista
       type: EadminCimzett[]?
-      note: Csak az ellenorzo modelljében szerepel.
+      note: Az ellenorzo és a naplo modelljében is szerepel.
     - name: uzenetStatusz
       type: EadminTipus?
       note: Az ellenorzo szerint a 2-es azonosító jelzi a sikeres elküldést.
@@ -487,10 +487,10 @@
       leiras: Mulasztás igazolása
     statusz:
       azonosito: 2
-      kod: BEKULDVE
-      rovidNev: Beküldve
-      nev: Beküldve
-      leiras: Beküldve
+      kod: UJ
+      rovidNev: Feldolgozásra vár
+      nev: Feldolgozásra vár
+      leiras: Feldolgozásra vár
     bekuldesDatum: "2026-09-14T09:00:00"
     igazoltTavolletKezdeteDatum: "2026-09-10T00:00:00"
     igazoltTavolletVegeDatum: "2026-09-11T00:00:00"

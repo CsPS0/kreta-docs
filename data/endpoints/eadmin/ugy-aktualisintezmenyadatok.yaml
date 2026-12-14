@@ -34,6 +34,8 @@ usage:
     evidence:
       - file: src/api.ts
         line: 15
+      - file: src/lib/EAdminApiV1.ts
+        line: 259
   - app: kreta-student-ios-app
     method: GET
     state: defined-only
@@ -57,5 +59,7 @@ usage:
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 8
+      - file: src/eugyintezes/institution.ts
+        line: 19
 sources:
   - kreta-student-ios-docs

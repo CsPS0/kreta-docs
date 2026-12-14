@@ -13,7 +13,7 @@ quirks:
   - A cím neve `kuka`, a kuka tartalmát viszont a `torolt` mappa adja.
   - A tinta kódkommentje szerint visszaállításkor a KRÉTA az üzenetet az eredeti mappába (beérkezett vagy elküldött) teszi.
   - "Úgy néz ki, mint egy lekérdezés, de változtat: POST, és a postaláda állapotát módosítja."
-  - "A(z) kreta-api, kreta-js és tinta kliens `X-Uzenet-Lokalizacio: hu-HU` fejlécet is küld ide; hogy a szerver megköveteli-e, nem ismert."
+  - "kreta-api, kreta-js és tinta `X-Uzenet-Lokalizacio: hu-HU` fejlécet is küld; hogy a szerver megköveteli-e, nem ismert."
 reviewed: false
 verified: null
 operations:
@@ -89,6 +89,8 @@ usage:
     evidence:
       - file: src/api.ts
         line: 27
+      - file: src/lib/EAdminApiV1.ts
+        line: 419
   - app: naplo
     method: POST
     state: called

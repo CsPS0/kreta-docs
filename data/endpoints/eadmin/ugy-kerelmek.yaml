@@ -11,7 +11,7 @@ why:
 quirks:
   - "A mobilkliensek (kreta-api, kreta-js és tinta) Bearer-tokennel hívják ezt a címet; webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
   - A GET `isLezartakIs=true` paramétere a lezárt ügyeket is hozza (tinta, kreta-js, webkreta); nélküle csak a nyitottak jönnek.
-  - "Beküldés: POST, a kérelem kimegy az iskolának."
+  - "Beküldés: POST; ez hivatalos ügyintézési lépés, a kérelem az iskolához kerül."
   - A tinta jegyzete szerint a mulasztásigazolás (TMGI-ügy) a gondviselői fiók funkciója.
 reviewed: false
 verified: null
@@ -24,7 +24,7 @@ operations:
         required: unknown
         note: "true: a lezárt ügyek is."
     response: EadminUgy[]
-    responseNote: A kliensek a lista elemeit ugyanazzal a modellel olvassák, mint az egy ügyet adó címen; hogy a lista elemei minden mezőt tartalmaznak-e, nem ismert.
+    responseNote: "A tinta külön modellt használ a listához és a részletekhez: a lezárt ügyek a listában a hiányzási dátumok nélkül jönnek, azokat csak az egy ügyet adó cím adja (tinta, justification.dart 88-89. sor). Hogy a lista más mezőket is kihagy-e, nem ismert."
     errors: []
   - method: POST
     effect: write
@@ -81,12 +81,16 @@ usage:
   - app: kreta-js
     method: GET
     state: called
-    how: "A könyvtár `EAdminApiV1.getCases` (GET, `isLezartakIs`) és `createTmgiCase` (POST) függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: "A könyvtár `EAdminApiV1.getCases` (GET, `isLezartakIs`) és `EAdminApiV1.createTmgiCase` (POST) függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/api.ts
         line: 3
       - file: src/api.ts
         line: 12
+      - file: src/lib/EAdminApiV1.ts
+        line: 222
+      - file: src/lib/EAdminApiV1.ts
+        line: 86
   - app: tinta
     method: GET
     state: called
@@ -111,5 +115,7 @@ usage:
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 23
+      - file: src/eugyintezes/cases.ts
+        line: 13
 sources:
   - nzx

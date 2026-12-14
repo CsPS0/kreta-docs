@@ -10,6 +10,7 @@ why:
   origin: our-reading
 quirks:
   - A kreta-student-ios-app dokumentációja szerint a válasz `fileHandlers` mezője említi a `files.e-kreta.hu` fájlszolgáltatót; a fájlletöltést nem rögzítették.
+  - A kreta-student-ios-app `headers.md` fájlja szerint ez a cím bejelentkezés nélkül is elérhető (az `X-CSRF` fejléc itt nem kötelező), az `endpoints.md` viszont a `bff` süti mellett sorolja fel; a két állítás ellentmond.
 reviewed: false
 verified: null
 operations:
@@ -33,6 +34,8 @@ usage:
     evidence:
       - file: src/api.ts
         line: 20
+      - file: src/lib/EAdminApiV1.ts
+        line: 339
   - app: kreta-student-ios-app
     method: GET
     state: docs-only
