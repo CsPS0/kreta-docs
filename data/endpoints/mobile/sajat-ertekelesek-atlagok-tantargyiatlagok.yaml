@@ -9,9 +9,9 @@ why:
   text: Így a kliensnek nem kell a jegyekből maga számolnia. Van, amelyik csak a tantárgyak teljes névsoráért kéri le, mert abban a jegy nélküli tárgyak is benne vannak.
   origin: our-reading
 quirks:
-  - A kliensek a teljes `oktatasiNevelesiFeladatUid` értéket egyszer küldik. A pala paraméter nélkül kérdez, és hibánál (a megjegyzése 500-as választ említ) a jegyekből számol átlagot.
-  - Az app-legacy és a radir az átlagot nem olvassa ki belőle, csak a tantárgyakat.
-  - Az e-kreta-hun0r-2-0 `get_subject_average` függvénye a nevével ellentétben nem ezt, hanem az OsztalyAtlagok címet hívja.
+  - A kliensek a teljes `oktatasiNevelesiFeladatUid` értéket egyszer küldik. A Pala paraméter nélkül kérdez, és hibánál (a megjegyzése 500-as választ említ) a jegyekből számol átlagot.
+  - A Firka - reFilc legacy és a Radír az átlagot nem olvassa ki belőle, csak a tantárgyakat.
+  - Az e-kreta-hun0r-2.0 `get_subject_average` függvénye a nevével ellentétben nem ezt, hanem az OsztalyAtlagok címet hívja.
 reviewed: false
 verified: null
 operations:
@@ -24,7 +24,7 @@ operations:
         note: Az OsztalyCsoportok válaszából, `OktatasNevelesiFeladat.Uid`.
     response: MobilTantargyiAtlag[]
     errors:
-      - Hibánál a pala a letöltött jegyekből számol átlagot.
+      - Hibánál a Pala a letöltött jegyekből számol átlagot.
 usage:
   - app: app-legacy
     method: GET

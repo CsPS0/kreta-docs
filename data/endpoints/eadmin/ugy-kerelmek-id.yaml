@@ -9,9 +9,9 @@ why:
   text: Az igazolás részletes nézetéhez és a hiánypótlás beküldéséhez kell.
   origin: our-reading
 quirks:
-  - "A mobilkliensek (kreta-api, kreta-js és tinta) Bearer-tokennel hívják ezt a címet; webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
-  - "Hiánypótlás: POST; ez hivatalos ügyintézési lépés, a csatolmányok az iskolához kerülnek. A törzs az ügy `azonosito`, `tipus`, `tipusKod` és `statusz` mezőjét visszaküldi, a `csatolmanyok` listában pedig csak az újonnan feltöltött fájlok vannak (tinta, justification.dart 355-363. sor)."
-  - A tinta az ügy `statusz.kod` értéke szerint dönti el, hogy hiánypótlás kell-e (a kód `HIANYPOTLAS`-sal kezdődik).
+  - "A mobilkliensek (Kréta API, kreta.js és Tinta) Bearer-tokennel hívják ezt a címet; a webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
+  - "Hiánypótlás: POST; ez hivatalos ügyintézési lépés, a csatolmányok az iskolához kerülnek. A törzs az ügy `azonosito`, `tipus`, `tipusKod` és `statusz` mezőjét visszaküldi, a `csatolmanyok` listában pedig csak az újonnan feltöltött fájlok vannak (Tinta, justification.dart 355-363. sor)."
+  - A Tinta az ügy `statusz.kod` értéke szerint dönti el, hogy hiánypótlás kell-e (a kód `HIANYPOTLAS`-sal kezdődik).
 reviewed: false
 verified: null
 operations:
@@ -46,9 +46,9 @@ operations:
       - name: statusz
         in: body
         required: unknown
-    responseNote: A tinta csak az állapotot és az `uzenet` vagy `hibakod` mezőt nézi; a sikeres válasz törzse nem ismert.
+    responseNote: A Tinta csak az állapotot és az `uzenet` vagy `hibakod` mezőt nézi; a sikeres válasz törzse nem ismert.
     errors:
-      - A tinta a válasz `uzenet` vagy `hibakod` mezőjét mutatja a felhasználónak; nem JSON-os 2xx válasznál nem biztos a sikerben, és nem ajánlja az újraküldést.
+      - A Tinta a válasz `uzenet` vagy `hibakod` mezőjét mutatja a felhasználónak; nem JSON-os 2xx válasznál nem biztos a sikerben, és nem ajánlja az újraküldést.
 usage:
   - app: kreta-api
     method: GET
@@ -60,7 +60,7 @@ usage:
   - app: kreta-api
     method: POST
     state: called
-    how: 'A könyvtár `EAdminApi.createRectification` függvénye hiánypótlást küld be az ügyhöz (könyvtár: a nyilvános függvény elküldi a kérést).'
+    how: A könyvtár `EAdminApi.createRectification` függvénye hiánypótlást küld be az ügyhöz (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: EAdminApi.cs
         line: 30
@@ -76,7 +76,7 @@ usage:
   - app: kreta-js
     method: POST
     state: called
-    how: 'A könyvtár `EAdminApiV1.createRectification` függvénye hiánypótlást küld be az ügyhöz (könyvtár: a nyilvános függvény elküldi a kérést).'
+    how: A könyvtár `EAdminApiV1.createRectification` függvénye hiánypótlást küld be az ügyhöz (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: src/api.ts
         line: 114
@@ -107,7 +107,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "A könyvtár `request` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `request` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 24

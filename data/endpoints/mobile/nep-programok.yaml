@@ -6,11 +6,11 @@ address: confirmed
 title: NEP-programok listája
 summary: A tanulónak szóló NEP-programokat adja, helyszínnel, időponttal és a gondviselő döntésével.
 why:
-  text: A tinta a LEP-előadásokkal közös oldalon mutatja őket, hogy a gondviselő egy helyen dönthessen.
+  text: A Tinta a LEP-előadásokkal közös oldalon mutatja őket, hogy a gondviselő egy helyen dönthessen.
   origin: our-reading
 quirks:
   - "A mezőnevek eltérnek a LEP-előadásokétól: `Id`, `ProgramNev`, `Kezdete`, `Vege`."
-  - A tinta csak akkor kérdez, ha az adatlap `Rendszermodulok` listájában a `NEP` modul be van kapcsolva.
+  - A Tinta csak akkor kérdez, ha az adatlap `Rendszermodulok` listájában a `NEP` modul be van kapcsolva.
 reviewed: false
 verified: null
 operations:

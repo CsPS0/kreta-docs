@@ -4,7 +4,7 @@ host: kretaglobalmobileapi2.ekreta.hu
 path: /api/v1/Institute
 address: confirmed
 quirks:
-  - Az adatban a `kretaglobalmobileapi.ekreta.hu` és a `kretaglobalmobileapi2.ekreta.hu` egy szolgáltatásnak számít; az e-kreta-cli, az efilc, a kreta-api-python és az Arisztokréta (ellenorzo) a `kretaglobalmobileapi.ekreta.hu` címet hívja, a kreta.js a beállításfájl `GlobalMobileApiUrlPROD` mezőjét.
+  - Az adatban a `kretaglobalmobileapi.ekreta.hu` és a `kretaglobalmobileapi2.ekreta.hu` egy szolgáltatásnak számít; az e-Kréta CLI, az eFilc, a kreta-api-python és az Arisztokréta a `kretaglobalmobileapi.ekreta.hu` címet hívja, a kreta.js a beállításfájl `GlobalMobileApiUrlPROD` mezőjét.
   - A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értékét itt nem közöljük.
   - Az e-kreta-api-docs szerint a fejléc neve `apiKey` kell legyen; a kisbetűs fejlécet küldő nyelvekből (például Swift, Dart) a lekérdezés nem megy.
   - "A mezők neve forrásonként eltér: a kreta.js és az Arisztokréta kisbetűvel kezdi (`instituteCode`), az e-kreta-api-docs mintája és a kreta-api-python nagybetűvel (`InstituteCode`)."
@@ -67,5 +67,5 @@ sources:
 title: Intézménylista (v1)
 summary: "Az intézmények listája a régi v1 címen: név, kód, város és az iskola címe."
 why:
-  text: Az e-kreta-cli ebből kínál iskolát a beállításkor; a kreta-js és a kreta-api-python könyvtár is tartalmazza. Az Arisztokréta kódjában is megvan, de ott semmi nem hívja.
+  text: Az e-Kréta CLI ebből kínál iskolát a beállításkor; a kreta.js és a kreta-api-python könyvtár is tartalmazza. Az Arisztokréta kódjában is megvan, de ott semmi nem hívja.
   origin: our-reading

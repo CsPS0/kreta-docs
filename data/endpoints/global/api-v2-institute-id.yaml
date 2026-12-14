@@ -21,7 +21,7 @@ operations:
         required: unknown
         note: A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értékét itt nem közöljük.
     response: global.Intezmeny
-    responseNote: A proxy változtatás nélkül továbbadja a választ, ezért a mezők a v1 és v3 mintákból ismertek.
+    responseNote: A webkreten proxy változtatás nélkül továbbadja a választ, ezért a mezők a v1 és v3 mintákból ismertek.
     errors: []
 usage:
   - app: atlantisz

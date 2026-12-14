@@ -5,7 +5,7 @@ path: /api/v3/Institute
 address: confirmed
 quirks:
   - A Radír leírása (`web/public/kreta-api/index.html:116`, `:441`) szerint ez a lista a 2026. november 13-i próbán 404-et adott; helyette az `idp.e-kreta.hu/logininstituteselector?searchValue=…` címet ajánlja.
-  - Az adatban a `kretaglobalmobileapi.ekreta.hu` és a `kretaglobalmobileapi2.ekreta.hu` egy szolgáltatásnak számít; az okos-kreta és a két forrás a `kretaglobalmobileapi2.ekreta.hu` címet hívja.
+  - Az adatban a `kretaglobalmobileapi.ekreta.hu` és a `kretaglobalmobileapi2.ekreta.hu` egy szolgáltatásnak számít; az Okos Kréta és a két forrás a `kretaglobalmobileapi2.ekreta.hu` címet hívja.
   - A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értékét itt nem közöljük.
 reviewed: false
 verified: null
@@ -18,7 +18,7 @@ operations:
         required: unknown
         note: A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értékét itt nem közöljük.
     response: global.Intezmeny[]
-    responseNote: Az okos-kreta az `instituteCode`, `name` és `city` mezőt olvassa; a többi mező az ekreta-docs v3 mintájából való. A Radír szerint a szerver 2026. november 13-án 404-et adott.
+    responseNote: Az Okos Kréta az `instituteCode`, `name` és `city` mezőt olvassa; a többi mező az ekreta-docs v3 mintájából való. A Radír szerint a szerver 2026. november 13-án 404-et adott.
     errors: []
 usage:
   - app: okos-kreta
@@ -46,5 +46,5 @@ sources:
 title: Intézménylista (v3)
 summary: "Az intézmények listája a v3 címen: név, kód, város és az iskola címe."
 why:
-  text: Az okos-kreta ebből tölti az iskolaválasztót; a Radír szerint a lista a 2026. november 13-i próbán 404-et adott.
+  text: Az Okos Kréta ebből tölti az iskolaválasztót; a Radír szerint a lista a 2026. november 13-i próbán 404-et adott.
   origin: our-reading

@@ -11,7 +11,7 @@ why:
 quirks:
   - "A szöveg kétszer szerepel: a `Tartalom` sima szöveg, a `TartalomFormazott` HTML."
   - A `Tipus.Leiras` a kiírható név, a `Tipus.Nev` a kód.
-  - A firka és a tinta-naplo a kódjában `InfoBoard` néven hivatkozik rá, ez nem a faliújság.
+  - A Firka és a Tinta Napló a kódjában `InfoBoard` néven hivatkozik rá, ez nem a faliújság.
 reviewed: false
 verified: null
 operations:
@@ -21,7 +21,7 @@ operations:
       - name: datumTol
         in: query
         required: false
-        note: Sok kliens nem küldi. Aki küldi, többnyire `yyyy-MM-dd` alakban teszi, a kreta-api időponttal együtt.
+        note: Sok kliens nem küldi. Aki küldi, többnyire `yyyy-MM-dd` alakban teszi, a Kréta API könyvtár időponttal együtt.
       - name: datumIg
         in: query
         required: false

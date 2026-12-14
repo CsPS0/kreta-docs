@@ -9,7 +9,7 @@ why:
   text: "A régi belépési folyamat lépése volt: a Coware alkalmazások belépés után egyszer lekérték volna. A szerzők nem írják le, miért."
   origin: our-reading
 quirks:
-  - A Coware ellenorzo kódja a 302 választ nem naplózza hibaként.
+  - Az Arisztokréta kódja a 302 választ nem naplózza hibaként.
 reviewed: false
 verified: null
 operations:

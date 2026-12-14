@@ -5,7 +5,7 @@ commit: "aa5011f23d38da4bf704c6c4ad383f25e509327e"
 name: Neo Napló
 kind: app
 family: filc-firka
-familyReason: Ugyanaz a készítő (bru02), mint a bru02-kreten, amely közös kódot használ a Filc családdal.
+familyReason: Ugyanaz a készítő (bru02), mint a kreten, amely közös kódot használ a Filc családdal.
 status: unknown
 statusReason: A tároló archivált, és a README szerint fejlesztés alatt állt; az archivált állapot még nem jelenti, hogy nem működik, és a webes végpontokat is használta.
 license: MIT

@@ -4,7 +4,7 @@ host: school
 path: /naplo/V3/HaziFeladat/{}
 address: confirmed
 quirks:
-  - A weboldal a házi azonosítóját az órarend `HaziFeladatId` mezőjéből veszi, a törlést pedig azzal ellenőrzi, hogy utána a cím már nem érhető el.
+  - A Fecnify a házi azonosítóját az órarend `HaziFeladatId` mezőjéből veszi, a törlést pedig azzal ellenőrzi, hogy utána a cím már nem érhető el.
   - A kreta.js alapból a `hu.ekreta.teacher/1.0.5/Android/0/0` User-Agent fejlécet küldi; hogy a szerver ezt várja-e, nem ismert.
 reviewed: false
 verified: null

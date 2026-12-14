@@ -9,7 +9,7 @@ why:
   text: A szerzők nem írják le, miért.
   origin: our-reading
 quirks:
-  - "Valószínűleg elírás: az e-kreta-hun0r-2-0 a lemondást már a `sajat/Fogadoorak/Idopontok/Jelentkezesek/{id}` címre küldi, és minden más kliens a foglalást is. Nem ismert, hogy ez a cím létezik-e."
+  - "Valószínűleg elírás: az e-kreta-hun0r-2.0 a lemondást már a `sajat/Fogadoorak/Idopontok/Jelentkezesek/{id}` címre küldi, és minden más kliens a foglalást is. Nem ismert, hogy ez a cím létezik-e."
 reviewed: false
 verified: null
 operations:

@@ -6,7 +6,7 @@ address: confirmed
 title: Tanuló munkaterei
 summary: "A tanuló digitális munkaterei az iskola saját címén: tantárgyanként és csoportonként egy elem, a tanár nevével és a csoport adataival."
 why:
-  text: A mobilalkalmazások ebből töltik fel a tantárgylistát (Grafit, kreten-desktop; a Firka és a tinta-naplo kódja is tartalmazza).
+  text: A mobilalkalmazások ebből töltik fel a tantárgylistát (Grafit, KRETÉN Desktop; a Firka és a Tinta Napló kódja is tartalmazza).
   origin: our-reading
 quirks:
   - A webkreta ugyanezt az útvonalat nem az iskola címén, hanem a bff/url alapcímén kéri (workspaces.ts:16); ez a leírás a mobilalkalmazások címére vonatkozik. A források nem mondják, hogy a két cím ugyanazt adja-e.

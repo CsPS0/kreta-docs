@@ -10,7 +10,7 @@ why:
   origin: our-reading
 quirks:
   - Nem ismert, hogy a szerver ma még elfogadja-e; a többi kliens az idp-n át lép be.
-  - A Coware ellenorzo kódjának megjegyzése szerint a webes rész szünetel ("project currently on hold"); a válasz mezőit a Coware kódja nem olvassa, a leírás az ekreta-webapi-documentation README-jéből való.
+  - Az Arisztokréta kódjának megjegyzése szerint a webes rész szünetel; a válasz mezőit az Arisztokréta kódja nem olvassa, a leírás az eKreta-WebAPI-documentation README-jéből való.
 reviewed: false
 verified: null
 operations:
@@ -28,7 +28,7 @@ operations:
       - name: Content-Type
         in: header
         required: unknown
-        note: application/x-www-form-urlencoded (ellenorzo, naplo); az ekreta-webapi-documentation leírása JSON-t (`application/json`) küld ugyanezekkel a mezőkkel.
+        note: application/x-www-form-urlencoded (Arisztokréta, Napló+); az eKreta-WebAPI-documentation leírása JSON-t (`application/json`) küld ugyanezekkel a mezőkkel.
     response: WebBelepesEllenorzesValasz
     errors: []
 usage:

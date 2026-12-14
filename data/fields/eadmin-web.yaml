@@ -81,7 +81,7 @@
       type: EadminTipus
     - name: felelos
       type: unknown?
-      note: A webkreta és a pala a felelős nev mezőjét olvassa.
+      note: A webkreta és a Pala a felelős nev mezőjét olvassa.
     - name: kitoltesiHataridoDatum
       type: datetime?
     - name: visszajelzesIdopontjaDatum

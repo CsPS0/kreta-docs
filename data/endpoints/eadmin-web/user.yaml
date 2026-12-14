@@ -9,8 +9,8 @@ why:
   text: A kliensek ebből látják, él-e még a munkamenet, és ki a felhasználó.
   origin: our-reading
 quirks:
-  - "A böngészős e-ügyintézés címe: a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet várja (forrás: kreta-student-ios-app és webkreta); hogy Bearer-tokennel is elérhető-e, nem ismert."
-  - Az állítások között a `bff:session_expires_in` és a `bff:logout_url` is szerepel (kreta-student-ios-app dokumentációja).
+  - "A böngészős e-ügyintézés címe: a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet várja (forrás: KRÉTA Student és webkreta); hogy Bearer-tokennel is elérhető-e, nem ismert."
+  - Az állítások között a `bff:session_expires_in` és a `bff:logout_url` is szerepel (KRÉTA Student dokumentációja).
   - "A webkreta a listát az érvényes munkamenet jelének veszi: üres vagy nem lista válasznál lejártnak tekinti a munkamenetet."
 reviewed: false
 verified: null
@@ -21,7 +21,7 @@ operations:
       - name: X-CSRF
         in: header
         required: unknown
-        note: Értéke 1 (webkreta, kreta-student-ios-app).
+        note: Értéke 1 (webkreta, KRÉTA Student).
     response: EadminWebClaim[]
     errors:
       - Lejárt munkamenetnél a webkreta újra bejelentkezik.

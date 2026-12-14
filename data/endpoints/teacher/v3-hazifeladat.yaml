@@ -4,7 +4,7 @@ host: school
 path: /naplo/V3/HaziFeladat
 address: confirmed
 quirks:
-  - A weboldal szerint a szerver az órát a pontos kezdési időpontjából (`OraDatum`) keresi meg; a nap éjfelére, ami nem óra, 404 jön (`Az óra vagy az órához tartozó tanár nem található`). A weboldal saját hibaüzenete szerint a Kréta csak naplózott órához enged házi feladatot kiadni, ezért csak a csoport legutóbbi naplózott órájához ad ki házit. Hogy naplózatlan órára is ez a válasz, nem bizonyított.
+  - A Fecnify szerint a szerver az órát a pontos kezdési időpontjából (`OraDatum`) keresi meg; a nap éjfelére, ami nem óra, 404 jön (`Az óra vagy az órához tartozó tanár nem található`). A Fecnify saját hibaüzenete szerint a Kréta csak naplózott órához enged házi feladatot kiadni, ezért csak a csoport legutóbbi naplózott órájához ad ki házit. Hogy naplózatlan órára is ez a válasz, nem bizonyított.
   - A válasz egész szám, a házi azonosítója.
 reviewed: false
 verified: null
@@ -28,9 +28,9 @@ operations:
       - name: Szoveg
         in: body
         required: unknown
-    responseNote: "Egész szám: az új házi feladat azonosítója (a kreta.js és a weboldal egyaránt így olvassa)."
+    responseNote: "Egész szám: az új házi feladat azonosítója (a kreta.js és a Fecnify egyaránt így olvassa)."
     errors:
-      - 404, ha az `OraDatum` nem egy óra kezdete (a weboldal szerint a nap éjfelére ezt kapja).
+      - 404, ha az `OraDatum` nem egy óra kezdete (a Fecnify szerint a nap éjfelére ezt kapja).
 usage:
   - app: kreta-js
     method: POST
@@ -52,5 +52,5 @@ sources: []
 title: Házi feladat kiadása
 summary: Új házi feladatot ad ki egy órához, és az új házi azonosítóját adja vissza.
 why:
-  text: A weboldal és a kreta.js így adja ki a házi feladatot az osztálynak.
+  text: A Fecnify és a kreta.js így adja ki a házi feladatot az osztálynak.
   origin: our-reading

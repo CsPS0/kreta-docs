@@ -9,7 +9,7 @@ why:
   text: A mulasztásigazolás űrlapján ebből választ a felhasználó, és a választott típus kódja szabja meg, melyik kötelező dokumentumot kell csatolni.
   origin: our-reading
 quirks:
-  - A tinta jegyzete szerint a mulasztásigazolás (TMGI-ügy) a gondviselői fiók funkciója.
+  - A Tinta jegyzete szerint a mulasztásigazolás (TMGI-ügy) a gondviselői fiók funkciója.
 reviewed: false
 verified: null
 operations:
@@ -22,14 +22,14 @@ usage:
   - app: kreta-api
     method: GET
     state: called
-    how: "A könyvtár `EAdminApi.getTmgiCaseTypes` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `EAdminApi.getTmgiCaseTypes` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: EAdminApi.cs
         line: 188
   - app: kreta-js
     method: GET
     state: called
-    how: "A könyvtár `EAdminApiV1.getTmgiCaseTypes` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `EAdminApiV1.getTmgiCaseTypes` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: src/api.ts
         line: 23

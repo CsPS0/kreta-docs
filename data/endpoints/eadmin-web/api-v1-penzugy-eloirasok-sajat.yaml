@@ -32,7 +32,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "A könyvtár `fees` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `fees` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 25

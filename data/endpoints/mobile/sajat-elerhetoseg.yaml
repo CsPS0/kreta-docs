@@ -10,7 +10,7 @@ why:
   origin: our-reading
 quirks:
   - Küldéskor kisbetűs a két név (`email`, `telefonszam`), a válaszban nagy kezdőbetűs (`Email`, `Telefonszam`).
-  - A kliensek űrlapként küldik, csak a kreta-js küld JSON-t. Nem ismert, hogy a szerver a JSON-t is elfogadja-e.
+  - A kliensek űrlapként küldik, csak a kreta.js küld JSON-t. Nem ismert, hogy a szerver a JSON-t is elfogadja-e.
   - Az adatlap `IsElerhetosegSzerkesztheto` beállítása a neve szerint azt mutatja, módosítható-e.
 reviewed: false
 verified: null

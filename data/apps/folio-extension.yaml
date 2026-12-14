@@ -5,7 +5,7 @@ commit: "109447d6bbe0b508c1b702e67cd975c9513ef6a9"
 name: folio-extension
 kind: app
 family: filc-firka
-familyReason: "Fork: a firka-extension-ből készült (GitHub fork adat); ugyanaz a készítő (Zan1456), mint a Folio, a fork az erősebb kapcsolat."
+familyReason: "Fork: a firka-extension kódjából készült (GitHub fork adat); ugyanaz a készítő (Zan1456), mint a Folio, a fork az erősebb kapcsolat."
 status: working
 statusReason: Az 1.6.0 kiadás 2026-10-20-án jelent meg.
 license: AGPL-3.0

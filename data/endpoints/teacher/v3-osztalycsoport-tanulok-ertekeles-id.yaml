@@ -4,8 +4,8 @@ host: school
 path: /naplo/V3/OsztalyCsoport/Tanulok/Ertekeles/{}
 address: confirmed
 quirks:
-  - A weboldal módosításkor a dátumot, az osztályzat azonosítóját (`1500 + érték`), a módot és a témát küldi; a mód azonosítóját a jegyből veszi, ha nem változott.
-  - A weboldal a módosítást és a törlést egyaránt úgy ellenőrzi, hogy a tanuló jegyeit újra lekéri.
+  - A Fecnify módosításkor a dátumot, az osztályzat azonosítóját (`1500 + érték`), a módot és a témát küldi; a mód azonosítóját a jegyből veszi, ha nem változott.
+  - A Fecnify a módosítást és a törlést egyaránt úgy ellenőrzi, hogy a tanuló jegyeit újra lekéri.
 reviewed: false
 verified: null
 operations:

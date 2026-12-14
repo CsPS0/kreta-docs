@@ -499,7 +499,7 @@
 - date: 2025-02-20
   kind: app
   title: A reFilc kódja Firka néven folytatódik
-  text: A QwIT Development app-legacy tárolója 2025. február 20-án jött létre, a leírása szerint a reFilc továbbfejlesztett változata. Az első kiadása február 26-án jelent meg, a február 28-i kiadásban pedig Firkára cserélték a reFilc feliratokat.
+  text: A Firka - reFilc legacy (QwIT Development) tárolója 2025. február 20-án jött létre, a leírása szerint a reFilc továbbfejlesztett változata. Az első kiadása február 26-án jelent meg, a február 28-i kiadásban pedig Firkára cserélték a reFilc feliratokat.
   apps:
     - app-legacy
   sources:
@@ -550,8 +550,8 @@
       readOn: 2026-12-14
 - date: 2026-03-28
   kind: app
-  title: Megjelenik a Folio, az app-legacy forkja
-  text: A tároló 2026. március 26-án jött létre az app-legacy forkjaként, az 1.0.0-s kiadás március 28-án jelent meg. A README szerint a készítője gyorsítani akarja az elődjét, és pótolni akarja a hiányzó funkciókat.
+  title: Megjelenik a Folio, a Firka - reFilc legacy forkja
+  text: A tároló 2026. március 26-án jött létre a Firka - reFilc legacy forkjaként, az 1.0.0-s kiadás március 28-án jelent meg. A README szerint a készítője gyorsítani akarja az elődjét, és pótolni akarja a hiányzó funkciókat.
   apps:
     - folio
     - app-legacy

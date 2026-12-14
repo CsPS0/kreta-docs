@@ -3,14 +3,14 @@ group: mobile
 host: school
 path: /ellenorzo/v3/sajat/HaziFeladatok/{}/Kommentek
 address: assumed
-addressNote: Csak az ellenorzo kódjában szerepel, és ott sem hívja semmi. Nem ismert, hogy a cím létezik-e.
+addressNote: Csak az Arisztokréta kódjában szerepel, és ott sem hívja semmi. Nem ismert, hogy a cím létezik-e.
 title: Hozzászólások egy házi feladathoz
 summary: Egy házi feladat alatti hozzászólásokat kérné le.
 why:
   text: A szerzők nem írják le, miért.
   origin: our-reading
 quirks:
-  - Az ellenorzo kódjában megvan a lekérdezés, de semmi nem hívja, és a válasz típusa is üres.
+  - Az Arisztokréta kódjában megvan a lekérdezés, de semmi nem hívja, és a válasz típusa is üres.
 reviewed: false
 verified: null
 operations:
@@ -21,7 +21,7 @@ operations:
         in: path
         required: true
         note: A házi feladat azonosítója.
-    responseNote: Nem ismert; az ellenorzo üres típust ad meg hozzá.
+    responseNote: Nem ismert; az Arisztokréta üres típust ad meg hozzá.
     errors: []
 usage:
   - app: ellenorzo

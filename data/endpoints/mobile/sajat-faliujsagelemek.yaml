@@ -9,9 +9,9 @@ why:
   text: A közlemények nem az üzenetek között jönnek, ezért a kliensek külön kérik le és mutatják őket.
   origin: our-reading
 quirks:
-  - Az app-legacy, a bru02-kreten, a folio, a novynaplo és a tinta kódjában `events` a neve.
-  - A micr0softstore-kreten és a tinta-naplo `TartalomText` mezőt is keres a `Tartalom` mellett; a többi kliens ilyet nem olvas.
-  - Kezdő napot csak a firka, a grafit, a kr-ta-api-try, a kreten-desktop és a micr0softstore-kreten küld vagy küldhet, a többi kliens szűrés nélkül kérdez. Nem ismert, hogy a szerver figyelembe veszi-e.
+  - A Firka - reFilc legacy, a kreten, a Folio, a Novy Napló és a Tinta kódjában `events` a neve.
+  - A KRETÉN és a Tinta Napló `TartalomText` mezőt is keres a `Tartalom` mellett; a többi kliens ilyet nem olvas.
+  - Kezdő napot csak a Firka, a Grafit, a Saját Kréta API, a KRETÉN Desktop és a KRETÉN küld vagy küldhet, a többi kliens szűrés nélkül kérdez. Nem ismert, hogy a szerver figyelembe veszi-e.
 reviewed: false
 verified: null
 operations:

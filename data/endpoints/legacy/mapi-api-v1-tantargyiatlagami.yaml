@@ -13,7 +13,7 @@ operations:
   - method: GET
     effect: read
     params: []
-    responseNote: A proxy változtatás nélkül továbbadja a választ; a mezők kódból nem ismertek. A `Student` válasz `SubjectAverages` listája (Subject, Value, ClassValue, Difference) valószínű rokona, de ez nincs bizonyítva.
+    responseNote: A webkreten proxy változtatás nélkül továbbadja a választ; a mezők kódból nem ismertek. A `Student` válasz `SubjectAverages` listája (Subject, Value, ClassValue, Difference) valószínű rokona, de ez nincs bizonyítva.
     errors: []
 usage:
   - app: atlantisz

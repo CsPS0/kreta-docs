@@ -4,7 +4,7 @@ host: school
 path: /naplo/V3/Orarend/OrarendElem
 address: confirmed
 quirks:
-  - "A weboldal csak tartalékként használja: ha a heti órarendben nem találja az órát, ezzel kérdezi le."
+  - "A Fecnify csak tartalékként használja: ha a heti órarendben nem találja az órát, ezzel kérdezi le."
 reviewed: false
 verified: null
 operations:

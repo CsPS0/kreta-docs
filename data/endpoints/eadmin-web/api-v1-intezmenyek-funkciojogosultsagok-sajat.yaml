@@ -9,7 +9,7 @@ why:
   text: A kliens ebből tudja, mely funkciókat (pl. üzenetküldés) kínálhat fel.
   origin: our-reading
 quirks:
-  - "A böngészős e-ügyintézés címe: a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet várja (forrás: kreta-student-ios-app és webkreta); hogy Bearer-tokennel is elérhető-e, nem ismert."
+  - "A böngészős e-ügyintézés címe: a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet várja (forrás: KRÉTA Student és webkreta); hogy Bearer-tokennel is elérhető-e, nem ismert."
   - A webkreta a `funkcio` mezőt szövegként vagy `kod`/`nev` mezős objektumként is elfogadja.
 reviewed: false
 verified: null
@@ -20,7 +20,7 @@ operations:
       - name: X-CSRF
         in: header
         required: unknown
-        note: Értéke 1 (webkreta, kreta-student-ios-app).
+        note: Értéke 1 (webkreta, KRÉTA Student).
     response: EadminWebFunkcioJog[]
     errors: []
 usage:
@@ -34,7 +34,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "A könyvtár `capabilities` függvénye (a modulokkal együtt) (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `capabilities` függvénye (a modulokkal együtt) (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 7

@@ -9,7 +9,7 @@ why:
   text: Az SZMK-nak szóló üzenet címzettjeit ebből lehet választani.
   origin: our-reading
 quirks:
-  - "A kreta-js ugyanezt a címet két különböző modellel olvassa (`getAddressableSzmkRepesentative`: `GuardianEAdmin`, `getSzmk`: `Guardian`, nagy kezdőbetűs mezőkkel); a kreta-api is két függvényt köt rá. Melyik helyes, nem ismert."
+  - "A kreta.js ugyanezt a címet két különböző modellel olvassa (`getAddressableSzmkRepesentative`: `GuardianEAdmin`, `getSzmk`: `Guardian`, nagy kezdőbetűs mezőkkel); a Kréta API könyvtár is két függvényt köt rá. Melyik helyes, nem ismert."
 reviewed: false
 verified: null
 operations:
@@ -31,7 +31,7 @@ usage:
   - app: kreta-api
     method: GET
     state: called
-    how: "A könyvtár `EAdminApi.getAddressableSzmkRepesentative` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `EAdminApi.getAddressableSzmkRepesentative` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: EAdminApi.cs
         line: 74
@@ -40,7 +40,7 @@ usage:
   - app: kreta-js
     method: GET
     state: called
-    how: "A könyvtár `EAdminApiV1.getAddressableSzmkRepesentative` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `EAdminApiV1.getAddressableSzmkRepesentative` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: src/api.ts
         line: 7

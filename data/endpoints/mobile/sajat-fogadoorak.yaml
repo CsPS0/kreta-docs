@@ -9,9 +9,9 @@ why:
   text: A gondviselő ebből látja, kihez mikor mehet, és hol van még szabad időpont.
   origin: our-reading
 quirks:
-  - Egy kérés legfeljebb háromhetes időszakra szólhat a sulihub és a tinta szerint; mindkettő részekre bontja a hosszabbat.
-  - Gondviselőknek szól. Tanulói fióknál a kreten-desktop 403-as választ, a tinta `permission_denied` szöveget vár JSON helyett.
-  - A sulihub megjegyzése szerint részekre bontott kérésnél egy tanár több válaszban is szerepelhet, ezért össze kell fésülni őket.
+  - Egy kérés legfeljebb háromhetes időszakra szólhat a SuliHub és a Tinta szerint; mindkettő részekre bontja a hosszabbat.
+  - Gondviselőknek szól. Tanulói fióknál a KRETÉN Desktop 403-as választ, a Tinta `permission_denied` szöveget vár JSON helyett.
+  - A SuliHub megjegyzése szerint részekre bontott kérésnél egy tanár több válaszban is szerepelhet, ezért össze kell fésülni őket.
 reviewed: false
 verified: null
 operations:
@@ -21,14 +21,14 @@ operations:
       - name: datumTol
         in: query
         required: unknown
-        note: A kreten-desktop és a micr0softstore-kreten nem küldi.
+        note: A KRETÉN Desktop és a KRETÉN nem küldi.
       - name: datumIg
         in: query
         required: unknown
     response: MobilTanarFogadoorai[]
     errors:
-      - "403: a kreten-desktop tanulói fióknál üres listának veszi."
-      - "`permission_denied` szöveg: a tinta kikapcsoltnak tekinti a fogadóórákat."
+      - "403: a KRETÉN Desktop tanulói fióknál üres listának veszi."
+      - "`permission_denied` szöveg: a Tinta kikapcsoltnak tekinti a fogadóórákat."
 usage:
   - app: e-kreta-hun0r
     method: GET

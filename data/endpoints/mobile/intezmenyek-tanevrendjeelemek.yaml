@@ -9,7 +9,7 @@ why:
   text: A szerzők nem írják le, miért.
   origin: our-reading
 quirks:
-  - Csak az e-kreta-hun0r-2-0 hívja így, a többi kliens a `sajat/Intezmenyek/TanevRendjeElemek` címet használja. Nem ismert, hogy ez a cím létezik-e.
+  - Csak az e-kreta-hun0r-2.0 hívja így, a többi kliens a `sajat/Intezmenyek/TanevRendjeElemek` címet használja. Nem ismert, hogy ez a cím létezik-e.
 reviewed: false
 verified: null
 operations:

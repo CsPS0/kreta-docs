@@ -10,7 +10,7 @@ why:
   origin: our-reading
 quirks:
   - Az azonosítók az OsztalyCsoportok `OsztalyFonok.Uid` mezőjéből jönnek.
-  - "Több azonosító összefűzésére két alak látható: a kreta-js pontosvesszőt, az e-kreta-hun0r-2-0 szóközt tesz közéjük. Nem ismert, hogy a szerver mindkettőt elfogadja-e."
+  - "Több azonosító összefűzésére két alak látható: a kreta.js pontosvesszőt, az e-kreta-hun0r-2.0 szóközt tesz közéjük. Nem ismert, hogy a szerver mindkettőt elfogadja-e."
   - A válaszban tanárok e-mail-címe és telefonszáma is benne lehet.
 reviewed: false
 verified: null

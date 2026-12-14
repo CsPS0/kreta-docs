@@ -9,8 +9,8 @@ why:
   text: A lista elemeiből a szöveg hiányozhat, az órarendben pedig csak a feladat azonosítója szerepel; a részletekhez ez kell.
   origin: our-reading
 quirks:
-  - Az azonosító a lista `Uid` mezője vagy az óra `HaziFeladatUid` mezője. A tinta-naplo a vesszőnél levágja, a többi kliens változatlanul küldi.
-  - Az app-legacy, a bru02-kreten, a folio, a novynaplo és a tinta a lista minden elemére külön kérést küld.
+  - Az azonosító a lista `Uid` mezője vagy az óra `HaziFeladatUid` mezője. A Tinta Napló a vesszőnél levágja, a többi kliens változatlanul küldi.
+  - A Firka - reFilc legacy, a kreten, a Folio, a Novy Napló és a Tinta a lista minden elemére külön kérést küld.
 reviewed: false
 verified: null
 operations:

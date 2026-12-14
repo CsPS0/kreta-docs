@@ -6,10 +6,10 @@ address: confirmed
 title: E-mail-cím megerősítése
 summary: Az e-mail-cím megerősítését indítja el, törzs nélkül.
 why:
-  text: A vizsgált kliensek közül csak a kreta-api könyvtárban szerepel. Nem ismert, hogy valamelyik alkalmazás használja-e.
+  text: A vizsgált kliensek közül csak a Kréta API könyvtárban szerepel. Nem ismert, hogy valamelyik alkalmazás használja-e.
   origin: our-reading
 quirks:
-  - A kreta-api `postEmailVerification` néven hívja. Nem ismert, hogy megerősítő levelet kér-e, vagy megerősítettnek jelöli a címet.
+  - A Kréta API könyvtár `postEmailVerification` néven hívja. Nem ismert, hogy megerősítő levelet kér-e, vagy megerősítettnek jelöli a címet.
 reviewed: false
 verified: null
 operations:

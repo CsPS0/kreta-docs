@@ -9,8 +9,8 @@ why:
   text: A kliensek a fájlkezelők címét és a funkciókat ellenőrizhetik belőle.
   origin: our-reading
 quirks:
-  - A kreta-student-ios-app dokumentációja szerint a válasz `fileHandlers` mezője említi a `files.e-kreta.hu` fájlszolgáltatót; a fájlletöltést nem rögzítették.
-  - A kreta-student-ios-app `headers.md` fájlja szerint ez a cím bejelentkezés nélkül is elérhető (az `X-CSRF` fejléc itt nem kötelező), az `endpoints.md` viszont a `bff` süti mellett sorolja fel; a két állítás ellentmond.
+  - A KRÉTA Student dokumentációja szerint a válasz `fileHandlers` mezője említi a `files.e-kreta.hu` fájlszolgáltatót; a fájlletöltést nem rögzítették.
+  - A KRÉTA Student `headers.md` fájlja szerint ez a cím bejelentkezés nélkül is elérhető (az `X-CSRF` fejléc itt nem kötelező), az `endpoints.md` viszont a `bff` süti mellett sorolja fel; a két állítás ellentmond.
 reviewed: false
 verified: null
 operations:
@@ -23,14 +23,14 @@ usage:
   - app: kreta-api
     method: GET
     state: called
-    how: "A könyvtár `EAdminApi.getStatus` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `EAdminApi.getStatus` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: EAdminApi.cs
         line: 170
   - app: kreta-js
     method: GET
     state: called
-    how: "A könyvtár `EAdminApiV1.getStatus` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `EAdminApiV1.getStatus` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: src/api.ts
         line: 20

@@ -4,7 +4,7 @@ host: school
 path: /naplo/V3/Orarend/BejelentettSzamonkeres/{}
 address: confirmed
 quirks:
-  - A weboldal a törlést azzal ellenőrzi, hogy utána a cím már nem érhető el.
+  - A Fecnify a törlést azzal ellenőrzi, hogy utána a cím már nem érhető el.
 reviewed: false
 verified: null
 operations:

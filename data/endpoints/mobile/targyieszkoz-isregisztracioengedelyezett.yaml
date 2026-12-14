@@ -6,17 +6,17 @@ address: confirmed
 title: Igényelhető-e eszköz
 summary: Megmondja, hogy a tárgyi eszköz igénylése jelenleg engedélyezett-e.
 why:
-  text: A vizsgált kliensek közül csak a kreta-api könyvtárban szerepel. Nem ismert, hogy valamelyik alkalmazás használja-e.
+  text: A vizsgált kliensek közül csak a Kréta API könyvtárban szerepel. Nem ismert, hogy valamelyik alkalmazás használja-e.
   origin: our-reading
 quirks:
-  - Az uzenofuzet csak az `IsEszkozKiosztva` és az `IsRegisztralt` címet kérdezi le, ezt nem.
+  - Az Üzenőfüzet csak az `IsEszkozKiosztva` és az `IsRegisztralt` címet kérdezi le, ezt nem.
 reviewed: false
 verified: null
 operations:
   - method: GET
     effect: read
     params: []
-    responseNote: Egyetlen `true` vagy `false` érték (kreta-api).
+    responseNote: Egyetlen `true` vagy `false` érték (Kréta API).
     errors: []
 usage:
   - app: kreta-api

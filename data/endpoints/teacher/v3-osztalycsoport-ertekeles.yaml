@@ -4,10 +4,10 @@ host: school
 path: /naplo/V3/OsztalyCsoport/Ertekeles
 address: confirmed
 quirks:
-  - "A weboldal új jegy felvételét ezen a címen kísérleti módon küldi: a forrása szerint a kreta.js kérésmodelljéből dolgozik, élőben még nem ment át, és a v2-es forma 500-as hibát adott."
-  - "A kérés lista: elemenként osztály, tantárgy, dátum, mód, téma és a tanulók listája. A weboldal az osztályzatot `1500 + érték` azonosítóval küldi (1501 az egyes, 1505 az ötös)."
-  - A kreta.js a POST válaszát tanulói értékelések listájaként típusozza; a weboldal nem olvassa.
-  - "A kreta.js `postClassGroupEvaluations` metódusa a tanulónkénti összegző modellt küldi törzsként (`StudentEvaluationDto`: `TanuloUtolsoErtekeles`, `TanuloTantargyiAtlag`, …; `NaploApiV3.ts:376-378`), nem a rögzítéshez való kérésmodellt. A külön `ClassGroupEvaluationRequestDto` kérésmodellt semmi nem használja, és a `json` alakja nem tartalmazza a `TantargyId`-t. A fent felsorolt törzs tehát a weboldal kísérleti alakja, nem a kreta.js-é."
+  - "A Fecnify új jegy felvételét ezen a címen kísérleti módon küldi: a forrása szerint a kreta.js kérésmodelljéből dolgozik, élőben még nem ment át, és a v2-es forma 500-as hibát adott."
+  - "A kérés lista: elemenként osztály, tantárgy, dátum, mód, téma és a tanulók listája. A Fecnify az osztályzatot `1500 + érték` azonosítóval küldi (1501 az egyes, 1505 az ötös)."
+  - A kreta.js a POST válaszát tanulói értékelések listájaként típusozza; a Fecnify nem olvassa.
+  - "A kreta.js `postClassGroupEvaluations` metódusa a tanulónkénti összegző modellt küldi törzsként (`StudentEvaluationDto`: `TanuloUtolsoErtekeles`, `TanuloTantargyiAtlag`, …; `NaploApiV3.ts:376-378`), nem a rögzítéshez való kérésmodellt. A külön `ClassGroupEvaluationRequestDto` kérésmodellt semmi nem használja, és a `json` alakja nem tartalmazza a `TantargyId`-t. A fent felsorolt törzs tehát a Fecnify kísérleti alakja, nem a kreta.js-é."
   - "A POST jegyet ír: új értékelést rögzít a tanulóknak."
 reviewed: false
 verified: null
@@ -53,7 +53,7 @@ operations:
         in: body
         required: unknown
         note: Tanulónként TanuloId és Ertekeles (OsztalyzatTipus, Szazalek, Szoveg).
-    responseNote: "A válasz tartalma nem biztos: a kreta.js listát vár, a weboldal nem olvassa."
+    responseNote: "A válasz tartalma nem biztos: a kreta.js listát vár, a Fecnify nem olvassa."
     errors: []
 usage:
   - app: kreta-js
@@ -92,5 +92,5 @@ sources: []
 title: Osztály értékelései
 summary: Olvasáskor tanulónként összegzi az értékeléseket (átlag, darabszám, utolsó jegy); íráskor új értékeléseket rögzít egy osztálynak.
 why:
-  text: A weboldal ebből mutatja az osztály jegyösszegzését, és ide küldi az új jegyeket is; a kreta.js is tartalmazza.
+  text: A Fecnify ebből mutatja az osztály jegyösszegzését, és ide küldi az új jegyeket is; a kreta.js is tartalmazza.
   origin: our-reading

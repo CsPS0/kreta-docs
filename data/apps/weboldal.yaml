@@ -5,7 +5,7 @@ commit: "893ccf3f3dd14c9e2d9a78f85aef17958f78e6dd"
 name: Fecnify
 kind: app
 family: kreta-js-plusz
-familyReason: Közös kód a kreta-plusz tárolóval (azonos bevezető megjegyzés és hosszú sorok); a tanári README szerint a tanári végpontokat és mezőneveket a kreta.js-ből és a Napló+ kódjából ismeri, ezért a kreta.js is ide tartozik.
+familyReason: Közös kód a KRÉTA Plusz tárolóval (azonos bevezető megjegyzés és hosszú sorok); a tanári README szerint a tanári végpontokat és mezőneveket a kreta.js-ből és a Napló+ kódjából ismeri, ezért a kreta.js is ide tartozik.
 status: working
 statusReason: A v0.1 kiadás 2026-10-22-én jelent meg.
 license: null

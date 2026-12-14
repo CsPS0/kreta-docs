@@ -5,7 +5,7 @@ path: /naplo/V3/Orarend/BejelentettSzamonkeres
 address: confirmed
 quirks:
   - A `ForceSave` jelzőt mindkét kliens hamisra állítja; hogy mit kerülne meg igaz értékkel, a kódból nem látszik.
-  - A weboldal a siker ellenőrzésére a válasz `Id` mezőjével újra lekéri a rögzített számonkérést.
+  - A Fecnify a siker ellenőrzésére a válasz `Id` mezőjével újra lekéri a rögzített számonkérést.
 reviewed: false
 verified: null
 operations:

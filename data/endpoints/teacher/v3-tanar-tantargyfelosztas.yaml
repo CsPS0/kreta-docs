@@ -4,7 +4,7 @@ host: school
 path: /naplo/V3/Tanar/Tantargyfelosztas
 address: confirmed
 quirks:
-  - A weboldal egy napig tartja a gyorsítótárban, és az órarend alapján is kiegészíti (helyettesítés vagy hiányzó felosztás miatt).
+  - A Fecnify egy napig tartja a gyorsítótárban, és az órarend alapján is kiegészíti (helyettesítés vagy hiányzó felosztás miatt).
 reviewed: false
 verified: null
 operations:

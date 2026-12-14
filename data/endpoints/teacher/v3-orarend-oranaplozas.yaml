@@ -4,8 +4,8 @@ host: school
 path: /naplo/V3/Orarend/OraNaplozas
 address: confirmed
 quirks:
-  - A weboldal ezt a műveletet élőben is kipróbálta (a forrásában `PROVEN`), és minden naplózás után visszaolvassa az óra állapotát és a tanulók jelenlétét.
-  - "A szerver 200-zal is küldhet hibát: a weboldal az `Exception` mezőt a válaszban is keresi."
+  - A Fecnify ezt a műveletet élőben is kipróbálta (a forrásában `PROVEN`), és minden naplózás után visszaolvassa az óra állapotát és a tanulók jelenlétét.
+  - "A szerver 200-zal is küldhet hibát: a Fecnify az `Exception` mezőt a válaszban is keresi."
 reviewed: false
 verified: null
 operations:

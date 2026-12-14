@@ -3,14 +3,14 @@ group: mobile
 host: school
 path: /ellenorzo/v3/sajat/Ertekelesek/Atlagok/OsztalyCsoportonkent/{}
 address: assumed
-addressNote: Csak a proxy kódjában szerepel, és ott sem hívja semmi. Nem ismert, hogy a cím létezik-e.
+addressNote: Csak a webkreten proxy kódjában szerepel, és ott sem hívja semmi. Nem ismert, hogy a cím létezik-e.
 title: Átlagok osztálycsoportonként
 summary: A neve szerint egy feladat-azonosítóhoz tartozó átlagokat adna vissza.
 why:
   text: A szerzők nem írják le, miért.
   origin: our-reading
 quirks:
-  - A kód a kapott azonosítót a vesszőnél levágja. Az átlagokhoz a proxy ténylegesen az OsztalyAtlagok címet hívja.
+  - A kód a kapott azonosítót a vesszőnél levágja. Az átlagokhoz a webkreten proxy ténylegesen az OsztalyAtlagok címet hívja.
 reviewed: false
 verified: null
 operations:

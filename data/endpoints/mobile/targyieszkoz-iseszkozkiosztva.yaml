@@ -6,11 +6,11 @@ address: confirmed
 title: Kapott-e tanulói eszközt
 summary: Megmondja, hogy a tanulónak kiosztottak-e tárgyi eszközt, például laptopot.
 why:
-  text: Az uzenofuzet a kiosztást és a regisztrációt egyszerre kérdezi le, hogy az eszköz teljes állapotát megadhassa.
+  text: Az Üzenőfüzet a kiosztást és a regisztrációt egyszerre kérdezi le, hogy az eszköz teljes állapotát megadhassa.
   origin: our-reading
 quirks:
   - Az e-kreta-hun0r a válasz szövegét Python `bool()` hívással alakítja át, ami a `false` szövegre is igazat ad. Az eredménye ezért nem használható.
-  - A kreta-api a választ szövegként olvassa be, és `true` vagy `false` értéket vár.
+  - A Kréta API könyvtár a választ szövegként olvassa be, és `true` vagy `false` értéket vár.
 reviewed: false
 verified: null
 operations:

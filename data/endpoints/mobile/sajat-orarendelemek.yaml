@@ -9,11 +9,11 @@ why:
   text: Az órarendet, az elmaradt és helyettesített órákat, valamint az órákhoz kötött házi feladatot és számonkérést is ebből lehet kiolvasni.
   origin: our-reading
 quirks:
-  - A lista nem csak órákat tartalmaz. A `Tipus.Nev` értéke óránál `TanitasiOra` vagy `OrarendiOra`, naptári eseménynél `TanevRendjeEsemeny`; a kreta-homeassistant és a kretasync csak az első kettőt tartja meg.
+  - A lista nem csak órákat tartalmaz. A `Tipus.Nev` értéke óránál `TanitasiOra` vagy `OrarendiOra`, naptári eseménynél `TanevRendjeEsemeny`; a Kreta Home Assistant és a KrétaSync csak az első kettőt tartja meg.
   - Az olyan elem, amelynek a kezdete és a vége azonos, nem óra, hanem a nap felirata (ekreta-rs).
-  - "Az időszak leghosszabb megengedett hossza forrásonként eltér: a kreta, a kr-ta-api-try és az okos-kreta egy hónapot ír, a kreta-ora és a kreten-desktop 42 napot. Az ellenorzo három hétnél hosszabb időszakra már a kérés előtt hibát dob. A kr-ta-api-try megjegyzése szerint a túl hosszú kérésre 400 a válasz."
-  - Nem egyértelmű, hogy a `datumIg` napja beleszámít-e. A kreta szerzője a saját fiókjával azt látta, hogy nem (2026. február), a kreta-ora megjegyzése szerint igen.
-  - Az időpontok UTC-ben vannak. A sulihub megjegyzése szerint a szűrés is az UTC szerinti napot nézi, ezért az első nap egész napos eseménye kimaradhat; a sulihub egy nappal korábbról kérdez.
+  - "Az időszak leghosszabb megengedett hossza forrásonként eltér: a kreta, a Saját Kréta API és az Okos Kréta egy hónapot ír, a Kréta Óra és a KRETÉN Desktop 42 napot. Az Arisztokréta három hétnél hosszabb időszakra már a kérés előtt hibát dob. A Saját Kréta API megjegyzése szerint a túl hosszú kérésre 400 a válasz."
+  - Nem egyértelmű, hogy a `datumIg` napja beleszámít-e. A kreta szerzője a saját fiókjával azt látta, hogy nem (2026. február), a Kréta Óra megjegyzése szerint igen.
+  - Az időpontok UTC-ben vannak. A SuliHub megjegyzése szerint a szűrés is az UTC szerinti napot nézi, ezért az első nap egész napos eseménye kimaradhat; a SuliHub egy nappal korábbról kérdez.
   - Elmaradt óránál az `Allapot.Nev` értéke `Elmaradt`, hiányzásnál a `TanuloJelenlet.Nev` értéke `Hianyzas`. Helyettesítésnél a `HelyettesTanarNeve` van kitöltve.
 reviewed: false
 verified: null
@@ -24,13 +24,13 @@ operations:
       - name: datumTol
         in: query
         required: unknown
-        note: A kr-ta-api-try megjegyzése szerint dátum nélkül hiba a válasz. A kliensek többsége `yyyy-MM-dd` alakban küldi; néhány kliens, például a kreta-api, a pala és a tinta, időponttal együtt.
+        note: A Saját Kréta API megjegyzése szerint dátum nélkül hiba a válasz. A kliensek többsége `yyyy-MM-dd` alakban küldi; néhány kliens, például a Kréta API könyvtár, a Pala és a Tinta, időponttal együtt.
       - name: datumIg
         in: query
         required: unknown
     response: MobilOra[]
     errors:
-      - "400: a kr-ta-api-try szerint túl hosszú időszaknál jön, ezért hónaponként kérdez."
+      - "400: a Saját Kréta API szerint túl hosszú időszaknál jön, ezért hónaponként kérdez."
 usage:
   - app: app-legacy
     method: GET

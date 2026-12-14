@@ -6,11 +6,11 @@ address: confirmed
 title: Hiányzások igazolásai
 summary: A rögzített igazolásokat adja, típussal, kezdő és záró nappal.
 why:
-  text: A mulasztások listája csak az igazolás állapotát mutatja; a sulihub innen tudja meg, melyik napokra szól az igazolás.
+  text: A mulasztások listája csak az igazolás állapotát mutatja; a SuliHub innen tudja meg, melyik napokra szól az igazolás.
   origin: our-reading
 quirks:
-  - A sulihub által olvasott típus neve itt `Tipusa`, nem `Tipus`.
-  - Csak a sulihub használja, ezért a többi mező nem ismert.
+  - A SuliHub által olvasott típus neve itt `Tipusa`, nem `Tipus`.
+  - Csak a SuliHub használja, ezért a többi mező nem ismert.
 reviewed: false
 verified: null
 operations:

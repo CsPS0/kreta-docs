@@ -4,7 +4,7 @@ host: school
 path: /naplo/V3/OsztalyCsoport/Tanulok
 address: confirmed
 quirks:
-  - A weboldal 12 órán át tartja a gyorsítótárban.
+  - A Fecnify 12 órán át tartja a gyorsítótárban.
 reviewed: false
 verified: null
 operations:

@@ -9,11 +9,11 @@ why:
   text: A kliensek üzenetet így törölnek, és így hozzák vissza a kukából.
   origin: our-reading
 quirks:
-  - "A mobilkliensek (ellenorzo, kreta-api, kreta-js, naplo és tinta) Bearer-tokennel hívják ezt a címet; firka-extension és folio-extension a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
+  - "A mobilkliensek (Arisztokréta, Kréta API, kreta.js, Napló+ és Tinta) Bearer-tokennel hívják ezt a címet; a firka-extension és a folio-extension a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
   - A cím neve `kuka`, a kuka tartalmát viszont a `torolt` mappa adja.
-  - A tinta kódkommentje szerint visszaállításkor a KRÉTA az üzenetet az eredeti mappába (beérkezett vagy elküldött) teszi.
+  - A Tinta kódkommentje szerint visszaállításkor a KRÉTA az üzenetet az eredeti mappába (beérkezett vagy elküldött) teszi.
   - "Úgy néz ki, mint egy lekérdezés, de változtat: POST, és a postaláda állapotát módosítja."
-  - "kreta-api, kreta-js és tinta `X-Uzenet-Lokalizacio: hu-HU` fejlécet is küld; hogy a szerver megköveteli-e, nem ismert."
+  - "A Kréta API könyvtár, a kreta.js és a Tinta `X-Uzenet-Lokalizacio: hu-HU` fejlécet is küld; hogy a szerver megköveteli-e, nem ismert."
 reviewed: false
 verified: null
 operations:
@@ -78,14 +78,14 @@ usage:
   - app: kreta-api
     method: POST
     state: called
-    how: "A könyvtár `EAdminApi.sendMessageToBin` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `EAdminApi.sendMessageToBin` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: EAdminApi.cs
         line: 213
   - app: kreta-js
     method: POST
     state: called
-    how: "A könyvtár `EAdminApiV1.sendMessageToBin` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `EAdminApiV1.sendMessageToBin` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: src/api.ts
         line: 27

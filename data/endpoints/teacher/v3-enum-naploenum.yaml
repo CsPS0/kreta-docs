@@ -4,9 +4,9 @@ host: school
 path: /naplo/V3/Enum/NaploEnum
 address: confirmed
 quirks:
-  - "A paraméter neve kliensenként más: a kreta.js `enumTipus`-t küld, a weboldal (Fecnify) először `hash` üresen és `engedelyezettEnumName`-et (ahogy a Napló+ v2 címe), ha az hibát ad, `enumTipus`-t."
-  - A weboldal jegyzete szerint a v3 nem adja ki a `MulasztasTipusEnum` szótárat (`Nem engedélyezett vagy nem létező enum!`), ezért az app fix azonosítókat használ.
-  - A weboldal elfogadja azt is, ha a válasz szótárnevek szerint csoportosított objektum.
+  - "A paraméter neve kliensenként más: a kreta.js `enumTipus`-t küld, a Fecnify először `hash` üresen és `engedelyezettEnumName`-et (ahogy a Napló+ v2 címe), ha az hibát ad, `enumTipus`-t."
+  - A Fecnify jegyzete szerint a v3 nem adja ki a `MulasztasTipusEnum` szótárat (`Nem engedélyezett vagy nem létező enum!`), ezért az alkalmazás állandó azonosítókat használ.
+  - A Fecnify elfogadja azt is, ha a válasz szótárnevek szerint csoportosított objektum.
 reviewed: false
 verified: null
 operations:
@@ -20,14 +20,14 @@ operations:
       - name: engedelyezettEnumName
         in: query
         required: unknown
-        note: A szótár neve (Napló+ és weboldal formában).
+        note: A szótár neve (Napló+ és Fecnify formában).
       - name: hash
         in: query
         required: unknown
-        note: A weboldal üresen küldi.
+        note: A Fecnify üresen küldi.
     response: teacher.EnumElem[]
     errors:
-      - A weboldal hiba esetén 6 órán át nem kérdezi újra az adott szótárat.
+      - A Fecnify hiba esetén 6 órán át nem kérdezi újra az adott szótárat.
 usage:
   - app: kreta-js
     method: GET

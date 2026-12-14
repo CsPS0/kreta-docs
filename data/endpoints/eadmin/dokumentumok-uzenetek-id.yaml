@@ -9,11 +9,11 @@ why:
   text: A kliensek a csatolt fájlok megnyitásához és mentéséhez használják.
   origin: our-reading
 quirks:
-  - "A mobilkliensek (app-legacy, ekreta-rs, ellenorzo, folio, naplo, pala, radir, sulihub, tinta és tinta-naplo) Bearer-tokennel hívják ezt a címet; firka-extension, folio-extension és webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
-  - "A válasz átirányítás is lehet: a sulihub és a firka-extension szerint 302 a `files.e-kreta.hu` címre, ahonnan a fájl egyszer használatos `nonce` hivatkozással tölthető le; a sulihub ehhez külön, token nélküli kérést küld, hogy a token ne kerüljön a fájlszolgáltatóhoz."
-  - A pala kódkommentje szerint a bájtokat maga az e-ügyintézés adja, a fájlszolgáltató csak feltöltést fogad. A két állítás ellentmond; hogy mikor melyik igaz, nem ismert.
-  - Az app-legacy, a folio és a tinta a tartalmat gyorsítótárazza, és az azonosítóra épülő kulcsot használ.
-  - A tinta-naplo ezt az `/api/v1` címet és a legacy csoport régi mobil előtagú címét is próbálja, sorban.
+  - "A mobilkliensek (Firka - reFilc legacy, ekreta-rs, Arisztokréta, Folio, Napló+, Pala, Radír, SuliHub, Tinta és Tinta Napló) Bearer-tokennel hívják ezt a címet; a firka-extension, a folio-extension és a webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
+  - "A válasz átirányítás is lehet: a SuliHub és a firka-extension szerint 302 a `files.e-kreta.hu` címre, ahonnan a fájl egyszer használatos `nonce` hivatkozással tölthető le; a SuliHub ehhez külön, token nélküli kérést küld, hogy a token ne kerüljön a fájlszolgáltatóhoz."
+  - A Pala kódkommentje szerint a bájtokat maga az e-ügyintézés adja, a fájlszolgáltató csak feltöltést fogad. A két állítás ellentmond; hogy mikor melyik igaz, nem ismert.
+  - A Firka - reFilc legacy, a Folio és a Tinta a tartalmat gyorsítótárazza, és az azonosítóra épülő kulcsot használ.
+  - A Tinta Napló ezt az `/api/v1` címet és a legacy csoport régi mobil előtagú címét is próbálja, sorban.
   - A firka-extension `x-uzenet-lokalizacio` és `x-uzenet-verzio-szam` fejlécet is küld.
 reviewed: false
 verified: null
@@ -27,7 +27,7 @@ operations:
         note: A csatolmány azonosítója.
     responseNote: Fájl bájtjai, vagy átirányítás a fájlszolgáltatóra; JSON nem.
     errors:
-      - "401: a pala egyszer megújítja a tokent és újra próbálja."
+      - "401: a Pala egyszer megújítja a tokent és újra próbálja."
 usage:
   - app: app-legacy
     method: GET
@@ -48,7 +48,7 @@ usage:
   - app: ekreta-rs
     method: GET
     state: called
-    how: "A könyvtár `download_attachment_to` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `download_attachment_to` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: src/account.rs
         line: 139
@@ -154,7 +154,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "A könyvtár `attachment` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `attachment` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 19
