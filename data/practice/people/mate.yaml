@@ -1,0 +1,119 @@
+id: mate
+name: Minta Máté
+birthDate: "2014-08-22"
+motherName: Minta Márta
+birthPlace: Budapest
+educationId: "00000001002"
+className: 6.B
+email: mate.minta@gyakorlo.example
+phone: "+36 30 555 0102"
+address: 1111 Budapest, Gyakorló utca 1.
+classTeacher: Példa Ágnes
+guardians:
+  - name: Minta Márta
+    email: marta.minta@gyakorlo.example
+    phone: "+36 30 555 0100"
+    isLegalRepresentative: true
+
+timetable:
+  - weekday: 1
+    period: 1
+    subject: Magyar nyelv és irodalom
+    teacher: Példa Ágnes
+    room: 14. terem
+  - weekday: 1
+    period: 2
+    subject: Matematika
+    teacher: Dr. Számoló Szilárd
+    room: 14. terem
+  - weekday: 2
+    period: 1
+    subject: Angol nyelv
+    teacher: Varga Dóra
+    room: 14. terem
+  - weekday: 3
+    period: 1
+    subject: Történelem
+    teacher: Kovács-Minta Péter
+    room: 14. terem
+  - weekday: 4
+    period: 1
+    subject: Biológia
+    teacher: Horváth Eszter
+    room: 14. terem
+  - weekday: 5
+    period: 1
+    subject: Testnevelés
+    teacher: Tóth Balázs
+    room: Tornaterem
+
+topics:
+  - subject: Matematika
+    items:
+      - Törtek szorzása és osztása
+      - Terület- és kerületszámítás
+  - subject: Magyar nyelv és irodalom
+    items:
+      - Egri csillagok olvasása
+
+grades:
+  - date: "2026-09-18"
+    subject: Matematika
+    teacher: Dr. Számoló Szilárd
+    theme: Törtek gyakorlása
+    mode: Órai munka
+    kind: Osztalyzat
+    value: 5
+    text: Jeles (5)
+    weight: 100
+    type: evkozi
+  - date: "2026-10-14"
+    subject: Magyar nyelv és irodalom
+    teacher: Példa Ágnes
+    theme: Olvasónapló
+    mode: Házi feladat
+    kind: Osztalyzat
+    value: 5
+    text: Jeles (5)
+    weight: 100
+    type: evkozi
+
+classAverages:
+  - subject: Matematika
+    classAverage: 4.10
+  - subject: Magyar nyelv és irodalom
+    classAverage: 4.25
+
+absences:
+  - date: "2026-10-19"
+    period: 1
+    subject: Magyar nyelv és irodalom
+    teacher: Példa Ágnes
+    state: Igazolt
+    justification: Orvosi igazolás
+
+homework:
+  - id: "600201"
+    subject: Matematika
+    teacher: Dr. Számoló Szilárd
+    assignedDate: "2026-11-05"
+    dueDate: "2026-11-12"
+    text: "Gyakorló feladatlap 3. feladat megoldása."
+    solved: false
+
+tests: []
+notes: []
+notices: []
+receptions: []
+messages:
+  - id: 8301
+    folder: inbox
+    date: "2026-11-04"
+    time: "10:00"
+    sender: Példa Ágnes
+    senderTitle: Osztályfőnök
+    recipients:
+      - Minta Máté
+    subject: Osztályprogram
+    body: "Pénteken közös múzeumlátogatásra megyünk."
+    read: false

@@ -1,5 +1,6 @@
 import { confidenceOf, type Dataset, type Endpoint, type Group, type Operation } from "@kreta-docs/schema";
 import { gyakorloHeader, jsonAnswer, practiceError } from "./answer.ts";
+import { ClockError, clockFor, type Clock } from "./clock.ts";
 import { PrefixError, readPrefixes } from "./prefix.ts";
 import { findOperation } from "./route.ts";
 
@@ -13,6 +14,7 @@ export type Call = {
   base: string;
   origin: string;
   room: string;
+  clock: Clock;
   endpoint: Endpoint;
   operation: Operation;
   mode: "local" | "hosted";
@@ -102,7 +104,7 @@ function defaultSampleAnswer(
 
 /** Creates the HTTP request handler for the Kréta practice server. */
 export function createPracticeServer(options: PracticeServerOptions): (request: Request) => Promise<Response> {
-  const { dataset, mode, log, answerers } = options;
+  const { dataset, mode, log, answerers, realNow = () => new Date() } = options;
 
   return async (request: Request): Promise<Response> => {
     const url = new URL(request.url);
@@ -117,11 +119,16 @@ export function createPracticeServer(options: PracticeServerOptions): (request: 
     }
 
     let prefixes: ReturnType<typeof readPrefixes>;
+    let clock: Clock;
     try {
       prefixes = readPrefixes(url.pathname);
+      clock = clockFor(prefixes.time, realNow);
     } catch (err) {
       if (err instanceof PrefixError) {
         return finish(practiceError(err.status, err.code, err.message));
+      }
+      if (err instanceof ClockError) {
+        return finish(practiceError(400, "ervenytelen-ido", err.message));
       }
       throw err;
     }
@@ -163,6 +170,7 @@ export function createPracticeServer(options: PracticeServerOptions): (request: 
         base: prefixes.base,
         origin: url.origin,
         room: prefixes.room ?? DEFAULT_ROOM,
+        clock,
         endpoint,
         operation,
         mode,

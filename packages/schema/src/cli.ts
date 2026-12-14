@@ -1,4 +1,6 @@
+import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { checkPractice, loadPractice } from "../../server/src/practice.ts";
 import { checkCompleteByEndpoint, checkDataset, type Problem } from "./check.ts";
 import { DataError, loadDataset } from "./load.ts";
 import { checkApps, loadRepos } from "./repos.ts";
@@ -43,7 +45,14 @@ try {
     found = results.flatMap((r) => r.problems);
     const done = results.filter((r) => r.problems.length === 0).length;
     summary = `Végpont: ${done} / ${results.length} kész.`;
-  } else found = [...checkDataset(ds), ...checkApps(ds, loadRepos(args.data))];
+  } else {
+    found = [...checkDataset(ds), ...checkApps(ds, loadRepos(args.data))];
+    const practiceDir = join(args.data, "practice");
+    if (existsSync(practiceDir)) {
+      const practiceProblems = checkPractice(loadPractice(practiceDir));
+      found.push(...practiceProblems.map((message) => ({ file: "practice", message })));
+    }
+  }
   problems = found.map((p) => `${p.file}: ${p.message}`);
 } catch (e) {
   if (!(e instanceof DataError)) throw e;

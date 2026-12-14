@@ -1,0 +1,506 @@
+id: anna
+name: Minta Anna
+birthDate: "2011-04-12"
+motherName: Minta Márta
+birthPlace: Budapest
+educationId: "00000001001"
+className: 9.A
+email: anna.minta@gyakorlo.example
+phone: "+36 30 555 0101"
+address: 1111 Budapest, Gyakorló utca 1.
+bankAccount: 11700000-00000001-00000000
+classTeacher: Dr. Számoló Szilárd
+guardians:
+  - name: Minta Márta
+    email: marta.minta@gyakorlo.example
+    phone: "+36 30 555 0100"
+    isLegalRepresentative: true
+
+timetable:
+  - weekday: 1
+    period: 1
+    subject: Matematika
+    teacher: Dr. Számoló Szilárd
+    room: 101. terem
+  - weekday: 1
+    period: 2
+    subject: Magyar nyelv és irodalom
+    teacher: Példa Ágnes
+    room: 102. terem
+  - weekday: 1
+    period: 3
+    subject: Angol nyelv
+    teacher: Varga Dóra
+    room: Nyelvi labor
+  - weekday: 1
+    period: 4
+    subject: Történelem
+    teacher: Kovács-Minta Péter
+    room: 204. terem
+  - weekday: 2
+    period: 1
+    subject: Fizika
+    teacher: Horváth Eszter
+    room: Fizika előadó
+    substituteTeacher: Dr. Számoló Szilárd
+  - weekday: 2
+    period: 2
+    subject: Digitális kultúra
+    teacher: Németh Gábor
+    room: Info 1.
+  - weekday: 2
+    period: 3
+    subject: Matematika
+    teacher: Dr. Számoló Szilárd
+    room: 101. terem
+  - weekday: 2
+    period: 4
+    subject: Testnevelés
+    teacher: Tóth Balázs
+    room: Tornaterem
+  - weekday: 3
+    period: 1
+    subject: Magyar nyelv és irodalom
+    teacher: Példa Ágnes
+    room: 102. terem
+  - weekday: 3
+    period: 2
+    subject: Biológia
+    teacher: Horváth Eszter
+    room: 205. terem
+    cancelled: true
+  - weekday: 3
+    period: 3
+    subject: Angol nyelv
+    teacher: Varga Dóra
+    room: Nyelvi labor
+  - weekday: 3
+    period: 4
+    subject: Történelem
+    teacher: Kovács-Minta Péter
+    room: 204. terem
+  - weekday: 4
+    period: 1
+    subject: Matematika
+    teacher: Dr. Számoló Szilárd
+    room: 101. terem
+  - weekday: 4
+    period: 2
+    subject: Digitális kultúra
+    teacher: Németh Gábor
+    room: Info 1.
+  - weekday: 4
+    period: 3
+    subject: Fizika
+    teacher: Horváth Eszter
+    room: Fizika előadó
+  - weekday: 4
+    period: 4
+    subject: Osztályfőnöki
+    teacher: Dr. Számoló Szilárd
+    room: 101. terem
+  - weekday: 5
+    period: 1
+    subject: Angol nyelv
+    teacher: Varga Dóra
+    room: Nyelvi labor
+  - weekday: 5
+    period: 2
+    subject: Magyar nyelv és irodalom
+    teacher: Példa Ágnes
+    room: 102. terem
+  - weekday: 5
+    period: 3
+    subject: Biológia
+    teacher: Horváth Eszter
+    room: 205. terem
+  - weekday: 5
+    period: 4
+    subject: Testnevelés
+    teacher: Tóth Balázs
+    room: Tornaterem
+
+topics:
+  - subject: Matematika
+    items:
+      - Halmazműveletek ismétlése
+      - Lineáris egyenletek és egyenlőtlenségek
+      - Másodfokú egyenletek megoldóképlete
+  - subject: Magyar nyelv és irodalom
+    items:
+      - A görög eposzok világa
+      - Középkori magyar nyelvemlékek
+  - subject: Digitális kultúra
+    items:
+      - Adatbázisok tervezése
+      - Algoritmusok leírása
+
+grades:
+  - date: "2026-09-14"
+    subject: Matematika
+    teacher: Dr. Számoló Szilárd
+    theme: Halmazelméleti röpdolgozat
+    mode: Írásbeli röpdolgozat
+    kind: Osztalyzat
+    value: 5
+    text: Jeles (5)
+    weight: 100
+    type: evkozi
+  - date: "2026-10-06"
+    subject: Matematika
+    teacher: Dr. Számoló Szilárd
+    theme: Lineáris egyenletek
+    mode: Írásbeli témazáró dolgozat
+    kind: Osztalyzat
+    value: 4
+    text: Jó (4)
+    weight: 200
+    type: evkozi
+  - date: "2026-11-04"
+    subject: Matematika
+    teacher: Dr. Számoló Szilárd
+    theme: Szóbeli felelet
+    mode: Szóbeli felelet
+    kind: Osztalyzat
+    value: 5
+    text: Jeles (5)
+    weight: 100
+    type: evkozi
+  - date: "2026-09-23"
+    subject: Magyar nyelv és irodalom
+    teacher: Példa Ágnes
+    theme: Antika műfajai
+    mode: Szóbeli felelet
+    kind: Osztalyzat
+    value: 5
+    text: Jeles (5)
+    weight: 100
+    type: evkozi
+  - date: "2026-10-15"
+    subject: Magyar nyelv és irodalom
+    teacher: Példa Ágnes
+    theme: Esszéírás
+    mode: Fogalmazás
+    kind: Osztalyzat
+    value: 4
+    text: Jó (4)
+    weight: 100
+    type: evkozi
+  - date: "2026-10-09"
+    subject: Angol nyelv
+    teacher: Varga Dóra
+    theme: Present tenses
+    mode: Szókincs teszt
+    kind: Osztalyzat
+    value: 5
+    text: Jeles (5)
+    weight: 100
+    type: evkozi
+  - date: "2026-11-02"
+    subject: Történelem
+    teacher: Kovács-Minta Péter
+    theme: Az ókori Róma
+    mode: Írásbeli témazáró dolgozat
+    kind: Osztalyzat
+    value: 4
+    text: Jó (4)
+    weight: 200
+    type: evkozi
+  - date: "2027-01-22"
+    subject: Matematika
+    teacher: Dr. Számoló Szilárd
+    theme: Félévi lezárás
+    mode: Félévi értékelés
+    kind: Osztalyzat
+    value: 5
+    text: Jeles (5)
+    weight: 100
+    type: felevi
+
+classAverages:
+  - subject: Matematika
+    classAverage: 3.92
+  - subject: Magyar nyelv és irodalom
+    classAverage: 4.15
+  - subject: Angol nyelv
+    classAverage: 4.35
+  - subject: Történelem
+    classAverage: 3.78
+
+absences:
+  - date: "2026-10-12"
+    period: 1
+    subject: Matematika
+    teacher: Dr. Számoló Szilárd
+    state: Igazolt
+    justification: Szülői igazolás
+  - date: "2026-10-12"
+    period: 2
+    subject: Magyar nyelv és irodalom
+    teacher: Példa Ágnes
+    state: Igazolt
+    justification: Szülői igazolás
+  - date: "2026-11-05"
+    period: 1
+    subject: Matematika
+    teacher: Dr. Számoló Szilárd
+    state: Igazolando
+    delayMinutes: 10
+
+homework:
+  - id: "600101"
+    subject: Matematika
+    teacher: Dr. Számoló Szilárd
+    assignedDate: "2026-11-06"
+    dueDate: "2026-11-11"
+    text: "Oldd meg a munkafüzet 42. oldaláról az 1–4. feladatot."
+    solved: false
+    attachmentName: feladatlap.pdf
+  - id: "600102"
+    subject: Angol nyelv
+    teacher: Varga Dóra
+    assignedDate: "2026-11-09"
+    dueDate: "2026-11-13"
+    text: "Írj egy 10 mondatos összefoglalót a munkafüzet 18. oldalához."
+    solved: true
+
+tests:
+  - id: "700101"
+    date: "2026-11-16"
+    announcedDate: "2026-11-04"
+    period: 1
+    subject: Matematika
+    teacher: Dr. Számoló Szilárd
+    theme: Másodfokú egyenletek
+    mode: Írásbeli témazáró dolgozat
+  - id: "700102"
+    date: "2026-11-20"
+    announcedDate: "2026-11-06"
+    period: 2
+    subject: Magyar nyelv és irodalom
+    teacher: Példa Ágnes
+    theme: Középkori irodalom
+    mode: Írásbeli röpdolgozat
+
+notes:
+  - id: "800101"
+    date: "2026-10-19"
+    teacher: Dr. Számoló Szilárd
+    title: Szülői értekezlet
+    text: "November 18-án 17:00 órától szülői értekezletet tartunk a 101-es teremben."
+    type: Tájékoztatás
+
+notices:
+  - id: "900101"
+    validFrom: "2026-11-02"
+    validTo: "2026-11-30"
+    title: Őszi sportnap
+    text: "November 27-én délelőtt iskolai sportnapot rendezünk a tornacsarnokban."
+    author: Igazgatóság
+
+receptions:
+  - id: "950101"
+    date: "2026-11-18"
+    start: "16:00"
+    end: "17:00"
+    teacher: Dr. Számoló Szilárd
+    room: 101. terem
+    note: Személyes fogadóóra előzetes jelentkezéssel.
+    booked: false
+  - id: "950102"
+    date: "2026-11-19"
+    start: "15:30"
+    end: "16:30"
+    teacher: Példa Ágnes
+    room: 102. terem
+    booked: true
+
+messages:
+  - id: 8012
+    folder: inbox
+    date: "2026-11-09"
+    time: "08:05"
+    sender: Dr. Számoló Szilárd
+    senderTitle: Osztályfőnök
+    recipients:
+      - Minta Anna
+    subject: Témazáró időpontja
+    body: "Kedves Anna! A következő hétfői matematika témazáró témakörei felkerültek."
+    read: false
+    attachmentName: temakorok.pdf
+  - id: 8011
+    folder: inbox
+    date: "2026-11-06"
+    time: "14:20"
+    sender: Varga Dóra
+    senderTitle: Szaktanár
+    recipients:
+      - Minta Anna
+    subject: Angol szorgalmi feladat
+    body: "A jövő heti órára egy rövid fogalmazással lehet készülni."
+    read: false
+  - id: 8010
+    folder: inbox
+    date: "2026-11-04"
+    time: "11:10"
+    sender: Példa Ágnes
+    senderTitle: Szaktanár
+    recipients:
+      - Minta Anna
+    subject: Olvasónapló leadása
+    body: "Kérlek péntekig hozzátok be az olvasónaplókat."
+    read: false
+  - id: 8009
+    folder: inbox
+    date: "2026-11-02"
+    time: "09:45"
+    sender: Horváth Eszter
+    senderTitle: Szaktanár
+    recipients:
+      - Minta Anna
+    subject: Fizika labormérés
+    body: "Holnap a fizika laborban kezdünk."
+    read: true
+  - id: 8008
+    folder: inbox
+    date: "2026-10-22"
+    time: "15:00"
+    sender: Németh Gábor
+    senderTitle: Szaktanár
+    recipients:
+      - Minta Anna
+    subject: Őszi szünet előtti feladat
+    body: "Kellemes őszi szünetet kívánok!"
+    read: true
+  - id: 8007
+    folder: inbox
+    date: "2026-10-19"
+    time: "12:30"
+    sender: Dr. Számoló Szilárd
+    senderTitle: Osztályfőnök
+    recipients:
+      - Minta Anna
+    subject: Osztálykirándulás terv
+    body: "Kérjük a javaslatokat a tavaszi kirándulás úti céljára."
+    read: true
+  - id: 8006
+    folder: inbox
+    date: "2026-10-14"
+    time: "10:15"
+    sender: Kovács-Minta Péter
+    senderTitle: Szaktanár
+    recipients:
+      - Minta Anna
+    subject: Történelem kiselőadás
+    body: "A kiselőadások sorrendjét feltöltöttem."
+    read: true
+  - id: 8005
+    folder: inbox
+    date: "2026-10-08"
+    time: "13:05"
+    sender: Tóth Balázs
+    senderTitle: Testnevelő tanár
+    recipients:
+      - Minta Anna
+    subject: Felszerelés ellenőrzés
+    body: "Pénteken kinti testnevelés óra lesz."
+    read: true
+  - id: 8004
+    folder: inbox
+    date: "2026-10-01"
+    time: "08:50"
+    sender: Varga Dóra
+    senderTitle: Szaktanár
+    recipients:
+      - Minta Anna
+    subject: Nyelvi verseny jelentkezés
+    body: "Október 15-ig lehet jelentkezni az iskolai angol versenyre."
+    read: true
+  - id: 8003
+    folder: inbox
+    date: "2026-09-24"
+    time: "16:10"
+    sender: Példa Ágnes
+    senderTitle: Szaktanár
+    recipients:
+      - Minta Anna
+    subject: Színházlátogatás
+    body: "Októberben közös színházlátogatást szervezünk."
+    read: true
+  - id: 8002
+    folder: inbox
+    date: "2026-09-15"
+    time: "09:00"
+    sender: Dr. Számoló Szilárd
+    senderTitle: Osztályfőnök
+    recipients:
+      - Minta Anna
+    subject: Könyvtári beiratkozás
+    body: "A 9.A osztály szerdán megy a könyvtárba."
+    read: true
+  - id: 8001
+    folder: inbox
+    date: "2026-09-03"
+    time: "08:15"
+    sender: Dr. Számoló Szilárd
+    senderTitle: Osztályfőnök
+    recipients:
+      - Minta Anna
+    subject: Üdvözlet az új tanévben
+    body: "Sikeres 2026/27-es tanévet kívánok!"
+    read: true
+  - id: 8103
+    folder: sent
+    date: "2026-11-05"
+    time: "16:40"
+    sender: Minta Anna
+    senderTitle: Tanuló
+    recipients:
+      - Dr. Számoló Szilárd
+    subject: Kérdés a témazáróról
+    body: "Tisztelt Tanár Úr! A második feladatlap anyaga is benne lesz?"
+    read: true
+  - id: 8102
+    folder: sent
+    date: "2026-10-12"
+    time: "07:45"
+    sender: Minta Anna
+    senderTitle: Tanuló
+    recipients:
+      - Dr. Számoló Szilárd
+    subject: Mai hiányzás jelzése
+    body: "Tisztelt Tanár Úr! Ma reggel orvosi vizsgálat miatt később érkezem."
+    read: true
+  - id: 8101
+    folder: sent
+    date: "2026-09-21"
+    time: "17:15"
+    sender: Minta Anna
+    senderTitle: Tanuló
+    recipients:
+      - Varga Dóra
+    subject: Szorgalmi feladat
+    body: "Kedves Tanárnő! Elkészítettem a kért angol összefoglalót."
+    read: true
+  - id: 8202
+    folder: deleted
+    date: "2026-10-05"
+    time: "12:00"
+    sender: Tóth Balázs
+    senderTitle: Testnevelő tanár
+    recipients:
+      - Minta Anna
+    subject: Sportköri tájékoztató
+    body: "A délutáni sportkör ezen a héten elmarad."
+    read: true
+  - id: 8201
+    folder: deleted
+    date: "2026-09-10"
+    time: "10:30"
+    sender: Németh Gábor
+    senderTitle: Szaktanár
+    recipients:
+      - Minta Anna
+    subject: Teremváltozás
+    body: "A mai informatika óra az Info 2-es teremben lesz."
+    read: true

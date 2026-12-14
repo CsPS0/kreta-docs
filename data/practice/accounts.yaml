@@ -1,0 +1,35 @@
+- user: minta.anna
+  password: gyakorlo
+  role: Tanulo
+  person: anna
+  note: Minta Anna (9.A), átlagos tanév heti egy helyettesítéssel és egy elmaradt órával.
+- user: szulo.minta.anna
+  password: gyakorlo
+  role: Gondviselo
+  person: anna
+  note: Minta Márta gondviselői fiókja Minta Annához.
+- user: minta.mate
+  password: gyakorlo
+  role: Tanulo
+  person: mate
+  note: Minta Máté (6.B), Minta Anna öccse.
+- user: szulo.minta.mate
+  password: gyakorlo
+  role: Gondviselo
+  person: mate
+  note: Minta Márta gondviselői fiókja Minta Mátéhoz.
+- user: proba.bence
+  password: gyakorlo
+  role: Tanulo
+  person: bence
+  note: Próba Bence (11.C), százalékos, szöveges és eltérő súlyú jegyekkel.
+- user: pelda.lili
+  password: gyakorlo
+  role: Tanulo
+  person: lili
+  note: Példa Lili (10.B), 60 mulasztással mindhárom állapotban és késéssel.
+- user: ures.ede
+  password: gyakorlo
+  role: Tanulo
+  person: ede
+  note: Üres Ede (9.A), minden lista üres, választható mezők nélkül.
