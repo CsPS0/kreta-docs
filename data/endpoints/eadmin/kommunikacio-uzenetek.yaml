@@ -9,7 +9,7 @@ why:
   text: A kliensek ezen keresztül írnak a tanároknak és az iskolának.
   origin: our-reading
 quirks:
-  - "Küldés: POST, az üzenet kimegy a címzetteknek. Nem visszavonható."
+  - "Küldés: POST, az üzenet kimegy a címzetteknek."
   - Az ellenorzo és a naplo választ úgy küld, hogy `elozoUzenetAzonosito` az előző üzenet azonosítója és a `cimzettLista` üres; új üzenetnél az előbbi null.
   - A Filc-rokon kliensek (app-legacy, folio, tinta, radir) a törzsbe még `azonosito` (véletlen szám), `feladoNev`, `feladoTitulus` és `kuldesDatum` mezőt is tesznek.
   - "Ha az iskola nem engedi a küldést, a Filc-rokon kliensek és a radir szerint a válaszban `hibakod: UzenetKuldesEngedelyRule` áll."
@@ -136,6 +136,8 @@ usage:
     evidence:
       - file: RadirKit/Sources/RadirKit/Messaging/Messaging.swift
         line: 171
+      - file: RadirKit/Sources/RadirKit/Messaging/Messaging.swift
+        line: 170
   - app: tinta
     method: POST
     state: called

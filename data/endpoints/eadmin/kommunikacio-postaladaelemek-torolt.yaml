@@ -9,7 +9,7 @@ why:
   text: A kliensek a kuka mappát ebből jelenítik meg, és innen állítható vissza vagy törölhető végleg egy üzenet.
   origin: our-reading
 quirks:
-  - "A legtöbb kliens Bearer-tokennel hívja ezt a címet; firka-extension, folio-extension és webkreta ugyanezt a `bff` munkamenet-sütivel és `X-CSRF: 1` fejléccel éri el."
+  - "A mobilkliensek (app-legacy, bru02-kreten, ellenorzo, folio, kreten-desktop, micr0softstore-kreten, naplo, radir és tinta) Bearer-tokennel hívják ezt a címet; firka-extension, folio-extension és webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
   - A mappa neve a címben `torolt`, a kukába tevő hívásé `kuka`; a két név ugyanazt a kukát jelenti.
 reviewed: false
 verified: null
@@ -107,6 +107,8 @@ usage:
     evidence:
       - file: RadirKit/Sources/RadirKit/Messaging/Messaging.swift
         line: 125
+      - file: RadirKit/Sources/RadirKit/Messaging/Messaging.swift
+        line: 126
   - app: tinta
     method: GET
     state: called

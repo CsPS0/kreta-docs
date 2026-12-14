@@ -9,7 +9,7 @@ why:
   text: A kliensek az iskola nevét és az üzenetkezelés elérhetőségét ebből jelenítik meg.
   origin: our-reading
 quirks:
-  - "A legtöbb kliens Bearer-tokennel hívja ezt a címet; webkreta ugyanezt a `bff` munkamenet-sütivel és `X-CSRF: 1` fejléccel éri el."
+  - "A mobilkliensek (naplo) Bearer-tokennel hívják ezt a címet; webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
   - Az `IsUzenetKezelesElerheto` mező nagy kezdőbetűvel jön.
 reviewed: false
 verified: null
@@ -36,8 +36,8 @@ usage:
         line: 15
   - app: kreta-student-ios-app
     method: GET
-    state: called
-    how: Az alkalmazás repójának `api-tester` kliense kéri le a munkamenet-sütivel; az iskola adatait a profilnézethez dokumentálják.
+    state: defined-only
+    how: Csak a repó `api-tester` próbakliense hívja a munkamenet-sütivel; az alkalmazás kódja nem.
     evidence:
       - file: api-tester/kreta_tester/client.py
         line: 357

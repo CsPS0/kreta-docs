@@ -12,7 +12,6 @@ quirks:
   - "Feltöltés: POST, a fájl multipart űrlapmezőben megy. A mező neve `fajl` (ellenorzo, naplo, tinta, kreta-api); a kreta-js `file` néven küldi."
   - A DELETE `fajlAzonosito` és `utvonal` lekérdezési paramétert küld (ellenorzo, naplo); a kliens ezt a feltöltött, de még el nem küldött csatolmány törlésére használja.
   - A Filc-rokon kliensek (app-legacy, bru02-kreten, folio, novynaplo, tinta) `/api/v1` nélküli `/ideiglenesfajlok` címet is definiálnak, de nem hívják; lásd a `root-ideiglenesfajlok` végpontot.
-  - Mindhárom oldalon ugyanaz a szolgáltatás kapja; a kreta-api és a kreta-js kódjában a feltöltés külön hívja `createAttachment`.
 reviewed: false
 verified: null
 operations:
@@ -47,6 +46,10 @@ usage:
         line: 77
       - file: src/app/_services/administration.service.ts
         line: 755
+      - file: src/app/_services/administration.service.ts
+        line: 600
+      - file: src/app/_services/administration.service.ts
+        line: 689
       - file: src/app/_services/administration.service.ts
         line: 756
   - app: kreta-api

@@ -9,7 +9,7 @@ why:
   text: A kliens ebből tudja, mely funkciók (üzenetek, ügyintézés) érhetők el az iskolában.
   origin: our-reading
 quirks:
-  - "A legtöbb kliens Bearer-tokennel hívja ezt a címet; webkreta ugyanezt a `bff` munkamenet-sütivel és `X-CSRF: 1` fejléccel éri el."
+  - "webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
   - A kreta-student-ios-app dokumentációja a címet a böngészős munkamenetből rögzített kérésként írja le.
 reviewed: false
 verified: null

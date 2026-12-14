@@ -10,7 +10,7 @@ why:
   text: A kérdőív kitöltéséhez és a korábbi válaszok megtekintéséhez kell.
   origin: our-reading
 quirks:
-  - "webkreta a címet a `bff` munkamenet-sütivel és `X-CSRF: 1` fejléccel éri el."
+  - "webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
   - Az `urlapDefinicio` és az `urlapValasz` JSON-ként értelmezendő szöveg (webkreta).
 reviewed: false
 verified: null

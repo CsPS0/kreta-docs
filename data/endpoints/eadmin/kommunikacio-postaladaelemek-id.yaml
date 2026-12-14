@@ -9,7 +9,7 @@ why:
   text: A listák nem adják a teljes szöveget és a csatolmányokat, ezért az olvasó nézethez minden üzenetet külön le kell kérni.
   origin: our-reading
 quirks:
-  - "A legtöbb kliens Bearer-tokennel hívja ezt a címet; firka-extension, folio-extension és webkreta ugyanezt a `bff` munkamenet-sütivel és `X-CSRF: 1` fejléccel éri el."
+  - "A mobilkliensek (app-legacy, bru02-kreten, ellenorzo, folio, kreten-desktop, micr0softstore-kreten, naplo, pala, radir, sulihub, tinta és tinta-naplo) Bearer-tokennel hívják ezt a címet; firka-extension, folio-extension és webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
   - "A kérés olvasottnak jelölheti az üzenetet: a radir kódkommentje szerint megnyitáskor „a KRÉTA ilyenkor olvasottnak jelölheti”, a firka-extension viszont külön `olvasott` hívással jelöli. Hogy a szerver maga is jelöl-e, nem ismert."
   - A kreten-desktop dokumentációja szerint a naplós mobil User-Agent kapcsolatmegszakadást okoz ennél a szolgáltatásnál.
   - Az azonosító a postaládaelem azonosítója (a lista `azonosito` mezője), nem az üzenet `uzenetAzonosito` értéke.

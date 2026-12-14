@@ -9,7 +9,7 @@ why:
   text: Az e-ügyintézés böngészős munkamenetét (`bff` süti) ezzel lehet megszerezni, ha az identitásszolgáltatónál már van érvényes munkamenet.
   origin: our-reading
 quirks:
-  - "A(z) kreta-student-ios-app és webkreta a címet a `bff` munkamenet-sütivel és az `X-CSRF: 1` fejléccel hívja (az e-ügyintézés böngészős bejelentkezése után); hogy Bearer-tokennel is elérhető-e, nem ismert."
+  - "A hívás maga hozza létre a `bff` munkamenetet, ezért a belépéskor még nincs `bff` süti: az átirányítás az identitásszolgáltatón megy át (`kreta-eugyintezes-js-web` ügyfélkóddal és PKCE-vel; kreta-student-ios-app dokumentációja)."
   - A `returnUrl` paraméter mondja meg, hová kerül a felhasználó a bejelentkezés után (`/uzenetek`).
   - A kreta-student-ios-app a meglévő SSO-munkamenettel csendben végigköveti az átirányításokat (legfeljebb 8 lépés); a webkreta ugyanígy, és ha az átirányítás az e-ügyintézés címén kívülre vezet, a munkamenetet lejártnak tekinti.
   - A firka-extension és a folio-extension navigációs sávja ide mutat az Üzenetek hivatkozással, a böngésző követi.

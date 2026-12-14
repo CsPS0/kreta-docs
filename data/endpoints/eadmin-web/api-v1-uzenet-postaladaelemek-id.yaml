@@ -9,7 +9,7 @@ why:
   text: A szerzők nem írják le, miért.
   origin: our-reading
 quirks:
-  - "A(z) kreta-student-ios-app a címet a `bff` munkamenet-sütivel és az `X-CSRF: 1` fejléccel hívja (az e-ügyintézés böngészős bejelentkezése után); hogy Bearer-tokennel is elérhető-e, nem ismert."
+  - "kreta-student-ios-app a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja (az e-ügyintézés böngészős bejelentkezése után); hogy Bearer-tokennel is elérhető-e, nem ismert."
   - A kreta-student-ios-app dokumentációja ezt a címet „nem rögzített, csak következtetett” címként tartja számon; a hívás nem szerepel a mintában.
   - A tényleges, kliensek által hívott részletcím a `/api/v1/kommunikacio/postaladaelemek/{id}`.
 reviewed: false

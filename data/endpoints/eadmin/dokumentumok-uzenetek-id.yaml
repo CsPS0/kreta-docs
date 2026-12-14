@@ -9,7 +9,7 @@ why:
   text: A kliensek a csatolt fájlok megnyitásához és mentéséhez használják.
   origin: our-reading
 quirks:
-  - "A legtöbb kliens Bearer-tokennel hívja ezt a címet; firka-extension, folio-extension és webkreta ugyanezt a `bff` munkamenet-sütivel és `X-CSRF: 1` fejléccel éri el."
+  - "A mobilkliensek (app-legacy, ellenorzo, folio, naplo, pala, radir, sulihub, tinta és tinta-naplo) Bearer-tokennel hívják ezt a címet; firka-extension, folio-extension és webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
   - "A válasz átirányítás is lehet: a sulihub és a firka-extension szerint 302 a `files.e-kreta.hu` címre, ahonnan a fájl egyszer használatos `nonce` hivatkozással tölthető le; a sulihub ehhez külön, token nélküli kérést küld, hogy a token ne kerüljön a fájlszolgáltatóhoz."
   - A pala kódkommentje szerint a bájtokat maga az e-ügyintézés adja, a fájlszolgáltató csak feltöltést fogad. A két állítás ellentmond; hogy mikor melyik igaz, nem ismert.
   - A Filc-rokon kliensek (app-legacy, folio, tinta) a tartalmat gyorsítótárazzák, és az azonosítóra épülő kulcsot használnak.
@@ -59,6 +59,8 @@ usage:
     evidence:
       - file: src/app/_services/administration.service.ts
         line: 817
+      - file: src/app/_services/administration.service.ts
+        line: 816
   - app: firka-extension
     method: GET
     state: called
@@ -89,6 +91,8 @@ usage:
     evidence:
       - file: src/app/_services/kreta-eugy.service.ts
         line: 71
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 603
       - file: src/app/_services/kreta-eugy.service.ts
         line: 604
   - app: novynaplo

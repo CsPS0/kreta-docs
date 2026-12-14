@@ -9,7 +9,7 @@ why:
   text: Ezzel válik érvényessé az e-ügyintézés böngészős munkamenete.
   origin: our-reading
 quirks:
-  - "A(z) kreta-student-ios-app a címet a `bff` munkamenet-sütivel és az `X-CSRF: 1` fejléccel hívja (az e-ügyintézés böngészős bejelentkezése után); hogy Bearer-tokennel is elérhető-e, nem ismert."
+  - A hívás maga állítja be a `bff` munkamenet-sütit, ezért a hívásnál még nincs szükség rá (kreta-student-ios-app dokumentációja).
   - "Lekérdezési paraméterei: `code`, `scope`, `state`, `session_state`; ezeket az identitásszolgáltató tölti ki, a kliens nem állítja össze."
 reviewed: false
 verified: null

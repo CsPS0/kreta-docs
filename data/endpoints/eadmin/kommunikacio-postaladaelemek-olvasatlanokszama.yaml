@@ -10,7 +10,7 @@ why:
   text: A kliensek a postaláda jelvényének számát innen vehetik.
   origin: our-reading
 quirks:
-  - "A legtöbb kliens Bearer-tokennel hívja ezt a címet; webkreta ugyanezt a `bff` munkamenet-sütivel és `X-CSRF: 1` fejléccel éri el."
+  - "webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
   - A kreta-api és a kreta-js egyetlen egész számot vár; a webkreta számot vagy olvasatlanokSzama, darabszam, count mezős objektumot is elfogad.
 reviewed: false
 verified: null

@@ -9,7 +9,7 @@ why:
   text: A kliens ebből tudja, mely funkciókat (pl. üzenetküldés) kínálhat fel.
   origin: our-reading
 quirks:
-  - "A(z) kreta-student-ios-app és webkreta a címet a `bff` munkamenet-sütivel és az `X-CSRF: 1` fejléccel hívja (az e-ügyintézés böngészős bejelentkezése után); hogy Bearer-tokennel is elérhető-e, nem ismert."
+  - "kreta-student-ios-app és webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja (az e-ügyintézés böngészős bejelentkezése után); hogy Bearer-tokennel is elérhető-e, nem ismert."
   - A webkreta a `funkcio` mezőt szövegként vagy `kod`/`nev` mezős objektumként is elfogadja.
 reviewed: false
 verified: null
@@ -19,7 +19,7 @@ operations:
     params:
       - name: X-CSRF
         in: header
-        required: true
+        required: unknown
         note: Értéke 1 (webkreta, kreta-student-ios-app).
     response: EadminWebFunkcioJog[]
     errors: []

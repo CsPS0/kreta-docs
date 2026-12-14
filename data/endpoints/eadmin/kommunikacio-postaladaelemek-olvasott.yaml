@@ -9,7 +9,7 @@ why:
   text: Az üzenet megnyitásakor és a „mind olvasott” műveletnél a kliensek így tartják egyben a szerveren az olvasottságot.
   origin: our-reading
 quirks:
-  - "A legtöbb kliens Bearer-tokennel hívja ezt a címet; firka-extension és folio-extension ugyanezt a `bff` munkamenet-sütivel és `X-CSRF: 1` fejléccel éri el."
+  - "A mobilkliensek (ellenorzo, naplo és tinta) Bearer-tokennel hívják ezt a címet; firka-extension és folio-extension a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
   - "Úgy néz ki, mint egy lekérdezés, de változtat: POST, és az üzenet olvasottsági jelzőjét írja."
   - "Más a törzs, mint a `kommunikacio/uzenetek/olvasott` címen: itt `postaladaElemAzonositoLista` van, ott `uzenetAzonositoLista`."
   - "A(z) kreta-api, kreta-js és tinta kliens `X-Uzenet-Lokalizacio: hu-HU` fejlécet is küld ide; hogy a szerver megköveteli-e, nem ismert."
@@ -87,5 +87,7 @@ usage:
     evidence:
       - file: folio_kreta_api/lib/providers/message_provider.dart
         line: 129
+      - file: folio_kreta_api/lib/providers/message_provider.dart
+        line: 128
 sources:
   - nzx

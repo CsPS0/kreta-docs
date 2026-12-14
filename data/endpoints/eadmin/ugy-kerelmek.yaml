@@ -9,11 +9,10 @@ why:
   text: A kliensek az igazolások állapotát ebből mutatják, és ezen keresztül küldik be az új igazolást.
   origin: our-reading
 quirks:
-  - "A legtöbb kliens Bearer-tokennel hívja ezt a címet; webkreta ugyanezt a `bff` munkamenet-sütivel és `X-CSRF: 1` fejléccel éri el."
+  - "A mobilkliensek (tinta) Bearer-tokennel hívják ezt a címet; webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
   - A GET `isLezartakIs=true` paramétere a lezárt ügyeket is hozza (tinta, kreta-js, webkreta); nélküle csak a nyitottak jönnek.
-  - "Beküldés: POST, a kérelem kimegy az iskolának. Nem visszavonható a kliens szerint."
+  - "Beküldés: POST, a kérelem kimegy az iskolának."
   - A tinta jegyzete szerint a mulasztásigazolás (TMGI-ügy) a gondviselői fiók funkciója.
-  - A kliens a beküldésről szóló választ is tartalmi vizsgálattal értelmezi.
 reviewed: false
 verified: null
 operations:

@@ -9,7 +9,6 @@ why:
   text: A kuka ürítésénél használják a kliensek.
   origin: our-reading
 quirks:
-  - "Nem visszavonható: a törölt elemek nem állíthatók vissza."
   - "Az azonosítókat a kliensek különbözőképp adják át: az ellenorzo, a naplo és a tinta a `postaladaElemAzonositok` paramétert ismétli elemenként; a kreta-api vesszővel elválasztott értéket készít, de a ciklusa a tömböt fűzi hozzá az elem helyett; a kreta-js tömbként adja át az HTTP-könyvtárnak."
   - A tinta és a kreta-api `isKuka` paramétert is küld, az ellenorzo és a naplo nem.
 reviewed: false

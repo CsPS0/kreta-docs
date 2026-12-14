@@ -9,7 +9,7 @@ why:
   text: A kliensek a kérdőívek listáját és határidejét jelenítik meg.
   origin: our-reading
 quirks:
-  - "A legtöbb kliens Bearer-tokennel hívja ezt a címet; webkreta ugyanezt a `bff` munkamenet-sütivel és `X-CSRF: 1` fejléccel éri el."
+  - "A mobilkliensek (pala) Bearer-tokennel hívják ezt a címet; webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
   - Az `isLezartakIs=true` lekérdezési paraméter a lezárt adatbekéréseket is hozza; a pala előbb azzal, aztán nélküle kéri, és az első nem üres választ használja.
 reviewed: false
 verified: null

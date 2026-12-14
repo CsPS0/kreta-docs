@@ -9,7 +9,7 @@ why:
   text: A kliensek ebből látják, él-e még a munkamenet, és ki a felhasználó.
   origin: our-reading
 quirks:
-  - "A(z) kreta-student-ios-app és webkreta a címet a `bff` munkamenet-sütivel és az `X-CSRF: 1` fejléccel hívja (az e-ügyintézés böngészős bejelentkezése után); hogy Bearer-tokennel is elérhető-e, nem ismert."
+  - "kreta-student-ios-app és webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja (az e-ügyintézés böngészős bejelentkezése után); hogy Bearer-tokennel is elérhető-e, nem ismert."
   - Az állítások között a `bff:session_expires_in` és a `bff:logout_url` is szerepel (kreta-student-ios-app dokumentációja).
   - "A webkreta a listát az érvényes munkamenet jelének veszi: üres vagy nem lista válasznál lejártnak tekinti a munkamenetet."
 reviewed: false
@@ -20,7 +20,7 @@ operations:
     params:
       - name: X-CSRF
         in: header
-        required: true
+        required: unknown
         note: Értéke 1 (webkreta, kreta-student-ios-app).
     response: EadminWebClaim[]
     errors:
@@ -28,8 +28,8 @@ operations:
 usage:
   - app: kreta-student-ios-app
     method: GET
-    state: docs-only
-    how: A dokumentáció a munkamenet lekérdezéseként írja le; a repó tesztkliense (`api-tester`) hívja, az alkalmazás nem.
+    state: defined-only
+    how: Csak a repó `api-tester` próbakliense hívja; az alkalmazás kódja nem, a dokumentáció viszont leírja a munkamenet lekérdezéseként.
     evidence:
       - file: api-docs/authentication.md
         line: 75
