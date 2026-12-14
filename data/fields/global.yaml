@@ -1,0 +1,95 @@
+- name: global.FeatureToggleSet
+  fields:
+    - name: justificationFeatureEnabled
+      type: string
+      note: Szövegként érkezik (`true` vagy `false`), nem logikai értékként.
+  sample:
+    justificationFeatureEnabled: "false"
+- name: global.Intezmeny
+  fields:
+    - name: instituteId
+      type: integer
+    - name: instituteCode
+      type: string
+      note: Az intézmény kódja; ebből lesz az iskolai cím (`<kód>.e-kreta.hu`).
+    - name: name
+      type: string
+    - name: city
+      type: string
+    - name: url
+      type: string
+      note: Az iskola címe.
+    - name: advertisingUrl
+      type: string
+    - name: informationImageUrl
+      type: string?
+    - name: informationUrl
+      type: string?
+    - name: featureToggleSet
+      type: global.FeatureToggleSet?
+  sample:
+    instituteId: 1
+    instituteCode: klik000000000
+    name: Minta Iskola
+    city: Mintaváros
+    url: https://klik000000000.e-kreta.hu
+    advertisingUrl: ""
+    informationImageUrl: ""
+    informationUrl: ""
+    featureToggleSet:
+      justificationFeatureEnabled: "false"
+- name: global.IntezmenyPublikus
+  fields:
+    - name: id
+      type: string
+    - name: azonosito
+      type: string
+      note: Az intézmény kódja.
+    - name: nev
+      type: string
+    - name: rovidNev
+      type: string
+    - name: omKod
+      type: string
+    - name: kretaLink
+      type: string
+    - name: telepules
+      type: string
+    - name: aktivTanevId
+      type: integer
+    - name: aktivTanevGuid
+      type: string
+    - name: aktivTanevNev
+      type: string
+    - name: kornyezetId
+      type: integer
+    - name: kornyezetNev
+      type: string
+    - name: kornyezetTeljesNev
+      type: string
+    - name: fenntartoAzonosito
+      type: string
+    - name: fenntartoNev
+      type: string
+  sample:
+    id: 00000000-0000-0000-0000-000000000000
+    azonosito: klik000000000
+    nev: Minta Iskola
+    rovidNev: Minta
+    omKod: "000000"
+    kretaLink: https://klik000000000.e-kreta.hu
+    telepules: Mintaváros
+    aktivTanevId: 1
+    aktivTanevGuid: 00000000-0000-0000-0000-000000000001
+    aktivTanevNev: 2026/2027
+    kornyezetId: 1
+    kornyezetNev: Minta
+    kornyezetTeljesNev: Minta környezet
+    fenntartoAzonosito: f-01
+    fenntartoNev: Minta Fenntartó
+- name: global.Regisztracio
+  fields:
+    - name: registrationId
+      type: string
+  sample:
+    registrationId: 00000000-0000-0000-0000-000000000002

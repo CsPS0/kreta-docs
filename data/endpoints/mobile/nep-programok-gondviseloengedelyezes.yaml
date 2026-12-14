@@ -2,21 +2,49 @@ id: mobile/nep-programok-gondviseloengedelyezes
 group: mobile
 host: school
 path: /ellenorzo/v3/Nep/Programok/GondviseloEngedelyezes
-address: assumed
-quirks: []
+address: confirmed
+title: NEP-program engedélyezése
+summary: A gondviselő döntését küldi el arról, hogy a tanuló részt vehet-e egy NEP-programon.
+why:
+  text: A döntés így a kliensben is meghozható, nem kell hozzá a webes felület.
+  origin: our-reading
+quirks:
+  - A törzsben az azonosító neve `Id`, míg a LEP-előadásoknál `EloadasId`.
 reviewed: false
 verified: null
 operations:
   - method: POST
-    effect: unknown
-    params: []
-    errors: []
+    effect: write
+    params:
+      - name: Id
+        in: body
+        required: unknown
+        note: A program azonosítója, szám.
+      - name: Dontes
+        in: body
+        required: unknown
+        note: Igaz, ha a gondviselő engedélyezi.
+    responseNote: Nem ismert; egyik kliens sem olvas ki belőle adatot.
+    errors:
+      - A tinta a hibaválasz `uzenet` vagy `Message` szövegét írja ki.
 usage:
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A könyvtár `updateNepEventPermission` függvénye küldi el JSON-ban a program azonosítóját és a döntést.
     evidence:
       - file: MobileApi.cs
         line: 258
+  - app: tinta
+    method: POST
+    state: called
+    how: A gondviselő döntését küldi el JSON-ban; a címet a lista címéből rakja össze.
+    evidence:
+      - file: folio_kreta_api/lib/providers/program_event_provider.dart
+        line: 94
+      - file: folio_kreta_api/lib/providers/program_event_provider.dart
+        line: 77
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 191
 sources:
   - nzx

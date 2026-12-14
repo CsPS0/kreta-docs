@@ -10,5 +10,5 @@ status: unknown
 statusReason: A README a készítők beszámolója szerint az eKréta Zrt. szerzői jogi okokra hivatkozva eltávolíttatta az alkalmazást az áruházakból; azt nem mondja, hogy a kliens már nem működik.
 license: GPL-3.0
 lastActive: "2021-01-26"
-login: Régi, jelszavas belépés tanároknak, külön tokennel a naplóhoz és az e-ügyintézéshez. Mindkettőt a frissítő tokennel újítja meg.
+login: Jelszavas belépés tanároknak, külön tokennel a naplóhoz és az e-ügyintézéshez. Mindkettőt a frissítő tokennel újítja meg.
 summary: Tanároknak szóló, független e-napló alkalmazás a Kréta tanári funkcióihoz.

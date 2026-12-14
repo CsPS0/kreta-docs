@@ -3,48 +3,67 @@ group: mobile
 host: school
 path: /ellenorzo/v3/TargyiEszkoz/IsRegisztralt
 address: confirmed
-quirks: []
+title: Van-e eszközigénylés
+summary: A neve szerint azt mondja meg, hogy a gondviselő regisztrált-e már tárgyi eszközre.
+why:
+  text: Az uzenofuzet az eszköz kiosztásával együtt adja vissza, hogy az igénylés állapota is látszódjon.
+  origin: our-reading
+quirks:
+  - A könyvtárak típus nélkül adják tovább a választ, míg az `IsEszkozKiosztva` válaszát igaz vagy hamis értékként kezelik. Nem ismert, hogy itt is csak egy érték jön-e.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    responseNote: Nem egyértelmű. A neve szerint `true` vagy `false`, de a könyvtárak feldolgozás nélkül adják tovább.
     errors: []
 usage:
   - app: e-kreta-hun0r
     method: GET
-    state: unchecked
+    state: called
+    how: A könyvtár `getRegistrationState` függvénye kéri le, és a válasz szövegét adja vissza.
     evidence:
       - file: e_kreta/api/kreta_api.py
         line: 226
   - app: e-kreta-hun0r-2-0
     method: GET
-    state: unchecked
+    state: called
+    how: A könyvtár `get_registration_state` függvénye kéri le.
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 317
+      - file: src/kreta/mobile/endpoints.py
+        line: 315
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `GetRegistrationState` függvénye kéri le, és feldolgozás nélkül adja vissza a választ.
     evidence:
       - file: MobileApi.cs
         line: 160
   - app: kreta-js
     method: GET
-    state: unchecked
+    state: called
+    how: A könyvtár `getRegistrationState` függvénye kéri le, és feldolgozás nélkül adja vissza a választ.
     evidence:
       - file: src/api.ts
         line: 64
+      - file: src/lib/MobileApiV3.ts
+        line: 443
   - app: micr0softstore-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A `get_registration_state` függvény lekérné, de semmi nem hívja.
     evidence:
       - file: kreta_utils.py
         line: 92
+      - file: kreta_utils.py
+        line: 412
   - app: uzenofuzet
     method: GET
-    state: unchecked
+    state: called
+    how: Az MCP-kiszolgáló egyik eszköze kéri le, az `IsEszkozKiosztva` válaszával együtt adja vissza.
     evidence:
       - file: core/src/mcp/kretaTools.ts
         line: 340

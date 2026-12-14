@@ -46,6 +46,10 @@ export default function Home() {
             </li>
           ))}
         </ul>
+        <p className="border-t border-line pt-3.5">
+          Hogyan változott a Kréta, az API és az alkalmazások köre az évek során:{" "}
+          <Link href="/tortenet" prefetch={false} className="-my-2.5 inline-block py-2.5 font-bold">Történet</Link>
+        </p>
       </section>
     </>
   );

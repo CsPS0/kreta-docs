@@ -3,19 +3,29 @@ group: legacy
 host: school
 path: /mapi/api/v1/HaziFeladat/TanuloHaziFeladatLista
 address: confirmed
-quirks: []
+quirks:
+  - Régi, `mapi` néven ismert cím az iskola saját szerverén (`<intézménykód>.e-kreta.hu`).
+  - A Radír leírása szerint a régi v1/v2 címeket (`/idp/api/v1/Token`, `/mapi/api/v1/…`) az IdP és az `/ellenorzo/V3/Sajat/` címek váltották fel.
+  - Csak a Neo Napló kódjában szerepel, ott sem hívja semmi; a többi kliens az azonosítós címet használja.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    response: legacy.TanuloHazi[]
     errors: []
 usage:
   - app: neo-naplo
     method: GET
-    state: unchecked
+    state: defined-only
     evidence:
       - file: app/KretaApi.php
         line: 451
+    how: A `getHomeworkList` függvény létezik, de egyetlen képernyő, útvonal vagy ütemezett feladat sem hívja. A Neo Napló felülete és az értesítője ezt nem használja.
 sources: []
+title: Tanulói házi feladatok listája
+summary: A tanuló összes saját házi feladatát listázza azonosító nélkül.
+why:
+  text: "A gyűjteményben egyetlen alkalmazás sem hívja: a Neo Napló `getHomeworkList` függvénye a tanuló összes felvett házijának listájára való, de hívó nélkül áll."
+  origin: our-reading

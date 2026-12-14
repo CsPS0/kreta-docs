@@ -3,38 +3,60 @@ group: eadmin-web
 host: eugyintezes.e-kreta.hu
 path: /api/bff/login
 address: confirmed
-quirks: []
+title: Bejelentkezés indítása
+summary: "A böngészős felület bejelentkezését indítja: átirányít az identitásszolgáltató engedélyezési címére, ahonnan a hívás a `signin-oidc` címre tér vissza."
+why:
+  text: Az e-ügyintézés böngészős munkamenetét (`bff` süti) ezzel lehet megszerezni, ha az identitásszolgáltatónál már van érvényes munkamenet.
+  origin: our-reading
+quirks:
+  - "A hívás még nem állítja be a `bff` sütit: az átirányítás az identitásszolgáltatón megy át (`kreta-eugyintezes-js-web` ügyfélkóddal és PKCE-vel), a süti a `api/signin-oidc` hívásnál jön létre (kreta-student-ios-app dokumentációja, authentication.md)."
+  - A `returnUrl` paraméter mondja meg, hová kerül a felhasználó a bejelentkezés után (`/uzenetek`).
+  - A kreta-student-ios-app a meglévő SSO-munkamenettel csendben végigköveti az átirányításokat (legfeljebb 8 lépés); a webkreta ugyanígy, és ha az átirányítás az e-ügyintézés címén kívülre vezet, a munkamenetet lejártnak tekinti.
+  - A firka-extension és a folio-extension navigációs sávja ide mutat az Üzenetek hivatkozással, a böngésző követi.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
+    effect: write
+    params:
+      - name: returnUrl
+        in: query
+        required: unknown
+        note: Pl. /uzenetek.
+    responseNote: 302 átirányítás az identitásszolgáltatóra, törzs nélkül. A válasz átmeneti bejelentkezési sütiket állít be (`Nonce`, `Correlation`), a `bff` sütit még nem. A lánc végén munkamenet jön létre, ezért a hívás írásnak számít.
     errors: []
 usage:
   - app: firka-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: "Csak hivatkozás: a navigációs sáv Üzenetek elemének címe; a böngésző követi, a bővítmény maga nem kéri le."
     evidence:
       - file: tools/createTemplate.js
         line: 25
   - app: folio-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: "Csak hivatkozás: a navigációs sáv Üzenetek elemének címe; a böngésző követi, a bővítmény maga nem kéri le."
     evidence:
       - file: tools/createTemplate.js
         line: 25
   - app: kreta-student-ios-app
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A belépés végén, a meglévő SSO-munkamenettel csendben végigköveti az átirányításokat, hogy az üzenetekhez munkamenetet kapjon.
     evidence:
       - file: KretaStudent/App/Authentication/OIDCAuthenticator.swift
         line: 300
+      - file: KretaStudent/App/Authentication/OIDCAuthenticator.swift
+        line: 301
   - app: webkreta
     method: GET
-    state: unchecked
+    state: called
+    how: Az első e-ügyintézési kérés előtt hívja, ha még nincs érvényes munkamenet (`authenticate`).
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 5
+      - file: src/eugyintezes/request.ts
+        line: 23
 sources:
   - kreta-student-ios-docs

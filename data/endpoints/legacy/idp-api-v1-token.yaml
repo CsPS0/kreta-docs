@@ -3,14 +3,47 @@ group: legacy
 host: school
 path: /idp/api/v1/Token
 address: confirmed
-quirks: []
+quirks:
+  - A Radír leírása szerint a régi v1/v2 címeket (`/idp/api/v1/Token`, `/mapi/api/v1/…`) az IdP és az `/ellenorzo/V3/Sajat/` címek váltották fel.
+  - A kérés űrlap-kódolású (`application/x-www-form-urlencoded`), a cím az iskola szerverén van (`<intézménykód>.e-kreta.hu/idp/api/v1/Token`), nem az `idp.e-kreta.hu` hoston.
+  - Az Arisztokréta, az e-kreta-cli, a kreta-api-python és a Neo Napló ugyanazt a rögzített `client_id` értéket küldi.
+  - Az Atlantisz-Proxy a kódja szerint GET kéréssel hívja (`axios.get`), a többi kliens POST-tal.
+  - Az Asztal ezt a címet már csak kikommentezve tartalmazza, helyette az `idp.e-kreta.hu/connect/token` címet hívja.
+  - Az e-kreta-api-docs szerint a Kréta egyes szerverei blokkolják a `szivacs_naplo` User-Agent fejlécű kéréseket.
+  - Hibás jelszónál `invalid_grant` hibakód jön; az Arisztokréta 401-es állapotból, a Szivacs Napló és a Neo Napló a válasz `error` mezőjéből ismeri fel. Az e-kreta-cli csak azt nézi, hogy kapott-e tokent.
+  - Az Arisztokréta háttér-értesítője (`BackgroundFetchHeadlessTask.java`) is tudna ezzel újítani, de az ütemezése ki van kapcsolva (`app.component.ts:46-57`, `enableBgFetch` kikommentezve).
 reviewed: false
 verified: null
 operations:
   - method: POST
-    effect: unknown
-    params: []
-    errors: []
+    effect: write
+    params:
+      - name: grant_type
+        in: body
+        required: unknown
+        note: "`password` vagy `refresh_token`."
+      - name: institute_code
+        in: body
+        required: unknown
+      - name: userName
+        in: body
+        required: unknown
+        note: Csak jelszavas belépésnél.
+      - name: password
+        in: body
+        required: unknown
+        note: Csak jelszavas belépésnél.
+      - name: refresh_token
+        in: body
+        required: unknown
+        note: Csak frissítésnél.
+      - name: client_id
+        in: body
+        required: unknown
+        note: Rögzített érték.
+    response: legacy.Token
+    errors:
+      - "`invalid_grant`: hibás név vagy jelszó. Az Arisztokréta, a Szivacs Napló és a Neo Napló külön kezeli; az e-kreta-cli csak a hiányzó tokent észleli."
 usage:
   - app: asztal
     method: POST
@@ -18,20 +51,23 @@ usage:
     evidence:
       - file: api.py
         line: 55
+    how: A hívás kikommentezve szerepel a kódban; a program az újabb `connect/token` címet használja.
   - app: atlantisz
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: index.js
         line: 74
       - file: index.js
         line: 99
+    how: A `/kreta/getbearer` és a `/kreta/refreshtoken` útvonalon továbbítja a bejelentkezést és a frissítést.
   - app: e-kreta-cli
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
     evidence:
       - file: src/utils.js
         line: 23
+    how: Minden parancs elején belép a beállított adatokkal (`utils.login`).
   - app: efilc
     method: unknown
     state: unchecked
@@ -41,29 +77,40 @@ usage:
       - file: lib.php
         line: 555
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
     evidence:
+      - file: src/app/_models/user.ts
+        line: 782
       - file: src/app/_services/kreta.service.ts
         line: 171
       - file: src/app/_services/kreta.service.ts
         line: 212
-      - file: src/assets/bgfetch/BackgroundFetchHeadlessTask.java
-        line: 333
+      - file: src/app/_services/user-manager.service.ts
+        line: 49
+      - file: src/app/home/home.page.ts
+        line: 258
+    how: A `getToken` és a `renewToken` az alkalmazás régi (mobil) belépési rétege. Az üzenet olvasottnak jelölése előtt a `loginWithRefreshToken` ezzel újít (a `home.page.ts:258` hívja meg), és a régi tárolt belépés átvitelekor a `user-manager.service.ts` is ezt használja. Az új belépés már a v3 címet hívja (`login.page.ts:90`).
   - app: kreta-api-python
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
     evidence:
       - file: kreta_api.py
         line: 59
+    how: "Könyvtár: a nyilvános `get_bearer_json` függvény kéri le a tokent."
   - app: neo-naplo
     method: POST
-    state: unchecked
+    state: called
     evidence:
       - file: app/KretaApi.php
         line: 107
       - file: app/KretaApi.php
         line: 128
+      - file: app/User.php
+        line: 66
+      - file: app/User.php
+        line: 220
+    how: A bejelentkezéskor és a token frissítésekor hívja a `send` segédfüggvényen át (`User::fromCredentials`, `refreshToken`).
   - app: radir
     method: unknown
     state: docs-only
@@ -71,10 +118,20 @@ usage:
       - file: web/public/kreta-api/index.html
         line: 442
   - app: szivacs-naplo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
     evidence:
       - file: lib/Helpers/RequestHelper.dart
         line: 122
+      - file: lib/Helpers/UserInfoHelper.dart
+        line: 66
+      - file: lib/main.dart
+        line: 414
+    how: A `getBearer` kéri le a tokent a mentett adatokkal, minden lekérés előtt (`UserInfoHelper`, `main.dart`).
 sources:
   - e-kreta-api-docs
+title: Régi bejelentkezés
+summary: Jelszavas bejelentkezéssel vagy frissítő tokennel hozzáférési tokent ad az iskola saját szerverén.
+why:
+  text: A régi alkalmazások ezzel léptek be és tartották fenn a belépést. Utódja az IdP `connect/token` címe (az `idp` csoportban).
+  origin: our-reading

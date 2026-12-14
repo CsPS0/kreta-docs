@@ -2,33 +2,55 @@ id: teacher/v3-orarend-bejelentettszamonkeres-id
 group: teacher
 host: school
 path: /naplo/V3/Orarend/BejelentettSzamonkeres/{}
-address: assumed
-quirks: []
+address: confirmed
+quirks:
+  - A weboldal a törlést azzal ellenőrzi, hogy utána a cím már nem érhető el.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params:
       - name: id
         in: path
         required: true
+    response: teacher.BejelentettSzamonkeres
+    responseNote: A kreta.js egyetlen elemet vár.
+    errors: []
+  - method: DELETE
+    effect: write
+    params:
+      - name: id
+        in: path
+        required: true
+    responseNote: A kreta.js nem olvassa a választ.
     errors: []
 usage:
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: src/api.ts
         line: 136
       - file: src/api.ts
         line: 141
+      - file: src/lib/NaploApiV3.ts
+        line: 318
+      - file: src/lib/NaploApiV3.ts
+        line: 330
+    how: "Könyvtár: a `getAnnouncedTest` (GET) és a `deleteAnnouncedTest` (DELETE) metódus hívja."
   - app: weboldal
-    method: unknown
-    state: unchecked
+    method: DELETE
+    state: called
     evidence:
       - file: tanar/kreta_tanar/providers/kreta.py
         line: 394
       - file: tanar/kreta_tanar/providers/kreta.py
         line: 438
+    how: A számonkérés törlését (DELETE) küldi; a kiadás és a törlés ellenőrzésére a GET-et használja.
 sources: []
+title: Bejelentett számonkérés azonosító szerint
+summary: Egy bejelentett számonkérést olvas vagy töröl az azonosítója alapján.
+why:
+  text: A tanári kliensek ezzel ellenőrzik a rögzített számonkérést, vagy vonják vissza.
+  origin: our-reading

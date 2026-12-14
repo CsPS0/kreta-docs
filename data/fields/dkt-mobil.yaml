@@ -1,0 +1,437 @@
+- name: DktMobilFeladat
+  fields:
+    - name: id
+      type: integer
+    - name: cim
+      type: string?
+    - name: szoveg
+      type: string?
+      note: A feladat szövege.
+    - name: tantargyId
+      type: integer
+    - name: tantargyNev
+      type: string?
+    - name: tantargyKategoriaId
+      type: string?
+    - name: alkalmazottId
+      type: integer
+    - name: alkalmazottNev
+      type: string?
+      note: A tanár neve.
+    - name: csoportId
+      type: integer
+    - name: osztalyId
+      type: integer
+    - name: osztalyNev
+      type: string?
+    - name: groupId
+      type: string?
+    - name: oraDatum
+      type: datetime?
+    - name: oraIdopont
+      type: string?
+      note: Az óra időpontja; a könyvtár szövegként olvassa.
+    - name: oraszam
+      type: integer
+    - name: idotartamPerc
+      type: integer
+    - name: letrehozasIdeje
+      type: datetime?
+    - name: pontszam
+      type: number
+    - name: beadandoTipusId
+      type: integer
+    - name: csatolasEngedelyezesTipusId
+      type: integer
+    - name: egyediId
+      type: string?
+  sample:
+    id: 7001
+    cim: Fogalmazás
+    szoveg: <p>Írj egy levelet.</p>
+    tantargyId: 101
+    tantargyNev: Angol nyelv
+    tantargyKategoriaId: minta-kategoria
+    alkalmazottId: 301
+    alkalmazottNev: Minta Márta
+    csoportId: 2001
+    osztalyId: 3001
+    osztalyNev: 9.a
+    groupId: minta-csoport
+    oraDatum: 2026-03-02T00:00:00
+    oraIdopont: 2026-03-02T08:00:00
+    oraszam: 1
+    idotartamPerc: 45
+    letrehozasIdeje: 2026-03-01T14:30:00
+    pontszam: 10
+    beadandoTipusId: 1
+    csatolasEngedelyezesTipusId: 1
+    egyediId: minta-egyedi-azonosito
+- name: DktMobilFajl
+  fields:
+    - name: id
+      type: integer
+    - name: feladatId
+      type: integer
+      note: A feladat azonosítója.
+    - name: fajlNev
+      type: string?
+    - name: kiterjesztes
+      type: string?
+    - name: nev
+      type: string?
+    - name: egyediId
+      type: string?
+  sample:
+    id: 11
+    feladatId: 7001
+    fajlNev: minta
+    kiterjesztes: .pdf
+    nev: minta.pdf
+    egyediId: minta-egyedi-azonosito
+- name: DktMobilBeadottFajl
+  fields:
+    - name: id
+      type: integer
+    - name: feladatBeadasId
+      type: integer
+      note: A beadás azonosítója.
+    - name: fajlNev
+      type: string?
+    - name: kiterjesztes
+      type: string?
+    - name: nev
+      type: string?
+    - name: egyediId
+      type: string?
+    - name: feltoltoAlkalmazottId
+      type: integer?
+      note: Csak a házi feladat fájljainál szerepel a könyvtár típusában.
+    - name: feltoltoTanuloId
+      type: integer?
+      note: Csak a házi feladat fájljainál szerepel a könyvtár típusában.
+  sample:
+    id: 21
+    feladatBeadasId: 8001
+    fajlNev: valasz
+    kiterjesztes: .pdf
+    nev: valasz.pdf
+    egyediId: minta-egyedi-azonosito
+    feltoltoAlkalmazottId: 0
+    feltoltoTanuloId: 4001
+- name: DktMobilTananyag
+  fields:
+    - name: id
+      type: integer
+    - name: feladatId
+      type: integer
+    - name: cim
+      type: string?
+    - name: link
+      type: string?
+    - name: forrasTipusId
+      type: integer
+  sample:
+    id: 31
+    feladatId: 7001
+    cim: Minta tananyag
+    link: https://example.org/minta
+    forrasTipusId: 1
+- name: DktMobilOraiBeadas
+  fields:
+    - name: id
+      type: integer
+    - name: szoveg
+      type: string?
+      note: A beadott válasz.
+    - name: statuszId
+      type: integer
+    - name: megjegyzes
+      type: string?
+    - name: ertekelveVagyElfogadva
+      type: boolean
+    - name: elfogadottNemElfogadott
+      type: boolean
+    - name: osztalyzattalErtekelt
+      type: boolean
+    - name: szazalekkalErtekelt
+      type: boolean
+    - name: pontszammalErtekelt
+      type: boolean
+    - name: szoveggelErtekelt
+      type: boolean
+    - name: ertekelesOsztalyzatNev
+      type: string?
+    - name: ertekelesSzazalek
+      type: string?
+    - name: pontszam
+      type: number
+    - name: ertekelesSzoveg
+      type: string?
+    - name: egyediId
+      type: string?
+  sample:
+    id: 8001
+    szoveg: <p>Kedves Tanár Úr!</p>
+    statuszId: 2
+    megjegyzes: null
+    ertekelveVagyElfogadva: false
+    elfogadottNemElfogadott: false
+    osztalyzattalErtekelt: false
+    szazalekkalErtekelt: false
+    pontszammalErtekelt: false
+    szoveggelErtekelt: false
+    ertekelesOsztalyzatNev: null
+    ertekelesSzazalek: null
+    pontszam: 0
+    ertekelesSzoveg: null
+    egyediId: minta-egyedi-azonosito
+- name: DktMobilHaziBeadas
+  fields:
+    - name: id
+      type: integer
+    - name: feladatId
+      type: integer
+    - name: szoveg
+      type: string?
+      note: A beadott válasz.
+    - name: statuszId
+      type: integer
+    - name: statuszNev
+      type: string?
+    - name: letrehozva
+      type: datetime?
+    - name: utoljaraModositva
+      type: datetime?
+    - name: tanuloId
+      type: integer
+    - name: tanuloGuid
+      type: string?
+    - name: tanuloNev
+      type: string?
+    - name: egyediId
+      type: string?
+  sample:
+    id: 8002
+    feladatId: 7002
+    szoveg: <p>Kész.</p>
+    statuszId: 2
+    statuszNev: Megnyitotta
+    letrehozva: 2026-03-02T09:00:00
+    utoljaraModositva: 2026-03-02T09:10:00
+    tanuloId: 4001
+    tanuloGuid: 00000000-0000-0000-0000-000000000000
+    tanuloNev: Minta Mihály
+    egyediId: minta-egyedi-azonosito
+- name: DktMobilNyelviAlfeladat
+  fields:
+    - name: id
+      type: integer
+    - name: cim
+      type: string?
+    - name: idotartamPerc
+      type: integer
+    - name: xeropanLessonId
+      type: integer
+    - name: xeropanSzazalek
+      type: integer
+    - name: xeropanMegoldasBekuldesiIdeje
+      type: datetime?
+    - name: xeropanMegoldassalToltottIdoPerc
+      type: integer
+  sample:
+    id: 41
+    cim: Minta lecke
+    idotartamPerc: 20
+    xeropanLessonId: 501
+    xeropanSzazalek: 80
+    xeropanMegoldasBekuldesiIdeje: 2026-03-03T16:00:00
+    xeropanMegoldassalToltottIdoPerc: 18
+- name: DktMobilNyelviFeladat
+  fields:
+    - name: id
+      type: integer
+    - name: cim
+      type: string?
+    - name: szoveg
+      type: string?
+    - name: groupId
+      type: string?
+    - name: rogzitesIdopontja
+      type: datetime?
+    - name: beadasiHatarido
+      type: datetime?
+    - name: alfeladatok
+      type: DktMobilNyelviAlfeladat[]?
+  sample:
+    id: 9101
+    cim: Angol házi
+    szoveg: Végezd el a leckéket.
+    groupId: minta-csoport
+    rogzitesIdopontja: 2026-03-01T12:00:00
+    beadasiHatarido: 2026-03-08T23:59:00
+    alfeladatok:
+      - id: 41
+        cim: Minta lecke
+        idotartamPerc: 20
+        xeropanLessonId: 501
+        xeropanSzazalek: 80
+        xeropanMegoldasBekuldesiIdeje: 2026-03-03T16:00:00
+        xeropanMegoldassalToltottIdoPerc: 18
+- name: DktMobilAllapot
+  fields:
+    - name: id
+      type: integer
+    - name: nev
+      type: string?
+  sample:
+    id: 2
+    nev: Megnyitotta
+- name: DktMobilNyelviAlfeladatBeadas
+  fields:
+    - name: id
+      type: integer
+    - name: feladatId
+      type: integer
+    - name: statusz
+      type: DktMobilAllapot?
+    - name: xeropanSzazalek
+      type: integer
+    - name: xeropanMegoldasBekuldesiIdeje
+      type: datetime?
+    - name: xeropanMegoldassalToltottIdoPerc
+      type: integer
+    - name: ertekelveVagyElfogadva
+      type: boolean
+    - name: osztalyzattalErtekelt
+      type: boolean
+    - name: szazalekkalErtekelt
+      type: boolean
+    - name: szoveggelErtekelt
+      type: boolean
+    - name: ertekelesOsztalyzatId
+      type: integer
+    - name: ertekelesSzazalek
+      type: integer
+    - name: ertekelesSzoveg
+      type: string?
+  sample:
+    id: 51
+    feladatId: 41
+    statusz:
+      id: 2
+      nev: Megnyitotta
+    xeropanSzazalek: 80
+    xeropanMegoldasBekuldesiIdeje: 2026-03-03T16:00:00
+    xeropanMegoldassalToltottIdoPerc: 18
+    ertekelveVagyElfogadva: false
+    osztalyzattalErtekelt: false
+    szazalekkalErtekelt: false
+    szoveggelErtekelt: false
+    ertekelesOsztalyzatId: 0
+    ertekelesSzazalek: 0
+    ertekelesSzoveg: null
+- name: DktMobilNyelviBeadas
+  fields:
+    - name: id
+      type: integer
+    - name: feladatId
+      type: string?
+    - name: feladatGroupId
+      type: string?
+    - name: statusz
+      type: DktMobilAllapot?
+    - name: elfogadottNemElfogadott
+      type: boolean
+    - name: osztalyzattalErtekelt
+      type: boolean
+    - name: szazalekkalErtekelt
+      type: boolean
+    - name: szoveggelErtekelt
+      type: boolean
+    - name: ertekelesOsztalyzatId
+      type: integer
+    - name: ertekelesSzazalek
+      type: integer
+    - name: ertekelesSzoveg
+      type: string?
+    - name: alfeladatBeadasok
+      type: DktMobilNyelviAlfeladatBeadas[]?
+  sample:
+    id: 9201
+    feladatId: "9101"
+    feladatGroupId: minta-csoport
+    statusz:
+      id: 2
+      nev: Megnyitotta
+    elfogadottNemElfogadott: false
+    osztalyzattalErtekelt: false
+    szazalekkalErtekelt: false
+    szoveggelErtekelt: false
+    ertekelesOsztalyzatId: 0
+    ertekelesSzazalek: 0
+    ertekelesSzoveg: null
+    alfeladatBeadasok:
+      - id: 51
+        feladatId: 41
+        statusz:
+          id: 2
+          nev: Megnyitotta
+        xeropanSzazalek: 80
+        xeropanMegoldasBekuldesiIdeje: 2026-03-03T16:00:00
+        xeropanMegoldassalToltottIdoPerc: 18
+        ertekelveVagyElfogadva: false
+        osztalyzattalErtekelt: false
+        szazalekkalErtekelt: false
+        szoveggelErtekelt: false
+        ertekelesOsztalyzatId: 0
+        ertekelesSzazalek: 0
+        ertekelesSzoveg: null
+- name: DktMobilJogositvanyJelentkezes
+  fields:
+    - name: id
+      type: integer
+    - name: gondviseloJovahagyta
+      type: boolean
+    - name: gondviseloJovahagytaDatum
+      type: datetime?
+    - name: gondviseloNev
+      type: string?
+    - name: vezetekNev
+      type: string?
+    - name: utoNev
+      type: string?
+    - name: nevElotag
+      type: string?
+    - name: szuletesiVezetekNev
+      type: string?
+    - name: szuletesiUtoNev
+      type: string?
+    - name: szuletesiNevElotag
+      type: string?
+    - name: szuletesiDatum
+      type: datetime?
+    - name: szuletesiHely
+      type: string?
+    - name: anyjaNeveVezetekNev
+      type: string?
+    - name: anyjaNeveUtoNev
+      type: string?
+    - name: anyjaNeveElotag
+      type: string?
+  sample:
+    id: 61
+    gondviseloJovahagyta: false
+    gondviseloJovahagytaDatum: null
+    gondviseloNev: null
+    vezetekNev: Minta
+    utoNev: Mihály
+    nevElotag: null
+    szuletesiVezetekNev: Minta
+    szuletesiUtoNev: Mihály
+    szuletesiNevElotag: null
+    szuletesiDatum: 2009-05-04T00:00:00
+    szuletesiHely: Mintaváros
+    anyjaNeveVezetekNev: Minta
+    anyjaNeveUtoNev: Márta
+    anyjaNeveElotag: null

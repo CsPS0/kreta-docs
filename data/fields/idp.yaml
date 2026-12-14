@@ -16,7 +16,7 @@
       type: string?
     - name: id_token
       type: string?
-      note: Azonosító token (JWT), kevés kliens olvassa.
+      note: Azonosító token (JWT). Több kliens, például a firka, a grafit és a kreta-ora ebből olvassa ki a belépett felhasználó adatait.
   sample:
     access_token: pelda.hozzaferesi.token
     refresh_token: PELDA-FRISSITO-TOKEN

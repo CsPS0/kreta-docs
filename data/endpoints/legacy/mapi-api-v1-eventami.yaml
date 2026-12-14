@@ -3,31 +3,46 @@ group: legacy
 host: school
 path: /mapi/api/v1/EventAmi
 address: confirmed
-quirks: []
+quirks:
+  - Régi, `mapi` néven ismert cím az iskola saját szerverén (`<intézménykód>.e-kreta.hu`).
+  - A Radír leírása szerint a régi v1/v2 címeket (`/idp/api/v1/Token`, `/mapi/api/v1/…`) az IdP és az `/ellenorzo/V3/Sajat/` címek váltották fel.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    response: legacy.Esemeny[]
     errors: []
 usage:
   - app: atlantisz
     method: unknown
     state: docs-only
     evidence:
-      - file: kreta_docs.md
-        line: 271
+      - url: https://github.com/RuzsaGergely/Atlantisz
+        readOn: "2026-12-13"
+    how: Csak a projekt régi leírása említi ezt a címet; a kód nem hívja.
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
     evidence:
+      - file: src/app/_models/user.ts
+        line: 695
       - file: src/app/_services/kreta.service.ts
         line: 723
+    how: A `getEvents` függvény létezik, de egyetlen képernyő, útvonal vagy ütemezett feladat sem hívja.
   - app: neo-naplo
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: app/KretaApi.php
         line: 143
+      - file: app/User.php
+        line: 162
+    how: A `getEvents` kéri le az eseményeket.
 sources: []
+title: Események (mapi, Ami)
+summary: A tanulónak szóló eseményeket adja, mint az `Event`, az `Ami` változatban.
+why:
+  text: A Neo Napló ezzel tölti az események listáját. Az Arisztokréta kódjában is megvan, de ott semmi nem hívja.
+  origin: our-reading

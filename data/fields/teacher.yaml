@@ -1,0 +1,780 @@
+- name: teacher.EnumElem
+  fields:
+    - name: Id
+      type: integer
+    - name: Nev
+      type: string
+    - name: Leiras
+      type: string?
+      note: A v3 válaszban van; a v2 válaszban a kliens csak az Id-t és a Nev-et olvassa.
+  sample:
+    Id: 1509
+    Nev: szobeli_felelet
+    Leiras: Szóbeli felelet
+- name: teacher.TanarProfilV3
+  fields:
+    - name: Id
+      type: string
+    - name: Kep
+      type: string?
+    - name: IntezmenyNev
+      type: string
+    - name: Nev
+      type: string
+    - name: FeladatEllatasiHelyId
+      type: string
+    - name: FeladatEllatasiHelyNev
+      type: string
+    - name: PublikusEmailCim
+      type: string?
+    - name: MunkahelyiEmailCim
+      type: string?
+    - name: PublikusTelefonszam
+      type: string?
+    - name: MunkahelyiTelefonszam
+      type: string?
+  sample:
+    Id: t-0001
+    IntezmenyNev: Minta Iskola
+    Nev: Minta Márta
+    FeladatEllatasiHelyId: fh-01
+    FeladatEllatasiHelyNev: Minta Iskola főépület
+    PublikusEmailCim: minta.marta@example.invalid
+- name: teacher.TanarProfilV2
+  fields:
+    - name: Id
+      type: integer
+    - name: Nev
+      type: string
+    - name: Kep
+      type: unknown?
+  sample:
+    Id: 1001
+    Nev: Minta Márta
+- name: teacher.OsztalyCsoport
+  fields:
+    - name: OsztalyCsoportId
+      type: integer
+    - name: OsztalyCsoportNev
+      type: string
+    - name: IsTanitom
+      type: boolean
+      note: Igaz, ha a tanár tanítja az osztályt vagy csoportot (a kreta.js névadása szerint a saját csoportja).
+  sample:
+    OsztalyCsoportId: 4001
+    OsztalyCsoportNev: 9.A
+    IsTanitom: true
+- name: teacher.Tanulo
+  fields:
+    - name: TanuloId
+      type: integer
+    - name: TanuloNev
+      type: string
+  sample:
+    TanuloId: 7001
+    TanuloNev: Minta Béla
+- name: teacher.CsoportRef
+  fields:
+    - name: OsztalyCsoportId
+      type: integer
+    - name: OsztalyCsoportNev
+      type: string
+  sample:
+    OsztalyCsoportId: 4001
+    OsztalyCsoportNev: 9.A
+- name: teacher.Gondviselo
+  fields:
+    - name: Id
+      type: integer
+    - name: Nev
+      type: string
+    - name: RokonsagiFok
+      type: string
+    - name: Telefonszam
+      type: string
+    - name: Email
+      type: string
+    - name: IsTorvenyesKepviselo
+      type: boolean
+  sample:
+    Id: 9001
+    Nev: Minta Gizella
+    RokonsagiFok: anya
+    Telefonszam: "+36000000000"
+    Email: gondviselo@example.invalid
+    IsTorvenyesKepviselo: true
+- name: teacher.TanuloReszletek
+  fields:
+    - name: TanuloId
+      type: integer
+    - name: TanuloNev
+      type: string
+    - name: TanuloSzuletesiDatum
+      type: datetime
+    - name: TanuloAnyjaNeve
+      type: string
+    - name: OsztalyCsoportok
+      type: teacher.CsoportRef[]
+    - name: Gondviselok
+      type: teacher.Gondviselo[]
+  sample:
+    TanuloId: 7001
+    TanuloNev: Minta Béla
+    TanuloSzuletesiDatum: 2010-01-01T00:00:00Z
+    TanuloAnyjaNeve: Minta Gizella
+    OsztalyCsoportok:
+      - OsztalyCsoportId: 4001
+        OsztalyCsoportNev: 9.A
+    Gondviselok:
+      - Id: 9001
+        Nev: Minta Gizella
+        RokonsagiFok: anya
+        Telefonszam: "+36000000000"
+        Email: gondviselo@example.invalid
+        IsTorvenyesKepviselo: true
+- name: teacher.Ertekeles
+  fields:
+    - name: OsztalyCsoportId
+      type: integer
+    - name: Ertekeles
+      type: string?
+    - name: ErtekelesRogzitesDatum
+      type: datetime
+    - name: ErtekelesDatum
+      type: datetime
+    - name: ErtekelesOsztalyzatId
+      type: integer?
+      note: A weboldal szerint 1501 és 1505 között az osztályzat 1-től 5-ig (az azonosító mínusz 1500).
+    - name: ErtekelesOsztalyzatNev
+      type: string?
+    - name: ErtekelesId
+      type: integer
+    - name: ErtekelesSzoveg
+      type: string?
+    - name: ErtekelesTema
+      type: string?
+    - name: ErtekelesTipusId
+      type: integer?
+    - name: ErtekelesTipusNev
+      type: string?
+    - name: Naplozart
+      type: boolean
+    - name: ErtekelesModId
+      type: integer?
+    - name: ErtekelesModNev
+      type: string?
+    - name: ErtekelesSzazalek
+      type: number?
+    - name: TantargyId
+      type: integer
+    - name: TantargyNev
+      type: string
+    - name: TanarNev
+      type: string
+    - name: TanarUid
+      type: string
+    - name: ErtekelesFajtaId
+      type: integer
+    - name: ErtekelesSuly
+      type: number?
+      note: A weboldal szerint a súly 10 alatt szorzó (például 1,0), felette százalék.
+  sample:
+    OsztalyCsoportId: 4001
+    Ertekeles: "5"
+    ErtekelesRogzitesDatum: 2026-10-05T08:15:00Z
+    ErtekelesDatum: 2026-10-05T00:00:00Z
+    ErtekelesOsztalyzatId: 1505
+    ErtekelesOsztalyzatNev: Jeles(5)
+    ErtekelesId: 880001
+    ErtekelesTema: Törtek
+    ErtekelesModId: 1509
+    ErtekelesModNev: Szóbeli felelet
+    Naplozart: false
+    TantargyId: 31
+    TantargyNev: Matematika
+    TanarNev: Minta Márta
+    TanarUid: t-0001
+    ErtekelesFajtaId: 1
+    ErtekelesSuly: 100
+- name: teacher.UtolsoErtekeles
+  fields:
+    - name: OsztalyzatTipus
+      type: integer?
+    - name: Szazalek
+      type: number?
+    - name: Szoveg
+      type: string?
+  sample:
+    OsztalyzatTipus: 1505
+- name: teacher.ErtekelesFelmentes
+  fields:
+    - name: SzovegesenErtekelheto
+      type: boolean
+    - name: ErtekelesAloliFelmentes
+      type: boolean
+    - name: FelmentesOka
+      type: string?
+  sample:
+    SzovegesenErtekelheto: false
+    ErtekelesAloliFelmentes: false
+- name: teacher.TanuloErtekelesOsszegzes
+  fields:
+    - name: TanuloUtolsoErtekeles
+      type: teacher.UtolsoErtekeles?
+    - name: TanuloUtolsoErtekelesDatum
+      type: datetime?
+    - name: TanuloTantargyiAtlag
+      type: number
+    - name: TanuloErtekelesFelmentes
+      type: teacher.ErtekelesFelmentes
+    - name: TanuloId
+      type: integer
+    - name: TanuloErtekelesSzam
+      type: integer
+  sample:
+    TanuloUtolsoErtekeles:
+      OsztalyzatTipus: 1505
+    TanuloUtolsoErtekelesDatum: 2026-10-05T00:00:00Z
+    TanuloTantargyiAtlag: 4.5
+    TanuloErtekelesFelmentes:
+      SzovegesenErtekelheto: false
+      ErtekelesAloliFelmentes: false
+    TanuloId: 7001
+    TanuloErtekelesSzam: 4
+- name: teacher.Mondat
+  fields:
+    - name: Nev
+      type: string
+  sample:
+    Nev: Szépen dolgozott.
+- name: teacher.Hazifeladat
+  fields:
+    - name: Id
+      type: integer
+    - name: HataridoDatuma
+      type: datetime?
+    - name: Szoveg
+      type: string?
+      note: A weboldal HTML-jelöléseket vág ki belőle, tehát lehet benne HTML.
+  sample:
+    Id: 5501
+    HataridoDatuma: 2026-10-12T00:00:00Z
+    Szoveg: Munkafüzet 12. oldal
+- name: teacher.Igazolas
+  fields:
+    - name: Id
+      type: integer
+    - name: Kezdete
+      type: datetime
+    - name: Vege
+      type: datetime
+    - name: Tipusa
+      type: string
+    - name: Megjegyzes
+      type: string
+    - name: Rogzito
+      type: string
+    - name: Torolheto
+      type: boolean
+  sample:
+    Id: 3301
+    Kezdete: 2026-10-01T00:00:00Z
+    Vege: 2026-10-02T00:00:00Z
+    Tipusa: Orvosi igazolás
+    Megjegyzes: Minta megjegyzés
+    Rogzito: Minta Márta
+    Torolheto: true
+- name: teacher.Iskolaor
+  fields:
+    - name: Uid
+      type: string
+    - name: Nev
+      type: string
+    - name: EmailCim
+      type: string
+    - name: Telefonszam
+      type: string
+    - name: FeladatEllatasiHelyId
+      type: string
+    - name: FeladatEllatasiHelyNev
+      type: string
+  sample:
+    Uid: io-01
+    Nev: Minta Iván
+    EmailCim: iskolaor@example.invalid
+    Telefonszam: "+36000000000"
+    FeladatEllatasiHelyId: fh-01
+    FeladatEllatasiHelyNev: Minta Iskola főépület
+- name: teacher.FeljegyzesTipus
+  fields:
+    - name: Id
+      type: integer
+    - name: Tipus
+      type: integer
+  sample:
+    Id: 1
+    Tipus: 2
+- name: teacher.TanuloFeljegyzesek
+  fields:
+    - name: TanuloId
+      type: integer
+    - name: FeljegyzesLista
+      type: teacher.FeljegyzesTipus[]
+  sample:
+    TanuloId: 7001
+    FeljegyzesLista:
+      - Id: 1
+        Tipus: 2
+- name: teacher.OrarendElem
+  fields:
+    - name: Uid
+      type: string
+    - name: Nev
+      type: string
+    - name: Kezdete
+      type: datetime
+    - name: Vege
+      type: datetime
+    - name: Tipus
+      type: integer
+    - name: Allapot
+      type: integer
+      note: A weboldal szerint 1 naplózott, 2 nem naplózott, 3 elmaradt, 4 a tanév rendjének eseménye.
+    - name: Naplozart
+      type: boolean
+      note: A weboldal szerint nem az óra állapotát jelenti, hanem azt, hogy a napló le van zárva.
+    - name: EvesOraSorszam
+      type: integer
+    - name: Oraszam
+      type: integer?
+    - name: Terem
+      type: string?
+    - name: OsztalyCsoportId
+      type: integer?
+    - name: OsztalyCsoportNev
+      type: string?
+    - name: TantargyId
+      type: integer?
+    - name: TanarNev
+      type: string?
+    - name: TanarUid
+      type: string?
+    - name: HelyettesitoTanarNev
+      type: string?
+    - name: HelyettesitoTanarUid
+      type: string?
+    - name: Tema
+      type: string?
+    - name: HaziFeladatId
+      type: integer?
+    - name: BejelenetettSzamonkeresId
+      type: integer?
+      note: Így, elírva szerepel a kreta.js leírásában; a weboldal a helyesen írt BejelentettSzamonkeresId nevet is megnézi.
+    - name: BejelentettSzamonkeresMod
+      type: string?
+    - name: BejelentettSzamonkeresTema
+      type: string?
+    - name: ElozoNaplozottOra
+      type: string
+    - name: ElozoNaplozottOraDatum
+      type: datetime?
+    - name: ElozoNaplozottOraTema
+      type: string?
+  sample:
+    Uid: ore-0001
+    Nev: Matematika
+    Kezdete: 2026-10-05T07:00:00Z
+    Vege: 2026-10-05T07:45:00Z
+    Tipus: 1
+    Allapot: 1
+    Naplozart: false
+    EvesOraSorszam: 12
+    Oraszam: 1
+    Terem: "101"
+    OsztalyCsoportId: 4001
+    OsztalyCsoportNev: 9.A
+    TantargyId: 31
+    TanarNev: Minta Márta
+    TanarUid: t-0001
+    Tema: Törtek
+    ElozoNaplozottOra: Matematika
+- name: teacher.Hetirend
+  fields:
+    - name: Id
+      type: string
+    - name: HetSorszama
+      type: integer
+    - name: KezdoNapDatuma
+      type: datetime
+    - name: VegNapDatuma
+      type: datetime
+    - name: Hetirend
+      type: string?
+  sample:
+    Id: het-01
+    HetSorszama: 6
+    KezdoNapDatuma: 2026-10-05T00:00:00Z
+    VegNapDatuma: 2026-10-11T00:00:00Z
+    Hetirend: A
+- name: teacher.TanuloJelenlet
+  fields:
+    - name: TanuloId
+      type: integer
+    - name: MulasztasTipus
+      type: integer
+      note: A weboldal szerint 1498 jelen, 1499 késés (ezt következtetéssel vette), 1500 hiányzás.
+    - name: Keses
+      type: integer?
+      note: A késés ideje percben.
+    - name: Szoveg
+      type: string?
+    - name: HasMulasztasGomb
+      type: boolean
+  sample:
+    TanuloId: 7001
+    MulasztasTipus: 1498
+    HasMulasztasGomb: true
+- name: teacher.BejelentettSzamonkeres
+  fields:
+    - name: Id
+      type: integer
+    - name: OraSzam
+      type: integer
+    - name: ErtekelesMod
+      type: integer?
+    - name: ErtekelesModNev
+      type: string?
+    - name: TantargyId
+      type: integer
+    - name: TantargyNev
+      type: string
+    - name: TanarNev
+      type: string
+    - name: TanarUid
+      type: string
+    - name: Tema
+      type: string?
+  sample:
+    Id: 6601
+    OraSzam: 2
+    ErtekelesMod: 1507
+    ErtekelesModNev: Írásbeli témazáró dolgozat
+    TantargyId: 31
+    TantargyNev: Matematika
+    TanarNev: Minta Márta
+    TanarUid: t-0001
+    Tema: Törtek
+- name: teacher.Beallitasok
+  fields:
+    - name: LimitaltSzamonkeresekTipusai
+      type: integer[]
+    - name: ElozoOranHianyzoAjanlasa
+      type: boolean
+    - name: NapiSzamonkeresLimit
+      type: integer
+  sample:
+    LimitaltSzamonkeresekTipusai:
+      - 1507
+    ElozoOranHianyzoAjanlasa: true
+    NapiSzamonkeresLimit: 2
+- name: teacher.Tantargyfelosztas
+  fields:
+    - name: OsztalyCsoportId
+      type: integer
+    - name: OsztalyCsoportNev
+      type: string
+    - name: TantargyId
+      type: integer
+    - name: TantargyNev
+      type: string?
+      note: A kreta.js leírásában nincs, a weboldal viszont olvassa.
+  sample:
+    OsztalyCsoportId: 4001
+    OsztalyCsoportNev: 9.A
+    TantargyId: 31
+    TantargyNev: Matematika
+- name: teacher.TanmenetElemV3
+  fields:
+    - name: Id
+      type: integer
+    - name: Tema
+      type: string
+    - name: EvesOraszam
+      type: integer
+  sample:
+    Id: 1
+    Tema: Törtek
+    EvesOraszam: 12
+- name: teacher.v2.Ora
+  fields:
+    - name: OrarendiOraId
+      type: integer?
+    - name: TanitasiOraId
+      type: integer?
+    - name: Allapot
+      type: teacher.v2.EnumElem
+    - name: KezdeteUtc
+      type: datetime
+    - name: VegeUtc
+      type: datetime
+    - name: EvesOraszam
+      type: integer
+    - name: Oraszam
+      type: integer
+    - name: IsElmaradt
+      type: boolean
+    - name: Tema
+      type: string
+    - name: TantargyId
+      type: integer
+    - name: TantargyNev
+      type: string
+    - name: TantargyKategoria
+      type: string
+    - name: OsztalyCsoportId
+      type: integer
+    - name: OsztalyCsoportNev
+      type: string
+    - name: TeremNev
+      type: string
+    - name: HazifeladatSzovege
+      type: unknown?
+    - name: HazifeladatId
+      type: unknown?
+    - name: HazifeladatHataridoUtc
+      type: unknown?
+    - name: OraTulajdonosTanar
+      type: teacher.v2.EnumElem
+    - name: HelyettesitoId
+      type: unknown?
+  sample:
+    OrarendiOraId: 50001
+    Allapot:
+      Id: 2
+      Nev: Nem_naplozott
+    KezdeteUtc: 2020-10-05T06:00:00Z
+    VegeUtc: 2020-10-05T06:45:00Z
+    EvesOraszam: 12
+    Oraszam: 1
+    IsElmaradt: false
+    Tema: ""
+    TantargyId: 31
+    TantargyNev: Matematika
+    TantargyKategoria: Matematika
+    OsztalyCsoportId: 4001
+    OsztalyCsoportNev: 9.A
+    TeremNev: "101"
+    OraTulajdonosTanar:
+      Id: 1
+      Nev: Minta Márta
+- name: teacher.v2.EnumElem
+  fields:
+    - name: Id
+      type: integer
+    - name: Nev
+      type: string
+  sample:
+    Id: 1
+    Nev: Minta
+- name: teacher.v2.EnumLista
+  fields:
+    - name: Id
+      type: integer
+    - name: Nev
+      type: string
+  sample:
+    Id: 1498
+    Nev: Jelenlet
+- name: teacher.v2.TanuloAdat
+  fields:
+    - name: Id
+      type: integer
+    - name: Nev
+      type: string
+    - name: AnyjaNev
+      type: string
+    - name: SzuletesUtc
+      type: datetime
+    - name: TanugyiAdatok
+      type: teacher.v2.TanugyiAdatok
+  sample:
+    Id: 7001
+    Nev: Minta Béla
+    AnyjaNev: Minta Gizella
+    SzuletesUtc: 2010-01-01T00:00:00Z
+    TanugyiAdatok:
+      IsJogviszonySzunetelteto: false
+      IsSzakmaiGyakorlatonLevo: false
+- name: teacher.v2.TanugyiAdatok
+  fields:
+    - name: IsJogviszonySzunetelteto
+      type: boolean
+    - name: IsSzakmaiGyakorlatonLevo
+      type: boolean
+  sample:
+    IsJogviszonySzunetelteto: false
+    IsSzakmaiGyakorlatonLevo: false
+- name: teacher.v2.OsztalyTanuloi
+  fields:
+    - name: Id
+      type: integer
+    - name: Nev
+      type: string
+    - name: TanuloLista
+      type: teacher.v2.TanuloAdat[]
+  sample:
+    Id: 4001
+    Nev: 9.A
+    TanuloLista:
+      - Id: 7001
+        Nev: Minta Béla
+        AnyjaNev: Minta Gizella
+        SzuletesUtc: 2010-01-01T00:00:00Z
+        TanugyiAdatok:
+          IsJogviszonySzunetelteto: false
+          IsSzakmaiGyakorlatonLevo: false
+- name: teacher.v2.JavasoltGomb
+  fields:
+    - name: IsDefault
+      type: boolean
+    - name: IsEnabled
+      type: boolean
+    - name: MulasztasTipusAdatszotar
+      type: teacher.v2.EnumElem
+  sample:
+    IsDefault: true
+    IsEnabled: true
+    MulasztasTipusAdatszotar:
+      Id: 1498
+      Nev: Jelenlet
+- name: teacher.v2.JavasoltJelenletTemplate
+  fields:
+    - name: Prioritas
+      type: integer
+    - name: Tipus
+      type: string
+    - name: SzuroElemLista
+      type: teacher.v2.JavasoltGomb[]
+  sample:
+    Prioritas: 1
+    Tipus: Alapertelmezett
+    SzuroElemLista:
+      - IsDefault: true
+        IsEnabled: true
+        MulasztasTipusAdatszotar:
+          Id: 1498
+          Nev: Jelenlet
+- name: teacher.v2.JavasoltSzuro
+  fields:
+    - name: Megjegyzes
+      type: string
+    - name: Tipus
+      type: string
+  sample:
+    Megjegyzes: ""
+    Tipus: Alapertelmezett
+- name: teacher.v2.JavasoltTanulo
+  fields:
+    - name: TanuloId
+      type: integer
+    - name: JavasoltJelenletTemplateTipusSzuroLista
+      type: teacher.v2.JavasoltSzuro[]
+  sample:
+    TanuloId: 7001
+    JavasoltJelenletTemplateTipusSzuroLista:
+      - Megjegyzes: ""
+        Tipus: Alapertelmezett
+- name: teacher.v2.OraJavasoltJelenlet
+  fields:
+    - name: OrarendiOraId
+      type: integer
+    - name: OraKezdetDatumaUtc
+      type: datetime
+    - name: TanuloLista
+      type: teacher.v2.JavasoltTanulo[]
+  sample:
+    OrarendiOraId: 50001
+    OraKezdetDatumaUtc: 2020-10-05T06:00:00Z
+    TanuloLista:
+      - TanuloId: 7001
+        JavasoltJelenletTemplateTipusSzuroLista:
+          - Megjegyzes: ""
+            Tipus: Alapertelmezett
+- name: teacher.v2.Mulasztas
+  fields:
+    - name: Id
+      type: integer
+    - name: Tipus
+      type: teacher.v2.EnumElem
+    - name: Keses
+      type: integer?
+    - name: TanuloId
+      type: integer
+  sample:
+    Id: 1
+    Tipus:
+      Id: 1500
+      Nev: Hianyzas
+    TanuloId: 7001
+- name: teacher.v2.FeljegyzesTipus
+  fields:
+    - name: Id
+      type: integer
+    - name: Tipus
+      type: teacher.v2.EnumElem
+  sample:
+    Id: 1
+    Tipus:
+      Id: 2
+      Nev: Hazi feladat hiany
+- name: teacher.v2.Feljegyzes
+  fields:
+    - name: TanuloId
+      type: integer
+    - name: FeljegyzesLista
+      type: teacher.v2.FeljegyzesTipus[]
+  sample:
+    TanuloId: 7001
+    FeljegyzesLista:
+      - Id: 1
+        Tipus:
+          Id: 2
+          Nev: Hazi feladat hiany
+- name: teacher.v2.TanmenetElem
+  fields:
+    - name: Id
+      type: integer
+    - name: Nev
+      type: string
+    - name: RovidNev
+      type: string?
+    - name: Megjegyzes
+      type: string?
+    - name: Tema
+      type: string
+    - name: EvesOraszam
+      type: integer
+  sample:
+    Id: 1
+    Nev: Törtek
+    Tema: Törtek
+    EvesOraszam: 12
+- name: teacher.v2.Tanmenet
+  fields:
+    - name: OsztalyCsoportId
+      type: integer
+    - name: TantargyId
+      type: integer
+    - name: FeltoltoTanarId
+      type: integer
+    - name: Items
+      type: teacher.v2.TanmenetElem[]
+  sample:
+    OsztalyCsoportId: 4001
+    TantargyId: 31
+    FeltoltoTanarId: 1001
+    Items:
+      - Id: 1
+        Nev: Törtek
+        Tema: Törtek
+        EvesOraszam: 12

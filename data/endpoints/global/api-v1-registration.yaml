@@ -4,19 +4,50 @@ host: kretaglobalmobileapi2.ekreta.hu
 path: /api/v1/Registration
 address: confirmed
 quirks:
-  - "Néhány alkalmazás ugyanezt a szolgáltatást a kretaglobalmobileapi.ekreta.hu címen éri el (a 2-es szám nélkül): efilc."
+  - Az adatban a `kretaglobalmobileapi.ekreta.hu` és a `kretaglobalmobileapi2.ekreta.hu` egy szolgáltatásnak számít; az eFilc a `2` nélküli nevet hívja.
+  - A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értékét itt nem közöljük.
+  - Az űrlap-kódolású törzsben az intézmény kódja és a felhasználó azonosítója van; bearer token nincs a kérésben.
+  - Az eFilc függvénye a választ JSON-ként dekódolná és továbbadná; a tartalma a kódból nem derül ki.
 reviewed: false
 verified: null
 operations:
   - method: POST
-    effect: unknown
-    params: []
+    effect: write
+    params:
+      - name: apiKey
+        in: header
+        required: unknown
+        note: A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értékét itt nem közöljük.
+      - name: instituteCode
+        in: body
+        required: unknown
+      - name: instituteUserId
+        in: body
+        required: unknown
+      - name: platform
+        in: body
+        required: unknown
+      - name: notificationType
+        in: body
+        required: unknown
+        note: Az eFilc 1-et küld.
+      - name: handle
+        in: body
+        required: unknown
+        note: A telefon értesítési azonosítója.
+    responseNote: "A válasz tartalma nem ismert: az eFilc függvénye JSON-ként dekódolja, de nem olvas belőle mezőt."
     errors: []
 usage:
   - app: efilc
     method: POST
-    state: unchecked
+    state: defined-only
     evidence:
       - file: lib.php
         line: 577
+    how: A `getPushRegId` függvény létezik, de a kód egyetlen helyen sem hívja.
 sources: []
+title: Értesítésre feliratkozás (v1)
+summary: A telefon értesítési azonosítóját regisztrálja egy felhasználóhoz, hogy a Kréta push értesítést küldhessen.
+why:
+  text: Az eFilc kódja ezzel iratkozna fel a Kréta értesítéseire, de a függvénynek nincs hívója.
+  origin: our-reading

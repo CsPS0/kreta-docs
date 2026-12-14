@@ -8,9 +8,8 @@ import { builtFiles, builtPage, builtRoutes, isBuilt } from "./built";
 import { isOtherHost, requestsInCss, requestsInHtml, requestsInJs } from "./requests";
 
 const ENDPOINT_PAGES = new Set(getData().endpoints.map((e) => `/vegpontok/${e.id}`));
-
-/** Task 9 builds these pages. Remove this exception from the link test then. */
-const APP_PAGE = /^\/alkalmazasok\/[^/]+$/;
+/** Task 9 builds these pages and removes this exception from the link test. */
+const APP_PAGES = new Set(getData().apps.map((a) => `/alkalmazasok/${a.slug}`));
 
 const FOOTER = "Nem hivatalos oldal. Nincs kapcsolatban a KRÉTA üzemeltetőivel.";
 
@@ -64,7 +63,7 @@ describe.each(builtRoutes())("built page %s", (route) => {
     for (const { attributes } of tags.filter((t) => t.name === "a")) {
       const href = attributes.href ?? "";
       if (isOtherHost(href)) expect(attributes.rel).toContain("noreferrer");
-      else if (href.startsWith("/") && !APP_PAGE.test(href)) expect(builtPage(href.replace(/[?#].*$/, ""))).not.toBe("");
+      else if (href.startsWith("/") && !APP_PAGES.has(href)) expect(builtPage(href.replace(/[?#].*$/, ""))).not.toBe("");
     }
   });
 
@@ -121,11 +120,15 @@ describe("home page", () => {
 
   test("keeps the fixed example and hides the field where scripts do not run", () => {
     expect(main).toContain("Így áll össze egy cím:");
-    expect(tagsOf(html).filter((t) => t.name === "input")).toHaveLength(1);
+    expect(tagsOf(html).filter((t) => t.name === "input").map((t) => t.attributes.type)).toEqual(["hidden", "search"]);
     expect(tagsOf(html).filter((t) => t.name === "form").map((t) => t.attributes.class)).toEqual([
       expect.stringContaining("needs-script"),
     ]);
   });
+
+  test("has one line that leads to the history", () =>
+    expect(tagsOf(html.slice(html.indexOf("<main"), html.indexOf("</main>")))
+      .filter((t) => t.name === "a" && t.attributes.href === "/tortenet")).toHaveLength(1));
 
   test("leads to the list, to every group and to the example", () => {
     const links = tagsOf(html).filter((t) => t.name === "a").map((t) => t.attributes.href);
@@ -160,4 +163,36 @@ describe("endpoint list", () => {
   test("does not bring the data loader to the browser", () => {
     for (const { file, text } of builtFiles(".js")) expect({ file, loader: text.includes("data problem(s)") }).toEqual({ file, loader: false });
   });
+});
+
+describe("history page", () => {
+  const html = builtPage("/tortenet");
+  const history = getData().history!;
+
+  test("holds every entry and every source, without scripts", () => {
+    const tags = tagsOf(html);
+    expect(tags.filter((t) => t.name === "time").map((t) => t.attributes.datetime)).toEqual(history.map((e) => e.date));
+    const links = new Set(tags.filter((t) => t.name === "a").map((t) => t.attributes.href));
+    for (const { url } of history.flatMap((e) => e.sources)) expect(links).toContain(url);
+  });
+
+  test("has the years as headings, oldest first", () => {
+    const years: string[] = [];
+    new HTMLRewriter().on("main ol h2", { text: (t) => void (t.text && years.push(t.text)) }).transform(html);
+    expect(years).toEqual([...new Set(history.map((e) => e.date.slice(0, 4)))]);
+  });
+
+  test("says once when the sources were read", () => {
+    const days = new Set(history.flatMap((e) => e.sources.map((s) => s.readOn)));
+    expect(textOf(html, "main > div > p").match(/olvastuk/g)).toHaveLength(1);
+    if (days.size === 1) expect(textOf(html, "main")).not.toContain("olvasva:");
+  });
+
+  test("has a link to every year, without scripts", () => {
+    const targets = tagsOf(html).filter((t) => t.name === "h2").map((t) => `#${t.attributes.id}`);
+    expect(tagsOf(html).filter((t) => t.name === "a" && t.attributes.href?.startsWith("#ev-")).map((t) => t.attributes.href)).toEqual(targets);
+  });
+
+  test("stands directly after the endpoints in the menu", () =>
+    expect(PAGES.slice(0, 2).map((p) => p.href)).toEqual(["/vegpontok", "/tortenet"]));
 });

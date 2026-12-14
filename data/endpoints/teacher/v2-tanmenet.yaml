@@ -2,20 +2,40 @@ id: teacher/v2-tanmenet
 group: teacher
 host: school
 path: /Naplo/v2/Tanmenet
-address: assumed
-quirks: []
+address: confirmed
+quirks:
+  - "A paraméterek tömbszerű kulcsok: `key[0].OsztalycsoportId`, `key[0].Tantargyid`, `key[0].FeltoltoTanarId`. A `FeltoltoTanarId` a tokenben lévő `kreta:institute_user_id` érték."
+  - A válasz lista, a kliens az első elemét használja, és hibának veszi, ha nincs `Items` benne. Nem `Adatcsomag` mezőben jön.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: key[0].OsztalycsoportId
+        in: query
+        required: unknown
+      - name: key[0].Tantargyid
+        in: query
+        required: unknown
+      - name: key[0].FeltoltoTanarId
+        in: query
+        required: unknown
+    response: teacher.v2.Tanmenet[]
     errors: []
 usage:
   - app: naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: src/app/_services/kreta.service.ts
         line: 338
+      - file: src/app/logging-form/curriculum-modal/curriculum-modal.page.ts
+        line: 66
+    how: A naplózó űrlap tanmenet-ablaka ebből kínál témát az órához.
 sources: []
+title: Tanmenet (v2)
+summary: "Egy tanár tanmenetének tételeit adja egy osztályhoz és tantárgyhoz: téma, rövid név, éves óraszám."
+why:
+  text: A naplózó űrlap tanmenetből tudja kitölteni az óra témáját.
+  origin: our-reading

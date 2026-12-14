@@ -8,14 +8,16 @@ summary: A belépési szolgáltatás kijelentkező oldala, amelyet az iskola web
 why:
   text: A szerzők nem írják le, miért. A kód sorrendjéből az látszik, hogy az iskola felületén való kilépést önmagában nem tartják elégnek.
   origin: our-reading
-quirks: []
+quirks:
+  - A két bővítmény a Kréta kijelentkező oldalát a sajátjára cseréli, amely rövid visszaszámlálás után az iskola oldalára visz.
+  - A webkreta a /logout vagy /endsession végű címre (ilyen a /connect/endsession) mutató átirányításból látja, hogy a munkamenet véget ért; maga nem küld ide kérést.
 reviewed: false
 verified: null
 operations:
   - method: GET
     effect: write
     params: []
-    responseNote: "A válasz nem ismert: a bővítmények csak megnyitják az oldalt, a tartalmát nem olvassák."
+    responseNote: "Weboldal, az eredeti tartalma nem ismert: a bővítmények a saját oldalukat teszik a helyére."
     errors: []
 usage:
   - app: firka-extension
@@ -23,6 +25,8 @@ usage:
     state: called
     how: A kijelentkezés gombja előbb az iskola webes felületén léptet ki, majd a böngészőt erre a címre viszi.
     evidence:
+      - file: manifest.json
+        line: 123
       - file: roleselect/roleselect.js
         line: 194
       - file: roleselect/roleselect.js
@@ -32,6 +36,8 @@ usage:
     state: called
     how: A kijelentkezés gombja előbb az iskola webes felületén léptet ki, majd a böngészőt erre a címre viszi.
     evidence:
+      - file: manifest.json
+        line: 123
       - file: roleselect/roleselect.js
         line: 194
       - file: roleselect/roleselect.js

@@ -4,12 +4,12 @@ host: idp.e-kreta.hu
 path: /nonce
 address: confirmed
 title: Egyszer használatos érték
-summary: A régi, jelszavas belépéshez ad egy egyszer használatos szöveget, amelyet a tokenkérés fejlécében kell visszaküldeni.
+summary: A jelszavas tokenkéréshez ad egy egyszer használatos szöveget, amelyet a kérés fejlécében kell visszaküldeni.
 why:
-  text: A régi mobilalkalmazás jelszavas tokenkérése ezt várta. A kóddal és PKCE értékkel végzett mai belépéshez nem kell.
+  text: Egyes jelszóval belépő kliensek ebből képzik a tokenkérés fejléceit. A kóddal és PKCE értékkel belépő kliensek nem használják.
   origin: our-reading
 quirks:
-  - A Radír dokumentációja elavultnak írja le ezt a jelszavas belépéssel együtt; a ma is fejlesztett kliensek nem hívják.
+  - A Radír dokumentációja a jelszavas belépéssel együtt elavultnak írja le. Az ezt hívó alkalmazásokat 2021 és 2024 között módosították utoljára; a később is módosítottak közül csak a tinta-naplo egyik külön tesztszkriptje kéri le.
   - A kapott szöveg az X-AuthorizationPolicy-Nonce fejlécbe kerül a tokenkérésnél.
 reviewed: false
 verified: null
@@ -23,7 +23,7 @@ usage:
   - app: app-legacy
     method: GET
     state: defined-only
-    how: A régi jelszavas belépés használja, de az azt hívó képernyőt már semmi nem nyitja meg; máshol csak a cím összehasonlítására szolgál.
+    how: A jelszavas belépés használja, de az azt hívó képernyőt már semmi nem nyitja meg; máshol csak a cím összehasonlítására szolgál.
     evidence:
       - file: refilc/lib/api/login.dart
         line: 124
@@ -77,7 +77,7 @@ usage:
   - app: novynaplo
     method: GET
     state: defined-only
-    how: A lekérő függvény megvan, de csak a megjegyzésbe tett régi belépés hívta.
+    how: A lekérő függvény megvan, de csak a megjegyzésbe tett jelszavas belépés hívta.
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 30
@@ -111,5 +111,4 @@ usage:
 sources:
   - ekreta-api-2023
   - ekreta-docs-v3
-  - kreten-desktop-docs
   - nzx

@@ -3,25 +3,47 @@ group: legacy
 host: school
 path: /mapi/api/v1/HaziFeladat/Megoldva
 address: confirmed
-quirks: []
+quirks:
+  - Régi, `mapi` néven ismert cím az iskola saját szerverén (`<intézménykód>.e-kreta.hu`).
+  - A Radír leírása szerint a régi v1/v2 címeket (`/idp/api/v1/Token`, `/mapi/api/v1/…`) az IdP és az `/ellenorzo/V3/Sajat/` címek váltották fel.
+  - "Nem olvasás: a kérés a szerveren átállítja a házi megoldottsági jelölését. Az Arisztokréta kódja JSON-törzzsel (nem űrlappal) küldi."
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: POST
+    effect: write
+    params:
+      - name: TanarHaziFeladatId
+        in: body
+        required: unknown
+      - name: IsMegoldva
+        in: body
+        required: unknown
+        note: Igaz vagy hamis.
+    responseNote: Az Arisztokréta és az Atlantisz-Proxy nem olvas a válaszból.
     errors: []
 usage:
   - app: atlantisz
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
     evidence:
       - file: index.js
         line: 288
+    how: A `/kreta/tanarihazifeladat/kesz` útvonalon továbbítja.
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: defined-only
     evidence:
+      - file: src/app/_models/user.ts
+        line: 764
       - file: src/app/_services/kreta.service.ts
         line: 643
+      - file: src/app/timetable-homeworks/timetable-homeworks.page.ts
+        line: 210
+    how: A `changeHomeworkState` függvény létezik, de egyetlen képernyő, útvonal vagy ütemezett feladat sem hívja. A képernyő a `changeHomeworkStateV3` hívást használja (`timetable-homeworks.page.ts:210`).
 sources: []
+title: Házi megoldottnak jelölése
+summary: Egy tanári házi feladatot megoldottnak vagy nem megoldottnak jelöl a tanulónál.
+why:
+  text: Az Atlantisz-Proxy ezzel továbbítja a házi kész jelölését. Az Arisztokréta régi kódja is tudja, de a képernyő már a v3 hívást használja.
+  origin: our-reading

@@ -2,76 +2,119 @@ id: mobile/sajat-ertekelesek-atlagok-tantargyiatlagok
 group: mobile
 host: school
 path: /ellenorzo/v3/sajat/Ertekelesek/Atlagok/TantargyiAtlagok
-address: assumed
-quirks: []
+address: confirmed
+title: Saját tantárgyi átlagok
+summary: A tanuló átlagát adja tantárgyanként, az átlag időbeli változásával együtt.
+why:
+  text: Így a kliensnek nem kell a jegyekből maga számolnia. Van, amelyik csak a tantárgyak teljes névsoráért kéri le, mert abban a jegy nélküli tárgyak is benne vannak.
+  origin: our-reading
+quirks:
+  - A kliensek a teljes `oktatasiNevelesiFeladatUid` értéket egyszer küldik. A pala paraméter nélkül kérdez, és hibánál (a megjegyzése 500-as választ említ) a jegyekből számol átlagot.
+  - Az app-legacy és a radir az átlagot nem olvassa ki belőle, csak a tantárgyakat.
+  - Az e-kreta-hun0r-2-0 `get_subject_average` függvénye a nevével ellentétben nem ezt, hanem az OsztalyAtlagok címet hívja.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
-    errors: []
+    effect: read
+    params:
+      - name: oktatasiNevelesiFeladatUid
+        in: query
+        required: unknown
+        note: Az OsztalyCsoportok válaszából, `OktatasNevelesiFeladat.Uid`.
+    response: MobilTantargyiAtlag[]
+    errors:
+      - Hibánál a pala a letöltött jegyekből számol átlagot.
 usage:
   - app: app-legacy
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az átlagokat nem használja, csak a tantárgyak teljes névsorát olvassa ki a válaszból.
     evidence:
       - file: refilc_kreta_api/lib/client/api.dart
         line: 124
+      - file: refilc_kreta_api/lib/client/api.dart
+        line: 49
+      - file: refilc_kreta_api/lib/providers/grade_provider.dart
+        line: 203
   - app: e-kreta-hun0r
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `getSubjectAverage` függvénye kéri le a kapott feladat-azonosítóval.
     evidence:
       - file: e_kreta/api/kreta_api.py
         line: 247
       - file: e_kreta/api/kreta_api.py
         line: 250
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az átlagok oldala kéri le, az első csoport teljes azonosítójával.
     evidence:
       - file: src/app/_services/kreta-v3.service.ts
         line: 58
+      - file: src/app/averages/averages.page.ts
+        line: 65
+      - file: src/app/_models/user.ts
+        line: 1038
   - app: folio
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Szinkronizáláskor tölti le a saját tantárgyi átlagokat.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 129
       - file: folio_kreta_api/lib/client/api.dart
         line: 138
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 26
+      - file: folio_kreta_api/lib/providers/grade_provider.dart
+        line: 208
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `GetSubjectAverage` függvénye kéri le a megadott feladat-azonosítóval.
     evidence:
       - file: MobileApi.cs
         line: 175
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `getSubjectAverage` függvénye kéri le a megadott feladat-azonosítóval.
     evidence:
       - file: src/api.ts
         line: 67
+      - file: src/lib/MobileApiV3.ts
+        line: 477
   - app: pala
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Feladat-azonosító nélkül kéri le; hiba esetén a jegyekből maga számol átlagot.
     evidence:
       - file: lib/api/api.dart
         line: 147
+      - file: lib/api/client.dart
+        line: 762
   - app: radir
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az átlagokat nem használja, a tantárgyak teljes névsorát olvassa ki belőle.
     evidence:
       - file: RadirKit/Sources/RadirKit/Grades/GradesService.swift
         line: 43
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Szinkronizáláskor tölti le a saját tantárgyi átlagokat.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 199
       - file: folio_kreta_api/lib/client/api.dart
         line: 208
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 31
+      - file: folio_kreta_api/lib/providers/grade_provider.dart
+        line: 209
 sources:
   - ekreta-api-2023
   - nzx

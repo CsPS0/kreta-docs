@@ -3,18 +3,32 @@ group: eadmin-web
 host: eugyintezes.e-kreta.hu
 path: /api/v1/rendszeruzenetek
 address: confirmed
-quirks: []
+title: Rendszerüzenetek
+summary: A rendszer közleményeit adja listaként (pl. karbantartás).
+why:
+  text: A kliens ezekkel jeleníti meg az üzemeltető közleményeit.
+  origin: our-reading
+quirks:
+  - "A böngészős e-ügyintézés címe: a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet várja (forrás: kreta-student-ios-app és webkreta); hogy Bearer-tokennel is elérhető-e, nem ismert."
+  - A kreta-student-ios-app dokumentációja szerint a rögzítésben a lista üres volt, ezért a mezők alakja nem megerősített; a webkreta több lehetséges mezőnevet is olvas.
+  - Nem tévesztendő össze a tanulói portál `Rendszeruzenetek` címével.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
+    effect: read
+    params:
+      - name: X-CSRF
+        in: header
+        required: unknown
+        note: Értéke 1 (webkreta, kreta-student-ios-app).
+    response: EadminWebRendszeruzenet[]
     errors: []
 usage:
   - app: kreta-student-ios-app
-    method: unknown
+    method: GET
     state: docs-only
+    how: A dokumentáció a faliújság egyik forrásaként írja le; az alkalmazás kódja nem hívja.
     evidence:
       - file: api-docs/endpoints.md
         line: 120
@@ -22,9 +36,12 @@ usage:
         line: 16
   - app: webkreta
     method: GET
-    state: unchecked
+    state: called
+    how: "A könyvtár `notices` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 10
+      - file: src/eugyintezes/institution.ts
+        line: 24
 sources:
   - kreta-student-ios-docs
