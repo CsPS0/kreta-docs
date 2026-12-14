@@ -23,7 +23,7 @@ operations:
         in: query
         required: unknown
         note: Pl. /uzenetek.
-    responseNote: 302 átirányítás az identitásszolgáltatóra, törzs nélkül. A lánc végén munkamenet jön létre, ezért a hívás írásnak számít.
+    responseNote: 302 átirányítás az identitásszolgáltatóra, törzs nélkül. A válasz átmeneti bejelentkezési sütiket állít be (`Nonce`, `Correlation`), a `bff` sütit még nem. A lánc végén munkamenet jön létre, ezért a hívás írásnak számít.
     errors: []
 usage:
   - app: firka-extension

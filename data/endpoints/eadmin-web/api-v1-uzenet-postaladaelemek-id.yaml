@@ -3,7 +3,7 @@ group: eadmin-web
 host: eugyintezes.e-kreta.hu
 path: /api/v1/uzenet/postaladaelemek/{}
 address: assumed
-addressNote: A kreta-student-ios-app dokumentációja (`endpoints.md`, 10. szakasz) és próbaprogramja (`runner.py`) is „nem rögzített, csak következtetett” címként említi; kérést senki nem rögzített hozzá.
+addressNote: A kreta-student-ios-app dokumentációja (`endpoints.md`, 10. szakasz) csak következtetett, nem rögzített címként említi; a próbaprogramja (`runner.py`) szerint sem rögzítették a kérést.
 title: Üzenet részletei (feltételezett)
 summary: Egy üzenet teljes szövege a böngészős felület `uzenet` útvonalán. Rögzített minta nincs; a dokumentáció a mintából következtetett címként említi.
 why:

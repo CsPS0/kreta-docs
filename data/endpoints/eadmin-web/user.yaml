@@ -38,7 +38,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: Az első e-ügyintézési kérés előtt, és lejárt munkamenet után újra megnézi, él-e a munkamenet (`authenticate`; az eredményt egy közös ígéretben tartja), a profil adatait is ebből olvassa (`me`).
+    how: Az első e-ügyintézési kérés előtt, és lejárt munkamenet után újra megnézi, él-e a munkamenet (`authenticate`; az eredményt a munkamenet lejártáig megjegyzi), a profil adatait is ebből olvassa (`me`).
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 5

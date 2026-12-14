@@ -19,7 +19,7 @@ operations:
       - name: cimzettKod
         in: query
         required: unknown
-        note: GONDVISELOK vagy TANULOK; az ellenorzo és a naplo mindig TANULOK-at küld (a hívó kód átadott kategóriáját nem a függvény várt szövegeihez hasonlítja, ezért a GONDVISELOK ág sosem fut le).
+        note: "GONDVISELOK vagy TANULOK. Az ellenorzo és a naplo mindig a TANULOK értéket küldi: a függvény a `tutelaries` szót várja, a hívó kód viszont a GONDVISELOK kódot adja át, ezért a gondviselői ág sosem fut le."
     response: EadminCsoport[]
     errors: []
 usage:

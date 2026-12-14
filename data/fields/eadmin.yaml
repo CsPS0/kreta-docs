@@ -488,9 +488,9 @@
     statusz:
       azonosito: 2
       kod: UJ
-      rovidNev: Feldolgozásra vár
-      nev: Feldolgozásra vár
-      leiras: Feldolgozásra vár
+      rovidNev: Új
+      nev: Új
+      leiras: Új
     bekuldesDatum: "2026-09-14T09:00:00"
     igazoltTavolletKezdeteDatum: "2026-09-10T00:00:00"
     igazoltTavolletVegeDatum: "2026-09-11T00:00:00"

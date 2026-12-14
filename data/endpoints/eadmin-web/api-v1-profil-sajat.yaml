@@ -9,7 +9,7 @@ why:
   text: A kliens a profil értesítési beállításait mutatja belőle.
   origin: our-reading
 quirks:
-  - "A böngészős e-ügyintézés címe: a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet várja (forrás: webkreta); hogy Bearer-tokennel is elérhető-e, nem ismert."
+  - "A webkreta a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet küldi; hogy Bearer-tokennel is elérhető-e, nem ismert."
   - Csak a webkreta ismeri; más forrás nem erősíti meg.
 reviewed: false
 verified: null
