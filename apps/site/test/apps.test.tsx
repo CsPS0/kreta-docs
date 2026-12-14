@@ -15,7 +15,7 @@ import { evidenceUrl, repoLink } from "@/lib/repo-link";
 import { builtPage } from "./built";
 import { endpoint, fixture, operation } from "./fixture";
 
-const textOf = (html: string) => html.replace(/<wbr\/?>/g, "").replace(/<[^>]*>/g, "|").replace(/(\|\s*)+/g, "|");
+const textOf = (html: string) => html.replace(/<wbr\/?>/g, "").replaceAll("\u00a0", " ").replace(/<[^>]*>/g, "|").replace(/(\|\s*)+/g, "|");
 function hrefsOf(html: string): string[] {
   const hrefs: string[] = [];
   new HTMLRewriter().on("a", { element: (a) => void hrefs.push(a.getAttribute("href") ?? "") }).transform(html);
@@ -73,8 +73,8 @@ test("an endpoint counts once for an app, whatever methods it uses, and as calle
   expect(countsOf(withMethods.endpoints, "ora")).toEqual({ endpoints: 4, called: 1, unchecked: 3 });
   expect(countsOf(withMethods.endpoints, "kek")).toEqual({ endpoints: 4, called: 0, unchecked: 3 });
   expect(appList(withMethods).find((a) => a.slug === "ora")).toMatchObject({ endpoints: 4, called: 1 });
-  expect(countText({ endpoints: 56, called: 24, unchecked: 0 })).toBe("56 végpont (hívja: 24)");
-  expect(countText({ endpoints: 8, called: 0, unchecked: 7 })).toBe("8 végpont (hívja: 0, még nem néztük meg: 7)");
+  expect(countText({ endpoints: 56, called: 24, unchecked: 0 })).toBe("56 végpont (hívja:\u00a024)");
+  expect(countText({ endpoints: 8, called: 0, unchecked: 7 })).toBe("8 végpont (hívja:\u00a00, még nem néztük meg:\u00a07)");
   expect(countText({ endpoints: 0, called: 0, unchecked: 0 })).toBe("0 végpont");
 });
 
@@ -215,17 +215,23 @@ describe("the page of an app", () => {
       expect(textOf(row("web/ketto"))).toContain("több forrás");
       expect(textOf(row("web/ketto"))).not.toContain("feltételezett");
       expect(textOf(html)).toContain("hány egymástól független forrásból");
+      expect(textOf(html)).toContain("A feltételezett címet nem tudtuk megerősíteni; hogy miért, azt a végpont oldala írja le.");
       expect(textOf(page("ora"))).not.toContain("feltételezett");
     });
 
-    test("has nothing but the title and the path in its link", () =>
-      expect(/<a [^>]*href="\/vegpontok\/web\/egy"[^>]*>(.*?)<\/a>/.exec(html)![1]!.replace(/<[^>]*>/g, "")).toBe("Egy dolog/Egy"));
+    test("has nothing but the title and the path in its link, and the title looks like one", () => {
+      const link = /<a [^>]*href="\/vegpontok\/web\/egy"[^>]*>(.*?)<\/a>/.exec(html)![1]!;
+      expect(link.replace(/<[^>]*>/g, "")).toBe("Egy dolog/Egy");
+      expect(link).toMatch(/<span class="[^"]*text-link underline[^"]*">Egy dolog</);
+      expect(textOf(html)).toContain("Hogy egy végpont mire való, azt a saját oldala írja le: a nevére kattintva nyílik meg.");
+    });
   });
 
-  test("has links to its groups when there is more than one", () => {
+  test("has links to its groups, and back from each, when there is more than one", () => {
     const jumps = (slug: string) => hrefsOf(page(slug)).filter((href) => href.startsWith("#"));
-    expect(jumps("ora")).toEqual(["#mobile", "#idp"]);
-    for (const id of ["mobile", "idp"]) expect(page("ora")).toContain(`id="${id}"`);
+    expect(jumps("ora")).toEqual(["#mobile", "#idp", "#csoportok", "#csoportok"]);
+    expect(page("ora").match(/Vissza a csoportokhoz/g)).toHaveLength(2);
+    for (const id of ["mobile", "idp", "csoportok"]) expect(page("ora")).toContain(`id="${id}"`);
     expect(jumps("szurke-ora")).toEqual([]);
   });
 
@@ -332,7 +338,7 @@ describe("the comparison", () => {
 
   test("says everything about a cell and a column once", () => {
     expect(table(["ora", "kek"])).not.toContain("title=");
-    expect(table(["ora"]).match(/hívja: 1/g)).toHaveLength(1);
+    expect(table(["ora"]).match(/hívja:\s1/g)).toHaveLength(1);
   });
 
   test("keeps the hidden words inside the box that scrolls, or else they make the page itself wider than a phone", () => {

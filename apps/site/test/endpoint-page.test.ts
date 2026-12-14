@@ -242,7 +242,7 @@ describe("evidence", () => {
 describe("address", () => {
   test("an assumed one is called that, with the reason", () => {
     const text = textOf(x({ address: "assumed", addressNote: "A gép neve hiányzik." }));
-    expect(text).toContain("A teljes cím feltételezés");
+    expect(text).toContain("A cím nincs megerősítve.");
     expect(text).toContain("A gép neve hiányzik.");
     expect(textOf(x())).not.toContain("feltételezés");
   });
@@ -375,7 +375,7 @@ describe("built pages", () => {
     expect(count(main, "Kérés és válasz")).toBe(e.operations.length);
     expect([...apps].sort()).toEqual([...new Set(e.usage.map((u) => u.app))].sort());
     expect(main.includes("még nem készült leírás")).toBe(e.summary === undefined);
-    expect(main.includes("A teljes cím feltételezés")).toBe(e.address === "assumed");
+    expect(main.includes("A cím nincs megerősítve.")).toBe(e.address === "assumed");
     const ids = [...main.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
     expect(ids).toEqual([...new Set(ids)]);
   });

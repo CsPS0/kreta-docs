@@ -143,8 +143,9 @@ function UsedEndpoints({ app, count, used }: { app: App; count: string; used: Us
       )}
       {used.length > 0 && (
         <p className="mt-2 max-w-[68ch] text-soft">
-          A cím alatti jelzés magára a címre vonatkozik: azt mutatja, hány egymástól független forrásból ismerjük.
-          {used.some((u) => u.assumed) && " A feltételezett cím teljes alakját mi következtettük ki; hogy miből, azt a végpont oldala írja le."}
+          Hogy egy végpont mire való, azt a saját oldala írja le: a nevére kattintva nyílik meg. A cím alatti jelzés
+          magára a címre vonatkozik: azt mutatja, hány egymástól független forrásból ismerjük.
+          {used.some((u) => u.assumed) && " A feltételezett címet nem tudtuk megerősíteni; hogy miért, azt a végpont oldala írja le."}
         </p>
       )}
       {usages.some((u) => u.state === "unchecked") && (
@@ -159,7 +160,7 @@ function UsedEndpoints({ app, count, used }: { app: App; count: string; used: Us
         </p>
       )}
       {groups.length > 1 && (
-        <nav aria-label="Csoportok" className="mt-3">
+        <nav id="csoportok" aria-label="Csoportok" className="mt-3 scroll-mt-6">
           <ul className="flex flex-wrap gap-x-7">
             {groups.map(({ group, rows }) => (
               <li key={group}>
@@ -176,6 +177,9 @@ function UsedEndpoints({ app, count, used }: { app: App; count: string; used: Us
             <p className="tabular-nums text-soft">{rows.length} végpont</p>
           </header>
           <ul>{rows.map((row) => <UsedRow key={row.entry.id} app={app} {...row} />)}</ul>
+          {groups.length > 1 && (
+            <p className="px-1 sm:px-4"><a href="#csoportok" className="inline-flex min-h-touch items-center">Vissza a csoportokhoz</a></p>
+          )}
         </section>
       ))}
     </section>
@@ -188,7 +192,7 @@ function UsedRow({ app, entry, assumed, usages }: UsedEndpoint & { app: App }) {
     <li className="grid gap-x-10 gap-y-2.5 border-b border-line px-1 py-4 sm:px-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
       <div>
         <Link href={pageOf(entry)} prefetch={false} className="group block text-inherit no-underline">
-          <EndpointName path={entry.path} title={entry.title} />
+          <EndpointName path={entry.path} title={entry.title} underlined />
         </Link>
         <p className="mt-1 flex flex-wrap gap-x-5 text-soft">
           {entry.confidence && <Label kind="confidence" value={entry.confidence} />}

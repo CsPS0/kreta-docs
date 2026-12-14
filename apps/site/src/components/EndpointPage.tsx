@@ -50,7 +50,7 @@ export function EndpointPage({ endpoint, data }: { endpoint: Endpoint; data: Dat
           </div>
           {(address === "assumed" || addressNote) && (
             <p className="mt-5 max-w-[68ch]">
-              {address === "assumed" && <strong>A teljes cím feltételezés. </strong>}
+              {address === "assumed" && <strong>A cím nincs megerősítve. </strong>}
               {addressNote && <DataText text={addressNote} on="board" />}
             </p>
           )}

@@ -18,10 +18,10 @@ export function countsOf(endpoints: Dataset["endpoints"], slug: string): Counts 
   };
 }
 
-/** The bare number would read as if the app used them all. */
+/** The bare number would read as if the app used them all. A count never breaks away from its word. */
 export function countText({ endpoints, called, unchecked }: Counts): string {
   if (endpoints === 0) return "0 végpont";
-  return `${endpoints} végpont (hívja: ${called}${unchecked > 0 ? `, még nem néztük meg: ${unchecked}` : ""})`;
+  return `${endpoints} végpont (hívja:\u00a0${called}${unchecked > 0 ? `, még nem néztük meg:\u00a0${unchecked}` : ""})`;
 }
 
 /** What the app list knows about an app. */
