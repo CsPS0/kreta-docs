@@ -3,17 +3,31 @@ group: global
 host: kretaglobalmobileapi2.ekreta.hu
 path: /api/v1/institute/{}
 address: assumed
-quirks: []
+quirks:
+  - Az adatban a `kretaglobalmobileapi.ekreta.hu` és a `kretaglobalmobileapi2.ekreta.hu` egy szolgáltatásnak számít; az e-kreta-api-docs példája a `2` nélküli nevet használja.
+  - A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értékét itt nem közöljük.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params:
       - name: id
         in: path
         required: true
+        note: Az intézmény számazonosítója (InstituteId).
+      - name: apiKey
+        in: header
+        required: unknown
+        note: A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értékét itt nem közöljük.
+    response: global.Intezmeny
     errors: []
 usage: []
 sources:
   - e-kreta-api-docs
+title: Intézmény azonosító szerint (v1)
+summary: Egy intézmény adatait adja a számazonosítója alapján.
+why:
+  text: A szerzők nem írják le, miért.
+  origin: our-reading
+addressNote: Csak az e-kreta-api-docs írja le egy `Institute/<szám>` alakú példával a `kretaglobalmobileapi.ekreta.hu` címen; az adatban az útvonal a közös szolgáltatás `2`-es nevű címére került. Kód nem hívja.

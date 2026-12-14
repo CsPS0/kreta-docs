@@ -3,16 +3,21 @@ group: legacy
 host: school
 path: /mapi/api/v1/HaziFeladat/TanuloHaziFeladatLista/{}
 address: confirmed
-quirks: []
+quirks:
+  - Régi, `mapi` néven ismert cím az iskola saját szerverén (`<intézménykód>.e-kreta.hu`).
+  - A Radír leírása szerint a régi v1/v2 címeket (`/idp/api/v1/Token`, `/mapi/api/v1/…`) az IdP és az `/ellenorzo/V3/Sajat/` címek váltották fel.
+  - Az azonosító az órarendi elem `TeacherHomeworkId` mezője; az Arisztokréta kódja csak azokra az órákra kérné, ahol a tanulói házi engedélyezett (`IsTanuloHaziFeladatEnabled`), de ezt a kódot semmi nem hívja.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
       - name: id
         in: path
         required: true
+        note: Az órarendi elem `TeacherHomeworkId` mezője.
+    response: legacy.TanuloHazi[]
     errors: []
 usage:
   - app: efilc
@@ -22,30 +27,43 @@ usage:
       - file: lib.php
         line: 538
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
     evidence:
+      - file: src/app/_models/user.ts
+        line: 727
       - file: src/app/_services/kreta.service.ts
         line: 441
       - file: src/app/_services/kreta.service.ts
         line: 485
+    how: A `getStudentHomeworks` függvény létezik, de egyetlen képernyő, útvonal vagy ütemezett feladat sem hívja. A diák saját házijait a v3 címekről tölti.
   - app: kreta-api-python
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: kreta_api.py
         line: 23
+    how: "Könyvtár: a nyilvános `get_homework_student` függvény kéri le."
   - app: neo-naplo
     method: GET
-    state: unchecked
+    state: defined-only
     evidence:
       - file: app/KretaApi.php
         line: 400
+    how: A `getHomeWork` függvény létezik, de egyetlen képernyő, útvonal vagy ütemezett feladat sem hívja. A Neo Napló felülete és az értesítője ezt nem használja.
   - app: szivacs-naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
+      - file: lib/Helpers/HomeworkHelper.dart
+        line: 16
       - file: lib/Helpers/RequestHelper.dart
         line: 98
+    how: A `getHomework` kéri le a házi listáját.
 sources:
   - e-kreta-api-docs
+title: Tanulói házik egy órához
+summary: Egy tanári házihoz tartozó, a tanulók által felvett házik listája.
+why:
+  text: A Szivacs Napló ezzel mutatja a diák saját házijait a tanári házi mellett; a kreta-api-python könyvtár is tartalmazza.
+  origin: our-reading
