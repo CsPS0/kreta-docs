@@ -8,7 +8,7 @@ family: filc-firka
 familyReason: A leírása szerint a Firka mobil OAuth/API protokollját használja, innen ismeri a címeket (docs/API.md).
 status: unknown
 statusReason: A README maga figyelmeztet, hogy éles fiókos és Windows-futtatási ellenőrzés nem történt; a 2026-11-13-i kiadás ezt nem pótolja.
-license: null
+license: CC-BY-NC-SA-4.0
 lastActive: "2026-11-13"
 login: Külön ablakban nyitja meg a Kréta belépő oldalát, és PKCE értékkel váltja tokenre a kapott kódot. A tokent a frissítő tokennel újítja meg.
-summary: Linuxon, Windowson és macOS-en futó, helyi adattárolású Kréta-kliens (Rust és Tauri).
+summary: Linuxon, Windowson és macOS-en futó, helyi adattárolású Kréta-kliens (Rust és Tauri). A licenc a crates/kreten-core/Cargo.toml-ból való (licencfájl nincs).

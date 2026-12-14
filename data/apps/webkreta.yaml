@@ -11,4 +11,4 @@ statusReason: A v0.2.0 kiadás 2026-12-12-én jelent meg.
 license: null
 lastActive: "2026-12-12"
 login: Az iskola webes felületére lép be a hívó által megadott névvel és jelszóval, a kétfaktoros kódot is a hívótól kéri. Sütikkel dolgozik, tokent csak a DKT-hez kér.
-summary: Csak olvasható JavaScript/TypeScript kliens a Kréta tanulói és tanári naplójához, a DKT-hez és az e-ügyintézéshez.
+summary: Csak olvasható JavaScript/TypeScript kliens a Kréta tanulói és tanári naplójához, a DKT-hez és az e-ügyintézéshez. A licenc nincs megadva (licencfájl nincs, a package.json UNLICENSED-et ír).

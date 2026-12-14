@@ -8,7 +8,7 @@ family: filc-firka
 familyReason: Ugyanaz a készítő (B3ni15), mint a Radíré, amely a README-je szerint a Filc, a reFilc és a Firka munkájára épül.
 status: unknown
 statusReason: Az utolsó kiadása 2025-02-13-án volt; 2026-ból nem találtunk kiadást vagy változásnaplót.
-license: null
+license: ISC
 lastActive: "2025-11-03"
 login: A belépést a saját szervere végzi. A megújításhoz külön útvonala van.
-summary: Node.js szerver, amely a Kréta API-hoz ad hozzáférési tokent, és meg is újítja.
+summary: Node.js szerver, amely a Kréta API-hoz ad hozzáférési tokent, és meg is újítja. A licenc a package.json-ból való (licencfájl nincs).
