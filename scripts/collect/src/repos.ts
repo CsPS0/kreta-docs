@@ -8,6 +8,9 @@ import { z } from "zod";
 
 const run = promisify(execFile);
 
+/** The least free disk space with which repositories are still downloaded. */
+export const MIN_FREE_BYTES = 2e9;
+
 export const RepoEntrySchema = z.strictObject({
   slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "lowercase letters, digits and single dashes"),
   repo: z.string().regex(/^[^/\s]+\/[^/\s]+$/, "owner/name"),
@@ -51,20 +54,12 @@ export const isRefusedCommit = (message: string): boolean =>
   /not our ref|unadvertised object|couldn't find remote ref|did not match any|no such remote ref|allowReachableSHA1InWant/i
     .test(message);
 
-/**
- * Makes sure cacheDir/<slug> holds entry.commit and returns that folder.
- * Nothing in the repository is run: no hooks, no LFS downloads, no symlinks, no submodules.
- */
-export async function fetchRepo(entry: RepoEntry, cacheDir: string): Promise<string> {
-  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(entry.slug)) throw new Error(`unsafe slug: ${entry.slug}`);
-  if (!/^[0-9a-f]{40}$/.test(entry.commit)) throw new Error(`commit must be a full hash: ${entry.commit}`);
-  if (entry.url === "" || entry.url.startsWith("-")) throw new Error(`unsafe url: ${entry.url}`);
-
+/** A git runner for cacheDir/<slug> with hooks, LFS, symlinks and submodules switched off; creates the folder. */
+export function gitIn(cacheDir: string, slug: string, timeout?: number) {
   const noHooks = resolve(cacheDir, ".no-hooks");
   mkdirSync(noHooks, { recursive: true });
-  const dir = resolve(cacheDir, entry.slug);
+  const dir = resolve(cacheDir, slug);
   mkdirSync(dir, { recursive: true });
-
   const git = async (...args: string[]) =>
     (
       await run(
@@ -75,9 +70,22 @@ export async function fetchRepo(entry: RepoEntry, cacheDir: string): Promise<str
           "-c", "filter.lfs.smudge=", "-c", "filter.lfs.process=", "-c", "filter.lfs.required=false",
           ...args,
         ],
-        { cwd: dir, env: { ...process.env, ...GIT_ENV }, maxBuffer: 64 * 1024 * 1024 },
+        { cwd: dir, env: { ...process.env, ...GIT_ENV }, maxBuffer: 64 * 1024 * 1024, timeout },
       )
     ).stdout.trim();
+  return { dir, git };
+}
+
+/**
+ * Makes sure cacheDir/<slug> holds entry.commit and returns that folder.
+ * Nothing in the repository is run: no hooks, no LFS downloads, no symlinks, no submodules.
+ */
+export async function fetchRepo(entry: RepoEntry, cacheDir: string): Promise<string> {
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(entry.slug)) throw new Error(`unsafe slug: ${entry.slug}`);
+  if (!/^[0-9a-f]{40}$/.test(entry.commit)) throw new Error(`commit must be a full hash: ${entry.commit}`);
+  if (entry.url === "" || entry.url.startsWith("-")) throw new Error(`unsafe url: ${entry.url}`);
+
+  const { dir, git } = gitIn(cacheDir, entry.slug);
 
   if (existsSync(join(dir, ".git"))) {
     const head = await git("rev-parse", "HEAD").catch(() => "");
@@ -100,6 +108,20 @@ export async function fetchRepo(entry: RepoEntry, cacheDir: string): Promise<str
   } catch {
     throw new Error(`commit ${entry.commit} not found in ${entry.url}`);
   }
+  return dir;
+}
+
+const FETCH_TIMEOUT_MS = 5 * 60 * 1000;
+
+/** Makes sure cacheDir/<slug> holds the newest commit of the default branch (shallow) and returns that folder. */
+export async function fetchNewest(entry: RepoEntry, cacheDir: string): Promise<string> {
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(entry.slug)) throw new Error(`unsafe slug: ${entry.slug}`);
+  if (entry.url === "" || entry.url.startsWith("-")) throw new Error(`unsafe url: ${entry.url}`);
+  const { dir, git } = gitIn(cacheDir, entry.slug, FETCH_TIMEOUT_MS);
+  if (!existsSync(join(dir, ".git"))) await git("init", "-q", "--template=");
+  await git("remote", "set-url", "origin", entry.url).catch(() => git("remote", "add", "origin", entry.url));
+  await git("fetch", "--no-tags", "--no-recurse-submodules", "--depth", "1", "origin", "HEAD");
+  await git("checkout", "-q", "--force", "--detach", "FETCH_HEAD");
   return dir;
 }
 

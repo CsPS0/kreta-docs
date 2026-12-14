@@ -5,7 +5,7 @@ import { excludedKey, loadDataset, type Dataset, type Group, type Problem } from
 import { CODE_REFS, type CodeRef } from "../../../apps/site/src/lib/code-refs.ts";
 import { canonical } from "./canonical.ts";
 import { extract, repoText, type Hit } from "./extract.ts";
-import { keyOf, loadCorrections, type Correction } from "./import.ts";
+import { keyOf, loadCorrections, type Correction } from "./addresses.ts";
 import { appFilesOf, checkAdd, excludedFilesOf, loadManual, type Manual } from "./manual.ts";
 import { loadRepos, type RepoEntry } from "./repos.ts";
 
