@@ -517,7 +517,7 @@ function writeEndpoint(file: string, endpoint: { usage: Usage[] }, summary: Impo
 // ---- command line
 
 const ROOT = join(import.meta.dir, "..", "..", "..");
-const USAGE = "Használat: bun run collect <fetch [--only <tároló>] | import [--research <fájl>] [--out <mappa>] [--force] | evidence [--group <csoport>]> [--data <mappa>] [--cache <mappa>]";
+const USAGE = "Használat: bun run collect <fetch [--only <tároló>] | import [--research <fájl>] [--out <mappa>] [--force] | evidence [--group <csoport>] | report [--only <tároló>]> [--data <mappa>] [--cache <mappa>]";
 
 /** The folder that holds repos/ (and research.json): KRETA_DOCS_CACHE, or .cache in the repository. */
 export const cacheRoot = (env: Record<string, string | undefined> = process.env): string =>
@@ -531,20 +531,21 @@ function fail(lines: string[]): never {
 
 export class UsageError extends Error {}
 
-const ONLY_FOR: Record<string, string[]> = { only: ["fetch"], research: ["import"], out: ["import"], force: ["import"], group: ["evidence"] };
+const ONLY_FOR: Record<string, string[]> = { only: ["fetch", "report"], research: ["import"], out: ["import"], force: ["import"], group: ["evidence"] };
 
 export function parseArgs(argv: string[]) {
   const [command, ...rest] = argv;
   const options = {
     data: join(ROOT, "data"),
     cache: join(cacheRoot(), "repos"),
+    newest: join(cacheRoot(), "newest"),
     research: join(cacheRoot(), "research.json"),
     only: undefined as string | undefined,
     out: undefined as string | undefined,
     group: undefined as string | undefined,
   };
   let force = false;
-  if (!["fetch", "import", "evidence"].includes(command ?? "")) throw new UsageError(USAGE);
+  if (!["fetch", "import", "evidence", "report"].includes(command ?? "")) throw new UsageError(USAGE);
   for (let i = 0; i < rest.length; i++) {
     const arg = rest[i]!;
     const name = arg.slice(2);
@@ -560,7 +561,7 @@ export function parseArgs(argv: string[]) {
   }
   if (options.group !== undefined && !GroupSchema.safeParse(options.group).success)
     throw new UsageError(`Ismeretlen csoport: ${options.group}\nCsoportok: ${GroupSchema.options.join(", ")}\n${USAGE}`);
-  return { command: command as "fetch" | "import" | "evidence", ...options, force };
+  return { command: command as "fetch" | "import" | "evidence" | "report", ...options, force };
 }
 
 type Args = ReturnType<typeof parseArgs>;
@@ -598,7 +599,10 @@ if (import.meta.main) {
   try {
     if (args.command === "fetch") await runFetch(args);
     else if (args.command === "import") runImport(args);
-    else {
+    else if (args.command === "report") {
+      const { runReport } = await import("./report.ts");
+      await runReport(args);
+    } else {
       const { runEvidence } = await import("./evidence.ts");
       runEvidence({ ...args, group: args.group as Group | undefined });
     }
