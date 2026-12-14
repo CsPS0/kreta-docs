@@ -1,0 +1,33 @@
+id: dkt-web/intezmenyek-munkaterek-toroltek-tanulok
+group: dkt-web
+host: kretadktapi.e-kreta.hu
+path: /dktapi/intezmenyek/munkaterek/toroltek/tanulok
+address: assumed
+addressNote: Az /intezmenyek/ kezdetű rész a kódból biztos; a gazdagép és a /dktapi előtag a bff/url válaszától függ (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). Az e-kreta-hun0r-2-0 a https://kretadktapi.e-kreta.hu/dktapi/ címet írja be fixen.
+title: Archivált munkaterek
+summary: A tanuló törölt, vagyis archivált munkaterei. Ugyanolyan elemeket ad, mint a munkaterek listája.
+why:
+  text: A webkreta ezzel egészíti ki a munkaterek listáját, ha a hívó kéri az archiváltakat is.
+  origin: our-reading
+quirks:
+  - A webkreta csak akkor kéri, ha a hívó az includeArchived beállítást megadja; a modulok listájában az ehhez tartozó jelző a module.munkater.inaktiv.
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: read
+    params: []
+    response: DktMunkater[]
+    errors:
+      - "401 vagy 498 (lejárt munkamenet): a webkreta eldobja a DKT-munkamenetet, újra belép, és egyszer megismétli a kérést."
+usage:
+  - app: webkreta
+    method: GET
+    state: called
+    how: "Nyilvános könyvtári metódus: Az includeArchived beállításnál az alap munkaterek mellé ezt is lekéri (workspaces.ts:13)."
+    evidence:
+      - file: src/dkt/endpoints.ts
+        line: 19
+      - file: src/dkt/workspaces.ts
+        line: 13
+sources: []

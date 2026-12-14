@@ -100,9 +100,20 @@ describe("checkEvidence: state against the lines", () => {
     expect(withState("defined-only", [])).toEqual([expect.stringContaining("evidence is empty")]);
     expect(withState("docs-only", [])).toEqual([]);
   });
-  test("defined-only on a live line", () => {
+  test("defined-only is accepted on live code and on commented code", () => {
     expect(withState("defined-only", [dead])).toEqual([]);
-    expect(withState("defined-only", [dead, live])).toEqual([expect.stringContaining("live code")]);
+    expect(withState("defined-only", [dead, live])).toEqual([]);
+    expect(withState("defined-only", [live])).toEqual([]);
+  });
+  test("a call line next to a line with the address is accepted", () => {
+    put("alpha/call.js", "fetchGrades();\n");
+    expect(withState("called", [live, { file: "call.js", line: 1 }])).toEqual([]);
+  });
+  test("a usage whose only line is a call line is an error", () => {
+    expect(withState("called", [{ file: "call.js", line: 1 }])).toEqual([expect.stringContaining("does not hold this endpoint")]);
+  });
+  test("a call line that does not exist is still an error", () => {
+    expect(withState("called", [live, { file: "call.js", line: 9 }])).toEqual([expect.stringContaining("past the end")]);
   });
   test("unchecked or called with every line commented out", () => {
     expect(withState("unchecked", [dead])).toEqual([expect.stringContaining("commented out")]);
@@ -156,9 +167,9 @@ describe("hand-added entries", () => {
   test("an entry whose line does not hold the path is reported", () =>
     expect(run({ add: [added({ path: "/ellenorzo/v3/Sajat/Hazifeladatok", line: 1 })], ignore: [], ignoreFiles: [], docFiles: [], appFiles: [] })).toEqual([expect.stringContaining("does not hold this endpoint")]));
 
-  test("a commented entry with a defined-only state is fine, and a live one is not", () => {
+  test("a defined-only state is fine with a commented entry and with a live one", () => {
     expect(run({ add: [added({ commented: true })], ignore: [], ignoreFiles: [], docFiles: [], appFiles: [] }, dataset("defined-only"))).toEqual([]);
-    expect(run({ add: [added()], ignore: [], ignoreFiles: [], docFiles: [], appFiles: [] }, dataset("defined-only"))).toEqual([expect.stringContaining("defined-only but an evidence line is live code")]);
+    expect(run({ add: [added()], ignore: [], ignoreFiles: [], docFiles: [], appFiles: [] }, dataset("defined-only"))).toEqual([]);
   });
 
   test("a word that only an app file named like a test holds counts as used by the app", () => {

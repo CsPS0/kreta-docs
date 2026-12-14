@@ -3,18 +3,42 @@ group: web
 host: school
 path: /api/InformaciokOrarendApi/GetHFCsatolmanyokGridForHazi
 address: assumed
+addressNote: Csak az iOS app dokumentációjában szerepel (endpoints.md:80, feature-coverage.md:13); a dokumentáció üres válasznál rögzítette.
+title: Házi feladat csatolmányai
+summary: "Egy házi feladat csatolt fájljainak rácsa: fájlnév, méret, feltöltés dátuma."
+why:
+  text: A dokumentáció szerint a portál ezzel mutatja a házi feladat mellékleteit; az iOS app nem használja.
+  origin: our-reading
 quirks: []
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: WebRacsKerdes
+        in: query
+        required: unknown
+        note: "Közös rácsparaméterek: sort, page, pageSize, group, filter, data és _ (időbélyeg a gyorsítótár ellen); lásd a WebRacsKerdes mezőlistát."
+      - name: haziFeladatId
+        in: query
+        required: unknown
+        note: A házi feladat azonosítója.
+      - name: sort
+        in: query
+        required: unknown
+        note: FeltoltesDatum-asc
+      - name: data
+        in: query
+        required: unknown
+        note: "{}"
     errors: []
+    responseNote: Kendo-rács. A dokumentációban a minta üres volt; a FajlNev, FajlMeretMB és FeltoltesDatum oszlop a házi feladat HTML-lapjából származik.
 usage:
   - app: kreta-student-ios-app
-    method: unknown
+    method: GET
     state: docs-only
+    how: Csak a dokumentációban szerepel; kód nem hívja.
     evidence:
       - file: api-docs/endpoints.md
         line: 80

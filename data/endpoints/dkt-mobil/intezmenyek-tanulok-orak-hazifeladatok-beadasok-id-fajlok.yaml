@@ -2,22 +2,37 @@ id: dkt-mobil/intezmenyek-tanulok-orak-hazifeladatok-beadasok-id-fajlok
 group: dkt-mobil
 host: school
 path: /dktapi/mobil/intezmenyek/tanulok/orak/hazifeladatok/beadasok/{}/fajlok
-address: assumed
+address: confirmed
+title: Házi feladat beadott fájljai
+summary: A házi feladat beadásához csatolt fájlok listája, a feltöltő azonosításával.
+why:
+  text: A kliens ebből mutatja, mit csatolt már a tanuló a válaszhoz.
+  origin: our-reading
 quirks: []
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
-      - name: id
+      - name: apiKey
+        in: header
+        required: unknown
+        note: A kreta-api könyvtár alapértelmezetten küldi; az értéke a DktApi konstruktorának paramétere.
+      - name: Accept-Language
+        in: header
+        required: unknown
+        note: A könyvtár alapértelmezése hu-HU.
+      - name: beadas
         in: path
         required: true
+    response: DktMobilBeadottFajl[]
     errors: []
 usage:
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "Nyilvános könyvtári metódus: a kreta-api DktApi.getHomeworkSolutionAttachments metódusa küldi (DktApi.cs:80); a hívó adja meg a kérés azonosítóit."
     evidence:
       - file: DktApi.cs
         line: 82

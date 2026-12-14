@@ -2,22 +2,41 @@ id: dkt-mobil/intezmenyek-tanulok-orak-oraifeladatok-beadasok-id
 group: dkt-mobil
 host: school
 path: /dktapi/mobil/intezmenyek/tanulok/orak/oraifeladatok/beadasok/{}
-address: assumed
+address: confirmed
+title: Órai feladat válaszának mentése
+summary: Elmenti az órai feladat válaszszövegét a beadás nélkül.
+why:
+  text: A kliens a szerkesztett választ így tartja meg a beadás előtt.
+  origin: our-reading
 quirks: []
 reviewed: false
 verified: null
 operations:
   - method: PUT
-    effect: unknown
+    effect: write
     params:
-      - name: id
+      - name: apiKey
+        in: header
+        required: unknown
+        note: A kreta-api könyvtár alapértelmezetten küldi; az értéke a DktApi konstruktorának paramétere.
+      - name: Accept-Language
+        in: header
+        required: unknown
+        note: A könyvtár alapértelmezése hu-HU.
+      - name: beadas
         in: path
         required: true
+      - name: szoveg
+        in: body
+        required: unknown
+        note: A válaszszöveg.
+    responseNote: A válasz törzsét a könyvtár nem értelmezi, nyers szövegként adja vissza.
     errors: []
 usage:
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: PUT
+    state: called
+    how: "Nyilvános könyvtári metódus: a kreta-api DktApi.putSaveSolution metódusa küldi (DktApi.cs:151); a hívó adja meg a kérés azonosítóit."
     evidence:
       - file: DktApi.cs
         line: 154

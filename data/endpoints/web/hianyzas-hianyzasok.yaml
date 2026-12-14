@@ -2,27 +2,36 @@ id: web/hianyzas-hianyzasok
 group: web
 host: school
 path: /Hianyzas/Hianyzasok
-address: assumed
-quirks: []
+address: confirmed
+title: Hiányzások oldal
+summary: A tanuló mulasztásainak oldala az iskolai portálon.
+why:
+  text: A bővítmények menüjükből és kezdőlapi kártyájukról ide hivatkoznak.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
     errors: []
+    responseNote: HTML-oldal, az adatokat a `GetHianyzasGrid` adja.
 usage:
   - app: firka-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A menü Hiányzások pontja és a kezdőlapi kártya hivatkozása.
     evidence:
       - file: dashboard/dashboard.js
         line: 424
       - file: tools/createTemplate.js
         line: 24
   - app: folio-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A menü, a kezdőlapi kártya és az oldalcím-lista hivatkozik rá.
     evidence:
       - file: dashboard/dashboard.js
         line: 870

@@ -3,32 +3,107 @@ group: web
 host: school
 path: /api/CalendarApi/GetTanuloOrarend
 address: confirmed
-quirks: []
+title: Tanulói órarend
+summary: "A tanuló órarendi eseményeit adja egy dátumtartományra: órák, elmaradások, helyettesítések, házi feladat- és számonkérés-jelzők."
+why:
+  text: Az órarend képernyők és bővítmények ebből építik a heti vagy napi nézetet.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
+  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és az iOS app; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
+  - "A `title` mező háromsoros szöveg: tantárgy és csoport, tanár, terem; a kliensek ezt bontják fel."
+  - Ha nincs `end`, a webkreta a `start` utáni napot használja zárónak.
+  - A válaszban a törölt eseményeket `Torolt` jelzi; az iOS app kiszűri őket.
+  - "Az `oraType` értéke: 1 tervezett, 2 megtartott, 6 elmaradt (iOS app); az 5-öt a bővítmények különleges napként kezelik. Az iOS app és a bővítmények a 6-os típust és az `isElmaradt` jelzőt is elmaradásnak veszik, a webkreta csak az `isElmaradt` jelzőt."
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: tanarId
+        in: query
+        required: unknown
+        note: Tanár azonosítója; -1, ha nem tanár szerint kérdez.
+      - name: osztalyCsoportId
+        in: query
+        required: unknown
+        note: Osztály vagy csoport azonosítója; -1, ha nem azt kérdezi.
+      - name: tanuloId
+        in: query
+        required: unknown
+        note: Tanuló azonosítója; -1 a saját órarendnél.
+      - name: teremId
+        in: query
+        required: unknown
+        note: Terem azonosítója; -1, ha nem teremre kérdez.
+      - name: kellCsengetesiRendMegjelenites
+        in: query
+        required: unknown
+        note: A kliensek false értéket küldenek (a tanári lekérdezés true-t).
+      - name: csakOrarendiOra
+        in: query
+        required: unknown
+        note: "false"
+      - name: kellTanoranKivuliFoglalkozasok
+        in: query
+        required: unknown
+        note: "false"
+      - name: kellTevekenysegek
+        in: query
+        required: unknown
+        note: "false"
+      - name: kellTanevRendje
+        in: query
+        required: unknown
+        note: "true"
+      - name: szuresTanevRendjeAlapjan
+        in: query
+        required: unknown
+        note: "false"
+      - name: kellOraTemaTooltip
+        in: query
+        required: unknown
+        note: True (a webkreta tanári lekérdezése true).
+      - name: start
+        in: query
+        required: unknown
+        note: Kezdő dátum, ÉÉÉÉ-HH-NN.
+      - name: end
+        in: query
+        required: unknown
+        note: Záró dátum, ÉÉÉÉ-HH-NN.
+      - name: _
+        in: query
+        required: unknown
+        note: Időbélyeg a gyorsítótár ellen.
+      - name: X-Requested-With
+        in: header
+        required: unknown
+        note: XMLHttpRequest.
     errors: []
+    response: WebOrarendEsemeny[]
 usage:
   - app: firka-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az átalakított órarendoldal tölti be vele a hét óráit.
     evidence:
       - file: timetable/timetable.js
         line: 293
   - app: folio-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az órarendoldal és a kezdőlap a lekérdezéssel tölti be az órákat és a közelgő számonkéréseket.
     evidence:
       - file: dashboard/dashboard.js
         line: 253
       - file: timetable/timetable.js
         line: 293
   - app: kreta-student-ios-app
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az órarend nézet kéri le a hét eseményeit, két percig gyorsítótárba mentve.
     evidence:
       - file: KretaStudent/App/Models/TimetableModels.swift
         line: 46
@@ -36,18 +111,17 @@ usage:
         line: 97
       - file: api-tester/kreta_tester/client.py
         line: 193
-  - app: neo-naplo
-    method: unknown
-    state: unchecked
-    evidence:
-      - file: resources/views/skeleton.blade.php
-        line: 41
+      - file: KretaStudent/App/Networking/KretaDataProvider.swift
+        line: 340
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "Könyvtári metódus. A `timetable()` hívás: egy napra vagy tartományra kéri a saját órarendet, majd egységes bejegyzésekké alakítja."
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 5
+      - file: src/gradebook/timetable.query.ts
+        line: 20
 sources:
   - kreta-student-ios-docs
   - webapi-documentation

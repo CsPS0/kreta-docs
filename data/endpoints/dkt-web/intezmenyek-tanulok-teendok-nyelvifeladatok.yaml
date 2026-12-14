@@ -3,19 +3,30 @@ group: dkt-web
 host: kretadktapi.e-kreta.hu
 path: /dktapi/intezmenyek/tanulok/teendok/nyelvifeladatok
 address: assumed
+addressNote: Az /intezmenyek/ kezdetű rész a kódból biztos; a gazdagép és a /dktapi előtag a bff/url válaszától függ (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). Az e-kreta-hun0r-2-0 a https://kretadktapi.e-kreta.hu/dktapi/ címet írja be fixen.
+title: Nyelvi feladat teendők
+summary: A tanuló teendői a nyelvi feladatok körében; a webkreta a feladatazonosítót, a határidőt és a beadási állapotot olvassa belőlük.
+why:
+  text: A kliens ebből mutatja a nyelvi feladatok határidős teendőit.
+  origin: our-reading
 quirks: []
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
-    errors: []
+    response: DktTeendo[]
+    errors:
+      - "401 vagy 498 (lejárt munkamenet): a webkreta eldobja a DKT-munkamenetet, újra belép, és egyszer megismétli a kérést."
 usage:
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "Nyilvános könyvtári metódus: A teendők nyelvi feladat fajtája (api.todos, assignments.ts:84)."
     evidence:
+      - file: src/dkt/assignments.ts
+        line: 84
       - file: src/dkt/endpoints.ts
         line: 29
 sources: []

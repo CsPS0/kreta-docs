@@ -3,22 +3,38 @@ group: dkt-web
 host: kretadktapi.e-kreta.hu
 path: /dktapi/intezmenyek/alkalmazottak/{}/uzenofal
 address: assumed
+addressNote: Az /intezmenyek/ kezdetű rész a kódból biztos; a gazdagép és a /dktapi előtag a bff/url válaszától függ (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). Az e-kreta-hun0r-2-0 a https://kretadktapi.e-kreta.hu/dktapi/ címet írja be fixen.
+title: Tanár üzenőfala
+summary: "Egy tanár üzenőfalának adatai: az üzenőfal azonosítója, neve és típusa."
+why:
+  text: A webkreta ebből veszi az üzenőfal azonosítóját, ha a tanárok listája nem adta meg.
+  origin: our-reading
 quirks: []
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params:
-      - name: id
+      - name: alkalmazott
         in: path
         required: true
-    errors: []
+        note: A tanár azonosítója.
+    response: DktUzenofal
+    errors:
+      - "401 vagy 498 (lejárt munkamenet): a webkreta eldobja a DKT-munkamenetet, újra belép, és egyszer megismétli a kérést."
 usage:
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "Nyilvános könyvtári metódus: A tanár üzenőfalát kéri le (api.board, client.ts:16); a hírfolyam is ezt hívja, ha a tanárnak nincs ismert üzenőfal-azonosítója (messaging.ts:72, teachers.ts:11)."
     evidence:
+      - file: src/dkt/client.ts
+        line: 16
       - file: src/dkt/endpoints.ts
         line: 51
+      - file: src/dkt/messaging.ts
+        line: 72
+      - file: src/dkt/teachers.ts
+        line: 11
 sources: []
