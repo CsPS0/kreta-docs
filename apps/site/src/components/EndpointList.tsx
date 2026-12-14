@@ -2,6 +2,7 @@
 
 import { memo, useCallback, useDeferredValue, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { currentQuery, replaceQuery, subscribeToQuery } from "@/lib/address-bar";
+import { shownOf } from "@/lib/article";
 import { applyFilters, choicesOf, keepFilters, readFilters, writeFilters, type Choices, type Filters } from "@/lib/filters";
 import { GROUPS, GROUP_ORDER } from "@/lib/groups";
 import { groupOf, LONGEST_INPUT, type SearchEntry, type SearchIndex } from "@/lib/search";
@@ -79,7 +80,7 @@ export function EndpointList({ index }: { index: SearchIndex }) {
       <div className="lg:col-start-2">
         <div role="status">
           <p className="mt-1 text-soft">
-            {endpoints.length === total ? `Mind a ${total} végpont` : `${endpoints.length} végpont a ${total} közül`}
+            {shownOf(endpoints.length, total, "végpont")}
           </p>
           {endpoints.length === 0 && <p className="mt-8 rounded-t-control bg-sheet px-6 pt-6">Nincs találat ezekkel a szűrőkkel.</p>}
         </div>

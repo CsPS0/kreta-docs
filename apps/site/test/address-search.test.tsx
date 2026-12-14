@@ -33,6 +33,13 @@ describe("what is found", () => {
     expect(linksOf(found("x/ elem", many)).at(-1)).toBe("/vegpontok?q=x+elem");
   });
 
+  test("five and fifty have the article they are spoken with", () => {
+    const of = (n: number) => buildIndex({ ...fixture, endpoints: Array.from({ length: n }, (_, i) => endpoint(`web/x${i}`, `/x/${i}/elem`)) });
+    expect(textOf(found("elem", of(5)))).toContain("Mind az 5 találat");
+    expect(textOf(found("elem", of(50)))).toContain("Mind az 50 találat");
+    expect(textOf(found("", of(5)))).toContain("Mind az 5 végpont");
+  });
+
   test("from two hits on, links to the list with the same question, without its private parts", () => {
     expect(textOf(found("lista sajat"))).toContain("Mind a 3 találat");
     expect(linksOf(found("lista sajat")).at(-1)).toBe("/vegpontok?q=lista+sajat");

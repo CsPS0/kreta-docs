@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useDeferredValue, useState } from "react";
+import { shownOf } from "@/lib/article";
 import { NO_FILTERS, writeFilters } from "@/lib/filters";
 import { GROUPS } from "@/lib/groups";
 import { cleanQuery, groupOf, LONGEST_INPUT, pageOf, search, shareableQuery, type SearchEntry, type SearchIndex } from "@/lib/search";
@@ -86,7 +87,7 @@ export function Found({ index, example, q }: Props & { q: string }) {
           prefetch={false}
           className={BOARD_LINK}
         >
-          {all !== "" ? `Mind a ${ids.length} találat` : `Mind a ${index.endpoints.length} végpont`}
+          {all !== "" ? shownOf(ids.length, ids.length, "találat") : shownOf(index.endpoints.length, index.endpoints.length, "végpont")}
         </Link>
       </p>
     </div>
