@@ -9,7 +9,7 @@ why:
   text: Egyes jelszóval belépő kliensek ebből képzik a tokenkérés fejléceit. A kóddal és PKCE értékkel belépő kliensek nem használják.
   origin: our-reading
 quirks:
-  - A Radír dokumentációja a jelszavas belépéssel együtt elavultnak írja le. Az ezt hívó alkalmazásokat 2021 és 2024 között módosították utoljára; a később is módosítottak közül csak a tinta-naplo egyik külön tesztszkriptje kéri le.
+  - A Radír dokumentációja a jelszavas belépéssel együtt elavultnak írja le. Az ezt hívó alkalmazásokat 2021 és 2024 között módosították utoljára.
   - A kapott szöveg az X-AuthorizationPolicy-Nonce fejlécbe kerül a tokenkérésnél.
 reviewed: false
 verified: null

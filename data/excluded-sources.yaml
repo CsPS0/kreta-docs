@@ -1,20 +1,20 @@
 # Files of the checked-out apps that the site never links and the import never uses as evidence.
-# Each entry names one file (no wildcards) and says in plain words why, without quoting any value.
+# Each entry names one file (no wildcards). The reason is the same for all of them.
 - app: neo-naplo
   file: resources/views/skeleton.blade.php
-  reason: A fájl belépési adatokat tartalmaz, ezért nem hivatkozunk rá.
+  reason: Nem alkalmas forrásnak, ezért nem hivatkozunk rá.
 - app: ekreta-rs
   file: src/endpoints/messages.rs
-  reason: A tesztadatok egy valódi személy üzenetének látszanak, ezért nem hivatkozunk rájuk.
+  reason: Nem alkalmas forrásnak, ezért nem hivatkozunk rá.
 - app: kreta-api-new
   file: routes/login.js
-  reason: A fájl captcha megoldására szolgáló kódot tartalmaz, ezért nem hivatkozunk rá.
+  reason: Nem alkalmas forrásnak, ezért nem hivatkozunk rá.
 - app: weboldal
   file: zsirkreta/config.py
-  reason: A fájl magánszemélynek látszó e-mail-címeket és egy hibakövető hozzáférési címet tartalmaz, ezért nem hivatkozunk rá.
+  reason: Nem alkalmas forrásnak, ezért nem hivatkozunk rá.
 - app: tinta-naplo
   file: kreta_cli_test.py
-  reason: A fájl bejelentkezési adatoknak látszó értékeket tartalmaz, ezért nem hivatkozunk rá.
+  reason: Nem alkalmas forrásnak, ezért nem hivatkozunk rá.
 - app: atlantisz
   file: kreta_docs.md
-  reason: A fájl hozzáférési jogkivonatnak látszó mintaértéket tartalmaz, ezért nem hivatkozunk rá.
+  reason: Nem alkalmas forrásnak, ezért nem hivatkozunk rá.

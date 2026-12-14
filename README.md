@@ -31,6 +31,8 @@ bun run collect evidence                 # a bizonyíték-sorok ellenőrzése
 bun run collect report --only <tároló>   # mi változott a tárolók legújabb kódjában
 ```
 
+A `fetch` és a `report` csak olyan mappát ír felül, amelyet ez az eszköz hozott létre (a `.git` mappájában ott a jelölője). Más, nem üres mappához nem nyúl, ezt ki is írja.
+
 A `report` parancs csak kiír: új címeket, már nem található címeket és elmozdult sorokat. A `data/` mappához nem nyúl, és a rögzített letöltésekhez sem (a legújabb kód a `.cache/newest` mappába kerül). A kézzel felvett címek (`data/manual.yaml`) változását csak részben látja.
 
 A Windowson épített oldal működik, de a böngésző konzoljában 404-es hibák jelennek meg: a Next.js ott más néven menti az előre betöltött fájlokat. Linuxon ez nem fordul elő.
@@ -47,6 +49,7 @@ A `data/` mappában, YAML fájlokban:
 - `data/fields/`: a válaszok mezőlistái, kitalált mintával
 - `data/manual.yaml`, `data/corrections.yaml`: kézzel javított vagy kihagyott címek az importhoz
 - `data/left-out.yaml`: ami nem végpont, indoklással
+- `data/checked-calls.yaml`: kézzel ellenőrzött hívások, amelyeket a `collect evidence` nem ismer fel
 - `data/excluded-sources.yaml`: fájlok, amelyekre nem hivatkozunk
 
 Az oldal ebből épül, az `apps/site` mappában.

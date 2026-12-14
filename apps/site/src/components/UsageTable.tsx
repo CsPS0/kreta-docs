@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { App, Usage } from "@kreta-docs/schema";
+import { inUseOrder } from "@/lib/compare";
 import { shortNames } from "@/lib/file-names";
 import { DataText } from "./DataText";
 import { EvidenceLink } from "./EvidenceLink";
@@ -16,17 +17,18 @@ const STATES: readonly (readonly [Usage["state"], string])[] = [
 
 const SHOWN = 8;
 
-type Row = { usage: Usage; app: App };
+/** One method of one project. `methods` is how many rows the project has: on its first row, and 0 on the others. */
+type Row = { usage: Usage; app: App; methods: number };
 
-/** The projects that know an endpoint, by what they do with it. After the first eight the rest is folded. */
+/** The projects that know an endpoint, by what they do with it. A project counts once. After the first eight the rest is folded. */
 export function UsageTable({ usage, apps }: { usage: readonly Usage[]; apps: readonly App[] }) {
-  const rows = usage
-    .map((u): Row => {
-      const app = apps.find(({ slug }) => slug === u.app);
-      if (!app) throw new Error(`There is no app "${u.app}"`);
-      return { usage: u, app };
+  const projects = [...new Set(usage.map(({ app }) => app))]
+    .map((slug) => {
+      const app = apps.find((a) => a.slug === slug);
+      if (!app) throw new Error(`There is no app "${slug}"`);
+      return app;
     })
-    .sort((a, b) => a.app.name.localeCompare(b.app.name, "hu"));
+    .sort((a, b) => a.name.localeCompare(b.name, "hu"));
 
   return (
     <>
@@ -34,9 +36,12 @@ export function UsageTable({ usage, apps }: { usage: readonly Usage[]; apps: rea
         <p>Egyik átnézett alkalmazás kódjában sem találtuk meg.</p>
       )}
       {STATES.map(([state, heading]) => {
-        const own = rows.filter((row) => row.usage.state === state);
+        const usesOf = (app: App) => usage.filter((u) => u.app === app.slug && u.state === state);
+        const own = projects.filter((app) => usesOf(app).length > 0);
         if (own.length === 0) return null;
-        const [shown, folded] = [own.slice(0, SHOWN), own.slice(SHOWN)];
+        const rowsOf = (some: App[]): Row[] => some.flatMap((app) =>
+          usesOf(app).toSorted(inUseOrder).map((u, i, all) => ({ usage: u, app, methods: i === 0 ? all.length : 0 })));
+        const [shown, folded] = [rowsOf(own.slice(0, SHOWN)), rowsOf(own.slice(SHOWN))];
         return (
           <section key={state} className="mt-6">
             <h3 className="mb-2">{heading} ({own.length})</h3>
@@ -44,7 +49,7 @@ export function UsageTable({ usage, apps }: { usage: readonly Usage[]; apps: rea
             {folded.length > 0 && (
               <details className="mt-2">
                 <summary className="w-fit cursor-pointer py-2.5 font-bold text-link hover:underline">
-                  További {folded.length} projekt
+                  További {own.length - SHOWN} projekt
                 </summary>
                 <StackedTable columns={columnsFor(folded, state)} rows={folded} />
               </details>
@@ -62,7 +67,7 @@ function columnsFor(rows: readonly Row[], state: Usage["state"]): Column<Row>[] 
   const methods = rows.some(({ usage }) => usage.method !== "unknown");
   const uses = rows.some(({ usage }) => usage.how !== undefined || usage.why !== undefined);
   return [
-    { head: "Projekt", width: uses ? "sm:w-[24%]" : "sm:w-[40%]", cell: ({ app }) => <Project app={app} /> },
+    { head: "Projekt", width: uses ? "sm:w-[24%]" : "sm:w-[40%]", span: ({ methods }) => methods, cell: ({ app }) => <Project app={app} /> },
     ...(methods ? [{ head: "Módszer", width: "sm:w-[6.5rem]", cell: ({ usage }: Row) => usage.method !== "unknown" && <Label kind="method" value={usage.method} /> }] : []),
     ...(uses ? [{ head: use, wide: true, cell: ({ usage }: Row) => <Use usage={usage} /> }] : []),
     { head: place, width: uses ? "sm:w-[27%]" : "", wide: true, cell: ({ usage, app }) => <Places usage={usage} app={app} /> },
@@ -89,7 +94,7 @@ function Use({ usage }: { usage: Usage }) {
   );
 }
 
-function Places({ usage, app }: Row) {
+function Places({ usage, app }: Pick<Row, "usage" | "app">) {
   const names = shortNames(usage.evidence.flatMap((e) => ("file" in e ? [e.file] : [])));
   return (
     <ul className="max-sm:flex max-sm:flex-wrap max-sm:gap-x-5">

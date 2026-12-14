@@ -1,2 +1,4 @@
-this: [is not
-  valid: for anything
+- slug: demo-app
+  repo: example/demo-app
+  url: https://example.invalid/demo-app
+  commit: "0000000000000000000000000000000000000000"

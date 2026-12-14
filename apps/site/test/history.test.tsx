@@ -61,6 +61,8 @@ describe("the list", () => {
     const html = renderToStaticMarkup(<HistoryList items={items} />);
     for (const { title } of items) expect(html).toContain(title.replace("<", "&lt;").replace(">", "&gt;"));
     expect(textOf(html)).toContain("Mind a 3 bejegyzés");
+    const five = historyOf({ ...fixture, history: ["2001", "2002", "2003", "2004", "2005"].map((date) => event({ date })) });
+    expect(textOf(renderToStaticMarkup(<HistoryList items={five} />))).toContain("Mind az 5 bejegyzés");
     expect(html).toMatch(/<form[^>]*class="[^"]*needs-script/);
     expect(html.replace(/<form.*<\/form>/s, "")).not.toMatch(/<(input|select|button)/);
   });

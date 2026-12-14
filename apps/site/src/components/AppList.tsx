@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef, useSyncExternalStore } from "react";
 import { currentQuery, replaceQuery, subscribeToQuery } from "@/lib/address-bar";
-import { articleOf } from "@/lib/article";
+import { shownOf } from "@/lib/article";
 import { countText, filterApps, kindsOf, OWN_APP, readAppFilters, statusesOf, writeAppFilters, type AppEntry, type AppFilters } from "@/lib/apps";
 import { licenseName } from "@/lib/license";
 import { AddressWatch } from "./AddressWatch";
@@ -43,9 +43,7 @@ export function AppList({ apps }: { apps: readonly AppEntry[] }) {
         </Field>
       </form>
       <p role="status" className="mt-6 text-soft">
-        {shown.length === apps.length
-          ? `Mind ${articleOf(apps.length)} ${apps.length} projekt`
-          : `${shown.length} projekt ${articleOf(apps.length)} ${apps.length} közül`}
+        {shownOf(shown.length, apps.length, "projekt")}
       </p>
       {shown.length > 0 ? (
         <ul className="mt-2 border-t border-line">{shown.map((app) => <AppRow key={app.slug} app={app} />)}</ul>

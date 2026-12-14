@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import type { Dataset, Endpoint, Evidence } from "@kreta-docs/schema";
-import { checkAccounted, checkApps, checkCodeRefs, checkEvidence, checkExcludedFiles, checkManual } from "../src/evidence.ts";
+import { checkAccounted, checkCodeRefs, checkEvidence, checkExcludedFiles, checkManual } from "../src/evidence.ts";
 import type { Manual } from "../src/manual.ts";
 
 const work = mkdtempSync(join(tmpdir(), "collect-evidence-"));
@@ -52,12 +52,8 @@ describe("checkEvidence", () => {
     expect(problems[0]!.message).toContain("ghost");
   });
 
-  test("a web page is only checked for its form", () => {
-    expect(check([{ url: "https://docs.rs/ekreta/0.4.5/src/ekreta/a.rs.html#9", readOn: "2026-12-13" }])).toEqual([]);
-    expect(check([{ url: "not a url", readOn: "2026-12-13" }])).toEqual([expect.stringContaining("not a url")]);
-    expect(check([{ url: "http://docs.rs/x", readOn: "2026-12-13" }])).toEqual([expect.stringContaining("http://docs.rs/x")]);
-    expect(check([{ url: "https://docs.rs/x", readOn: "yesterday" }])).toEqual([expect.stringContaining("readOn")]);
-  });
+  test("a web page is no line of the checkout", () =>
+    expect(check([{ url: "https://docs.rs/ekreta/0.4.5/src/ekreta/a.rs.html#9", readOn: "2026-12-13" }])).toEqual([]));
 
   test("a checkout that is not at the pinned commit", () => {
     const dir = join(repoDir, "beta");
@@ -220,30 +216,11 @@ describe("hand-added entries", () => {
   });
 });
 
-describe("checkApps", () => {
-  const entry = { slug: "alpha", repo: "o/alpha", url: "https://github.com/o/alpha", commit: "a".repeat(40) };
-  const app = { slug: "alpha", repo: "o/alpha", url: "https://github.com/o/alpha", commit: "a".repeat(40) };
-  const run = (apps: object[], repos = [entry]) => checkApps({ ...ds(endpoint([])), apps: apps as never }, repos).map((p) => p.message);
-
-  test("an app that matches the repository list is fine", () => expect(run([app])).toEqual([]));
-
-  test("a differing repo, url or commit is reported by name", () => {
-    expect(run([{ ...app, repo: "o/other" }])).toEqual([expect.stringContaining("repo")]);
-    expect(run([{ ...app, url: "https://github.com/o/other" }])).toEqual([expect.stringContaining("url")]);
-    expect(run([{ ...app, commit: "b".repeat(40) }])).toEqual([expect.stringContaining("commit")]);
-  });
-
-  test("an app that is not in the repository list is reported", () =>
-    expect(run([{ ...app, slug: "ghost" }])).toEqual([expect.stringContaining("ghost")]));
-
-  test("a repository with no app file is fine", () => expect(run([])).toEqual([]));
-});
-
 describe("excluded files", () => {
-  const excluded = [{ app: "alpha", file: "Secret/data.js", reason: "r" }];
+  const excluded = [{ app: "alpha", file: "skipped/data.js", reason: "r" }];
   test("an excluded file is never opened: a folder at its path does not throw", () => {
-    mkdirSync(join(repoDir, "alpha", "secret", "data.js"), { recursive: true });
-    const d = { ...ds(endpoint([{ file: "secret/data.js", line: 1 }])), excluded };
+    mkdirSync(join(repoDir, "alpha", "skipped", "data.js"), { recursive: true });
+    const d = { ...ds(endpoint([{ file: "skipped/data.js", line: 1 }])), excluded: [{ ...excluded[0]!, file: "Skipped/data.js" }] };
     expect(() => checkEvidence(d, repoDir, [{ slug: "alpha", repo: "o/alpha", commit: "a".repeat(40) }])).not.toThrow();
   });
   test("an excluded file that is not in the checkout is reported, by app and index", () => {
@@ -259,7 +236,7 @@ describe("checkCodeRefs", () => {
   const data = (): Dataset => ({
     ...ds(endpoint([])),
     apps: [{ slug: "alpha" }, { slug: "ghost" }] as never,
-    excluded: [{ app: "alpha", file: "Secret.js", reason: "r" }],
+    excluded: [{ app: "alpha", file: "Skipped.js", reason: "r" }],
   });
   const messages = (...refs: [string, string, number, string][]) => checkCodeRefs({ a: refs }, data(), repoDir).map((p) => p.message);
 
@@ -281,5 +258,5 @@ describe("checkCodeRefs", () => {
   });
 
   test("an excluded file is refused without naming it", () =>
-    expect(messages(["alpha", "secret.js", 1, "x"])).toEqual(["a[0] (alpha): points to an excluded source"]));
+    expect(messages(["alpha", "skipped.js", 1, "x"])).toEqual(["a[0] (alpha): points to an excluded source"]));
 });

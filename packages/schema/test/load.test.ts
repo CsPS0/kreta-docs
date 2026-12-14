@@ -74,7 +74,7 @@ test("a malformed YAML file is reported with its path", () => {
 });
 
 test("repos.yaml is not part of the dataset and is ignored", () => {
-  expect(() => loadDataset(fixture("valid"))).not.toThrow();
+  expect(() => loadDataset(fixture("bad-repos"))).not.toThrow();
 });
 
 test("a file that does not end in .yaml is reported, not skipped", () => {
@@ -101,11 +101,11 @@ test("an excluded source with a wildcard is refused", () => {
 
 test("excluded sources and the files manual.yaml names are loaded", () => {
   const ds = loadDataset(join(import.meta.dir, "fixtures", "excluded"));
-  expect(ds.excluded).toEqual([{ app: "alpha", file: "src/secret.js", reason: "A fájl valakinek a belépési adatait tartalmazza." }]);
+  expect(ds.excluded).toEqual([{ app: "alpha", file: "src/skipped.js", reason: "Nem alkalmas forrásnak, ezért nem hivatkozunk rá." }]);
   expect(ds.manualFiles).toEqual([
-    { app: "alpha", file: "src/secret.js", where: "add[0]" },
+    { app: "alpha", file: "src/skipped.js", where: "add[0]" },
     { app: "alpha", file: "src/other.js", where: "ignore[0]" },
-    { app: "alpha", file: "src/secret.js", where: "appFiles[0]" },
+    { app: "alpha", file: "src/skipped.js", where: "appFiles[0]" },
   ]);
 });
 

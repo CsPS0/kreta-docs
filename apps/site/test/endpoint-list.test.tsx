@@ -67,6 +67,11 @@ describe("the list before React starts", () => {
     expect(textOf(html)).toContain(`Mind a ${ix.endpoints.length} végpont`);
   });
 
+  test("says five with its article", () => {
+    const five = buildIndex({ ...fixture, endpoints: fixture.endpoints.slice(0, 5) });
+    expect(textOf(renderToStaticMarkup(<EndpointList index={five} />))).toContain("Mind az 5 végpont");
+  });
+
   test("has the heading before the filters, and the message inside the live region", () => {
     expect(html.indexOf("<h1")).toBeLessThan(html.indexOf("<form"));
     expect(html).toMatch(/<div role="status"[^>]*><p[^>]*>Mind a/);

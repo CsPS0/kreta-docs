@@ -6,7 +6,7 @@ import { AppPage } from "@/components/AppPage";
 import { CompareTable } from "@/components/CompareTable";
 import { Comparison } from "@/components/Comparison";
 import { appList, countsOf, countText, filterApps, readAppFilters, relativesOf, writeAppFilters } from "@/lib/apps";
-import { articleOf } from "@/lib/article";
+import { articleOf, shownOf } from "@/lib/article";
 import { compareData } from "@/lib/compare";
 import { getData } from "@/lib/data";
 import { huDate } from "@/lib/dates";
@@ -76,6 +76,14 @@ test("an endpoint counts once for an app, whatever methods it uses, and as calle
   expect(countText({ endpoints: 56, called: 24, unchecked: 0 })).toBe("56 végpont (hívja:\u00a024)");
   expect(countText({ endpoints: 8, called: 0, unchecked: 7 })).toBe("8 végpont (hívja:\u00a00, még nem néztük meg:\u00a07)");
   expect(countText({ endpoints: 0, called: 0, unchecked: 0 })).toBe("0 végpont");
+});
+
+test("how many are shown has the right article too", () => {
+  expect(shownOf(4, 4, "végpont")).toBe("Mind a 4 végpont");
+  expect(shownOf(5, 5, "találat")).toBe("Mind az 5 találat");
+  expect(shownOf(54, 54, "bejegyzés")).toBe("Mind az 54 bejegyzés");
+  expect(shownOf(3, 59, "projekt")).toBe("3 projekt az 59 közül");
+  expect(shownOf(0, 43, "bejegyzés")).toBe("0 bejegyzés a 43 közül");
 });
 
 test("a number or a name gets the article it is spoken with", () => {

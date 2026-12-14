@@ -74,6 +74,7 @@ describe.each(builtRoutes())("built page %s", (route) => {
   test("links out without a referrer, and inside only to pages that exist", () => {
     for (const { attributes } of tags.filter((t) => t.name === "a")) {
       const href = attributes.href ?? "";
+      expect(href).toMatch(/^(https:\/\/|\/(?!\/)|#)/);
       if (isOtherHost(href)) expect(attributes.rel).toContain("noreferrer");
       else if (href.startsWith("/"))
         expect({ href, built: isBuilt(href) }).toEqual({ href, built: true });

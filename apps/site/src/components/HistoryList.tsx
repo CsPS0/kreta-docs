@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { currentQuery, replaceQuery, subscribeToQuery } from "@/lib/address-bar";
+import { shownOf } from "@/lib/article";
 import { byYear, kindCounts, readKinds, writeKinds, yearAnchor, type HistoryItem } from "@/lib/history";
 import { AddressWatch } from "./AddressWatch";
 import { HistoryEntry } from "./HistoryEntry";
@@ -34,7 +35,7 @@ export function HistoryList({ items, readDay }: { items: readonly HistoryItem[];
         </fieldset>
       </form>
       <p role="status" className="mt-2 text-soft">
-        {shown === items.length ? `Mind a ${shown} bejegyzés` : `${shown} bejegyzés a ${items.length} közül`}
+        {shownOf(shown, items.length, "bejegyzés")}
       </p>
       <Timeline years={years} readDay={readDay} />
     </>

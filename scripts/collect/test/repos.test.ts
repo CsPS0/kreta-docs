@@ -3,7 +3,8 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fetchAll, fetchRepo, isRefusedCommit, loadRepos, type RepoEntry } from "../src/repos.ts";
+import { loadRepos, type RepoEntry } from "@kreta-docs/schema";
+import { fetchAll, fetchRepo, isRefusedCommit } from "../src/repos.ts";
 
 const work = mkdtempSync(join(tmpdir(), "collect-repos-"));
 afterAll(() => rmSync(work, { recursive: true, force: true }));
@@ -126,14 +127,15 @@ test("fetchRepo moves a folder to another commit", async () => {
 
 test("fetchRepo does not run hooks", async () => {
   const cache = join(work, "cache-hooks");
-  const dir = join(cache, "local");
-  mkdirSync(dir, { recursive: true });
-  git(dir, "init", "-q");
-  const marker = join(work, "hook-ran");
+  const dir = await fetchRepo(repoEntry(first), cache);
+  const ran = join(work, "hook-ran");
   const hook = join(dir, ".git", "hooks", "post-checkout");
-  writeFileSync(hook, `#!/bin/sh\necho ran > "${marker.replaceAll("\\", "/")}"\n`, { mode: 0o755 });
+  mkdirSync(join(dir, ".git", "hooks"), { recursive: true });
+  writeFileSync(hook, `#!/bin/sh\necho ran > "${ran.replaceAll("\\", "/")}"\n`, { mode: 0o755 });
   await fetchRepo(repoEntry(second), cache);
-  expect(existsSync(marker)).toBe(false);
+  expect(existsSync(ran)).toBe(false);
+  git(dir, "checkout", "-q", "--detach", first); // the hook itself works
+  expect(existsSync(ran)).toBe(true);
 });
 
 test("fetchRepo fails for a commit the server does not have", async () => {

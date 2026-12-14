@@ -1,10 +1,10 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { loadDataset, type Dataset } from "@kreta-docs/schema";
+import { loadDataset, loadRepos, type Dataset, type RepoEntry } from "@kreta-docs/schema";
 import { addHit, keyOf, loadCorrections, readLeftOut, skipRules, type Correction, type Index, type Located } from "./addresses.ts";
 import { extractRepo, repoText, type Hit } from "./extract.ts";
 import { appFilesOf, checkAdd, excludedFilesOf, loadManual, type Add, type Manual } from "./manual.ts";
-import { fetchAll, fetchNewest, loadRepos, MIN_FREE_BYTES, type RepoEntry } from "./repos.ts";
+import { fetchAll, fetchNewest, MIN_FREE_BYTES } from "./repos.ts";
 
 /**
  * What the newest code of one app holds. `repo` is owner/name, needed to read the addresses.

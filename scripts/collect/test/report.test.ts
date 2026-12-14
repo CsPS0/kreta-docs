@@ -1,13 +1,13 @@
 import { afterAll, describe, expect, test } from "bun:test";
 import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { loadDataset, type Dataset, type Endpoint } from "@kreta-docs/schema";
+import { loadDataset, loadRepos, type Dataset, type Endpoint } from "@kreta-docs/schema";
 import type { Hit } from "../src/extract.ts";
 import { loadManual } from "../src/manual.ts";
 import { report, reportRules, reportText, runReport, scanNewest, type Found } from "../src/report.ts";
-import { fetchNewest, loadRepos } from "../src/repos.ts";
+import { fetchNewest } from "../src/repos.ts";
 
 const endpoint = (path: string, evidence: { file: string; line: number }[], over: Partial<Endpoint> = {}): Endpoint => ({
   id: "mobile/x", group: "mobile", host: "school", path, address: "confirmed", quirks: [], reviewed: false, verified: null,
@@ -128,20 +128,20 @@ describe("scanNewest", () => {
   test("reads the folders, never an excluded file, and changes no file", () => {
     mkdirSync(join(work, "alpha"), { recursive: true });
     writeFileSync(join(work, "alpha", "api.js"), `get("${url("/ellenorzo/V3/Sajat/Uj")}");\n`);
-    writeFileSync(join(work, "alpha", "secret.js"), `get("${url("/ellenorzo/V3/Sajat/Titok")}");\n`);
+    writeFileSync(join(work, "alpha", "skipped.js"), `get("${url("/ellenorzo/V3/Sajat/Skipped")}");\n`);
     const before = readFileSync(join(work, "alpha", "api.js"), "utf8");
     const data = ds();
-    data.excluded = [{ app: "alpha", file: "secret.js", reason: "r" } as never];
+    data.excluded = [{ app: "alpha", file: "skipped.js", reason: "r" } as never];
     writeFileSync(join(work, "alpha", "base.js"), `const b = "/api/Rel";\nget(b + "/ellenorzo/Rel");\n`);
     const manual = { add: [
       { app: "alpha", group: "mobile", host: "school", path: "/ellenorzo/Rel", method: "GET", file: "base.js", line: 2 },
       { app: "alpha", group: "mobile", host: "school", path: "/ellenorzo/Nope", method: "GET", file: "base.js", line: 2 },
-      { app: "alpha", group: "mobile", host: "school", path: "/ellenorzo/Titok", method: "GET", file: "secret.js", line: 1 },
+      { app: "alpha", group: "mobile", host: "school", path: "/ellenorzo/Skipped", method: "GET", file: "skipped.js", line: 1 },
     ], ignore: [], ignoreFiles: [], docFiles: [], appFiles: [] } as never;
     const [one] = scanNewest(data, [{ slug: "alpha", repo: "o/alpha", url: "u", commit: "a".repeat(40) }], work, manual);
     expect(one!.hits.map((h) => h.file)).toEqual(["api.js"]);
     expect(one!.manual!.map((a) => a.path)).toEqual(["/ellenorzo/Rel"]);
-    expect(readdirSync(join(work, "alpha")).sort()).toEqual(["api.js", "base.js", "secret.js"]);
+    expect(readdirSync(join(work, "alpha")).sort()).toEqual(["api.js", "base.js", "skipped.js"]);
     expect(readFileSync(join(work, "alpha", "api.js"), "utf8")).toBe(before);
   });
 });
@@ -162,10 +162,25 @@ describe("command line", () => {
     expect(() => parseArgs(["evidence", "--newest", "x"])).toThrow(/nem használható/);
     const repos = join(cacheRoot(), "repos");
     for (const bad of [
-      repos, join(repos, "pala"), repos.toUpperCase(), repos.replaceAll("\\", "/"), repos.replaceAll("/", "\\"),
-      join(repos, "..", "repos", "x"), `${repos}/./a/../b`,
+      repos, join(repos, "pala"), repos.toUpperCase(), repos.replaceAll("\\", "/"), join(repos, "..", "repos", "x"), `${repos}/./a/../b`,
+      ...(process.platform === "win32" ? [repos.replaceAll("/", "\\")] : []), // elsewhere a backslash is a letter like any other
     ]) expect(() => parseArgs(["report", "--newest", bad])).toThrow(/repos/);
     expect(parseArgs(["report", "--newest", join(cacheRoot(), "elsewhere")]).newest).toContain("elsewhere");
+  });
+
+  test("--newest may not lead to the pinned checkouts through a link", async () => {
+    const { parseArgs } = await import("../src/import.ts");
+    const work = mkdtempSync(join(tmpdir(), "collect-args-"));
+    try {
+      mkdirSync(join(work, "repos"));
+      symlinkSync(work, join(work, "link"), "junction");
+      const args = (newest: string) => ["report", "--cache", join(work, "repos"), "--newest", newest];
+      expect(() => parseArgs(args(join(work, "link", "repos")))).toThrow(/repos/);
+      expect(() => parseArgs(args(join(work, "link", "repos", "new")))).toThrow(/repos/);
+      expect(parseArgs(args(join(work, "link", "newest"))).newest).toContain("newest");
+    } finally {
+      rmSync(work, { recursive: true, force: true });
+    }
   });
 });
 
@@ -202,8 +217,7 @@ const root = join(import.meta.dir, "..", "..", "..");
 const cacheRepos = join(process.env.KRETA_DOCS_CACHE?.trim() ? process.env.KRETA_DOCS_CACHE : join(root, ".cache"), "repos");
 
 describe("nothing changed", () => {
-  test("the pinned checkouts taken as the newest code give an empty report", () => {
-    if (!existsSync(cacheRepos)) return;
+  test.skipIf(!existsSync(cacheRepos))("the pinned checkouts taken as the newest code give an empty report", () => {
     const data = join(root, "data");
     const dataset = loadDataset(data);
     const repos = loadRepos(data).filter((r) => existsSync(join(cacheRepos, r.slug)));
