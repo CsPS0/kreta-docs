@@ -2,25 +2,44 @@ id: web/hazifeladatcsatolmanyokapi-downloadcsatolmanyfile
 group: web
 host: school
 path: /api/HaziFeladatCsatolmanyokApi/DownloadCsatolmanyFile
-address: assumed
-quirks: []
+address: confirmed
+title: Házi feladat csatolmány letöltése
+summary: Egy házi feladathoz csatolt fájlt ad vissza letöltésre.
+why:
+  text: A bővítmény így tölti le a tanár csatolmányát a házi feladat részleteiből.
+  origin: our-reading
+quirks:
+  - "POST, de csak olvas: a bővítmény egy rejtett űrlapot küld be, így a böngésző kezeli a letöltést."
+  - Az `id` értéke a `GetHaziFeladat_Tab` HTML-lapján lévő `csatolmany<azonosító>` azonosítójú gomb azonosítójából származik.
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: POST
+    effect: read
+    params:
+      - name: id
+        in: body
+        required: unknown
+        note: A csatolmány azonosítója, rejtett űrlapmezőként küldve.
+      - name: Content-Type
+        in: header
+        required: unknown
+        note: application/x-www-form-urlencoded (böngészői űrlapbeküldés)
+    responseNote: A fájl tartalma; a bővítmény a böngészőre bízza a letöltést.
     errors: []
 usage:
   - app: firka-extension
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A házi feladat csatolmányára kattintva rejtett űrlappal tölti le a fájlt.
     evidence:
       - file: timetable/timetable.js
         line: 242
   - app: folio-extension
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A házi feladat csatolmányára kattintva rejtett űrlappal tölti le a fájlt.
     evidence:
       - file: timetable/timetable.js
         line: 242

@@ -2,20 +2,37 @@ id: web/tanulo-szakkepzesijuttatasok-loadhonvedkadetosztondijview
 group: web
 host: school
 path: /Tanulo/SzakkepzesiJuttatasok/LoadHonvedKadetOsztondijView
-address: assumed
-quirks: []
+address: confirmed
+title: Honvéd kadét ösztöndíj nézet
+summary: A honvéd kadét ösztöndíj adatlapjának HTML-nézete.
+why:
+  text: A webkreta a honvéd kadét ösztöndíj adatait így olvassa ki.
+  origin: our-reading
+quirks:
+  - POST, de csak olvas. Üres űrlappal küldi a webkreta.
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: POST
+    effect: read
+    params:
+      - name: Content-Type
+        in: header
+        required: unknown
+        note: application/x-www-form-urlencoded, üres törzzsel.
+    responseNote: HTML-részlet. A webkreta a `displayfor` attribútumú elemekből, az űrlapmezőkből és a táblázatokból olvas; a mezőnevek nem ismertek.
     errors: []
 usage:
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: "Könyvtári metódus: a `benefits.view('cadet')` hívás kéri le."
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 36
+      - file: src/gradebook/student/benefits.ts
+        line: 14
+      - file: src/gradebook/student/benefits.ts
+        line: 15
 sources: []

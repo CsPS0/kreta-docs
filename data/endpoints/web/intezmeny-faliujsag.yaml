@@ -3,24 +3,34 @@ group: web
 host: school
 path: /Intezmeny/Faliujsag
 address: confirmed
-quirks: []
+title: Faliújság oldal
+summary: "A portál kezdőoldala: faliújság-bejegyzések és a legutóbbi jegyek, mulasztások, feljegyzések összesítése."
+why:
+  text: A bővítmények kezdőlapja erre az oldalra épül, és a belépés után a szerepválasztás ide irányít.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
+  - Az iOS app az oldalt `Referer` fejlécnek és a `GetLayoutInformation` kérés `url` mezőjének használja.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
     errors: []
+    responseNote: HTML-oldal. A bővítmények átalakítják; a bejegyzéseket a `GetMoreEntries` adja.
 usage:
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: Csak az elrendezési információ kérésének `url` mezőjében szerepel; maga az oldal nincs lekérve.
     evidence:
       - file: src/app/_services/web-api.service.ts
         line: 127
   - app: firka-extension
     method: GET
-    state: unchecked
+    state: called
+    how: A menü Kezdőlap pontja és a kezdőlapi kártya hivatkozása; az oldalt a bővítmény kezdőlappá alakítja.
     evidence:
       - file: dashboard/dashboard.js
         line: 371
@@ -28,15 +38,17 @@ usage:
         line: 21
   - app: folio-extension
     method: GET
-    state: unchecked
+    state: called
+    how: A menü és az oldalcím-lista hivatkozik rá; az oldalt a bővítmény kezdőlappá alakítja.
     evidence:
       - file: global/theme.js
         line: 196
       - file: tools/createTemplate.js
         line: 21
   - app: kreta-student-ios-app
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: Csak `Referer` fejlécben és az elrendezés-kérés `url` mezőjében szerepel.
     evidence:
       - file: KretaStudent/App/Networking/KretaEndpoint.swift
         line: 66

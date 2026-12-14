@@ -2,27 +2,49 @@ id: web/comboboxhelperapi-gethetnapjatipuslist
 group: web
 host: school
 path: /api/ComboBoxHelperApi/GetHetNapjaTipusList
-address: assumed
-quirks: []
+address: confirmed
+title: A hét napjai
+summary: A hét napjait adja listában (azonosító és név).
+why:
+  text: Az órarend- és számonkérés-szűrők napválasztó listája.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
+  - A webkreta `filter[logic]=and` paraméterrel kéri; a lista szűrése további paraméterekkel nem ismert.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: filter[logic]
+        in: query
+        required: unknown
+        note: and; a webkreta ezt küldi.
+      - name: X-Requested-With
+        in: header
+        required: unknown
+        note: XMLHttpRequest.
     errors: []
+    response: WebOpcio[]
 usage:
   - app: kreta-student-ios-app
-    method: unknown
+    method: GET
     state: docs-only
+    how: Csak a dokumentációban szerepel; kód nem hívja.
     evidence:
       - file: api-docs/endpoints.md
         line: 103
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "Könyvtári metódus: a `lookups.get('weekdays')` hívás kéri le."
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 43
+      - file: src/gradebook/lookups.ts
+        line: 10
+      - file: src/gradebook/lookups.ts
+        line: 14
 sources:
   - kreta-student-ios-docs

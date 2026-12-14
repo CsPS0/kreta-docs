@@ -3,18 +3,30 @@ group: web
 host: school
 path: /Orarend/InformaciokOrarend/OrarendEvent
 address: assumed
+addressNote: Csak az iOS app dokumentációjában szerepel (endpoints.md:58), kód nem hívja.
+title: Órarendi esemény lap
+summary: Az órarendi esemény felugró ablakának HTML-kerete, amelybe a fülek betöltődnek.
+why:
+  text: A portál ezzel nyitja meg egy óra részleteit; az iOS app nem használja.
+  origin: our-reading
 quirks: []
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: POST
+    effect: read
+    params:
+      - name: (űrlapadatok)
+        in: body
+        required: unknown
+        note: A dokumentáció "Form data"-t említ, a mezők nincsenek felsorolva.
+    responseNote: HTML-keret, mezői nem ismertek.
     errors: []
 usage:
   - app: kreta-student-ios-app
-    method: unknown
+    method: POST
     state: docs-only
+    how: Csak a dokumentációban szerepel; kód nem hívja.
     evidence:
       - file: api-docs/endpoints.md
         line: 58

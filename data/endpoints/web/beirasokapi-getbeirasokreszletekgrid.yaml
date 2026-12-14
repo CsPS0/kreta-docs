@@ -2,20 +2,43 @@ id: web/beirasokapi-getbeirasokreszletekgrid
 group: web
 host: school
 path: /api/BeirasokApi/GetBeirasokReszletekGrid
-address: assumed
-quirks: []
+address: confirmed
+title: Tanuló beírásai (tanári)
+summary: Egy tanuló beírásait (feljegyzéseit) adja rácsban a tanári fióknak.
+why:
+  text: A tanári fiók egy kiválasztott tanuló feljegyzéseit olvassa vele.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
+  - Tanári fiókhoz tartozik, a webkreta tanári kliense használja.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: WebRacsKerdes
+        in: query
+        required: unknown
+        note: "Közös rácsparaméterek: sort, page, pageSize, group, filter, data és _ (időbélyeg a gyorsítótár ellen); lásd a WebRacsKerdes mezőlistát."
+      - name: tanuloId
+        in: query
+        required: unknown
+        note: A kiválasztott tanuló azonosítója.
+      - name: sort
+        in: query
+        required: unknown
+        note: EsemenyDatuma-desc
     errors: []
+    responseNote: Kendo-rács. A webkreta nyers sorokat ad vissza, a mezőneveket a kód nem mutatja.
 usage:
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "Könyvtári metódus: a `studentNotes` hívás kéri le egy tanulóra."
     evidence:
       - file: src/gradebook/teacher/endpoints.ts
         line: 19
+      - file: src/gradebook/teacher/students.ts
+        line: 48
 sources: []

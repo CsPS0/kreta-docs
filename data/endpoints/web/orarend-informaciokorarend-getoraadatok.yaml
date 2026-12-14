@@ -3,18 +3,42 @@ group: web
 host: school
 path: /Orarend/InformaciokOrarend/GetOraAdatok
 address: assumed
+addressNote: Csak az iOS app dokumentációjában szerepel (endpoints.md:56), kód nem hívja.
+title: Óra adatlapja
+summary: "Egy óra részletes adatlapja HTML-ben: tanár, helyettesítő, terem, téma, számonkérés, hiányzás állapota."
+why:
+  text: Az iOS app dokumentációja szerint az órarendi eseményre kattintva ez a kártya jelenik meg a portálon; az app nem használja.
+  origin: our-reading
 quirks: []
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: Id
+        in: query
+        required: unknown
+        note: Az óra azonosítója.
+      - name: EventType
+        in: query
+        required: unknown
+        note: Eseménytípus.
+      - name: Date
+        in: query
+        required: unknown
+        note: Dátum, `ÉÉÉÉ. HH. NN. 0:00:00` formában.
+      - name: _
+        in: query
+        required: unknown
+        note: Időbélyeg a gyorsítótár ellen.
     errors: []
+    responseNote: HTML-kártya; a mezői nincsenek felsorolva.
 usage:
   - app: kreta-student-ios-app
-    method: unknown
+    method: GET
     state: docs-only
+    how: Csak a dokumentációban szerepel; kód nem hívja.
     evidence:
       - file: api-docs/endpoints.md
         line: 56

@@ -2,27 +2,49 @@ id: web/tanuloertekelesbytanuloapi-gettanuloertekelesbytanulogridtanuloview
 group: web
 host: school
 path: /api/TanuloErtekelesByTanuloApi/GetTanuloErtekelesByTanuloGridTanuloView
-address: assumed
-quirks: []
+address: confirmed
+title: Jegyek tantárgyanként
+summary: "Egy sor tantárgyanként: átlag, osztályátlag és havi oszlopokban a jegyek HTML-jelvényei."
+why:
+  text: A jegyképernyők és a bővítmények ebből készítik a tantárgyi áttekintést és a kezdőlapi jegykártyát.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
+  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és az iOS app; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
+  - A válasz `Total` értéke 0 lehet akkor is, ha a `Data` tele van (az iOS app megjegyzése).
+  - A jegyek a hónap-oszlopokban HTML-jelvényként vannak (`data-tanuloertekelesid` attribútummal), nem külön mezőkben.
+  - "A bővítmények, ha csak egyetlen, `ID: 0` sor jön vissza, másik `oktatasiNevelesiFeladatId`-vel megismétlik a kérést."
+  - A webkreta a `tanuloCsoportId` mezőt csak akkor küldi, ha az oldalban megtalálta.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: WebRacsKerdes
+        in: query
+        required: unknown
+        note: "Közös rácsparaméterek: sort, page, pageSize, group, filter, data és _ (időbélyeg a gyorsítótár ellen); lásd a WebRacsKerdes mezőlistát."
+      - name: data
+        in: query
+        required: unknown
+        note: '{"tanuloId":"...","oktatasiNevelesiFeladatId":"...","isOsztalyAtlagMegjelenik":"True","tanuloCsoportId":...}: a jegyek oldalból kiolvasott azonosítók.'
     errors: []
+    response: WebTantargyiJegyRacs
 usage:
   - app: firka-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "A jegyek oldalát ebből tölti fel, és ID: 0 válasznál másik azonosítóval újra próbálja."
     evidence:
       - file: grades/grades.js
         line: 69
       - file: grades/grades.js
         line: 88
   - app: folio-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A jegyek oldalát és a kezdőlapi jegykártyát ebből tölti fel.
     evidence:
       - file: dashboard/dashboard.js
         line: 365
@@ -31,8 +53,9 @@ usage:
       - file: grades/grades.js
         line: 88
   - app: kreta-student-ios-app
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A jegyek képernyő tantárgyi összesítője.
     evidence:
       - file: KretaStudent/App/Models/GradeModels.swift
         line: 23
@@ -40,11 +63,16 @@ usage:
         line: 133
       - file: api-tester/kreta_tester/client.py
         line: 251
+      - file: KretaStudent/App/Networking/KretaDataProvider.swift
+        line: 360
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "Könyvtári metódus: a `grades` rács: tantárgyanként lekéri az átlagot és a havi jegyjelvényeket."
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 3
+      - file: src/gradebook/student/grades.ts
+        line: 46
 sources:
   - kreta-student-ios-docs

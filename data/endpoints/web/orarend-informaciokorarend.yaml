@@ -3,32 +3,47 @@ group: web
 host: school
 path: /Orarend/InformaciokOrarend
 address: confirmed
-quirks: []
+title: Órarend oldal
+summary: A tanuló órarendjének oldala az iskolai portálon.
+why:
+  text: A bővítmények átalakítják és a menüből hivatkoznak rá; az ekreta-caldav a naptár-szinkronhoz tölti le.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
+  - Az iOS app ezt az oldalt adja `Referer` fejlécnek az órarendi hívásoknál.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
     errors: []
+    responseNote: HTML-oldal. Az ekreta-caldav a böngészővel megnyitott oldal tartalmából olvassa ki az órákat.
 usage:
   - app: ekreta-caldav
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Selenium-mal megnyitja az oldalt, és a megjelenő órarendet naptárszinkronhoz olvassa ki.
     evidence:
       - file: sync.py
         line: 38
       - file: sync.py
         line: 290
+      - file: sync.py
+        line: 230
+      - file: sync.py
+        line: 291
   - app: firka-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A menü Órarend pontja ide visz, az oldalt a bővítmény átalakítja.
     evidence:
       - file: tools/createTemplate.js
         line: 23
   - app: folio-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A menü Órarend pontja és a kezdőlap kártyáinak hivatkozása; az oldalt a bővítmény átalakítja.
     evidence:
       - file: dashboard/dashboard.js
         line: 676

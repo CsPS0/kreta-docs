@@ -2,20 +2,40 @@ id: web/tanartanitotttanulokapi-gettanartanitotttanulokgrid
 group: web
 host: school
 path: /api/TanarTanitottTanulokApi/GetTanarTanitottTanulokGrid
-address: assumed
-quirks: []
+address: confirmed
+title: Tanított tanulók
+summary: "A tanár által tanított tanulókat adja rácsban: osztály, tantárgy, foglalkozás neve és típusa."
+why:
+  text: A tanári fiók a saját tanulóinak listáját ebből építi.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
+  - Tanári fiókhoz tartozik, a webkreta tanári kliense használja.
+  - Egy tanuló több sorban is szerepelhet (több tantárgy vagy csoport); a webkreta összevonja őket.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: WebRacsKerdes
+        in: query
+        required: unknown
+        note: "Közös rácsparaméterek: sort, page, pageSize, group, filter, data és _ (időbélyeg a gyorsítótár ellen); lásd a WebRacsKerdes mezőlistát."
+      - name: data
+        in: query
+        required: unknown
+        note: '{"CsakBukasraAllok": true|false}: csak a bukásra állók (a webkreta `onlyFailures` beállítása).'
     errors: []
+    response: WebTanitottTanuloRacs
 usage:
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "Könyvtári metódus: a tanári kliens `taughtStudents()` hívása kéri le."
     evidence:
       - file: src/gradebook/teacher/endpoints.ts
         line: 23
+      - file: src/gradebook/teacher/taught-students.ts
+        line: 15
 sources: []

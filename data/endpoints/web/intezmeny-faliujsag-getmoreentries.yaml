@@ -3,30 +3,58 @@ group: web
 host: school
 path: /Intezmeny/Faliujsag/GetMoreEntries
 address: confirmed
-quirks: []
+title: Faliújság bejegyzései
+summary: A faliújság bejegyzéseit adja lapozva, és a legutóbbi értékelések, mulasztások, feljegyzések és számonkérések összegzését.
+why:
+  text: A kezdőlap hírei és a faliújság képernyők ebből készülnek.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
+  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és az iOS app; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
+  - A lapozást `startindex` és `range` adja, nem a rácsok `page` és `pageSize` mezői.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
+    effect: read
+    params:
+      - name: startindex
+        in: query
+        required: unknown
+        note: A kezdő bejegyzés sorszáma, 0-tól.
+      - name: range
+        in: query
+        required: unknown
+        note: Hány bejegyzést kér; a webkreta 1-től 100-ig engedi, az alapérték 10.
+      - name: _
+        in: query
+        required: unknown
+        note: Időbélyeg a gyorsítótár ellen.
+      - name: X-Requested-With
+        in: header
+        required: unknown
+        note: XMLHttpRequest.
     errors: []
+    response: WebFaliujsagValasz
 usage:
   - app: firka-extension
     method: GET
-    state: unchecked
+    state: called
+    how: A kezdőlap híreit tölti be vele.
     evidence:
       - file: dashboard/dashboard.js
         line: 226
   - app: folio-extension
     method: GET
-    state: unchecked
+    state: called
+    how: A kezdőlap híreit tölti be vele.
     evidence:
       - file: dashboard/dashboard.js
         line: 410
   - app: kreta-student-ios-app
     method: GET
-    state: unchecked
+    state: called
+    how: A faliújság képernyő tölti be.
     evidence:
       - file: KretaStudent/App/Models/AnnouncementModels.swift
         line: 67
@@ -34,11 +62,16 @@ usage:
         line: 213
       - file: api-tester/kreta_tester/client.py
         line: 327
+      - file: KretaStudent/App/Networking/KretaDataProvider.swift
+        line: 389
   - app: webkreta
     method: GET
-    state: unchecked
+    state: called
+    how: "Könyvtári metódus: a `noticeboard()` hívás oldalanként 10 bejegyzést kér le."
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 18
+      - file: src/gradebook/student/noticeboard.ts
+        line: 21
 sources:
   - kreta-student-ios-docs

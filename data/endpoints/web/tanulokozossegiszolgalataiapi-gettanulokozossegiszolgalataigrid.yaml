@@ -2,47 +2,75 @@ id: web/tanulokozossegiszolgalataiapi-gettanulokozossegiszolgalataigrid
 group: web
 host: school
 path: /api/TanuloKozossegiSzolgalataiApi/GetTanuloKozossegiSzolgalataiGrid
-address: assumed
-quirks: []
+address: confirmed
+title: Közösségi szolgálat rács
+summary: "A tanuló közösségi szolgálatát adja rácsban: időszak, hely, óraszám, típus, megjegyzés."
+why:
+  text: A közösségi szolgálat nyilvántartása és a kezdőlapi összesítés ebből készül.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
+  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
+  - Az iOS app dokumentációja a mintát üres válasszal rögzítette.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: WebRacsKerdes
+        in: query
+        required: unknown
+        note: "Közös rácsparaméterek: sort, page, pageSize, group, filter, data és _ (időbélyeg a gyorsítótár ellen); lásd a WebRacsKerdes mezőlistát."
+      - name: sort
+        in: query
+        required: unknown
+        note: IntervallumKezdete-desc
+      - name: data
+        in: query
+        required: unknown
+        note: "{} (üres JSON-objektum)"
     errors: []
+    response: WebKozossegiSzolgalatRacs
 usage:
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A WebApiService hívná, de a WebUser példányosítása ki van kommentezve, így nem fut le.
     evidence:
       - file: src/app/_services/web-api.service.ts
         line: 155
   - app: folio-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kezdőlap közösségiszolgálat-kártyáját tölti vele.
     evidence:
       - file: dashboard/dashboard.js
         line: 439
   - app: kreta-student-ios-app
-    method: unknown
+    method: GET
     state: docs-only
+    how: Csak a dokumentációban szerepel; kód nem hívja.
     evidence:
       - file: api-docs/endpoints.md
         line: 102
       - file: api-docs/feature-coverage.md
         line: 18
   - app: naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A KretaWebService hívná, de a szolgáltatást semmi nem használja.
     evidence:
       - file: src/app/_services/kreta-web.service.ts
         line: 72
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "Könyvtári metódus: a `communityService` rács adja vissza."
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 12
+      - file: src/gradebook/student/records.ts
+        line: 48
 sources:
   - kreta-student-ios-docs

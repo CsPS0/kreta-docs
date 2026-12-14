@@ -1,0 +1,1106 @@
+- name: WebRacsKerdes
+  fields:
+    - name: sort
+      type: string?
+      note: "Rendezés: mező-irány párok `~`-lel elválasztva, például `Datum-desc~OraSorsz-desc`."
+    - name: page
+      type: integer?
+      note: A lap sorszáma, 1-től.
+    - name: pageSize
+      type: integer?
+      note: Lapméret; a webkreta 1 és 1000 között engedi, alapértéke 100.
+    - name: group
+      type: string?
+      note: Csoportosítás; a kliensek üresen küldik.
+    - name: filter
+      type: string?
+      note: Szűrő; a kliensek üresen küldik.
+    - name: data
+      type: string?
+      note: Végpontonként eltérő szűrőobjektum JSON-szövegként; lásd az egyes végpontokat.
+    - name: _
+      type: integer?
+      note: Időbélyeg ezredmásodpercben, a gyorsítótár ellen.
+  sample:
+    sort: MulasztasDatum-desc
+    page: 1
+    pageSize: 100
+    group: ""
+    filter: ""
+    data: "{}"
+    _: 1760000000000
+- name: WebOpcio
+  fields:
+    - name: Value
+      type: string
+      note: Az elem azonosítója.
+    - name: Text
+      type: string
+      note: A megjelenített név.
+    - name: Selected
+      type: boolean?
+    - name: IsSelected
+      type: boolean?
+      note: A webkreta a Selected vagy az IsSelected mezőt olvassa.
+    - name: Disabled
+      type: boolean?
+    - name: GroupName
+      type: string?
+  sample:
+    Value: "301"
+    Text: Matematika
+    Selected: false
+    Disabled: false
+- name: WebHetekSor
+  fields:
+    - name: Value
+      type: string
+      note: A hét kezdő napja.
+    - name: Text
+      type: string
+      note: A hét felirata.
+    - name: GroupName
+      type: string?
+    - name: IsSelected
+      type: boolean
+      note: Az aktuális hét.
+  sample:
+    Value: 2026-09-07
+    Text: 2. hét (2026-09-07 - 2026-09-13)
+    GroupName: Első félév
+    IsSelected: true
+- name: WebOrarendEsemeny
+  fields:
+    - name: id
+      type: integer
+      note: Az esemény azonosítója.
+    - name: datum
+      type: string?
+      note: Az óra napja.
+    - name: start
+      type: string
+      note: Kezdés időbélyege, helyi idő.
+    - name: end
+      type: string
+      note: Befejezés időbélyege.
+    - name: hanyadikora
+      type: integer?
+      note: Az óra sorszáma a napon.
+    - name: oraszam
+      type: string?
+      note: Az óra sorszámának felirata, például `1. óra`.
+    - name: oraType
+      type: integer?
+      note: 1 tervezett, 2 megtartott, 6 elmaradt (iOS app); az 5-öt a bővítmények külön napként kezelik.
+    - name: Tantargy
+      type: string?
+    - name: TantargyKategoria
+      type: string?
+    - name: Tema
+      type: string?
+    - name: title
+      type: string
+      note: "Diákoldalon háromsoros szöveg: tantárgy és csoport, tanár, terem (zárójelben); tanári nézetben `tantárgy - csoport`, terem, tanár."
+    - name: hetirend
+      type: string?
+    - name: isElmaradt
+      type: boolean?
+      note: Az óra elmaradt.
+    - name: Torolt
+      type: boolean?
+    - name: helyettesitesId
+      type: integer?
+    - name: helyettesitoId
+      type: integer?
+    - name: hasHaziFeladat
+      type: boolean?
+    - name: IsHaziFeladatKesz
+      type: boolean?
+    - name: IsHaziFeladatLejart
+      type: boolean?
+    - name: hasBejelentettSzamonkeres
+      type: boolean?
+    - name: BejelentettSzamonkeresIdList
+      type: unknown[]?
+    - name: BejelentettSzamonkeresContent
+      type: string?
+    - name: OnlineOra
+      type: boolean?
+    - name: allDay
+      type: boolean?
+    - name: color
+      type: string?
+    - name: TooltipMsg
+      type: string?
+      note: HTML-súgószöveg.
+    - name: TanarNev
+      type: string?
+    - name: TeremNev
+      type: string?
+    - name: orarendViewStart
+      type: string?
+      note: A tanári lekérdezésekben kitöltve, a tanulóiban null.
+    - name: orarendViewEnd
+      type: string?
+    - name: OraKezdete
+      type: string?
+    - name: OraVege
+      type: string?
+    - name: IsDigitalisOra
+      type: boolean?
+    - name: DigitalisEszkozTipus
+      type: string?
+    - name: DigitalisPlatformTipus
+      type: string?
+    - name: DigitalisTamogatoEszkozTipusList
+      type: unknown[]?
+    - name: TantargyKategoriaId
+      type: integer?
+    - name: CsengetesiRendId
+      type: integer?
+  sample:
+    id: 1001
+    datum: 2026-09-07T00:00:00
+    start: 2026-09-07T08:00:00
+    end: 2026-09-07T08:45:00
+    hanyadikora: 1
+    oraszam: 1. óra
+    oraType: 1
+    Tantargy: Matematika
+    Tema: Törtek
+    title: |-
+      Matematika - 9.A
+      Minta Márta
+      (204)
+    isElmaradt: false
+    Torolt: false
+    hasHaziFeladat: true
+    IsHaziFeladatKesz: false
+    hasBejelentettSzamonkeres: false
+- name: WebOraNaploSor
+  fields:
+    - name: ID
+      type: integer
+    - name: Datum
+      type: string
+      note: Dátum; a szerver régi `/Date(..)/` és ISO alakot is küldhet.
+    - name: TargyNev
+      type: string
+    - name: TanarNev
+      type: string?
+    - name: HelyNev
+      type: string?
+    - name: OsztCsopNev
+      type: string?
+    - name: OraSorsz
+      type: integer?
+    - name: Tema
+      type: string?
+  sample: &a1
+    ID: 2001
+    Datum: 2026-09-07T00:00:00
+    TargyNev: Matematika
+    TanarNev: Minta Márta
+    HelyNev: "204"
+    OsztCsopNev: 9.A
+    OraSorsz: 1
+    Tema: Törtek
+- name: WebOraNaploRacs
+  fields:
+    - name: Data
+      type: WebOraNaploSor[]
+      note: A rács sorai.
+    - name: Total
+      type: integer
+      note: Az összes sor száma; a jegyrácsnál 0 lehet akkor is, ha a Data tele van.
+    - name: Errors
+      type: unknown?
+      note: Hibaüzenet vagy null; a webkreta hibaként kezeli, ha ki van töltve.
+  sample:
+    Data:
+      - *a1
+    Total: 1
+- name: WebHazifeladatSor
+  fields:
+    - name: ID
+      type: integer?
+    - name: HaziFeladatId
+      type: integer?
+    - name: TantargyId
+      type: integer?
+    - name: EventId
+      type: integer?
+      note: Az órarendi esemény azonosítója.
+    - name: TantargyNev
+      type: string
+    - name: TanarNeve
+      type: string?
+    - name: HelyettesitoNev
+      type: string?
+    - name: HaziFeladatSzoveg
+      type: string
+      note: Lehet HTML.
+    - name: HaziFeladatRogzitesDatuma
+      type: string?
+    - name: HaziFeladatTenylegesRogzitesDatuma
+      type: string?
+    - name: HaziFeladatHatarido
+      type: string?
+    - name: MegoldottHF_BOOL
+      type: boolean?
+    - name: OraDatuma
+      type: string?
+    - name: Oraszam
+      type: integer?
+    - name: OsztalyCsoport
+      type: string?
+    - name: TanitasiOraId
+      type: integer?
+    - name: OsztalyCsoportId
+      type: integer?
+    - name: LathatosagIdopont
+      type: string?
+    - name: HfBeadandoTipusId
+      type: integer?
+    - name: HaziFeladatCsatolasEngedelyezesTipusId
+      type: integer?
+  sample: &a2
+    ID: 3001
+    TantargyId: 301
+    EventId: 1001
+    TantargyNev: Matematika
+    TanarNeve: Minta Márta
+    HaziFeladatSzoveg: Gyakorló feladatok a 12. oldalról.
+    HaziFeladatTenylegesRogzitesDatuma: 2026-09-07T10:00:00
+    HaziFeladatHatarido: 2026-09-10T00:00:00
+    MegoldottHF_BOOL: false
+- name: WebHazifeladatRacs
+  fields:
+    - name: Data
+      type: WebHazifeladatSor[]
+      note: A rács sorai.
+    - name: Total
+      type: integer
+      note: Az összes sor száma; a jegyrácsnál 0 lehet akkor is, ha a Data tele van.
+    - name: Errors
+      type: unknown?
+      note: Hibaüzenet vagy null; a webkreta hibaként kezeli, ha ki van töltve.
+  sample:
+    Data:
+      - *a2
+    Total: 1
+- name: WebSzamonkeresSor
+  fields:
+    - name: ID
+      type: string
+      note: Szövegként érkezik.
+    - name: SzamonkeresDatuma
+      type: string
+    - name: HetNapjaNev
+      type: string?
+    - name: Oraszam
+      type: integer?
+    - name: TanarNev
+      type: string?
+    - name: TargyNev
+      type: string
+    - name: OsztalyNev
+      type: string?
+    - name: ErtekelesModNev
+      type: string?
+    - name: SzamonkeresMegnevezes
+      type: string?
+    - name: BejelentesDatuma
+      type: string?
+  sample: &a3
+    ID: "4001"
+    SzamonkeresDatuma: 2026-09-18T00:00:00
+    HetNapjaNev: Péntek
+    Oraszam: 3
+    TanarNev: Minta Márta
+    TargyNev: Matematika
+    OsztalyNev: 9.A
+    ErtekelesModNev: Dolgozat
+    SzamonkeresMegnevezes: Törtek témazáró
+    BejelentesDatuma: 2026-09-08T00:00:00
+- name: WebSzamonkeresRacs
+  fields:
+    - name: Data
+      type: WebSzamonkeresSor[]
+      note: A rács sorai.
+    - name: Total
+      type: integer
+      note: Az összes sor száma; a jegyrácsnál 0 lehet akkor is, ha a Data tele van.
+    - name: Errors
+      type: unknown?
+      note: Hibaüzenet vagy null; a webkreta hibaként kezeli, ha ki van töltve.
+  sample:
+    Data:
+      - *a3
+    Total: 1
+- name: WebHianyzasSor
+  fields:
+    - name: ID
+      type: integer
+    - name: MulasztasDatum
+      type: string
+    - name: RogzitesDatum
+      type: string?
+    - name: TanitasiOraKezdete
+      type: string?
+    - name: TanitasiOraVege
+      type: string?
+    - name: Oraszam
+      type: integer?
+    - name: Targy
+      type: string?
+    - name: Tema
+      type: string?
+    - name: TanarNeve
+      type: string?
+    - name: MulasztasTipus_DNAME
+      type: string
+      note: A mulasztás típusának neve.
+    - name: Perc
+      type: integer?
+      note: Késés percben (az iOS app ezt olvassa).
+    - name: KesesPercben
+      type: integer?
+      note: Késés percben (a bővítmények ezt olvassák).
+    - name: MulasztasTipus
+      type: integer?
+      note: "A mulasztás típusának kódja: 1500 hiányzás, 1499 késés (a bővítmények szerint)."
+    - name: IgazolasTipus
+      type: integer?
+    - name: TanoraiCeluMulasztas_BNAME
+      type: string?
+    - name: Igazolt_BOOL
+      type: boolean
+    - name: IgazolasTipus_DNAME
+      type: string?
+    - name: Megjegyzes
+      type: string?
+  sample: &a4
+    ID: 5001
+    MulasztasDatum: 2026-09-08T00:00:00
+    Oraszam: 2
+    Targy: Történelem
+    Tema: Az ókor
+    TanarNeve: Minta Márta
+    MulasztasTipus_DNAME: Hiányzás
+    Perc: 0
+    Igazolt_BOOL: true
+    IgazolasTipus_DNAME: Orvosi igazolás
+- name: WebHianyzasRacs
+  fields:
+    - name: Data
+      type: WebHianyzasSor[]
+      note: A rács sorai.
+    - name: Total
+      type: integer
+      note: Az összes sor száma; a jegyrácsnál 0 lehet akkor is, ha a Data tele van.
+    - name: Errors
+      type: unknown?
+      note: Hibaüzenet vagy null; a webkreta hibaként kezeli, ha ki van töltve.
+  sample:
+    Data:
+      - *a4
+    Total: 1
+- name: WebIgazolasSor
+  fields:
+    - name: ID
+      type: integer
+    - name: Kezdete
+      type: string
+    - name: Vege
+      type: string
+    - name: IgazolasTipusa_DNAME
+      type: string
+    - name: Megjegyzes
+      type: string?
+  sample: &a5
+    ID: 6001
+    Kezdete: 2026-09-08T00:00:00
+    Vege: 2026-09-09T00:00:00
+    IgazolasTipusa_DNAME: Orvosi igazolás
+    Megjegyzes: ""
+- name: WebIgazolasRacs
+  fields:
+    - name: Data
+      type: WebIgazolasSor[]
+      note: A rács sorai.
+    - name: Total
+      type: integer
+      note: Az összes sor száma; a jegyrácsnál 0 lehet akkor is, ha a Data tele van.
+    - name: Errors
+      type: unknown?
+      note: Hibaüzenet vagy null; a webkreta hibaként kezeli, ha ki van töltve.
+  sample:
+    Data:
+      - *a5
+    Total: 1
+- name: WebTantargyiJegySor
+  fields:
+    - name: ID
+      type: integer
+    - name: TanuloId
+      type: integer?
+    - name: TantargyId
+      type: integer?
+    - name: TantargyNev
+      type: string
+    - name: Atlag
+      type: number?
+    - name: AtlagSzazalek
+      type: number?
+      note: "Tört: 0.62 jelent 62%-ot (az iOS app dokumentációja szerint)."
+    - name: OsztalyAtlag
+      type: number?
+    - name: IsJegyekAtlagaMegjelenik
+      type: boolean?
+    - name: TantargyIsTanulmanyiAtlagbaNemSzamit
+      type: boolean?
+    - name: Szeptember
+      type: string?
+      note: "A hónap jegyei HTML-jelvényekként, `data-tanuloertekelesid` attribútummal. A többi oszlop kulcsa ékezet nélkül: Oktober, November, December, JanuarI, I, JanuarII, Februar, Marcius, Aprilis, Majus, Junius, Julius, Augusztus, II; ugyanígy épülnek fel."
+    - name: I
+      type: string?
+      note: A `JanuarI` és `JanuarII` között álló oszlop (HTML-jelvények).
+    - name: II
+      type: string?
+      note: Az `Augusztus` utáni oszlop (HTML-jelvények).
+    - name: Szeptember_HaviAtlag
+      type: string?
+      note: Havi súlyozott átlag JSON-szövegként; minden hónaphoz van `<hónap>_HaviAtlag` és `<hónap>_HaviSzazalekAtlag` oszlop (az iOS app dokumentációja szerint).
+    - name: Szeptember_HaviSzazalekAtlag
+      type: string?
+  sample: &a6
+    ID: 7001
+    TanuloId: 100001
+    TantargyId: 301
+    TantargyNev: Matematika
+    Atlag: 4.5
+    AtlagSzazalek: 0.855
+    OsztalyAtlag: 3.9
+    IsJegyekAtlagaMegjelenik: true
+    TantargyIsTanulmanyiAtlagbaNemSzamit: false
+    Szeptember: <span data-tanuloertekelesid="8001" data-tanuloertekeles="5" data-datum="2026-09-14" data-suly="100%">5</span>
+- name: WebTantargyiJegyRacs
+  fields:
+    - name: Data
+      type: WebTantargyiJegySor[]
+      note: A rács sorai.
+    - name: Total
+      type: integer
+      note: Az összes sor száma; a jegyrácsnál 0 lehet akkor is, ha a Data tele van.
+    - name: Errors
+      type: unknown?
+      note: Hibaüzenet vagy null; a webkreta hibaként kezeli, ha ki van töltve.
+  sample:
+    Data:
+      - *a6
+    Total: 1
+- name: WebJegySor
+  fields:
+    - name: ID
+      type: integer
+    - name: Datum
+      type: string
+    - name: RogzitesDatum
+      type: string?
+    - name: UtolsoMentesDatum
+      type: string?
+    - name: TipusId
+      type: string?
+    - name: TipusId_DNAME
+      type: string?
+    - name: ErtekelesModId_DNAME
+      type: string?
+    - name: ErtekelesOsztalyzatId_DNAME
+      type: string?
+    - name: ErtekelesSzoveg
+      type: string?
+    - name: TanuloErtekelesText
+      type: string?
+      note: A jegy megjelenített szövege.
+    - name: ErtekelesTema
+      type: string?
+    - name: ErtekelesSzazalek
+      type: number?
+    - name: Suly
+      type: integer?
+      note: Súly százalékban.
+    - name: ErtekeloNyomtatasiNev
+      type: string?
+    - name: TanoraId
+      type: integer?
+    - name: Torolt_BOOL
+      type: boolean?
+  sample: &a7
+    ID: 8001
+    Datum: 2026-09-14T00:00:00
+    RogzitesDatum: 2026-09-14T12:00:00
+    TipusId_DNAME: Évközi jegy
+    ErtekelesModId_DNAME: Dolgozat
+    ErtekelesOsztalyzatId_DNAME: Jeles (5)
+    TanuloErtekelesText: "5"
+    ErtekelesTema: Törtek
+    Suly: 100
+    ErtekeloNyomtatasiNev: Minta Márta
+    Torolt_BOOL: false
+- name: WebJegyRacs
+  fields:
+    - name: Data
+      type: WebJegySor[]
+      note: A rács sorai.
+    - name: Total
+      type: integer
+      note: Az összes sor száma; a jegyrácsnál 0 lehet akkor is, ha a Data tele van.
+    - name: Errors
+      type: unknown?
+      note: Hibaüzenet vagy null; a webkreta hibaként kezeli, ha ki van töltve.
+  sample:
+    Data:
+      - *a7
+    Total: 1
+- name: WebFeljegyzesSor
+  fields:
+    - name: ID
+      type: integer
+    - name: Datum
+      type: string
+    - name: KeszitesDatuma
+      type: string?
+    - name: Tipus
+      type: integer?
+    - name: Tipus_DNAME
+      type: string
+    - name: Tanar
+      type: string?
+    - name: Cim
+      type: string?
+    - name: Tartalom
+      type: string?
+    - name: TartalomWeb
+      type: string?
+      note: HTML-változat.
+    - name: Megjegyzes
+      type: string?
+  sample: &a8
+    ID: 9001
+    Datum: 2026-09-10T00:00:00
+    Tipus_DNAME: Dicséret
+    Tanar: Minta Márta
+    Cim: Szép munka
+    Tartalom: Példás órai munka.
+- name: WebFeljegyzesRacs
+  fields:
+    - name: Data
+      type: WebFeljegyzesSor[]
+      note: A rács sorai.
+    - name: Total
+      type: integer
+      note: Az összes sor száma; a jegyrácsnál 0 lehet akkor is, ha a Data tele van.
+    - name: Errors
+      type: unknown?
+      note: Hibaüzenet vagy null; a webkreta hibaként kezeli, ha ki van töltve.
+  sample:
+    Data:
+      - *a8
+    Total: 1
+- name: WebFaliujsagElem
+  fields:
+    - name: Nev
+      type: string?
+      note: A szerző neve.
+    - name: Munkakor
+      type: string?
+    - name: Idopont
+      type: string?
+      note: A bővítmények `/Date(ezredmásodperc)/` alakot várnak.
+    - name: EsemenyCime
+      type: string
+    - name: EsemenySzovege
+      type: string?
+    - name: DatumEv
+      type: string?
+    - name: DatumHonap
+      type: string?
+    - name: DatumNap
+      type: string?
+    - name: KepEleresiUtja
+      type: string?
+  sample:
+    Nev: Minta Márta
+    Munkakor: tanár
+    Idopont: /Date(1788771600000)/
+    EsemenyCime: Szülői értekezlet
+    EsemenySzovege: Hétfőn 17 órakor.
+    DatumEv: "2026"
+    DatumHonap: szept.
+    DatumNap: "7"
+- name: WebFaliujsagValasz
+  fields:
+    - name: FaliujsagElemek
+      type: WebFaliujsagElem[]
+    - name: ItemCount
+      type: integer?
+    - name: LegutobbiErtekelesek
+      type: unknown?
+      note: A legutóbbi értékelések; a dokumentáció szerint is szerepel.
+    - name: LegutobbiMulasztasok
+      type: unknown?
+    - name: LegutobbiFeljegyzesek
+      type: unknown?
+    - name: LegutobbiBejelentettSzamonkeresek
+      type: unknown?
+  sample:
+    FaliujsagElemek:
+      - Nev: Minta Márta
+        EsemenyCime: Szülői értekezlet
+    ItemCount: 1
+- name: WebElerhetosegSor
+  fields:
+    - name: ID
+      type: integer?
+    - name: CimTipus_DNAME
+      type: string?
+    - name: CimTargy
+      type: string?
+    - name: ElerhetosegCim
+      type: string?
+    - name: Irsz
+      type: string?
+    - name: Varos
+      type: string?
+    - name: Kozterulet
+      type: string?
+    - name: KozteruletJellegeNev
+      type: string?
+    - name: HazSzam
+      type: string?
+    - name: Epulet
+      type: string?
+    - name: LepcsoHaz
+      type: string?
+    - name: Emelet
+      type: string?
+    - name: Ajto
+      type: string?
+    - name: Alapertelmezett_BOOL
+      type: boolean?
+  sample: &a9
+    ID: 10001
+    CimTipus_DNAME: Állandó lakcím
+    Irsz: "1111"
+    Varos: Mintaváros
+    Kozterulet: Minta
+    KozteruletJellegeNev: utca
+    HazSzam: "1"
+    Alapertelmezett_BOOL: true
+- name: WebElerhetosegRacs
+  fields:
+    - name: Data
+      type: WebElerhetosegSor[]
+      note: A rács sorai.
+    - name: Total
+      type: integer
+      note: Az összes sor száma; a jegyrácsnál 0 lehet akkor is, ha a Data tele van.
+    - name: Errors
+      type: unknown?
+      note: Hibaüzenet vagy null; a webkreta hibaként kezeli, ha ki van töltve.
+  sample:
+    Data:
+      - *a9
+    Total: 1
+- name: WebIntezmenyHelySor
+  fields:
+    - name: ID
+      type: integer?
+    - name: Nev
+      type: string?
+    - name: OktatasiNevelesiFeladatTipus
+      type: string?
+    - name: OktatasiNevelesiFeladatTipus_DNAME
+      type: string?
+    - name: FeladatEllatasiHelyID
+      type: string?
+    - name: IntezmenyMukodesiHelyId
+      type: string?
+    - name: MukodesiHelyAzonosito
+      type: string?
+    - name: Tagintezmeny_BOOL
+      type: boolean?
+    - name: TagintezmenyiKod
+      type: string?
+    - name: Iranyitoszam
+      type: string?
+    - name: Varos
+      type: string?
+    - name: Telefon
+      type: string?
+    - name: Email
+      type: string?
+    - name: C_MUKODESIHELYTIPUSA_DNAME
+      type: string?
+    - name: Szekhely_BOOL
+      type: boolean?
+  sample: &a10
+    ID: 11001
+    Nev: Minta Általános Iskola
+    Iranyitoszam: "1111"
+    Varos: Mintaváros
+    Telefon: +36 1 555 0100
+    Email: titkarsag@minta-iskola.example
+    Szekhely_BOOL: true
+- name: WebIntezmenyHelyRacs
+  fields:
+    - name: Data
+      type: WebIntezmenyHelySor[]
+      note: A rács sorai.
+    - name: Total
+      type: integer
+      note: Az összes sor száma; a jegyrácsnál 0 lehet akkor is, ha a Data tele van.
+    - name: Errors
+      type: unknown?
+      note: Hibaüzenet vagy null; a webkreta hibaként kezeli, ha ki van töltve.
+  sample:
+    Data:
+      - *a10
+    Total: 1
+- name: WebKozossegiSzolgalatSor
+  fields:
+    - name: ID
+      type: integer
+    - name: IntervallumKezdete
+      type: string
+    - name: IntervallumVege
+      type: string
+    - name: TeljesitesiHelye
+      type: string?
+    - name: Oraszam
+      type: integer?
+    - name: KozossegiSzolgalatTipusa_DNAME
+      type: string?
+    - name: Megjegyzes
+      type: string?
+    - name: RogzitesDatuma
+      type: string?
+  sample: &a11
+    ID: 12001
+    IntervallumKezdete: 2026-10-01T00:00:00
+    IntervallumVege: 2026-10-01T00:00:00
+    TeljesitesiHelye: Minta Könyvtár
+    Oraszam: 5
+    KozossegiSzolgalatTipusa_DNAME: Önkéntes munka
+    Megjegyzes: ""
+- name: WebKozossegiSzolgalatRacs
+  fields:
+    - name: Data
+      type: WebKozossegiSzolgalatSor[]
+      note: A rács sorai.
+    - name: Total
+      type: integer
+      note: Az összes sor száma; a jegyrácsnál 0 lehet akkor is, ha a Data tele van.
+    - name: Errors
+      type: unknown?
+      note: Hibaüzenet vagy null; a webkreta hibaként kezeli, ha ki van töltve.
+  sample:
+    Data:
+      - *a11
+    Total: 1
+- name: WebEloadasSor
+  fields:
+    - name: ID
+      type: integer
+    - name: EloadasNev
+      type: string?
+    - name: ProgramNeve
+      type: string?
+      note: A webkreta az EloadasNev vagy a ProgramNeve mezőt olvassa.
+    - name: Datum
+      type: string?
+    - name: EloadasKezdete
+      type: string?
+    - name: EloadasVege
+      type: string?
+    - name: Helyszin
+      type: string?
+    - name: SzervezetNev
+      type: string?
+    - name: Leiras
+      type: string?
+    - name: GondviseloElfogadas
+      type: boolean?
+    - name: Megjelent
+      type: boolean?
+  sample: &a12
+    ID: 13001
+    EloadasNev: Minta előadás
+    Datum: 2026-11-05T00:00:00
+    EloadasKezdete: 2026-11-05T10:00:00
+    EloadasVege: 2026-11-05T11:00:00
+    Helyszin: Aula
+    SzervezetNev: Minta Alapítvány
+    GondviseloElfogadas: true
+    Megjelent: false
+- name: WebEloadasRacs
+  fields:
+    - name: Data
+      type: WebEloadasSor[]
+      note: A rács sorai.
+    - name: Total
+      type: integer
+      note: Az összes sor száma; a jegyrácsnál 0 lehet akkor is, ha a Data tele van.
+    - name: Errors
+      type: unknown?
+      note: Hibaüzenet vagy null; a webkreta hibaként kezeli, ha ki van töltve.
+  sample:
+    Data:
+      - *a12
+    Total: 1
+- name: WebDigitalisDokumentumSor
+  fields:
+    - name: ID
+      type: integer?
+    - name: BizonyitvanyId
+      type: integer?
+    - name: DokumentumSorszama
+      type: string?
+    - name: DokumentumTipus
+      type: string?
+    - name: TanevNev
+      type: string?
+    - name: Statusz
+      type: string?
+    - name: StatuszNev
+      type: string?
+    - name: KozzetetelIdo
+      type: string?
+    - name: LetoltesiLink
+      type: string?
+      note: Ez kerül a letöltő kérés `url` mezőjébe.
+  sample: &a13
+    ID: 14001
+    BizonyitvanyId: 14002
+    DokumentumSorszama: MINTA-0001
+    DokumentumTipus: Bizonyítvány
+    TanevNev: 2025/2026
+    StatuszNev: Közzétett
+    KozzetetelIdo: 2026-06-20T00:00:00
+    LetoltesiLink: /minta/letoltes/1
+- name: WebDigitalisDokumentumRacs
+  fields:
+    - name: Data
+      type: WebDigitalisDokumentumSor[]
+      note: A rács sorai.
+    - name: Total
+      type: integer
+      note: Az összes sor száma; a jegyrácsnál 0 lehet akkor is, ha a Data tele van.
+    - name: Errors
+      type: unknown?
+      note: Hibaüzenet vagy null; a webkreta hibaként kezeli, ha ki van töltve.
+  sample:
+    Data:
+      - *a13
+    Total: 1
+- name: WebTanuloSor
+  fields:
+    - name: ID
+      type: integer
+    - name: TanuloNev
+      type: string
+    - name: TanuloNevElotagNelkul
+      type: string?
+    - name: OsztalyCsoportId
+      type: integer?
+    - name: OsztalyCsoportNev
+      type: string?
+  sample: &a14
+    ID: 15001
+    TanuloNev: Minta Béla
+    TanuloNevElotagNelkul: Minta Béla
+    OsztalyCsoportId: 16001
+    OsztalyCsoportNev: 9.A
+- name: WebTanuloRacs
+  fields:
+    - name: Data
+      type: WebTanuloSor[]
+      note: A rács sorai.
+    - name: Total
+      type: integer
+      note: Az összes sor száma; a jegyrácsnál 0 lehet akkor is, ha a Data tele van.
+    - name: Errors
+      type: unknown?
+      note: Hibaüzenet vagy null; a webkreta hibaként kezeli, ha ki van töltve.
+  sample:
+    Data:
+      - *a14
+    Total: 1
+- name: WebTanitottTanuloSor
+  fields:
+    - name: ID
+      type: integer
+    - name: TanuloNev
+      type: string
+    - name: TanuloNevElotagNelkul
+      type: string?
+    - name: FoglalkozasNev
+      type: string?
+    - name: OsztalyCsoportId
+      type: integer?
+    - name: TantargyId
+      type: integer?
+    - name: TantargyNev
+      type: string?
+    - name: Tipus_DNAME
+      type: string?
+  sample: &a15
+    ID: 15001
+    TanuloNev: Minta Béla
+    FoglalkozasNev: 9.A
+    OsztalyCsoportId: 16001
+    TantargyId: 301
+    TantargyNev: Matematika
+    Tipus_DNAME: Osztály
+- name: WebTanitottTanuloRacs
+  fields:
+    - name: Data
+      type: WebTanitottTanuloSor[]
+      note: A rács sorai.
+    - name: Total
+      type: integer
+      note: Az összes sor száma; a jegyrácsnál 0 lehet akkor is, ha a Data tele van.
+    - name: Errors
+      type: unknown?
+      note: Hibaüzenet vagy null; a webkreta hibaként kezeli, ha ki van töltve.
+  sample:
+    Data:
+      - *a15
+    Total: 1
+- name: WebTanuloCsoportSor
+  fields:
+    - name: ID
+      type: integer
+      note: A tanuló tagsági azonosítója; ez a jegylekérés `tanuloCsoportId` értéke.
+    - name: OktatasiNevelesiFeladatId
+      type: integer
+    - name: OsztalyCsoportId
+      type: integer
+    - name: Nev
+      type: string
+      note: A csoport neve; szóközt tartalmazhat.
+    - name: ErvKezd
+      type: string?
+      note: A tagság kezdete.
+    - name: ErvVeg
+      type: string?
+      note: A tagság vége.
+  sample: &a16
+    ID: 17001
+    OktatasiNevelesiFeladatId: 18001
+    OsztalyCsoportId: 16001
+    Nev: 9.A
+    ErvKezd: 2025-09-01T00:00:00
+    ErvVeg: 2026-08-31T00:00:00
+- name: WebTanuloCsoportRacs
+  fields:
+    - name: Data
+      type: WebTanuloCsoportSor[]
+      note: A rács sorai.
+    - name: Total
+      type: integer
+      note: Az összes sor száma; a jegyrácsnál 0 lehet akkor is, ha a Data tele van.
+    - name: Errors
+      type: unknown?
+      note: Hibaüzenet vagy null; a webkreta hibaként kezeli, ha ki van töltve.
+  sample:
+    Data:
+      - *a16
+    Total: 1
+- name: WebFelhasznaloMenu
+  fields:
+    - name: UserName
+      type: string?
+    - name: MessageCount
+      type: string?
+      note: Szövegként érkezik; az iOS app számmá alakítja.
+    - name: EventCount
+      type: string?
+    - name: ProfilImgSrc
+      type: string?
+    - name: UserMenuItems
+      type: unknown[]?
+    - name: NeedPopupId
+      type: unknown?
+    - name: NeedPopupAzonosito
+      type: unknown?
+  sample:
+    UserName: Minta Béla
+    MessageCount: "2"
+    EventCount: "0"
+- name: WebElrendezesValasz
+  fields:
+    - name: OrganizationName
+      type: string
+    - name: HomePageUrl
+      type: string?
+    - name: UserMenu
+      type: WebFelhasznaloMenu?
+  sample:
+    OrganizationName: Minta Általános Iskola
+    HomePageUrl: /Intezmeny/Faliujsag
+    UserMenu:
+      UserName: Minta Béla
+      MessageCount: "2"
+- name: WebUzenetEllenorzesValasz
+  fields:
+    - name: cnt
+      type: integer
+      note: Olvasatlan üzenetek száma.
+    - name: frequencyRate
+      type: integer
+      note: Ajánlott lekérdezési gyakoriság ezredmásodpercben.
+  sample:
+    cnt: 0
+    frequencyRate: 180000
+- name: WebKarbantartasValasz
+  fields:
+    - name: isFrissites
+      type: boolean
+      note: Karbantartás van.
+    - name: duration
+      type: integer
+      note: Várható hossza percben.
+    - name: frequencyRate
+      type: integer
+      note: Ajánlott lekérdezési gyakoriság ezredmásodpercben.
+  sample:
+    isFrissites: false
+    duration: 0
+    frequencyRate: 180000
+- name: WebSzerepValasztoValasz
+  fields:
+    - name: Url
+      type: string
+      note: Ahová a kliens tovább lép.
+    - name: Success
+      type: boolean
+  sample:
+    Url: /Intezmeny/Faliujsag
+    Success: true
+- name: WebBelepesEllenorzesValasz
+  fields:
+    - name: ErrorCode
+      type: string
+    - name: ErrorMessage
+      type: string
+    - name: Success
+      type: boolean
+    - name: WarningMessage
+      type: string
+  sample:
+    ErrorCode: Ok
+    ErrorMessage: Sikeres bejelentkezés.
+    Success: true
+    WarningMessage: ""

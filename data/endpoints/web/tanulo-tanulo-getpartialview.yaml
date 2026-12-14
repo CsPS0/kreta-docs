@@ -2,20 +2,48 @@ id: web/tanulo-tanulo-getpartialview
 group: web
 host: school
 path: /Tanulo/Tanulo/GetPartialView
-address: assumed
-quirks: []
+address: confirmed
+title: Tanuló személyes adatai
+summary: Egy tanuló személyes adatainak HTML-részlete (név, születés, azonosítók, szülő neve) a tanári fióknak.
+why:
+  text: A tanári fiók ebből olvassa egy tanuló személyes adatait; JSON-változat nincs.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
+  - Tanári fiókhoz tartozik, a webkreta tanári kliense használja.
+  - Személyes adatot ad vissza (a webkreta kódja szerint például oktatási azonosítót, TAJ-számot és adóazonosító jelet); a mintában csak kitalált értékek szerepelnek.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: Id
+        in: query
+        required: unknown
+        note: A tanuló azonosítója.
+      - name: PartialViewName
+        in: query
+        required: unknown
+        note: Info_SzemelyesAdat_Tab
+      - name: Accept
+        in: header
+        required: unknown
+        note: text/html, */*
+      - name: X-Requested-With
+        in: header
+        required: unknown
+        note: XMLHttpRequest.
     errors: []
+    responseNote: "HTML-részlet; a webkreta a `SzemelyesAdatokModel_` előtagú címkék és értékek párjaiból olvassa a mezőket: EloTag, CsaladiNev, Utonev, SzuletesiElotag, SzuletesiCsaladNev, SzuletesiUtonev, SzuletesiIdo, SzuletesiHely, SzuletesiOrszag, Allampolgarsag, Neme, OktatasiAzonosito, Tajszam, AdoazonositoJel, BelepesiNev, AnyjaElotag, AnyjaCsaladiNeve, AnyjaUtonev."
 usage:
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "Könyvtári metódus: a tanári kliens `studentPersonalData()` hívása kéri le."
     evidence:
       - file: src/gradebook/teacher/endpoints.ts
         line: 25
+      - file: src/gradebook/teacher/students.ts
+        line: 59
 sources: []

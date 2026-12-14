@@ -2,20 +2,92 @@ id: web/calendarapi-gettanariorarendorarendiorakestanorak
 group: web
 host: school
 path: /api/CalendarApi/GetTanariOrarendOrarendiorakEsTanorak
-address: assumed
-quirks: []
+address: confirmed
+title: Tanári órarend
+summary: A bejelentkezett tanár saját órarendi eseményeit adja egy dátumtartományra.
+why:
+  text: A tanári fiók saját órarendjének lekérdezéséhez a webkreta ezt használja.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
+  - Tanári fiókhoz tartozik; a webkreta a tanár azonosítóját a `/Orarend/TanariOrarend` oldal `setCalendarTanarId(...)` hívásából olvassa ki.
+  - "Tanári nézetben a `title` szövege: `tantárgy - csoport`, terem, tanár (a webkreta README-je szerint), nem a diákoldali sorrend."
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: tanarId
+        in: query
+        required: unknown
+        note: Tanár azonosítója; -1, ha nem tanár szerint kérdez.
+      - name: osztalyCsoportId
+        in: query
+        required: unknown
+        note: Osztály vagy csoport azonosítója; -1, ha nem azt kérdezi.
+      - name: tanuloId
+        in: query
+        required: unknown
+        note: Tanuló azonosítója; -1 a saját órarendnél.
+      - name: teremId
+        in: query
+        required: unknown
+        note: Terem azonosítója; -1, ha nem teremre kérdez.
+      - name: kellCsengetesiRendMegjelenites
+        in: query
+        required: unknown
+        note: A kliensek false értéket küldenek (a tanári lekérdezés true-t).
+      - name: csakOrarendiOra
+        in: query
+        required: unknown
+        note: "false"
+      - name: kellTanoranKivuliFoglalkozasok
+        in: query
+        required: unknown
+        note: "false"
+      - name: kellTevekenysegek
+        in: query
+        required: unknown
+        note: "false"
+      - name: kellTanevRendje
+        in: query
+        required: unknown
+        note: "true"
+      - name: szuresTanevRendjeAlapjan
+        in: query
+        required: unknown
+        note: "false"
+      - name: kellOraTemaTooltip
+        in: query
+        required: unknown
+        note: True (a webkreta tanári lekérdezése true).
+      - name: start
+        in: query
+        required: unknown
+        note: Kezdő dátum, ÉÉÉÉ-HH-NN.
+      - name: end
+        in: query
+        required: unknown
+        note: Záró dátum, ÉÉÉÉ-HH-NN.
+      - name: _
+        in: query
+        required: unknown
+        note: Időbélyeg a gyorsítótár ellen.
+      - name: X-Requested-With
+        in: header
+        required: unknown
+        note: XMLHttpRequest.
     errors: []
+    response: WebOrarendEsemeny[]
 usage:
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "Könyvtári metódus: a `timetable()` hívás tanári fióknál ezt kéri; a tanár azonosítóját a tanári órarend oldalról olvassa ki."
     evidence:
       - file: src/gradebook/teacher/endpoints.ts
         line: 3
+      - file: src/gradebook/teacher/timetable.ts
+        line: 59
 sources: []

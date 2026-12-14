@@ -2,27 +2,50 @@ id: web/comboboxhelperapi-gettanevekforbizonyitvanyok
 group: web
 host: school
 path: /api/ComboBoxHelperApi/GetTanevekForBizonyitvanyok
-address: assumed
-quirks: []
+address: confirmed
+title: Tanévek a bizonyítványokhoz
+summary: Azokat a tanéveket adja listában, amelyekre bizonyítvány tölthető le.
+why:
+  text: A bizonyítvány-letöltés tanévválasztó listája; az `Id` a letöltő kérés `TanevId` mezőjébe kerül.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
+  - A webkreta `filter[logic]=and` paraméterrel kéri; a lista szűrése további paraméterekkel nem ismert.
+  - Az iOS app dokumentációja szerint a mintában üres lista volt.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: filter[logic]
+        in: query
+        required: unknown
+        note: and; a webkreta ezt küldi.
+      - name: X-Requested-With
+        in: header
+        required: unknown
+        note: XMLHttpRequest.
     errors: []
+    response: WebOpcio[]
 usage:
   - app: kreta-student-ios-app
-    method: unknown
+    method: GET
     state: docs-only
+    how: Csak a dokumentációban szerepel; kód nem hívja.
     evidence:
       - file: api-docs/endpoints.md
         line: 104
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "Könyvtári metódus: a `lookups.schoolYears` hívás kéri le."
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 42
+      - file: src/gradebook/lookups.ts
+        line: 10
+      - file: src/gradebook/lookups.ts
+        line: 14
 sources:
   - kreta-student-ios-docs

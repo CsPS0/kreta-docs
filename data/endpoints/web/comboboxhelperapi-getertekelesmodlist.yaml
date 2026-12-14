@@ -2,20 +2,41 @@ id: web/comboboxhelperapi-getertekelesmodlist
 group: web
 host: school
 path: /api/ComboBoxHelperApi/GetErtekelesModList
-address: assumed
-quirks: []
+address: confirmed
+title: Értékelési módok
+summary: Az értékelési módokat adja listában.
+why:
+  text: A számonkérések és jegyek szűrőinek választólistája.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
+  - A webkreta `filter[logic]=and` paraméterrel kéri; a lista szűrése további paraméterekkel nem ismert.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: filter[logic]
+        in: query
+        required: unknown
+        note: and; a webkreta ezt küldi.
+      - name: X-Requested-With
+        in: header
+        required: unknown
+        note: XMLHttpRequest.
     errors: []
+    response: WebOpcio[]
 usage:
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "Könyvtári metódus: a `lookups.get('assessmentModes')` hívás kéri le."
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 47
+      - file: src/gradebook/lookups.ts
+        line: 10
+      - file: src/gradebook/lookups.ts
+        line: 14
 sources: []
