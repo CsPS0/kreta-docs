@@ -3,7 +3,7 @@ group: dkt-web
 host: kretadktapi.e-kreta.hu
 path: /dktapi/intezmenyek/tanulok/teendok/uzenofalak/alkalmazott
 address: assumed
-addressNote: A kód az útvonalat a /intezmenyek/bff/url válaszában kapott alapcímhez fűzi, ezért a gazdagép iskolánként más lehet (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). A /dktapi előtag az alapcímből jön; az e-kreta-hun0r-2-0 a https://kretadktapi.e-kreta.hu/dktapi/ címet írja be fixen.
+addressNote: Az /intezmenyek/ kezdetű rész a kódból biztos; a gazdagép és a /dktapi előtag a bff/url válaszától függ (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). Az e-kreta-hun0r-2-0 a https://kretadktapi.e-kreta.hu/dktapi/ címet írja be fixen.
 title: Olvasatlan tanári üzenetek
 summary: "Az alkalmazottak (tanárok) üzenőfalain lévő olvasatlan üzenetek: üzenőfal-azonosító és az új üzenetek."
 why:
@@ -23,7 +23,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: Az értesítések lekérdezése (messaging.ts:17).
+    how: "Nyilvános könyvtári metódus: Az értesítések lekérdezése (messaging.ts:17)."
     evidence:
       - file: src/dkt/endpoints.ts
         line: 49

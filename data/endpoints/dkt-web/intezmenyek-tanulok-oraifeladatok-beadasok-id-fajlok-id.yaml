@@ -3,13 +3,14 @@ group: dkt-web
 host: kretadktapi.e-kreta.hu
 path: /dktapi/intezmenyek/tanulok/oraifeladatok/beadasok/{}/fajlok/{}
 address: assumed
-addressNote: A kód az útvonalat a /intezmenyek/bff/url válaszában kapott alapcímhez fűzi, ezért a gazdagép iskolánként más lehet (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). A /dktapi előtag az alapcímből jön; az e-kreta-hun0r-2-0 a https://kretadktapi.e-kreta.hu/dktapi/ címet írja be fixen.
+addressNote: Az /intezmenyek/ kezdetű rész a kódból biztos; a gazdagép és a /dktapi előtag a bff/url válaszától függ (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). Az e-kreta-hun0r-2-0 a https://kretadktapi.e-kreta.hu/dktapi/ címet írja be fixen.
 title: Órai feladat beadott fájljának törlése
-summary: Törli a beadáshoz csatolt fájlt.
+summary: Törli az órai feladat beadásához csatolt fájlt.
 why:
   text: A tanuló így veheti le a tévesen csatolt fájlt a válaszáról.
   origin: our-reading
-quirks: []
+quirks:
+  - A radir leírása szerint minden DKT-kéréshez el kell küldeni az IntezmenyId és a TanevId fejlécet (index.html:405).
 reviewed: false
 verified: null
 operations:
@@ -19,11 +20,11 @@ operations:
       - name: IntezmenyId
         in: header
         required: unknown
-        note: A kreta-tui minden DKT-kéréshez elküldi (a felhasznalo/tanulo válaszából); a webkreta nem.
+        note: A kreta-tui a legtöbb DKT-kéréshez elküldi (a felhasznalo/tanulo válaszából).
       - name: TanevId
         in: header
         required: unknown
-        note: A kreta-tui minden DKT-kéréshez elküldi (a felhasznalo/tanulo válaszából); a webkreta nem.
+        note: A kreta-tui a legtöbb DKT-kéréshez elküldi (a felhasznalo/tanulo válaszából).
       - name: beadas
         in: path
         required: true
@@ -45,8 +46,6 @@ usage:
         line: 194
       - file: src/app.rs
         line: 985
-      - file: src/app.rs
-        line: 1052
   - app: radir
     method: DELETE
     state: docs-only

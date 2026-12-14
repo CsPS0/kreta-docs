@@ -1,9 +1,9 @@
-id: dkt/intezmenyek-munkaterek-toroltek-tanulok
-group: dkt
-host: school
+id: dkt-web/intezmenyek-munkaterek-toroltek-tanulok
+group: dkt-web
+host: kretadktapi.e-kreta.hu
 path: /dktapi/intezmenyek/munkaterek/toroltek/tanulok
 address: assumed
-addressNote: Csak a webkreta használja, az alapcímhez fűzve. A 'school' gazdagép feltevés; más forrás nem mutatja, hogy ez az útvonal az iskola saját címén is elérhető.
+addressNote: Az /intezmenyek/ kezdetű rész a kódból biztos; a gazdagép és a /dktapi előtag a bff/url válaszától függ (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). Az e-kreta-hun0r-2-0 a https://kretadktapi.e-kreta.hu/dktapi/ címet írja be fixen.
 title: Archivált munkaterek
 summary: A tanuló törölt, vagyis archivált munkaterei. Ugyanolyan elemeket ad, mint a munkaterek listája.
 why:
@@ -24,7 +24,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: Az includeArchived beállításnál az alap munkaterek mellé ezt is lekéri (workspaces.ts:13).
+    how: "Nyilvános könyvtári metódus: Az includeArchived beállításnál az alap munkaterek mellé ezt is lekéri (workspaces.ts:13)."
     evidence:
       - file: src/dkt/endpoints.ts
         line: 19

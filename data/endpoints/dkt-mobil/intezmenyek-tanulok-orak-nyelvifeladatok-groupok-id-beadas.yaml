@@ -8,7 +8,8 @@ summary: "A tanuló beadása egy nyelvi feladathoz: az állapot, az értékelés
 why:
   text: A kliens ebből mutatja a nyelvi feladat eredményét.
   origin: our-reading
-quirks: []
+quirks:
+  - A könyvtár a paramétert groupId-nek hívja; a válaszban a feladatGroupId szöveg és a numerikus azonosítók is szerepelnek, a kód nem mondja meg, melyik kell az útvonalba. Az elnevezés alapján feladatcsoportról is lehet szó, nem csak osztálycsoportról.
 reviewed: false
 verified: null
 operations:
@@ -32,7 +33,7 @@ usage:
   - app: kreta-api
     method: GET
     state: called
-    how: A kreta-api könyvtár getLanguageTaskSubmission metódusa küldi (DktApi.cs:92); a hívó adja meg a kérés azonosítóit.
+    how: "Nyilvános könyvtári metódus: a kreta-api DktApi.getLanguageTaskSubmission metódusa küldi (DktApi.cs:92); a hívó adja meg a kérés azonosítóit."
     evidence:
       - file: DktApi.cs
         line: 94

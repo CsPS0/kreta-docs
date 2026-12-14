@@ -1,16 +1,15 @@
-id: dkt/intezmenyek-bff-url
-group: dkt
-host: school
+id: dkt-web/intezmenyek-bff-url
+group: dkt-web
+host: kretadktapi-kk.e-kreta.hu
 path: /dktapi/intezmenyek/bff/url
-address: assumed
-addressNote: "Az útvonal mindkét kliensben szerepel, de a gazdagép nem azonos: a kreta-tui fix https://kretadktapi-kk.e-kreta.hu/dktapi címen kérdezi, a webkreta a config.deploy.json apiUrl értékéhez fűzi. A táblázat 'school' gazdagépe ezért nem pontos."
+address: confirmed
 title: Iskola DKT-alapcíme
 summary: "Egyetlen JSON-szöveget ad: az iskola saját DKT-szolgáltatásának alapcímét. A további DKT-kéréseket ehhez kell fűzni."
 why:
   text: A kliens ebből tudja meg, melyik kiszolgálón kell kérdezni az iskola DKT-adatait; a webkreta és a kreta-tui is ezzel kezd.
   origin: our-reading
 quirks:
-  - A kreta-tui belépési címe kretadktapi-kk; a webkreta engedélyezett DKT-címei között a kretadktapi-kk, a kretadktapi-sz és a kretadktapi előtag is szerepel.
+  - A kreta-tui fix https://kretadktapi-kk.e-kreta.hu/dktapi címen kérdezi (client.rs:16); a webkreta a config.deploy.json apiUrl értékéhez fűzi, ennek értéke a kódban nincs meg. A webkreta engedélyezett DKT-címei között a kretadktapi-kk, a kretadktapi-sz és a kretadktapi előtag is szerepel.
   - A kreta-tui a diákoknak szóló bejelentkezésből kapott tokennel kérdezi; a webkreta a DKT saját belépésével, vagy BFF módban sütivel.
 reviewed: false
 verified: null
@@ -45,7 +44,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: Belépéskor kéri le az alapcímet, majd ehhez fűzi a DKT-kéréseket (sign-in.ts:28 és :85).
+    how: "Nyilvános könyvtári metódus: A belépéskor kéri le az alapcímet, majd ehhez fűzi a DKT-kéréseket (sign-in.ts:28 és :85)."
     evidence:
       - file: src/dkt/endpoints.ts
         line: 14

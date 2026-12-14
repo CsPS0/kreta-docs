@@ -4,12 +4,12 @@ host: school
 path: /dktapi/intezmenyek/munkaterek/tanulok
 address: confirmed
 title: Tanuló munkaterei
-summary: "A tanuló digitális munkaterei: tantárgyanként és csoportonként egy elem, a tanár nevével és a csoport adataival."
+summary: "A tanuló digitális munkaterei az iskola saját címén: tantárgyanként és csoportonként egy elem, a tanár nevével és a csoport adataival."
 why:
-  text: A mobilalkalmazások ebből töltik fel a tantárgylistát (Firka, Grafit, kreten-desktop); a webkreta a DKT-felület munkatereit kapja belőle.
+  text: A mobilalkalmazások ebből töltik fel a tantárgylistát (Grafit, kreten-desktop; a Firka és a tinta-naplo kódja is tartalmazza).
   origin: our-reading
 quirks:
-  - A mobilalkalmazások az iskola saját címén ({iskola}.e-kreta.hu) kérik; a webkreta ugyanezt az útvonalat a bff/url alapcímén. A források nem mondják, hogy a két cím ugyanazt adja-e.
+  - A webkreta ugyanezt az útvonalat nem az iskola címén, hanem a bff/url alapcímén kéri (workspaces.ts:16); a sémában egy útvonal csak egy gazdagéphez tartozhat, ezért ez a végpont a mobilalkalmazások címét írja le. A források nem mondják, hogy a két cím ugyanazt adja-e.
   - "A tipusId 0 értékű elemek a nem törölt munkaterek: a Grafit csak ezeket mutatja."
 reviewed: false
 verified: null
@@ -18,13 +18,12 @@ operations:
     effect: read
     params: []
     response: DktMunkater[]
-    errors:
-      - "401 vagy 498 (lejárt munkamenet): a webkreta eldobja a DKT-munkamenetet, újra belép, és egyszer megismétli a kérést."
+    errors: []
 usage:
   - app: firka
     method: GET
     state: defined-only
-    how: A kreta_client.dart getSubjects() függvénye kéri le (799. sor), de a vizsgált kódban nem hívja meg semmi; a tantárgyak képernyői a gyorsítótárból olvasnak.
+    how: A kreta_client.dart getSubjects() függvénye kéri le (799. sor), de az alkalmazásban nem hívja meg semmi; a tantárgyak képernyői a gyorsítótárból olvasnak.
     evidence:
       - file: firka/lib/api/client/kreta_client.dart
         line: 799
@@ -53,14 +52,14 @@ usage:
   - app: tinta-naplo
     method: GET
     state: defined-only
-    how: A kreta_api könyvtár getDktSubjects() függvénye építi a címet, de a vizsgált kódban nem hívja meg semmi.
+    how: A kreta_api könyvtár getDktSubjects() függvénye építi a címet, de az alkalmazásban nem hívja meg semmi.
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 116
   - app: webkreta
     method: GET
     state: called
-    how: A munkaterek listája (api.workspaces); az archivált és a kalkulált munkaterek külön útvonalról érkeznek (workspaces.ts:16).
+    how: "Nyilvános könyvtári metódus: A munkaterek listája (api.workspaces), de nem az iskola címén, hanem a bff/url alapcímén (workspaces.ts:16); az archivált és a kalkulált munkaterek külön útvonalról érkeznek."
     evidence:
       - file: src/dkt/endpoints.ts
         line: 18

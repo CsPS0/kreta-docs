@@ -29,13 +29,13 @@ operations:
       - name: fajl
         in: path
         required: true
-    responseNote: A válasz törzsét a könyvtár nem értelmezi, nyers szövegként adja vissza.
+    responseNote: A könyvtár a válasz tartalmát (HttpContent) változtatás nélkül adja vissza.
     errors: []
 usage:
   - app: kreta-api
     method: DELETE
     state: called
-    how: A kreta-api könyvtár deleteHomeworkSolutionAttachment metódusa küldi (DktApi.cs:24); a hívó adja meg a kérés azonosítóit.
+    how: "Nyilvános könyvtári metódus: a kreta-api DktApi.deleteHomeworkSolutionAttachment metódusa küldi (DktApi.cs:24); a hívó adja meg a kérés azonosítóit."
     evidence:
       - file: DktApi.cs
         line: 26

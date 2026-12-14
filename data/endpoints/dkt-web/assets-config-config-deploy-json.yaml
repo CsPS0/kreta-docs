@@ -9,7 +9,7 @@ why:
   text: A webkreta ebből tudja meg, hová kell a DKT-kéréseket küldenie, és BFF vagy OAuth módban kell-e belépnie.
   origin: our-reading
 quirks:
-  - A kiszolgáló címe (apiUrl) a konfigurációból jön, nem fix; innen ered, hogy a DKT-gazdagép iskolánként más lehet.
+  - A konfiguráció egy fix címről jön, a kérésben nincs iskola; a kiszolgáló címe (apiUrl) ebből a fájlból való, az iskola DKT-alapcímét viszont a bff/url válasza adja.
 reviewed: false
 verified: null
 operations:
@@ -23,7 +23,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: A DKT-munkamenet kiépítésének első kérése (sign-in.ts:20).
+    how: "Nyilvános könyvtári metódus: A DKT-munkamenet kiépítésének első kérése (sign-in.ts:20)."
     evidence:
       - file: src/dkt/endpoints.ts
         line: 12

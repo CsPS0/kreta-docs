@@ -6,7 +6,7 @@ address: confirmed
 title: Házi feladat beadása
 summary: Beadja a házi feladat megoldását. A kérés GET, mégis a beadott állapotot állítja be.
 why:
-  text: "A kliens ezzel zárja le a választ: beküldi tanárnak."
+  text: "A kliens ezzel zárja le a választ: beküldi a tanárnak."
   origin: our-reading
 quirks:
   - A beadás GET kéréssel történik; a kreta-tui diák-DKT megfelelőjénél ugyanez látszik.
@@ -34,7 +34,7 @@ usage:
   - app: kreta-api
     method: GET
     state: called
-    how: A kreta-api könyvtár submitHomeworkSolution metódusa küldi (DktApi.cs:180); a hívó adja meg a kérés azonosítóit.
+    how: "Nyilvános könyvtári metódus: a kreta-api DktApi.submitHomeworkSolution metódusa küldi (DktApi.cs:180); a hívó adja meg a kérés azonosítóit."
     evidence:
       - file: DktApi.cs
         line: 182

@@ -3,7 +3,7 @@ group: dkt-web
 host: kretadktapi.e-kreta.hu
 path: /dktapi/intezmenyek/uzenofalak/{}/privat/tanulok/uzenetek/regi
 address: assumed
-addressNote: A kód az útvonalat a /intezmenyek/bff/url válaszában kapott alapcímhez fűzi, ezért a gazdagép iskolánként más lehet (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). A /dktapi előtag az alapcímből jön; az e-kreta-hun0r-2-0 a https://kretadktapi.e-kreta.hu/dktapi/ címet írja be fixen.
+addressNote: Az /intezmenyek/ kezdetű rész a kódból biztos; a gazdagép és a /dktapi előtag a bff/url válaszától függ (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). Az e-kreta-hun0r-2-0 a https://kretadktapi.e-kreta.hu/dktapi/ címet írja be fixen.
 title: Privát beszélgetés üzenetei
 summary: Egy privát beszélgetés üzenetei, visszafelé lapozva egy időpont előtt.
 why:
@@ -11,6 +11,7 @@ why:
   origin: our-reading
 quirks:
   - A kérés törzse egyetlen JSON-szöveg (időpont), nem objektum.
+  - Az első kérés a hívó által megadott időpontot vagy az aktuális időt küldi; a következők az eddig talált legrégebbi üzenet időpontját, amíg a kért darabszám meg nincs, vagy új üzenet már nem jön.
 reviewed: false
 verified: null
 operations:
@@ -20,10 +21,10 @@ operations:
       - name: uzenofal
         in: path
         required: true
-      - name: before
+      - name: (törzs)
         in: body
         required: unknown
-        note: A törzs maga az ISO időpont JSON-szövegként; a webkreta az eddig talált legrégebbi üzenet időpontját küldi.
+        note: Egyetlen ISO időpont JSON-szövegként.
     response: DktUzenet[]
     errors:
       - "401 vagy 498 (lejárt munkamenet): a webkreta eldobja a DKT-munkamenetet, újra belép, és egyszer megismétli a kérést."
@@ -31,7 +32,7 @@ usage:
   - app: webkreta
     method: POST
     state: called
-    how: A beszélgetés lapozása (messaging.ts:31 és :49).
+    how: "Nyilvános könyvtári metódus: A beszélgetés lapozása (messaging.ts:31 és :49)."
     evidence:
       - file: src/dkt/endpoints.ts
         line: 55

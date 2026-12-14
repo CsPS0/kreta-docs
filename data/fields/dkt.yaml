@@ -33,7 +33,7 @@
       note: Csak a webkreta olvassa.
     - name: id
       type: unknown?
-      note: Csak a webkreta olvassa; ha nincs, a uzenoFalId-t vagy a tanár-tantárgy-csoport hármast használja azonosítónak.
+      note: Csak a webkreta olvassa; ha nincs, az uzenoFalId-t vagy a tanár-tantárgy-csoport hármast használja azonosítónak.
   sample:
     tantargyId: 101
     tantargyNev: Angol nyelv

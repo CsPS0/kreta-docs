@@ -4,7 +4,7 @@ host: school
 path: /dktapi/mobil/intezmenyek/tanulok/orak/nyelvifeladatok/{}
 address: confirmed
 title: Nyelvi feladat részletei
-summary: Egy nyelvi feladat adatai az alfeladatokkal; az alfeladatok Xeropan-leckék százalékos eredménnyel.
+summary: A groupId szerinti nyelvi feladat adatai az alfeladatokkal; az alfeladatok Xeropan-leckék százalékos eredménnyel.
 why:
   text: A kliens ebből mutatja a nyelvi feladat leckéit és az eredményt.
   origin: our-reading
@@ -33,7 +33,7 @@ usage:
   - app: kreta-api
     method: GET
     state: called
-    how: A kreta-api könyvtár getLanguageTask metódusa küldi (DktApi.cs:86); a hívó adja meg a kérés azonosítóit.
+    how: "Nyilvános könyvtári metódus: a kreta-api DktApi.getLanguageTask metódusa küldi (DktApi.cs:86); a hívó adja meg a kérés azonosítóit."
     evidence:
       - file: DktApi.cs
         line: 88

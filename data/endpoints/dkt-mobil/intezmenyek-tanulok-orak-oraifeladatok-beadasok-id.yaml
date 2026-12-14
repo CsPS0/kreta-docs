@@ -36,7 +36,7 @@ usage:
   - app: kreta-api
     method: PUT
     state: called
-    how: A kreta-api könyvtár putSaveSolution metódusa küldi (DktApi.cs:151); a hívó adja meg a kérés azonosítóit.
+    how: "Nyilvános könyvtári metódus: a kreta-api DktApi.putSaveSolution metódusa küldi (DktApi.cs:151); a hívó adja meg a kérés azonosítóit."
     evidence:
       - file: DktApi.cs
         line: 154

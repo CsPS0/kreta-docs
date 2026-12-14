@@ -37,13 +37,13 @@ operations:
       - name: meretInBytes
         in: body
         required: unknown
-    responseNote: A válasz törzsét a könyvtár nem értelmezi, nyers szövegként adja vissza.
+    responseNote: A könyvtár a válasz tartalmát (HttpContent) változtatás nélkül adja vissza.
     errors: []
 usage:
   - app: kreta-api
     method: POST
     state: called
-    how: A kreta-api könyvtár saveHomeworkAttachment metódusa küldi (DktApi.cs:157); a hívó adja meg a kérés azonosítóit.
+    how: "Nyilvános könyvtári metódus: a kreta-api DktApi.saveHomeworkAttachment metódusa küldi (DktApi.cs:157); a hívó adja meg a kérés azonosítóit."
     evidence:
       - file: DktApi.cs
         line: 160

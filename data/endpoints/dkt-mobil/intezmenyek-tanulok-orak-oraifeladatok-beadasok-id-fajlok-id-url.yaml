@@ -35,7 +35,7 @@ usage:
   - app: kreta-api
     method: GET
     state: called
-    how: A kreta-api könyvtár getClassworkSolutionAttachmentUrl metódusa küldi (DktApi.cs:63); a hívó adja meg a kérés azonosítóit.
+    how: "Nyilvános könyvtári metódus: a kreta-api DktApi.getClassworkSolutionAttachmentUrl metódusa küldi (DktApi.cs:63); a hívó adja meg a kérés azonosítóit."
     evidence:
       - file: DktApi.cs
         line: 65

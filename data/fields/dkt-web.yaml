@@ -296,10 +296,11 @@
 - name: DktFeltoltes
   fields:
     - name: fajlId
-      type: string
-      note: A véglegesítés kérésébe kerül.
+      type: unknown
+      note: A kreta-tui változtatás nélkül továbbadja a véglegesítés kérésébe.
     - name: fajlMeretByteLength
-      type: integer
+      type: unknown
+      note: A kreta-tui változtatás nélkül továbbadja a véglegesítés kérésébe.
   sample:
     fajlId: minta-fajl-azonosito
     fajlMeretByteLength: 20480
@@ -405,7 +406,7 @@
     ujUzenetek:
       - 9001
       - 9002
-- name: DktJelolt
+- name: DktMegnevezes
   fields:
     - name: id
       type: unknown
@@ -465,9 +466,9 @@
     - name: isKedvenc
       type: boolean?
     - name: tantargyKategoriak
-      type: DktJelolt[]?
+      type: DktMegnevezes[]?
     - name: evfolyamok
-      type: DktJelolt[]?
+      type: DktMegnevezes[]?
     - name: fajlok
       type: DktTananyagFajl[]?
   sample:
@@ -605,7 +606,7 @@
       type: unknown?
     - name: id
       type: unknown?
-      note: Tartalék a uzenoFalId helyett.
+      note: Tartalék az uzenoFalId helyett.
     - name: alkalmazottId
       type: unknown?
     - name: alkalmazottNev

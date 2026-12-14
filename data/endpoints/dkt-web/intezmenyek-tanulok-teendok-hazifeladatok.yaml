@@ -3,11 +3,11 @@ group: dkt-web
 host: kretadktapi.e-kreta.hu
 path: /dktapi/intezmenyek/tanulok/teendok/hazifeladatok
 address: assumed
-addressNote: A kód az útvonalat a /intezmenyek/bff/url válaszában kapott alapcímhez fűzi, ezért a gazdagép iskolánként más lehet (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). A /dktapi előtag az alapcímből jön; az e-kreta-hun0r-2-0 a https://kretadktapi.e-kreta.hu/dktapi/ címet írja be fixen.
+addressNote: Az /intezmenyek/ kezdetű rész a kódból biztos; a gazdagép és a /dktapi előtag a bff/url válaszától függ (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). Az e-kreta-hun0r-2-0 a https://kretadktapi.e-kreta.hu/dktapi/ címet írja be fixen.
 title: Házi feladat teendők
-summary: "A tanuló teendői a házi feladatok körében: feladatazonosító, határidő és beadási állapot, a feladat többi adata nélkül."
+summary: A tanuló teendői a házi feladatok körében; a webkreta a feladatazonosítót, a határidőt és a beadási állapotot olvassa belőlük.
 why:
-  text: A kliens ebből mutatja a határidős teendőket; a részletekért a feladat saját végpontját kell lekérni.
+  text: A kliens ebből mutatja a házi feladatok határidős teendőit; a részletekért a feladat saját végpontját kell lekérni.
   origin: our-reading
 quirks: []
 reviewed: false
@@ -23,7 +23,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: A teendők házi feladat fajtája (api.todos, assignments.ts:84).
+    how: "Nyilvános könyvtári metódus: A teendők házi feladat fajtája (api.todos, assignments.ts:84)."
     evidence:
       - file: src/dkt/assignments.ts
         line: 84

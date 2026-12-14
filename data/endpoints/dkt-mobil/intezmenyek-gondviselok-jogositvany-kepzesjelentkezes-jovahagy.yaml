@@ -23,13 +23,13 @@ operations:
         in: header
         required: unknown
         note: A könyvtár alapértelmezése hu-HU.
-    responseNote: A válasz törzsét a könyvtár nem értelmezi, nyers szövegként adja vissza.
+    responseNote: A könyvtár a válasz tartalmát (HttpContent) változtatás nélkül adja vissza.
     errors: []
 usage:
   - app: kreta-api
     method: POST
     state: called
-    how: A kreta-api könyvtár postGuardianApproval metódusa küldi (DktApi.cs:146); a hívó adja meg a kérés azonosítóit.
+    how: "Nyilvános könyvtári metódus: a kreta-api DktApi.postGuardianApproval metódusa küldi (DktApi.cs:146); a metódus nem vár paramétert."
     evidence:
       - file: DktApi.cs
         line: 148

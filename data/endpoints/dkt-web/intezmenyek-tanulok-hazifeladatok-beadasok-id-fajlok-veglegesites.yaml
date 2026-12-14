@@ -3,14 +3,15 @@ group: dkt-web
 host: kretadktapi.e-kreta.hu
 path: /dktapi/intezmenyek/tanulok/hazifeladatok/beadasok/{}/fajlok/veglegesites
 address: assumed
-addressNote: A kód az útvonalat a /intezmenyek/bff/url válaszában kapott alapcímhez fűzi, ezért a gazdagép iskolánként más lehet (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). A /dktapi előtag az alapcímből jön; az e-kreta-hun0r-2-0 a https://kretadktapi.e-kreta.hu/dktapi/ címet írja be fixen.
+addressNote: Az /intezmenyek/ kezdetű rész a kódból biztos; a gazdagép és a /dktapi előtag a bff/url válaszától függ (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). Az e-kreta-hun0r-2-0 a https://kretadktapi.e-kreta.hu/dktapi/ címet írja be fixen.
 title: Házi feladat fájlcsatolása
-summary: "Az ideiglenes tárba feltöltött fájlt véglegesen a beadáshoz csatolja: fájlazonosítóval, névvel és mérettel."
+summary: "Az ideiglenes tárba feltöltött fájlt véglegesen a házi feladat beadásához csatolja: fájlazonosítóval, névvel és mérettel."
 why:
   text: A fájl feltöltése után ezzel lesz a csatolmány a beadás része.
   origin: our-reading
 quirks:
   - "A fájl tartalmát nem ez a kérés viszi: előbb az ideiglenes feltöltés kell, a fajlId annak a válaszából való."
+  - A radir leírása szerint minden DKT-kéréshez el kell küldeni az IntezmenyId és a TanevId fejlécet (index.html:405).
 reviewed: false
 verified: null
 operations:
@@ -20,11 +21,11 @@ operations:
       - name: IntezmenyId
         in: header
         required: unknown
-        note: A kreta-tui minden DKT-kéréshez elküldi (a felhasznalo/tanulo válaszából); a webkreta nem.
+        note: A kreta-tui a legtöbb DKT-kéréshez elküldi (a felhasznalo/tanulo válaszából).
       - name: TanevId
         in: header
         required: unknown
-        note: A kreta-tui minden DKT-kéréshez elküldi (a felhasznalo/tanulo válaszából); a webkreta nem.
+        note: A kreta-tui a legtöbb DKT-kéréshez elküldi (a felhasznalo/tanulo válaszából).
       - name: beadas
         in: path
         required: true

@@ -29,7 +29,8 @@
     - name: oraDatum
       type: datetime?
     - name: oraIdopont
-      type: datetime?
+      type: string?
+      note: Az óra időpontja; a könyvtár szövegként olvassa.
     - name: oraszam
       type: integer
     - name: idotartamPerc
@@ -104,10 +105,10 @@
     - name: egyediId
       type: string?
     - name: feltoltoAlkalmazottId
-      type: integer
+      type: integer?
       note: Csak a házi feladat fájljainál szerepel a könyvtár típusában.
     - name: feltoltoTanuloId
-      type: integer
+      type: integer?
       note: Csak a házi feladat fájljainál szerepel a könyvtár típusában.
   sample:
     id: 21

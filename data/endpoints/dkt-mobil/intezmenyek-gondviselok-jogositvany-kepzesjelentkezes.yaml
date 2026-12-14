@@ -29,7 +29,7 @@ usage:
   - app: kreta-api
     method: GET
     state: called
-    how: A kreta-api könyvtár getDriversLicenseRegistrationStatus metódusa küldi (DktApi.cs:36); a hívó adja meg a kérés azonosítóit.
+    how: "Nyilvános könyvtári metódus: a kreta-api DktApi.getDriversLicenseRegistrationStatus metódusa küldi (DktApi.cs:36); a metódus nem vár paramétert."
     evidence:
       - file: DktApi.cs
         line: 36

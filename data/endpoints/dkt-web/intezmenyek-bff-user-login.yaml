@@ -1,9 +1,9 @@
-id: dkt/intezmenyek-bff-user-login
-group: dkt
-host: school
+id: dkt-web/intezmenyek-bff-user-login
+group: dkt-web
+host: kretadktapi-kk.e-kreta.hu
 path: /dktapi/intezmenyek/bff/user-login
 address: assumed
-addressNote: "Csak a webkreta használja: a config.deploy.json apiUrl értékéhez fűzi. A 'school' gazdagép feltevés; más forrás nem mutatja, hogy ez az útvonal az iskola saját címén is elérhető."
+addressNote: A webkreta a config.deploy.json apiUrl értékéhez fűzi, ugyanahhoz az alaphoz, mint a bff/url kérést; az apiUrl értéke a kódban nincs meg, ezért a gazdagép (kretadktapi-kk) feltevés.
 title: DKT BFF bejelentkezés
 summary: "A DKT BFF módú belépésének kérése: a webkreta az átirányítási címet adja át, a választ eldobja, és ezután ugyanazzal a sütitárolóval kéri a bff/url-t."
 why:
@@ -28,7 +28,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: BFF módú belépéskor a bff/url kérése előtt hívja (sign-in.ts:25).
+    how: "Nyilvános könyvtári metódus: BFF módú belépéskor a bff/url kérése előtt hívja (sign-in.ts:25)."
     evidence:
       - file: src/dkt/endpoints.ts
         line: 13
