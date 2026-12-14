@@ -1,0 +1,107 @@
+import Link from "next/link";
+import { confidenceOf, type Dataset, type Endpoint } from "@kreta-docs/schema";
+import { shownHost } from "@/lib/address";
+import { headingOf } from "@/lib/endpoint-metadata";
+import { GROUPS } from "@/lib/groups";
+import { oneStepAway } from "@/lib/related";
+import { buildIndex } from "@/lib/search";
+import { AddressParts } from "./AddressParts";
+import { CopyButton } from "./CopyButton";
+import { DataText } from "./DataText";
+import { EndpointRow } from "./EndpointRow";
+import { Label } from "./Label";
+import { OperationBlock } from "./OperationBlock";
+import { SourceList } from "./SourceList";
+import { UsageTable } from "./UsageTable";
+import { WhyText } from "./WhyText";
+
+/** Everything the data knows about one endpoint. */
+export function EndpointPage({ endpoint, data }: { endpoint: Endpoint; data: Dataset }) {
+  const { host, path, group, address, addressNote, summary, why, operations, quirks, usage, sources, reviewed } = endpoint;
+  const fullAddress = `https://${shownHost(host)}${path}`;
+  const effects = [...new Set(operations.map(({ effect }) => effect))];
+  const near = oneStepAway(endpoint, data.endpoints);
+  const rows = new Map(buildIndex({ ...data, endpoints: near }).endpoints.map((entry) => [entry.id, entry]));
+
+  return (
+    <article>
+      <div className="bg-board text-chalk">
+        <div className="wrap pb-8 pt-4">
+          <p>
+            <Link href={`/vegpontok?csoport=${group}`} prefetch={false} className="inline-flex min-h-touch items-center text-chalk-soft">
+              {GROUPS[group].name}
+            </Link>
+          </p>
+          <h1 className="mb-6 mt-1 text-h1">{headingOf(endpoint)}</h1>
+          <AddressParts host={host} path={path} group={group} />
+          <div className="mt-6">
+            <CopyButton
+              text={fullAddress}
+              label="Cím másolása"
+              instead={<>Jelöld ki innen: <code className="select-all font-mono">{fullAddress}</code></>}
+              on="board"
+            />
+          </div>
+          {(address === "assumed" || addressNote) && (
+            <p className="mt-5 max-w-[68ch]">
+              {address === "assumed" && <strong>A teljes cím feltételezés. </strong>}
+              {addressNote && <DataText text={addressNote} />}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div className="wrap">
+        <div className="flex flex-wrap gap-x-7 gap-y-2.5 border-b border-line py-4">
+          <Label kind="confidence" value={confidenceOf(endpoint, data)} />
+          {effects.map((effect) => <Label key={effect} kind="effect" value={effect} />)}
+          {!reviewed && <Label kind="review" value={reviewed} />}
+        </div>
+
+        <div className="space-y-10 pb-16 pt-8">
+          <section>
+            <h2 className="mb-3">Mire való</h2>
+            {summary
+              ? <p className="max-w-[68ch]"><DataText text={summary} /></p>
+              : <p className="text-soft">Ehhez a végponthoz még nem készült leírás.</p>}
+            {why && (
+              <div className="mt-4 max-w-[68ch] border-l-4 border-board pl-4 dark:border-chalk-soft"><WhyText why={why} /></div>
+            )}
+          </section>
+
+          {operations.map((operation) => (
+            <OperationBlock key={operation.method} operation={operation} fields={data.fields} withEffect={operations.length > 1} />
+          ))}
+
+          {quirks.length > 0 && (
+            <section>
+              <h2 className="mb-3">Amire figyelni kell</h2>
+              <ul className="max-w-[68ch] list-disc space-y-2 pl-5">
+                {quirks.map((quirk, i) => <li key={i}><DataText text={quirk} /></li>)}
+              </ul>
+            </section>
+          )}
+
+          <section>
+            <h2 className="mb-3">Melyik alkalmazás használja</h2>
+            <UsageTable usage={usage} apps={data.apps} />
+          </section>
+
+          {sources.length > 0 && (
+            <section>
+              <h2 className="mb-3">Források</h2>
+              <SourceList slugs={sources} sources={data.sources} />
+            </section>
+          )}
+
+          {near.length > 0 && (
+            <section>
+              <h2 className="mb-3">Egy lépéssel arrébb</h2>
+              <ul>{near.map(({ id }) => <EndpointRow key={id} entry={rows.get(id)!} />)}</ul>
+            </section>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}

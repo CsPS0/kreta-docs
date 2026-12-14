@@ -10,7 +10,7 @@ describe("Label", () => {
   test.each([
     [<Label key="" kind="effect" value="read" />, "olvasás"],
     [<Label key="" kind="effect" value="write" />, "módosítás"],
-    [<Label key="" kind="effect" value="unknown" />, "nem ismert"],
+    [<Label key="" kind="effect" value="unknown" />, "hatása nem ismert"],
     [<Label key="" kind="confidence" value="verified" />, "ellenőrzött"],
     [<Label key="" kind="confidence" value="multiple" />, "több forrás"],
     [<Label key="" kind="confidence" value="single" />, "egy forrás"],

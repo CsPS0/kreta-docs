@@ -1,0 +1,96 @@
+import Link from "next/link";
+import type { App, Usage } from "@kreta-docs/schema";
+import { DataText } from "./DataText";
+import { EvidenceLink } from "./EvidenceLink";
+import { Label } from "./Label";
+import { StackedTable, type Column } from "./StackedTable";
+import { WhyText } from "./WhyText";
+
+const STATES: readonly (readonly [Usage["state"], string])[] = [
+  ["called", "Hívják"],
+  ["unchecked", "Benne van a kódjukban, de még nem néztük meg, hogyan hívják"],
+  ["defined-only", "Benne van, de nem hívják"],
+  ["docs-only", "Csak a leírásukban szerepel"],
+];
+
+const SHOWN = 8;
+
+type Row = { usage: Usage; app: App };
+
+/** The projects that know an endpoint, by what they do with it. After the first eight the rest is folded. */
+export function UsageTable({ usage, apps }: { usage: readonly Usage[]; apps: readonly App[] }) {
+  const rows = usage
+    .map((u): Row => {
+      const app = apps.find(({ slug }) => slug === u.app);
+      if (!app) throw new Error(`There is no app "${u.app}"`);
+      return { usage: u, app };
+    })
+    .sort((a, b) => a.app.name.localeCompare(b.app.name, "hu"));
+
+  return (
+    <>
+      {usage.every(({ state }) => state === "docs-only") && (
+        <p>Egyik átnézett alkalmazás kódjában sem találtuk meg.</p>
+      )}
+      {STATES.map(([state, heading]) => {
+        const own = rows.filter((row) => row.usage.state === state);
+        if (own.length === 0) return null;
+        const columns = columnsFor(own);
+        return (
+          <section key={state} className="mt-6">
+            <h3 className="mb-2">{heading} ({own.length})</h3>
+            <StackedTable columns={columns} rows={own.slice(0, SHOWN)} />
+            {own.length > SHOWN && (
+              <details className="mt-2">
+                <summary className="w-fit cursor-pointer py-2.5 font-bold text-link hover:underline">
+                  További {own.length - SHOWN} projekt
+                </summary>
+                <StackedTable columns={columns} rows={own.slice(SHOWN)} />
+              </details>
+            )}
+          </section>
+        );
+      })}
+    </>
+  );
+}
+
+/** A column that would be empty in every row is left out. */
+function columnsFor(rows: readonly Row[]): Column<Row>[] {
+  const methods = rows.some(({ usage }) => usage.method !== "unknown");
+  const uses = rows.some(({ usage }) => usage.how !== undefined || usage.why !== undefined);
+  return [
+    { head: "Projekt", width: uses ? "sm:w-[24%]" : "sm:w-[40%]", cell: ({ app }) => <Project app={app} /> },
+    ...(methods ? [{ head: "Módszer", width: "sm:w-[6.5rem]", cell: ({ usage }: Row) => <Label kind="method" value={usage.method} /> }] : []),
+    ...(uses ? [{ head: "Mire használja", cell: ({ usage }: Row) => <Use usage={usage} /> }] : []),
+    { head: "Hol a kódban", width: uses ? "sm:w-[27%]" : "", cell: ({ usage, app }) => <Places usage={usage} app={app} /> },
+  ];
+}
+
+function Project({ app }: { app: App }) {
+  return (
+    <>
+      <Link href={`/alkalmazasok/${app.slug}`} prefetch={false} className="font-bold max-sm:inline-flex max-sm:min-h-touch max-sm:items-center">
+        {app.name}
+      </Link>
+      <span className="block text-small text-soft">{app.repo}</span>
+    </>
+  );
+}
+
+function Use({ usage }: { usage: Usage }) {
+  return (
+    <>
+      {usage.how !== undefined && <p><DataText text={usage.how} /></p>}
+      {usage.why && <WhyText why={usage.why} />}
+    </>
+  );
+}
+
+function Places({ usage, app }: Row) {
+  return (
+    <ul className="max-sm:flex max-sm:flex-wrap max-sm:gap-x-5">
+      {usage.evidence.map((evidence, i) => <li key={i}><EvidenceLink app={app} evidence={evidence} /></li>)}
+    </ul>
+  );
+}

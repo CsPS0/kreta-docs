@@ -24,7 +24,7 @@ const Bars = ({ filled }: { filled: 0 | 1 | 2 }) => [0, 1].map((i) => (
 const EFFECT: Record<Operation["effect"], Look> = {
   read: { text: "olvasás", mark: <Round /> },
   write: { text: "módosítás", mark: <Square />, tone: "font-bold text-red" },
-  unknown: { text: "nem ismert", mark: <Round className="border-dashed" /> },
+  unknown: { text: "hatása nem ismert", mark: <Round className="border-dashed" /> },
 };
 
 const CONFIDENCE: Record<Confidence, Look> = {
@@ -55,7 +55,7 @@ function lookOf(props: Exclude<Props, { kind: "method" }>): Look {
 /** The words of a label alone, for places that hold only text, such as an <option>. */
 export const wordsOf = (props: Exclude<Props, { kind: "method" }>): string => lookOf(props).text;
 
-/** The only place where values from the data become Hungarian words. Group names are in lib/groups.ts. */
+/** The words for values from the data, as small labels. Group names are in lib/groups.ts. */
 export function Label(props: Props) {
   if (props.kind === "method") return <MethodBox method={props.value} />;
   const { text, mark, tone = "" } = lookOf(props);
