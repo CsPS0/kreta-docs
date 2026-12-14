@@ -78,7 +78,7 @@ bun test
 node apps/site/scripts/check-contrast.mjs
 ```
 
-A `bun test` előtt futtasd le a `bun run build` parancsot: az oldal tesztjei az elkészült oldalt olvassák. A CI (`.github/workflows/ci.yml`) ugyanezt futtatja. A CI nem használ titkot, és nem küld kérést KRÉTA-szervernek. A letöltött tárolókat igénylő tesztek a `.cache` mappa nélkül korán visszatérnek, és sikeresnek számítanak.
+A `bun test` előtt futtasd le a `bun run build` parancsot: az oldal tesztjei az elkészült oldalt olvassák. A CI (`.github/workflows/ci.yml`) ugyanezt futtatja. A CI nem használ titkot, és nem küld kérést KRÉTA-szervernek. A letöltött tárolókat igénylő tesztek a `.cache` mappa nélkül nem csinálnak semmit, és sikeresnek számítanak.
 
 ## Commit
 

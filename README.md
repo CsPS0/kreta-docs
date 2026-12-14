@@ -31,7 +31,9 @@ bun run collect evidence                 # a bizonyíték-sorok ellenőrzése
 bun run collect report --only <tároló>   # mi változott a tárolók legújabb kódjában
 ```
 
-A `report` parancs csak kiír: új címeket, már nem található címeket és elmozdult sorokat. A `data/` mappához nem nyúl, és a rögzített letöltésekhez sem (a legújabb kód a `.cache/newest` mappába kerül).
+A `report` parancs csak kiír: új címeket, már nem található címeket és elmozdult sorokat. A `data/` mappához nem nyúl, és a rögzített letöltésekhez sem (a legújabb kód a `.cache/newest` mappába kerül). A kézzel felvett címek (`data/manual.yaml`) változását csak részben látja.
+
+A Windowson épített oldal működik, de a böngésző konzoljában 404-es hibák jelennek meg: a Next.js ott más néven menti az előre betöltött fájlokat. Linuxon ez nem fordul elő.
 
 ## Hol vannak az adatok
 
