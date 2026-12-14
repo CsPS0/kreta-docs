@@ -89,14 +89,14 @@ usage:
   - app: folio
     method: GET
     state: called
-    how: Webnézetben nyitja meg ezt a címet, ahonnan a Kréta belépő oldala jelenik meg.
+    how: Rejtett webnézetben nyitja meg ezt a címet, és a megjelenő belépő oldalt a saját űrlapján megadott adatokkal tölti ki.
     evidence:
       - file: folio_mobile_ui/lib/screens/login/kreten_login.dart
-        line: 57
-      - file: folio_mobile_ui/lib/screens/login/kreten_login.dart
-        line: 178
-      - file: folio_mobile_ui/lib/screens/login/kreten_login.dart
         line: 390
+      - file: folio_mobile_ui/lib/screens/login/kreten_login.dart
+        line: 562
+      - file: folio_mobile_ui/lib/screens/login/login_screen.dart
+        line: 792
   - app: kreta
     method: GET
     state: called

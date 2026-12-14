@@ -11,4 +11,5 @@ statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem áll
 license: BSD-3-Clause
 lastActive: "2021-09-29"
 login: Jelszavas belépés egyszer használatos értékkel. Megújítás helyett a tárolt adatokkal lép be újra.
+loginWays: [password]
 summary: Dart csomag a Kréta kéréseihez és adatmodelljeihez; külön leírás nincs hozzá.

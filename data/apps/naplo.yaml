@@ -11,4 +11,5 @@ statusReason: A README a készítők beszámolója szerint az eKréta Zrt. szerz
 license: GPL-3.0
 lastActive: "2021-01-26"
 login: Jelszavas belépés tanároknak, külön tokennel a naplóhoz és az e-ügyintézéshez. Mindkettőt a frissítő tokennel újítja meg.
+loginWays: [password]
 summary: Tanároknak szóló, független e-napló alkalmazás a Kréta tanári funkcióihoz.

@@ -11,4 +11,5 @@ statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem áll
 license: MIT
 lastActive: "2026-04-24"
 login: Saját űrlapján kéri a nevet és a jelszót, majd ezekkel végigmegy a Kréta belépő oldalán, és PKCE értékkel kap tokent. A tokent a frissítő tokennel újítja meg.
+loginWays: [form]
 summary: Flask alkalmazás, amely a Kréta bejelentett dolgozatait iCalendar naptárrá szinkronizálja.

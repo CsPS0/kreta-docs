@@ -30,6 +30,10 @@ operations:
         in: body
         required: unknown
         note: A kliensek refresh_token értékkel küldik.
+      - name: Content-Type
+        in: header
+        required: unknown
+        note: application/x-www-form-urlencoded
     responseNote: A válasz tartalma nem ismert, a források nem írják le. A pala a 200-as és a 204-es állapotkódot is sikernek veszi.
     errors: []
 usage:

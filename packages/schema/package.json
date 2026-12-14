@@ -8,5 +8,8 @@
   "dependencies": {
     "yaml": "^2.8.0",
     "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@seriousme/openapi-schema-validator": "^2.12.0"
   }
 }

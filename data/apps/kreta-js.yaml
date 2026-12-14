@@ -11,4 +11,5 @@ statusReason: Az archivált állapot és a 2024-es utolsó kiadás önmagában n
 license: MIT
 lastActive: "2024-03-31"
 login: Jelszavas belépés egyszer használatos értékkel. A megújításra és a visszavonásra külön függvény szolgál.
+loginWays: [password]
 summary: TypeScript modul a tanulói, gondviselői és tanári Kréta API-hoz.

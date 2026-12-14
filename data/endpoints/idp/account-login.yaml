@@ -6,7 +6,7 @@ address: confirmed
 title: Belépő oldal és űrlap
 summary: GET kérésre a Kréta belépő oldalát adja, POST kéréssel a kitöltött űrlap küldhető el. Sikeres belépés után a ReturnUrl mezőben megadott cím adja ki a kódot.
 why:
-  text: A kóddal és PKCE értékkel végzett belépések mind ezen az oldalon mennek át. A webnézetet nyitó alkalmazások a felhasználóra hagyják a kitöltést, a saját űrlapot mutatók maguk küldik el az adatokat.
+  text: A kóddal és PKCE értékkel végzett belépések mind ezen az oldalon mennek át. A Kréta oldalát megmutató alkalmazások a felhasználóra hagyják a kitöltést, a saját űrlapot mutatók maguk küldik el az adatokat.
   origin: our-reading
 quirks:
   - Az oldal címe többnyire /Account/Login, az űrlapé /account/login alakban szerepel a kódokban; a források mindkét írásmódot működőként használják.
@@ -66,6 +66,10 @@ operations:
         in: body
         required: unknown
         note: A pala küldi, login értékkel.
+      - name: Content-Type
+        in: header
+        required: unknown
+        note: application/x-www-form-urlencoded
     responseNote: Sikeres belépés után átirányítás a ReturnUrl címre vagy a kétfaktoros oldalra, de több kliens szerint 200-as válasz is jöhet; ilyenkor a ReturnUrl címet külön kell lekérni. Hibás adatnál is 200-as HTML oldal jön, benne az űrlappal.
     errors:
       - "200 a belépő űrlappal: hibás név, jelszó vagy iskolakód. A 200 önmagában nem jelent hibát; a kreta-ical és a kreta-recap az oldal hibaüzenetét keresi meg."
@@ -141,6 +145,15 @@ usage:
         line: 203
       - file: manifest.json
         line: 87
+  - app: folio
+    method: POST
+    state: called
+    how: A rejtett webnézetben megjelenő űrlapot a saját űrlapján megadott névvel, jelszóval és iskolával tölti ki, és rákattint az elküldésre. A cím nincs a kódban, a belépés átirányítása vezet ide.
+    evidence:
+      - file: folio_mobile_ui/lib/screens/login/kreten_login.dart
+        line: 568
+      - file: folio_mobile_ui/lib/screens/login/kreten_login.dart
+        line: 584
   - app: folio-extension
     method: POST
     state: called
@@ -397,6 +410,15 @@ usage:
         line: 417
       - file: kreta_api.py
         line: 430
+  - app: tinta
+    method: POST
+    state: defined-only
+    how: A korábbi, saját űrlapos belépés kitöltené és elküldené ezt az űrlapot is, de azt a képernyőt már semmi nem nyitja meg.
+    evidence:
+      - file: folio_mobile_ui/lib/screens/login/kreten_login.dart
+        line: 680
+      - file: folio_mobile_ui/lib/screens/login/kreten_login.dart
+        line: 672
   - app: tinta-naplo
     method: GET
     state: called

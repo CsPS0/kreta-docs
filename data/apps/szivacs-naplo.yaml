@@ -11,4 +11,5 @@ statusReason: A szerző saját beszámolója szerint (README, 2019) a Kréta old
 license: BSD-2-Clause
 lastActive: "2020-01-28"
 login: Az iskola saját címén (/idp/api/v1/Token), névvel és jelszóval kér tokent. Megújítás helyett a tárolt adatokkal kér új tokent.
+loginWays: [password]
 summary: Flutter alapú, többplatformos e-napló kliens, amelynek fejlesztését a szerző leállította.
