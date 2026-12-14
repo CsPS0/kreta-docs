@@ -1,0 +1,44 @@
+import type { Dataset, HistoryEvent } from "@kreta-docs/schema";
+
+export type Kind = HistoryEvent["kind"];
+
+/** A history entry as the pages show it: `apps` holds only projects that have a page of their own. */
+export type HistoryItem = Omit<HistoryEvent, "apps"> & { apps: { slug: string; name: string }[] };
+
+/** In the order the filter offers them. */
+const KINDS: Kind[] = ["kreta", "api", "app"];
+
+export function historyOf(ds: Dataset): HistoryItem[] {
+  const names = new Map(ds.apps.map(({ slug, name }) => [slug, name]));
+  return (ds.history ?? []).map((event) => ({
+    ...event,
+    apps: (event.apps ?? []).flatMap((slug) => {
+      const name = names.get(slug);
+      return name === undefined ? [] : [{ slug, name }];
+    }),
+  }));
+}
+
+export function kindCounts(items: readonly HistoryItem[]): [Kind, number][] {
+  return KINDS.map((kind) => [kind, items.filter((item) => item.kind === kind).length]);
+}
+
+/** The kinds in an address, for example "?szures=kreta,api". None means all of them. */
+export function readKinds(query: string): Kind[] {
+  const asked = (new URLSearchParams(query).get("szures") ?? "").split(",");
+  return KINDS.filter((kind) => asked.includes(kind));
+}
+
+export const writeKinds = (kinds: readonly Kind[]): string =>
+  kinds.length === 0 ? "" : `?szures=${KINDS.filter((kind) => kinds.includes(kind)).join(",")}`;
+
+/** The entries of the given kinds under their years, in the order they come in. */
+export function byYear(items: readonly HistoryItem[], kinds: readonly Kind[]): { year: string; items: HistoryItem[] }[] {
+  const years = new Map<string, HistoryItem[]>();
+  for (const item of items) {
+    if (kinds.length > 0 && !kinds.includes(item.kind)) continue;
+    const year = item.date.slice(0, 4);
+    years.set(year, [...(years.get(year) ?? []), item]);
+  }
+  return [...years].map(([year, items]) => ({ year, items }));
+}

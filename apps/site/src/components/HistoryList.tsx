@@ -1,0 +1,51 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
+import { currentQuery, replaceQuery, subscribeToQuery } from "@/lib/address-bar";
+import { byYear, kindCounts, readKinds, writeKinds, type HistoryItem } from "@/lib/history";
+import { AddressWatch } from "./AddressWatch";
+import { HistoryEntry } from "./HistoryEntry";
+import { Mark, wordsOf } from "./Label";
+
+/** The timeline with its filter. The filter lives in the address; the built page has none and holds everything. */
+export function HistoryList({ items }: { items: readonly HistoryItem[] }) {
+  const kinds = readKinds(useSyncExternalStore(subscribeToQuery, currentQuery, () => ""));
+  const years = byYear(items, kinds);
+  const shown = years.reduce((sum, year) => sum + year.items.length, 0);
+  return (
+    <>
+      <AddressWatch />
+      <form aria-label="Szűrés" onSubmit={(e) => e.preventDefault()} className="needs-script mt-5">
+        <fieldset className="flex flex-wrap gap-x-7">
+          <legend className="font-bold">Mi látszódjon?</legend>
+          {kindCounts(items).map(([kind, count]) => (
+            <label key={kind} className="flex min-h-touch cursor-pointer items-center gap-2.5">
+              <input
+                type="checkbox"
+                checked={kinds.includes(kind)}
+                onChange={(e) => replaceQuery(writeKinds(e.target.checked ? [...kinds, kind] : kinds.filter((k) => k !== kind)))}
+                className="size-[1.1rem] flex-none accent-link"
+              />
+              <Mark kind="history" value={kind} />
+              {wordsOf({ kind: "history", value: kind })}
+              <span className="tabular-nums text-soft">{count}</span>
+            </label>
+          ))}
+        </fieldset>
+      </form>
+      <p role="status" className="mt-2 text-soft">
+        {shown === items.length ? `Mind a ${shown} bejegyzés` : `${shown} bejegyzés a ${items.length} közül`}
+      </p>
+      <ol className="relative mt-8 before:absolute before:bottom-0 before:left-[11px] before:top-0 before:w-0.5 before:bg-line lg:before:left-[calc(9.75rem+11px)]">
+        {years.map(({ year, items }) => (
+          <li key={year}>
+            <h2 className="relative mb-6 w-fit rounded-control bg-board px-3 py-1 tabular-nums text-chalk lg:ml-[10.5rem] lg:-translate-x-1/2">
+              {year}
+            </h2>
+            <ol>{items.map((item) => <HistoryEntry key={item.date + item.title} item={item} />)}</ol>
+          </li>
+        ))}
+      </ol>
+    </>
+  );
+}

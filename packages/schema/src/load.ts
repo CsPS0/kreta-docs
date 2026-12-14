@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { parse } from "yaml";
 import { z } from "zod";
 import {
-  AppSchema, EndpointSchema, FieldListSchema, type FieldList, LeftOutSchema, SourceSchema,
+  AppSchema, EndpointSchema, FieldListSchema, type FieldList, HistoryEventSchema, LeftOutSchema, SourceSchema,
   type Dataset,
 } from "./types.ts";
 
@@ -109,10 +109,12 @@ export function loadDataset(root: string): Dataset {
   }
   fields.sort((a, b) => byCode(a.name, b.name));
   const leftOut = readList("left-out.yaml", LeftOutSchema).sort((a, b) => byCode(a.path, b.path));
+  // Not sorted here: the check wants the file itself to be in order.
+  const history = readList("history.yaml", HistoryEventSchema);
 
   if (problems.length) throw new DataError(problems);
 
   endpoints.sort((a, b) => byCode(a.id, b.id));
   apps.sort((a, b) => byCode(a.slug, b.slug));
-  return { endpoints, apps, sources, fields, fieldFiles, leftOut };
+  return { endpoints, apps, sources, fields, fieldFiles, leftOut, history };
 }
