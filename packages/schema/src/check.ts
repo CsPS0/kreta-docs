@@ -1,3 +1,4 @@
+import { checkHistory, HISTORY_FILE } from "./check-history.ts";
 import { excludedKey, type Dataset, type Endpoint, type FieldList, type Group, type Why } from "./types.ts";
 
 export type Problem = { file: string; message: string };
@@ -144,7 +145,13 @@ function checkExcluded(ds: Dataset, apps: Set<string>, targets: [string, unknown
   return problems;
 }
 
-export function checkDataset(ds: Dataset): Problem[] {
+/** The day here, not in UTC, or an entry written just after midnight would be in the future. */
+function localToday(): string {
+  const now = new Date();
+  return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
+}
+
+export function checkDataset(ds: Dataset, today = localToday()): Problem[] {
   const problems: Problem[] = [];
   const apps = new Set(ds.apps.map((a) => a.slug));
   const sources = new Set(ds.sources.map((s) => s.slug));
@@ -172,6 +179,13 @@ export function checkDataset(ds: Dataset): Problem[] {
     });
   }
 
+  for (const { slug, login, loginWays } of ds.apps) {
+    const add = (message: string) => problems.push({ file: `apps/${slug}.yaml`, message });
+    if (login !== undefined && !loginWays?.length) add("login: loginWays must name at least one way");
+    if (login === undefined && loginWays !== undefined) add("loginWays: the login text is missing");
+    if (new Set(loginWays).size < (loginWays?.length ?? 0)) add("loginWays: a way is named twice");
+  }
+
   const byPath = new Map<string, Endpoint[]>();
   for (const e of ds.endpoints) {
     const key = normalizedPath(e.path);
@@ -188,6 +202,7 @@ export function checkDataset(ds: Dataset): Problem[] {
   }
 
   problems.push(...checkFieldLists(ds));
+  problems.push(...checkHistory(ds, today));
 
   const targets: [string, unknown][] = [
     ...ds.endpoints.map((e): [string, unknown] => [fileOf(e), e]),
@@ -195,6 +210,7 @@ export function checkDataset(ds: Dataset): Problem[] {
     ["sources.yaml", ds.sources],
     ...ds.fields.map((l): [string, unknown] => [ds.fieldFiles?.[l.name] ?? "fields", l]),
     ["left-out.yaml", ds.leftOut],
+    [HISTORY_FILE, ds.history ?? []],
   ];
   for (const [file, value] of targets)
     forEachText(value, "", (text, path) => {

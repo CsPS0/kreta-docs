@@ -11,4 +11,5 @@ statusReason: A tároló egy tükör; a README sem írja, hogy működik-e, és 
 license: CC-BY-NC-SA-4.0
 lastActive: "2026-12-13"
 login: Webnézetben nyitja meg a Kréta belépő oldalát, és PKCE értékkel váltja tokenre a kapott kódot. A tokent a frissítő tokennel újítja meg.
+loginWays: [page]
 summary: "Közösségi Flutter-alkalmazás tanulóknak: órarend, jegyek és személyre szabható felület a Kréta adataiból."

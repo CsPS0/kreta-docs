@@ -5,7 +5,7 @@
   "workspaces": ["packages/*", "scripts/*", "apps/*"],
   "scripts": {
     "test": "bun test",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && bun run --cwd apps/site typecheck",
     "check": "bun run packages/schema/src/cli.ts",
     "collect": "bun run scripts/collect/src/import.ts",
     "dev": "bun run --cwd apps/site dev",

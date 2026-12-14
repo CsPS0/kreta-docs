@@ -11,4 +11,5 @@ statusReason: Nem találtunk 2026-os kiadást vagy változásnaplót, és a READ
 license: GPL-3.0
 lastActive: "2021-03-26"
 login: "Jelszavas belépés: névvel és jelszóval kér tokent. Nem újítja meg, minden indításkor új tokent kér."
+loginWays: [password]
 summary: Terminálban futó, Pythonban írt kliens jegyek, friss bejegyzések és órarend megtekintésére.

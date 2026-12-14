@@ -292,3 +292,20 @@ test("one app may have a usage for each method of an endpoint", () => {
   });
   expect(checkDataset(ds)).toEqual([]);
 });
+
+describe("the ways an app signs in", () => {
+  const withLogin = (over: object) =>
+    checkDataset(dataset({ apps: [{ ...app("a", "f"), ...over }] })).map((p) => `${p.file}: ${p.message}`);
+
+  test("stand next to the sentence about its login", () => {
+    expect(withLogin({})).toEqual([]);
+    expect(withLogin({ login: "Így lép be.", loginWays: ["page", "form"] })).toEqual([]);
+  });
+
+  test("are an error without the sentence, when missing, empty or said twice", () => {
+    expect(withLogin({ login: "Így lép be." })).toEqual(["apps/a.yaml: login: loginWays must name at least one way"]);
+    expect(withLogin({ login: "Így lép be.", loginWays: [] })).toEqual(["apps/a.yaml: login: loginWays must name at least one way"]);
+    expect(withLogin({ loginWays: ["page"] })).toEqual(["apps/a.yaml: loginWays: the login text is missing"]);
+    expect(withLogin({ login: "Így lép be.", loginWays: ["page", "page"] })).toEqual(["apps/a.yaml: loginWays: a way is named twice"]);
+  });
+});

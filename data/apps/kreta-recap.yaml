@@ -11,4 +11,5 @@ statusReason: Nem találtunk 2026-os kiadást vagy változásnaplót, és a READ
 license: MIT
 lastActive: "2026-11-05"
 login: Saját űrlapján kéri a nevet és a jelszót, majd ezekkel végigmegy a Kréta belépő oldalán, és PKCE értékkel kap tokent. Megújítás nincs benne.
+loginWays: [form]
 summary: Webalkalmazás, amely a tanév jegyeiből és dolgozataiból lapozható, megosztható összefoglalót készít.

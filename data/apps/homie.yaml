@@ -11,4 +11,5 @@ statusReason: Nem találtunk 2026-os kiadást vagy változásnaplót, és a READ
 license: null
 lastActive: "2020-09-28"
 login: Jelszavas belépés a beállításfájlban tárolt adatokkal. Megújítás nincs, minden futáskor új tokent kér.
+loginWays: [password]
 summary: Parancssoros Dart program, amely a Google Classroom és a Kréta feladatait Todoist feladatlistába szinkronizálja.

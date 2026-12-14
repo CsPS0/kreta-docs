@@ -11,4 +11,5 @@ statusReason: Az utolsó kiadása 2025-11-03-án volt; 2026-ból nem találtunk 
 license: AGPL-3.0
 lastActive: "2026-06-25"
 login: Webnézetben nyitja meg a Kréta belépő oldalát, és PKCE értékkel váltja tokenre a kapott kódot. A tokent a frissítő tokennel újítja meg.
+loginWays: [page]
 summary: Flutter alapú, nem hivatalos e-napló alkalmazás tanulóknak, a reFilc folytatása.

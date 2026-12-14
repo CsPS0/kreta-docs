@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import type { Dataset, Endpoint, Evidence } from "@kreta-docs/schema";
-import { checkAccounted, checkApps, checkEvidence, checkExcludedFiles, checkManual } from "../src/evidence.ts";
+import { checkAccounted, checkApps, checkCodeRefs, checkEvidence, checkExcludedFiles, checkManual } from "../src/evidence.ts";
 import type { Manual } from "../src/manual.ts";
 
 const work = mkdtempSync(join(tmpdir(), "collect-evidence-"));
@@ -253,4 +253,33 @@ describe("excluded files", () => {
   test("an app that is not checked out is not reported", () => {
     expect(checkExcludedFiles({ ...ds(endpoint([])), excluded: [{ app: "nowhere", file: "a.js", reason: "r" }] }, repoDir)).toEqual([]);
   });
+});
+
+describe("checkCodeRefs", () => {
+  const data = (): Dataset => ({
+    ...ds(endpoint([])),
+    apps: [{ slug: "alpha" }, { slug: "ghost" }] as never,
+    excluded: [{ app: "alpha", file: "Secret.js", reason: "r" }],
+  });
+  const messages = (...refs: [string, string, number, string][]) => checkCodeRefs({ a: refs }, data(), repoDir).map((p) => p.message);
+
+  test("a line that holds the text is fine", () =>
+    expect(messages(["alpha", "api.js", 2, "Sajat/Ertekelesek"])).toEqual([]));
+
+  test("a line that holds something else, or is not there", () => {
+    expect(messages(["alpha", "api.js", 1, "Sajat/Ertekelesek"])).toEqual(['a[0]: alpha api.js:1 does not hold "Sajat/Ertekelesek"']);
+    expect(messages(["alpha", "api.js", 99, "x"])).toEqual(['a[0]: alpha api.js:99 does not hold "x"']);
+    expect(messages(["alpha", "nope.js", 1, "x"])).toEqual(["a[0]: alpha nope.js: the file does not exist"]);
+  });
+
+  test("an empty text would fit every line", () =>
+    expect(messages(["alpha", "api.js", 2, " "])).toEqual(["a[0]: alpha api.js:2 has no expected text"]));
+
+  test("an unknown app, and one that is not checked out", () => {
+    expect(messages(["beta-x", "api.js", 2, "x"])).toEqual(['a[0]: unknown app "beta-x"']);
+    expect(messages(["ghost", "api.js", 2, "x"])).toEqual(["a[0]: ghost api.js: the file does not exist"]);
+  });
+
+  test("an excluded file is refused without naming it", () =>
+    expect(messages(["alpha", "secret.js", 1, "x"])).toEqual(["a[0] (alpha): points to an excluded source"]));
 });

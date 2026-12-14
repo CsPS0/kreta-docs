@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { excludedKey, loadDataset, type Dataset, type Group, type Problem } from "@kreta-docs/schema";
+import { CODE_REFS, type CodeRef } from "../../../apps/site/src/lib/code-refs.ts";
 import { canonical } from "./canonical.ts";
 import { extract, repoText, type Hit } from "./extract.ts";
 import { keyOf, loadCorrections, type Correction } from "./import.ts";
@@ -198,6 +199,24 @@ export function checkExcludedFiles(ds: Dataset, repoDir: string): Problem[] {
       ? [{ file: "excluded-sources.yaml", message: `excluded[${i}] (${x.app}): the file does not exist in the checkout` }] : []);
 }
 
+/** Every line the text pages name as a source must hold the text that is expected there. */
+export function checkCodeRefs(refs: Record<string, readonly CodeRef[]>, ds: Dataset, repoDir: string): Problem[] {
+  const excluded = new Set(ds.excluded.map((x) => excludedKey(x.app, x.file)));
+  const messageOf = ([app, file, line, text]: CodeRef): string | null => {
+    if (!ds.apps.some((a) => a.slug === app)) return `: unknown app "${app}"`;
+    if (excluded.has(excludedKey(app, file))) return ` (${app}): points to an excluded source`;
+    if (text.trim() === "") return `: ${app} ${file}:${line} has no expected text`;
+    const full = join(repoDir, app, file);
+    if (!existsSync(full)) return `: ${app} ${file}: the file does not exist`;
+    const found = readFileSync(full, "utf8").split("\n")[line - 1];
+    return found?.includes(text) ? null : `: ${app} ${file}:${line} does not hold "${text}"`;
+  };
+  return Object.entries(refs).flatMap(([name, list]) => list.flatMap((ref, i) => {
+    const message = messageOf(ref);
+    return message === null ? [] : [{ file: "apps/site/src/lib/code-refs.ts", message: `${name}[${i}]${message}` }];
+  }));
+}
+
 export function runEvidence(args: { data: string; cache: string; group?: Group }) {
   const ds = loadDataset(args.data);
   const pins = loadRepos(args.data);
@@ -209,6 +228,7 @@ export function runEvidence(args: { data: string; cache: string; group?: Group }
     ...checkApps(ds, pins),
     ...checkExcludedFiles(ds, args.cache),
     ...checkEvidence(scoped, args.cache, pins, manual),
+    ...checkCodeRefs(CODE_REFS, ds, args.cache),
     ...checkManual(ds, g ? { ...manual, add: manual.add.filter((a) => a.group === g) } : manual, args.cache),
     ...(g ? [] : checkAccounted(ds, keys, loadCorrections(args.data))),
   ].map((p) => `${p.file}: ${p.message}`);

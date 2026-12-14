@@ -43,6 +43,10 @@ operations:
         in: body
         required: unknown
         note: Az oldalból kiolvasott ellenőrző érték.
+      - name: Content-Type
+        in: header
+        required: unknown
+        note: application/x-www-form-urlencoded (böngészői űrlapbeküldés)
     responseNote: A válasz nem ismert, a források nem írják le.
     errors: []
 usage:

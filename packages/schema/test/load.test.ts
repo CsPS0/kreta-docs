@@ -32,7 +32,23 @@ test("unknown keys are errors and name the key", () => {
 
 test("a missing folder is an empty dataset", () => {
   const ds = loadDataset(fixture("does-not-exist"));
-  expect(ds).toEqual({ endpoints: [], apps: [], sources: [], fields: [], fieldFiles: {}, leftOut: [], excluded: [], manualFiles: [] });
+  expect(ds).toEqual({ endpoints: [], apps: [], sources: [], fields: [], fieldFiles: {}, leftOut: [], history: [], excluded: [], manualFiles: [] });
+});
+
+test("history.yaml is read in the order of the file", () => {
+  expect(loadDataset(fixture("order")).history).toEqual([
+    { date: "2022-11", kind: "api", title: "Második", text: "Szöveg.", apps: ["demo-app"], note: "Megjegyzés.",
+      sources: [{ title: "Forrás", url: "https://example.invalid/b", readOn: "2026-01-01" }] },
+    { date: "2022", kind: "kreta", title: "Első", text: "Szöveg.",
+      sources: [{ title: "Forrás", url: "https://example.invalid/a", readOn: "2026-01-01" }] },
+  ]);
+});
+
+test("a history entry needs a known kind, a source and no extra key", () => {
+  const load = () => loadDataset(fixture("bad-history"));
+  expect(load).toThrow(/history\.yaml: 0\.kind/);
+  expect(load).toThrow(/history\.yaml: 0\.sources/);
+  expect(load).toThrow(/history\.yaml: 1.*surprise/);
 });
 
 test("the group must match the folder", () => {
