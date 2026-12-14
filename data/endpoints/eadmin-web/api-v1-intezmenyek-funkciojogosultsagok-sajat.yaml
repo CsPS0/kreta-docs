@@ -2,25 +2,39 @@ id: eadmin-web/api-v1-intezmenyek-funkciojogosultsagok-sajat
 group: eadmin-web
 host: eugyintezes.e-kreta.hu
 path: /api/v1/intezmenyek/funkciojogosultsagok/sajat
-address: assumed
-quirks: []
+address: confirmed
+title: Funkciójogosultságok
+summary: "A felhasználó funkcióhoz kötött jogosultságait adja: funkció és hogy van-e rá joga."
+why:
+  text: A kliens ebből tudja, mely funkciókat (pl. üzenetküldés) kínálhat fel.
+  origin: our-reading
+quirks:
+  - "A(z) kreta-student-ios-app és webkreta a címet a `bff` munkamenet-sütivel és az `X-CSRF: 1` fejléccel hívja (az e-ügyintézés böngészős bejelentkezése után); hogy Bearer-tokennel is elérhető-e, nem ismert."
+  - A webkreta a `funkcio` mezőt szövegként vagy `kod`/`nev` mezős objektumként is elfogadja.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: X-CSRF
+        in: header
+        required: true
+        note: Értéke 1 (webkreta, kreta-student-ios-app).
+    response: EadminWebFunkcioJog[]
     errors: []
 usage:
   - app: kreta-student-ios-app
-    method: unknown
+    method: GET
     state: docs-only
+    how: A dokumentáció a böngészős munkamenetből rögzített kérésként írja le; az alkalmazás kódja nem hívja.
     evidence:
       - file: api-docs/endpoints.md
         line: 118
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A könyvtár `capabilities` függvénye (a modulokkal együtt); magában a tárban nem hívja semmi.
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 7

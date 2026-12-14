@@ -3,26 +3,46 @@ group: eadmin-web
 host: eugyintezes.e-kreta.hu
 path: /api/bff/user
 address: confirmed
-quirks: []
+title: A munkamenet felhasználója
+summary: A bejelentkezett felhasználó azonosítási állításait (claim) adja listaként, a munkamenet lejárati idejével és a kijelentkezési címmel.
+why:
+  text: A kliensek ebből látják, él-e még a munkamenet, és ki a felhasználó.
+  origin: our-reading
+quirks:
+  - "A(z) kreta-student-ios-app és webkreta a címet a `bff` munkamenet-sütivel és az `X-CSRF: 1` fejléccel hívja (az e-ügyintézés böngészős bejelentkezése után); hogy Bearer-tokennel is elérhető-e, nem ismert."
+  - Az állítások között a `bff:session_expires_in` és a `bff:logout_url` is szerepel (kreta-student-ios-app dokumentációja).
+  - "A webkreta a listát az érvényes munkamenet jelének veszi: üres vagy nem lista válasznál lejártnak tekinti a munkamenetet."
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
-    errors: []
+    effect: read
+    params:
+      - name: X-CSRF
+        in: header
+        required: true
+        note: Értéke 1 (webkreta, kreta-student-ios-app).
+    response: EadminWebClaim[]
+    errors:
+      - Lejárt munkamenetnél a webkreta újra bejelentkezik.
 usage:
   - app: kreta-student-ios-app
-    method: unknown
+    method: GET
     state: docs-only
+    how: A dokumentáció a munkamenet lekérdezéseként írja le; a repó tesztkliense (`api-tester`) hívja, az alkalmazás nem.
     evidence:
       - file: api-docs/authentication.md
         line: 75
+      - file: api-tester/kreta_tester/client.py
+        line: 348
   - app: webkreta
     method: GET
-    state: unchecked
+    state: called
+    how: Minden e-ügyintézési kérés előtt megnézi, él-e a munkamenet (`authenticate`), és a profil adatait is ebből olvassa (`me`).
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 5
+      - file: src/eugyintezes/request.ts
+        line: 14
 sources:
   - kreta-student-ios-docs

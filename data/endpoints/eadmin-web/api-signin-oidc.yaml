@@ -3,18 +3,39 @@ group: eadmin-web
 host: eugyintezes.e-kreta.hu
 path: /api/signin-oidc
 address: confirmed
-quirks: []
+title: Bejelentkezés visszatérési címe
+summary: "Az engedélyezési kód visszatérési címe: beállítja a `bff` munkamenet-sütit, és átirányít az `/uzenetek` oldalra."
+why:
+  text: Ezzel válik érvényessé az e-ügyintézés böngészős munkamenete.
+  origin: our-reading
+quirks:
+  - "A(z) kreta-student-ios-app a címet a `bff` munkamenet-sütivel és az `X-CSRF: 1` fejléccel hívja (az e-ügyintézés böngészős bejelentkezése után); hogy Bearer-tokennel is elérhető-e, nem ismert."
+  - "Lekérdezési paraméterei: `code`, `scope`, `state`, `session_state`; ezeket az identitásszolgáltató tölti ki, a kliens nem állítja össze."
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: write
+    params:
+      - name: code
+        in: query
+        required: unknown
+      - name: scope
+        in: query
+        required: unknown
+      - name: state
+        in: query
+        required: unknown
+      - name: session_state
+        in: query
+        required: unknown
+    responseNote: 302 átirányítás az /uzenetek oldalra, törzs nélkül; a hívás munkamenetet hoz létre.
     errors: []
 usage:
   - app: kreta-student-ios-app
-    method: unknown
+    method: GET
     state: docs-only
+    how: A dokumentáció írja le az átirányítási láncban; az alkalmazás kódja nem állítja össze, a követés része a belépésnek.
     evidence:
       - file: api-docs/authentication.md
         line: 72
