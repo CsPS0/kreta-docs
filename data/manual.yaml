@@ -429,6 +429,7 @@ ignore:
 ignoreFiles:
   - {"app":"kreta-student-ios-app","file":"api-tester/kreta_tester/mock_server.py","reason":"A mock Kreta server for the tester: it shows what the tester fakes, not what the app requests."}
   - {"app":"rm2-vellum-packages","file":"tinta/dev/mini-kamu/server.py","reason":"A mock Kreta server for development, not a request to the real one."}
+  - {"app":"kreten-desktop","file":"crates/kreten-core/src/integration_tests.rs","reason":"A test against a mock server: it shows what the mock answers, not what the app requests. Its 6 endpoints all have other evidence."}
 docFiles:
   - {"app":"radir","file":"web/public/kreta-api/index.html","reason":"A page that documents the API; it describes addresses and does not request them."}
 appFiles:

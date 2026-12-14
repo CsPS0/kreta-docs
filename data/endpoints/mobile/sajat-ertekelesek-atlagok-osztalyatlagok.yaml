@@ -74,8 +74,6 @@ usage:
     method: unknown
     state: unchecked
     evidence:
-      - file: crates/kreten-core/src/integration_tests.rs
-        line: 343
       - file: crates/kreten-core/src/sync.rs
         line: 332
   - app: micr0softstore-kreten

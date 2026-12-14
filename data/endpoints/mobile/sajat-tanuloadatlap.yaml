@@ -128,8 +128,6 @@ usage:
     method: GET
     state: unchecked
     evidence:
-      - file: crates/kreten-core/src/integration_tests.rs
-        line: 401
       - file: crates/kreten-core/src/lib.rs
         line: 328
       - file: crates/kreten-core/src/sync.rs
