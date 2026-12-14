@@ -1,5 +1,5 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import {
   AppSchema, DataError, GroupSchema, LeftOutSchema, MethodSchema,
   type Evidence, type Group, type Method, type Usage,
@@ -194,7 +194,12 @@ export function assertNoHandWrittenText(dataDir: string): void {
     for (const group of readdirSync(root, { withFileTypes: true })) {
       if (!group.isDirectory()) continue;
       for (const f of readdirSync(join(root, group.name)).filter((n) => n.endsWith(".yaml")).sort()) {
-        const doc = parse(readFileSync(join(root, group.name, f), "utf8")) as { title?: unknown } | null;
+        let doc: { title?: unknown } | null;
+        try {
+          doc = parse(readFileSync(join(root, group.name, f), "utf8")) as { title?: unknown } | null;
+        } catch (e) {
+          throw new DataError([`endpoints/${group.name}/${f}: (file): ${(e as Error).message.split("\n")[0]}`]);
+        }
         if (typeof doc?.title === "string" && doc.title.trim() !== "") described.push(`${group.name}/${f}`);
       }
     }
@@ -214,7 +219,7 @@ export function importEndpoints(
   research: Research, repoDir: string, dataDir: string, options: { out?: string; force?: boolean } = {},
 ): ImportSummary {
   const outDir = options.out ?? dataDir;
-  if (options.out === undefined && !options.force) assertNoHandWrittenText(dataDir);
+  if ((options.out === undefined || resolve(options.out) === resolve(dataDir)) && !options.force) assertNoHandWrittenText(dataDir);
   const repos = loadRepos(dataDir);
   const bySlug = new Map(repos.map((r) => [r.slug, r]));
   const slugOf = new Map(repos.map((r) => [r.repo.replace("/", "_"), r.slug]));
@@ -516,7 +521,11 @@ function fail(lines: string[]): never {
   process.exit(1);
 }
 
-function parseArgs(argv: string[]) {
+export class UsageError extends Error {}
+
+const ONLY_FOR: Record<string, string[]> = { only: ["fetch"], research: ["import"], out: ["import"], force: ["import"], group: ["evidence"] };
+
+export function parseArgs(argv: string[]) {
   const [command, ...rest] = argv;
   const options = {
     data: join(ROOT, "data"),
@@ -527,21 +536,22 @@ function parseArgs(argv: string[]) {
     group: undefined as string | undefined,
   };
   let force = false;
-  if (!["fetch", "import", "evidence"].includes(command ?? "")) fail([USAGE]);
+  if (!["fetch", "import", "evidence"].includes(command ?? "")) throw new UsageError(USAGE);
   for (let i = 0; i < rest.length; i++) {
     const arg = rest[i]!;
-    if (arg === "--force") {
+    const name = arg.slice(2);
+    if (!arg.startsWith("--") || !(name in options || name === "force")) throw new UsageError(`Ismeretlen kapcsoló: ${arg}\n${USAGE}`);
+    if (ONLY_FOR[name] && !ONLY_FOR[name]!.includes(command!)) throw new UsageError(`A ${arg} kapcsoló nem használható a(z) ${command} parancsnál.\n${USAGE}`);
+    if (name === "force") {
       force = true;
       continue;
     }
-    const key = arg.slice(2) as keyof typeof options;
-    if (!arg.startsWith("--") || !(key in options)) fail([`Ismeretlen kapcsoló: ${arg}`, USAGE]);
     const value = rest[++i];
-    if (value === undefined) fail([`Hiányzik az érték: ${arg}`, USAGE]);
-    options[key] = value;
+    if (value === undefined) throw new UsageError(`Hiányzik az érték: ${arg}\n${USAGE}`);
+    options[name as keyof typeof options] = value;
   }
   if (options.group !== undefined && !GroupSchema.safeParse(options.group).success)
-    fail([`Ismeretlen csoport: ${options.group}`, `Csoportok: ${GroupSchema.options.join(", ")}`, USAGE]);
+    throw new UsageError(`Ismeretlen csoport: ${options.group}\nCsoportok: ${GroupSchema.options.join(", ")}\n${USAGE}`);
   return { command: command as "fetch" | "import" | "evidence", ...options, force };
 }
 
@@ -570,7 +580,13 @@ function runImport(args: Args) {
 }
 
 if (import.meta.main) {
-  const args = parseArgs(process.argv.slice(2));
+  let args: Args;
+  try {
+    args = parseArgs(process.argv.slice(2));
+  } catch (e) {
+    if (e instanceof UsageError) fail([e.message]);
+    throw e;
+  }
   try {
     if (args.command === "fetch") await runFetch(args);
     else if (args.command === "import") runImport(args);

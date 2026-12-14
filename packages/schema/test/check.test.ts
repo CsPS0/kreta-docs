@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { checkComplete, checkDataset, type Dataset, type Endpoint, type Operation } from "../src/index.ts";
+import { checkComplete, checkDataset, GroupSchema, type Dataset, type Endpoint, type Operation } from "../src/index.ts";
 import { app, dataset, endpoint, fieldList, source, usage } from "./helpers.ts";
 
 const op = (over: Partial<Operation> = {}): Operation => ({
@@ -221,4 +221,14 @@ describe("checkComplete usage rules by group", () => {
       expect.stringContaining("unchecked"),
     ]);
   });
+});
+
+test("only the eight named groups are relaxed; every other group is strict", () => {
+  const relaxed = ["dkt", "dkt-mobil", "dkt-web", "teacher", "web", "global", "config", "legacy"];
+  for (const group of GroupSchema.options) {
+    const e = ep({ id: `${group}/x`, group, title: "T", summary: "S", why: { text: "w", origin: "our-reading" },
+      usage: [usage("a", { state: "unchecked" }), usage("b")] });
+    const found = checkComplete(base({ endpoints: [e] }), group).some((p) => p.message.includes("unchecked"));
+    expect([group, found]).toEqual([group, !relaxed.includes(group)]);
+  }
 });

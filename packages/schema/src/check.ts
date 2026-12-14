@@ -163,11 +163,11 @@ export function checkDataset(ds: Dataset): Problem[] {
   return problems;
 }
 
-const STRICT_GROUPS = new Set<Group>(["idp", "mobile", "eadmin", "eadmin-web"]);
+const RELAXED_GROUPS = new Set<Group>(["dkt", "dkt-mobil", "dkt-web", "teacher", "web", "global", "config", "legacy"]);
 
 /** The problems of each endpoint of the group, in order; an endpoint with none has an empty list. */
 export function checkCompleteByEndpoint(ds: Dataset, group: Group): { id: string; problems: Problem[] }[] {
-  const strict = STRICT_GROUPS.has(group);
+  const strict = !RELAXED_GROUPS.has(group);
   return ds.endpoints.filter((x) => x.group === group).map((e) => {
     const problems: Problem[] = [];
     const add = (message: string) => problems.push({ file: fileOf(e), message });

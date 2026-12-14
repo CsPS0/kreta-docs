@@ -3,18 +3,38 @@ group: web
 host: school
 path: /TanuloErtekeles/InformaciokFeljegyzesek/OpenFeljegyzesAdatok
 address: assumed
+addressNote: Csak az iOS app dokumentációjában szerepel (endpoints.md:91), kód nem hívja.
+title: Feljegyzés részletei
+summary: Egy feljegyzés részleteinek felugró ablaka HTML-ben.
+why:
+  text: A portál ezzel nyitja meg egy feljegyzés teljes szövegét; az iOS app nem használja.
+  origin: our-reading
 quirks: []
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: feljegyzesId
+        in: query
+        required: unknown
+        note: A feljegyzés azonosítója.
+      - name: tanuloId
+        in: query
+        required: unknown
+        note: A tanuló azonosítója.
+      - name: _
+        in: query
+        required: unknown
+        note: Időbélyeg a gyorsítótár ellen.
     errors: []
+    responseNote: HTML-felugró; mezői nem ismertek.
 usage:
   - app: kreta-student-ios-app
-    method: unknown
+    method: GET
     state: docs-only
+    how: Csak a dokumentációban szerepel; kód nem hívja.
     evidence:
       - file: api-docs/endpoints.md
         line: 91

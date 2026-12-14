@@ -2,20 +2,41 @@ id: web/comboboxhelperapi-gettantargylist
 group: web
 host: school
 path: /api/ComboBoxHelperApi/GetTantargyList
-address: assumed
-quirks: []
+address: confirmed
+title: Tantárgyak listája
+summary: A tantárgyakat adja listában (azonosító és név).
+why:
+  text: A tantárgyválasztó listák ebből töltődnek fel.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
+  - A webkreta `filter[logic]=and` paraméterrel kéri; a lista szűrése további paraméterekkel nem ismert.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: filter[logic]
+        in: query
+        required: unknown
+        note: and; a webkreta ezt küldi.
+      - name: X-Requested-With
+        in: header
+        required: unknown
+        note: XMLHttpRequest.
     errors: []
+    response: WebOpcio[]
 usage:
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Könyvtári metódus. A `lookups.subjects` hívás kéri le.
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 39
+      - file: src/gradebook/lookups.ts
+        line: 10
+      - file: src/gradebook/lookups.ts
+        line: 14
 sources: []

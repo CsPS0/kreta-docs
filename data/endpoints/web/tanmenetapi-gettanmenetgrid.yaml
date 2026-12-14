@@ -2,20 +2,35 @@ id: web/tanmenetapi-gettanmenetgrid
 group: web
 host: school
 path: /api/TanmenetApi/GetTanmenetGrid
-address: assumed
-quirks: []
+address: confirmed
+title: Tanmenetek rács
+summary: A tanmeneteket adja rácsban.
+why:
+  text: A tanári fiók a tanmenetek lekérdezéséhez használja.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
+  - Tanári fiókhoz tartozik, a webkreta tanári kliense használja.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: WebRacsKerdes
+        in: query
+        required: unknown
+        note: "Közös rácsparaméterek: sort, page, pageSize, group, filter, data és _ (időbélyeg a gyorsítótár ellen); lásd a WebRacsKerdes mezőlistát."
     errors: []
+    responseNote: Kendo-rács. A webkreta a sorokat átalakítás nélkül adja tovább, ezért a mezőneveket a kód nem mutatja.
 usage:
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Könyvtári metódus. A tanári kliens `curriculum` rácsa kéri le, kiegészítő paraméter nélkül.
     evidence:
       - file: src/gradebook/teacher/endpoints.ts
         line: 11
+      - file: src/gradebook/teacher/client.ts
+        line: 38
 sources: []

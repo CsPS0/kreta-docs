@@ -2,22 +2,48 @@ id: dkt-mobil/intezmenyek-tanulok-orak-hazifeladatok-beadasok-id-fajlok-vegleges
 group: dkt-mobil
 host: school
 path: /dktapi/mobil/intezmenyek/tanulok/orak/hazifeladatok/beadasok/{}/fajlok/veglegesites
-address: assumed
-quirks: []
+address: confirmed
+title: Feltöltött fájl csatolása
+summary: "A már feltöltött fájlt véglegesen a házi feladat beadásához csatolja: fájlazonosítóval, névvel és mérettel."
+why:
+  text: A fájl feltöltése után ezzel lesz a beadás része.
+  origin: our-reading
+quirks:
+  - "A fájl tartalmát nem ez a kérés viszi: a feltöltés külön lépés, a fajlId annak az eredménye."
 reviewed: false
 verified: null
 operations:
   - method: POST
-    effect: unknown
+    effect: write
     params:
-      - name: id
+      - name: apiKey
+        in: header
+        required: unknown
+        note: A kreta-api könyvtár alapértelmezetten küldi; az értéke a DktApi konstruktorának paramétere.
+      - name: Accept-Language
+        in: header
+        required: unknown
+        note: A könyvtár alapértelmezése hu-HU.
+      - name: beadas
         in: path
         required: true
+      - name: fajlId
+        in: body
+        required: unknown
+        note: Az ideiglenes tárba feltöltött fájl azonosítója.
+      - name: teljesFajlNev
+        in: body
+        required: unknown
+      - name: meretInBytes
+        in: body
+        required: unknown
+    responseNote: A könyvtár a válasz tartalmát (HttpContent) változtatás nélkül adja vissza.
     errors: []
 usage:
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: "Nyilvános könyvtári metódus: a kreta-api DktApi.saveHomeworkAttachment metódusa küldi (DktApi.cs:157); a hívó adja meg a kérés azonosítóit."
     evidence:
       - file: DktApi.cs
         line: 160

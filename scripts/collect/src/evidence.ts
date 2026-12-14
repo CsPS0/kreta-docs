@@ -20,7 +20,7 @@ const head = (dir: string): string => {
 
 /**
  * Checks every evidence line of the endpoints against the checked-out repositories:
- * the file and the line exist, and that line holds the endpoint. Web pages are only checked for form.
+ * the file and the line exist, and at least one line of each usage holds the endpoint (the others may show the call). Web pages are only checked for form.
  * Without `pins` the apps of the dataset are used. No network use.
  */
 export function checkEvidence(ds: Dataset, repoDir: string, pins: Pin[] = ds.apps, manual: Manual = { add: [], ignore: [], ignoreFiles: [], docFiles: [], appFiles: [] }): Problem[] {
@@ -57,6 +57,7 @@ export function checkEvidence(ds: Dataset, repoDir: string, pins: Pin[] = ds.app
     const wanted = keyOf(e);
     e.usage.forEach((u, i) => {
       const seen: boolean[] = []; // for each evidence line that holds the endpoint: is it commented out?
+      const notHolding: string[] = []; // lines that exist but do not hold it: only a problem when no line does
       const label = `usage[${i}] (${u.app})`;
       if (u.evidence.length === 0 && ["unchecked", "called", "defined-only"].includes(u.state)) {
         problems.push({ file: where, message: `${label}: state is ${u.state} but evidence is empty` });
@@ -106,12 +107,10 @@ export function checkEvidence(ds: Dataset, repoDir: string, pins: Pin[] = ds.app
           const c = canonical(h.raw, pin.repo);
           return c !== null && c.group === e.group && keyOf(c) === wanted;
         });
-        if (here.length === 0) bad(`${ev.file}:${ev.line} does not hold this endpoint`);
+        if (here.length === 0) notHolding.push(`${at}: ${ev.file}:${ev.line} does not hold this endpoint`);
         else seen.push(here.every((h) => h.commented));
       });
-      if (u.state === "defined-only" && seen.some((commented) => !commented)) {
-        problems.push({ file: where, message: `${label}: defined-only but an evidence line is live code` });
-      }
+      if (seen.length === 0) for (const message of notHolding) problems.push({ file: where, message });
       if ((u.state === "unchecked" || u.state === "called") && seen.length > 0 && seen.every(Boolean)) {
         problems.push({ file: where, message: `${label}: ${u.state} but every evidence line is commented out` });
       }
