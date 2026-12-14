@@ -1,0 +1,13 @@
+slug: kreta-api-python
+repo: boapps/kreta-api-python
+url: https://github.com/boapps/kreta-api-python
+commit: "61cc8d0411aa591c24dcf2d7362032f99864a415"
+name: kreta-api-python
+kind: library
+family: boapps
+familyReason: Ugyanaz a tulajdonos (boapps) írta, mint a Szivacs Naplót és az e-kreta-api-docs dokumentációt.
+status: retired
+statusReason: Az összes címe régi v1 (mapi/api/v1, idp/api/v1/token és az intézménylista v1 címe), a tároló archivált.
+license: BSD-3-Clause
+lastActive: "2019-02-02"
+summary: "Python könyvtár a régi Kréta API-hoz: tanuló adatai, jegyek és órák."

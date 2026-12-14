@@ -1,0 +1,13 @@
+slug: efilc
+repo: bru02/eFilc
+url: https://github.com/bru02/eFilc
+commit: "3ca6dfb032826767ba73c50c7ca72ffd5e2250c9"
+name: eFilc
+kind: app
+family: bru02
+familyReason: Ugyanaz a tulajdonos (bru02) írta, mint a neo-naplo alkalmazást; közös kódra nem találtunk bizonyítékot.
+status: retired
+statusReason: Az összes címe régi v1 (mapi/api/v1, idp/api/v1/token, az intézménylista és a regisztráció v1 címe), a tároló archivált.
+license: MIT
+lastActive: "2019-09-18"
+summary: Webes Kréta kliens diákoknak, a GitHub-leírás szerint progresszív webalkalmazás.

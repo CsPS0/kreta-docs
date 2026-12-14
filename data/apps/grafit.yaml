@@ -1,0 +1,13 @@
+slug: grafit
+repo: VKornel1031/Grafit-
+url: https://github.com/VKornel1031/Grafit-
+commit: "b559e6cf1902946001a123182c6fc1990fc8cdf3"
+name: Grafit
+kind: app
+family: firka
+familyReason: Az ATTRIBUTION.md szerint a Kréta-belépést, a végpontdefiníciókat és a szinkronlogikát a Firkából vette át.
+status: working
+statusReason: A 4.0.0 kiadás 2026-12-06-án jelent meg.
+license: CC-BY-NC-SA-4.0
+lastActive: "2026-12-10"
+summary: Natív Android Kréta-kliens Kotlinban, személyre szabható Material 3 felülettel.

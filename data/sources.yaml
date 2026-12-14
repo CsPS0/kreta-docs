@@ -1,0 +1,72 @@
+- slug: e-kreta-api-docs
+  name: e-kreta-api-docs
+  url: https://github.com/boapps/e-kreta-api-docs
+  license: BSD-2-Clause
+  readOn: "2026-12-13"
+  family: boapps
+  covers: A régi mobil API (mapi/api/v1), a régi bejelentkezés és az e-ügyintézés v1 végpontjai, az intézménylista és a beállításfájl.
+  era: v1
+- slug: ekreta-api-2023
+  name: E-Kréta API 2023/05
+  url: https://github.com/itzhash1/ekreta-api
+  license: null
+  readOn: "2026-12-13"
+  family: ekreta-api-2023
+  covers: Az intézménylista, a bejelentkezés és a mobil API végpontjai 2023 májusi állapotban.
+  era: current
+- slug: ekreta-api-docs-2022
+  name: EKRÉTA api dokumentáció
+  url: https://github.com/zalnaRs/ekreta-api-docs
+  license: null
+  readOn: "2026-12-13"
+  family: kreta-api
+  covers: Az API-címek és az intézménylista lekérése 2022-ből.
+  era: current
+- slug: ekreta-docs-v3
+  name: ekreta-docs v3
+  url: https://github.com/bczsalba/ekreta-docs-v3
+  license: MIT
+  readOn: "2026-12-13"
+  family: filc
+  covers: A mobil API 3-as változata, az e-ügyintézés, a bejelentkezés, az intézménylista és a beállításfájl.
+  era: current
+- slug: kreta-student-ios-docs
+  name: KRÉTA Student API-dokumentáció
+  url: https://github.com/blurzzd/kreta-student-ios-app/tree/0b7b8dc67c90345195da80258c5f0e664f594017/api-docs
+  license: null
+  readOn: "2026-12-13"
+  family: kreta-student-ios
+  covers: A webes felület és az e-ügyintézés (BFF) végpontjai, a bejelentkezés és az intézménylista.
+  era: current
+- slug: kreten-desktop-docs
+  name: KRETÉN Desktop dokumentáció
+  url: https://github.com/bitiskola/kreten-desktop/tree/a5f1c5cc17e2d3f40d5df1c0a22ea467627f5dc3/docs
+  license: null
+  readOn: "2026-12-13"
+  family: firka
+  covers: A Firka mobil protokollján alapuló bejelentkezés, az intézménylista és a mobil API végpontjai.
+  era: current
+- slug: nzx
+  name: nzx.hu Kréta API
+  url: https://nzx.hu/kreta-api
+  license: null
+  readOn: "2026-12-13"
+  family: kreta-api
+  covers: A mobil API, az e-ügyintézés, a DKT mobil végpontjai, a bejelentkezés és az intézménylista.
+  era: current
+- slug: tudasbazis
+  name: KRÉTA Tudásbázis
+  url: https://tudasbazis.ekreta.hu/
+  license: null
+  readOn: "2026-12-13"
+  family: tudasbazis
+  covers: A KRÉTA hivatalos tudásbázisa; végpontot egyelőre egyik adatfájl sem hivatkozik rá.
+  era: current
+- slug: webapi-documentation
+  name: eKreta-WebAPI-documentation
+  url: https://github.com/Czompi/eKreta-WebAPI-documentation
+  license: null
+  readOn: "2026-12-13"
+  family: webapi-documentation
+  covers: "A webes felület kérései: bejelentkezés, szerepkörválasztás és az órarend lekérése."
+  era: current

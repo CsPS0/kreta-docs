@@ -1,0 +1,13 @@
+slug: kreta-api
+repo: TheBlueLines/Kreta-API
+url: https://github.com/TheBlueLines/Kreta-API
+commit: "736a804797e070c537d482e74c7db213ab73a2c8"
+name: Kréta API
+kind: library
+family: kreta-api
+familyReason: A README az nzx.hu/kreta-api oldalt nevezi meg dokumentációként, a tároló tulajdonosa (TheBlueLines) pedig az ekreta-api-docs README-jében is dokumentációszerzőként szerepel.
+status: working
+statusReason: Az 5.18.0 kiadás 2026-12-02-án jelent meg, és a README szerint a 2026-os Kréta Android kliensével van szinkronban.
+license: null
+lastActive: "2026-12-02"
+summary: C# könyvtár a Kréta bejelentkezéséhez, mobil API-jához, e-ügyintézéséhez és DKT-jéhez.

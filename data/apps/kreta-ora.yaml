@@ -1,0 +1,13 @@
+slug: kreta-ora
+repo: futozs/kreta-ora
+url: https://github.com/futozs/kreta-ora
+commit: "9a8724e4bca6cfc2582d67b1d873e78b702a03d1"
+name: Kréta Óra
+kind: app
+family: firka
+familyReason: A README szerint a Kréta mobil protokolljának ismerete a kreten-desktop dokumentációjából és a Firka kliensből származik.
+status: unknown
+statusReason: A README szerint még nem próbálták ki valódi Kréta-fiókkal, és 2026-os kiadás nincs.
+license: null
+lastActive: "2026-11-16"
+summary: Órarend-alkalmazás widgetekkel, Apple Watch-felülettel és értesítéssel az óraváltozásokról (iOS és Android).

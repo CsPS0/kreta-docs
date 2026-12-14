@@ -1,0 +1,13 @@
+slug: szivacs-naplo
+repo: boapps/Szivacs-Naplo
+url: https://github.com/boapps/Szivacs-Naplo
+commit: "a7e54c83bea1079c977795d2d87e3f2b71061a9c"
+name: Szivacs Napló
+kind: app
+family: boapps
+familyReason: Ugyanaz a tulajdonos (boapps), aki az e-kreta-api-docs dokumentációt és a kreta-api-python könyvtárat írta.
+status: retired
+statusReason: A README szerint a Kréta lassítása miatt több iskolában használhatatlanná vált, és csak régi v1 címeket használ.
+license: BSD-2-Clause
+lastActive: "2020-01-28"
+summary: Flutter alapú, többplatformos e-napló kliens, amelynek fejlesztését a szerző leállította.

@@ -1,0 +1,13 @@
+slug: sulihub
+repo: reitam/sulihub
+url: https://github.com/reitam/sulihub
+commit: "e8f2dda1448e7ec6117b71fd31fe7b5e841d0cf4"
+name: SuliHub
+kind: app
+family: hun0r
+familyReason: A THIRD_PARTY_NOTICES.md szerint az e-kreta-hun0r-2.0 kódját használja fel.
+status: working
+statusReason: A v2.16.0 kiadás 2026-12-13-án jelent meg.
+license: MIT
+lastActive: "2026-12-06"
+summary: Önállóan üzemeltethető Flask webalkalmazás, amely több gyerek Kréta-adatait egy helyen mutatja, és zsebpénzt is kezel.

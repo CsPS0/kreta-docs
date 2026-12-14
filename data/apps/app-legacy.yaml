@@ -1,0 +1,13 @@
+slug: app-legacy
+repo: QwIT-Development/app-legacy
+url: https://github.com/QwIT-Development/app-legacy
+commit: "9025a6c6719254740c3243aa1985894eccf002d9"
+name: Firka - reFilc legacy
+kind: app
+family: filc
+familyReason: A GitHub-leírás szerint a reFilc nevű alkalmazás továbbfejlesztett változata, és a Folio és a Tinta ennek a tárolónak a forkja.
+status: unknown
+statusReason: Az utolsó kiadása 2025-11-03-án volt, 2026-ból nincs kiadás vagy változásnapló; az utolsó változtatás dátuma önmagában nem bizonyíték.
+license: AGPL-3.0
+lastActive: "2026-06-25"
+summary: Flutter alapú, nem hivatalos e-napló alkalmazás tanulóknak, a reFilc folytatása.

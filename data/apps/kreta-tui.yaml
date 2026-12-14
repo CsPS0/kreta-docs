@@ -1,0 +1,13 @@
+slug: kreta-tui
+repo: aronkv/kreta-tui
+url: https://github.com/aronkv/kreta-tui
+commit: "e5ec416eb5ac13a28fe6ffda7f9b53c6587f489d"
+name: kreta-tui
+kind: app
+family: filc
+familyReason: A README előzményként a reFilc/Firka (app-legacy) tárolót és az ekreta-docs-v3 dokumentációt nevezi meg.
+status: working
+statusReason: A v0.2.1 kiadás 2026-12-07-én jelent meg.
+license: MIT
+lastActive: "2026-12-07"
+summary: Rustban írt, gyors terminálos Kréta-kliens áttekintéssel, jegyekkel, órarenddel, hiányzásokkal és teendőkkel.

@@ -1,0 +1,13 @@
+slug: webkreta
+repo: haverfalat/webkreta
+url: https://github.com/haverfalat/webkreta
+commit: "028487aa739fde8276a5cedbea1691dd69e76c8a"
+name: webkreta
+kind: library
+family: webkreta
+familyReason: Nem találtunk közös eredetre utaló jelet.
+status: working
+statusReason: A v0.2.0 kiadás 2026-12-12-én jelent meg.
+license: null
+lastActive: "2026-12-12"
+summary: Csak olvasható JavaScript/TypeScript kliens a Kréta tanulói és tanári naplójához, a DKT-hez és az e-ügyintézéshez.

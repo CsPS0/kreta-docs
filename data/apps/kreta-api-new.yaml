@@ -1,0 +1,13 @@
+slug: kreta-api-new
+repo: B3ni15/kreta-api-new
+url: https://github.com/B3ni15/kreta-api-new
+commit: "8f6997c5197a46cc1c85a7f7535850e64329d6ad"
+name: (ÚJ) Kréta API
+kind: tool
+family: kreta-api-new
+familyReason: A README három, egymástól független forrást sorol fel (boapps, nzx.hu, ekreta-docs-v3), ezért egyikük családjába sem soroltuk be.
+status: unknown
+statusReason: Az utolsó kiadása 2025-02-13-án volt, 2026-ból nincs kiadás vagy változásnapló; az utolsó változtatás dátuma önmagában nem bizonyíték.
+license: null
+lastActive: "2025-11-03"
+summary: Node.js szerver, amely böngészőt utánozva szerez hozzáférési tokent a Kréta bejelentkezésből.

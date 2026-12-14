@@ -1,0 +1,13 @@
+slug: tablafilc
+repo: samunemeth/tablafilc
+url: https://github.com/samunemeth/tablafilc
+commit: "0b67a3711ba8a0f948573165a243b8d38e70d45e"
+name: Táblafilc
+kind: app
+family: filc
+familyReason: A README az ekreta-docs-v3 dokumentációt nevezi meg API-forrásként, az pedig a Filc forráskódjára épül.
+status: retired
+statusReason: A README szerint az API, amire épült, megszűnt, az oldal leállt.
+license: MIT
+lastActive: "2021-06-17"
+summary: Webes jegyátlag-számító Kréta-kliens, amelynek üzemeltetése megszűnt.

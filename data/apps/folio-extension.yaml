@@ -1,0 +1,13 @@
+slug: folio-extension
+repo: Zan1456/folio-extension
+url: https://github.com/Zan1456/folio-extension
+commit: "109447d6bbe0b508c1b702e67cd975c9513ef6a9"
+name: folio-extension
+kind: app
+family: firka-extension
+familyReason: A firka-extension forkja (GitHub fork adat).
+status: working
+statusReason: Az 1.6.0 kiadás 2026-10-20-án jelent meg.
+license: AGPL-3.0
+lastActive: "2026-11-17"
+summary: Böngészőbővítmény, amely modernebb, testre szabható felületet ad az e-Kréta webes felületének.

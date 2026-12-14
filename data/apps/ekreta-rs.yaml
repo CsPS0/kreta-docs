@@ -1,0 +1,13 @@
+slug: ekreta-rs
+repo: jark/ekreta-rs
+url: https://codeberg.org/jark/ekreta-rs
+commit: "3d2bbfe2dd3cbd2af5a424a96126226c49e65f74"
+name: ekreta-rs
+kind: library
+family: jark
+familyReason: Ugyanaz a tulajdonos (jark) és a README szerint a crate-et elsősorban az rsfilc használja.
+status: unknown
+statusReason: A Codeberg-tárolónak nincs kiadása, és a README nem állítja, hogy működik; az utolsó változtatás dátuma önmagában nem bizonyíték.
+license: MIT
+lastActive: "2026-09-25"
+summary: "Rust programkönyvtár a Kréta lekérdezéséhez: iskolák, jegyek, órarend, üzenetek és hiányzások; főleg az rsfilc használja."

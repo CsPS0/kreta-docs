@@ -1,0 +1,13 @@
+slug: asztal
+repo: bczsalba/asztal
+url: https://github.com/bczsalba/asztal
+commit: "76ffe28bb44de1d2c68240294a1b2e5483ad06ee"
+name: Asztal
+kind: app
+family: filc
+familyReason: Ugyanaz a fejlesztő (bczsalba) írta, mint az ekreta-docs-v3 dokumentációt, amely a Filc forráskódjára épül; a README a régi API-nál a boapps dokumentációját is megnevezi.
+status: unknown
+statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik vagy hogy megszűnt; a régi utolsó változtatás dátuma önmagában nem bizonyíték.
+license: GPL-3.0
+lastActive: "2021-03-26"
+summary: Terminálban futó, Pythonban írt kliens jegyek, friss bejegyzések és órarend megtekintésére.

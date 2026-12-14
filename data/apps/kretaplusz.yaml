@@ -1,0 +1,13 @@
+slug: kretaplusz
+repo: gbenjii/kretaplusz
+url: https://github.com/gbenjii/kretaplusz
+commit: "4b06661f5e9636d973207604b0ffe5c12301757b"
+name: kretaplusz
+kind: app
+family: kreta-plusz
+familyReason: Közös a nevük (KRÉTA Plusz), a Flask-felépítésük és a public mappájuk a kreta-plusz és a weboldal tárolóval; ez a tároló az egyfájlos korábbi változatnak tűnik.
+status: unknown
+statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik; az utolsó változtatás dátuma önmagában nem bizonyíték.
+license: null
+lastActive: "2026-10-18"
+summary: Egyfájlos Flask webalkalmazás, amely OAuth2 és PKCE belépéssel mutatja a Kréta adatait.

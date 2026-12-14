@@ -1,0 +1,13 @@
+slug: kreta
+repo: manen/kreta
+url: https://github.com/manen/kreta
+commit: "63e5412ac60aea0dfe4a6d284448e3ae73d98ebe"
+name: kreta
+kind: library
+family: kreta
+familyReason: Nem találtunk közös eredetre utaló jelet.
+status: unknown
+statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik; az utolsó változtatás dátuma önmagában nem bizonyíték.
+license: null
+lastActive: "2026-12-10"
+summary: Rust-tároló Kréta-lekérdező könyvtárakkal, egy órarendből naptárat készítő szerverrel és hiányzáselemzővel.

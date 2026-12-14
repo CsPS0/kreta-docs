@@ -1,0 +1,13 @@
+slug: ellenorzo
+repo: Coware-Apps/ellenorzo
+url: https://github.com/Coware-Apps/ellenorzo
+commit: "87fa5eee0dd1df2f75c96a31c05e0dba8ffbb0f6"
+name: Arisztokréta
+kind: app
+family: coware
+familyReason: Ugyanaz a szervezet (Coware-Apps) írta, mint a Napló+ alkalmazást, és a két projekt Ionic alapú, azonos nevű szolgáltatásfájlokkal (data, firebase, error-handler, kreta).
+status: unknown
+statusReason: A README a projekt végét közli (az alkalmazás eltűnt az áruházakból, a fejlesztés megállt), de azt nem mondja, hogy a kliens már nem működik.
+license: GPL-3.0
+lastActive: "2024-01-05"
+summary: Hibrid mobilalkalmazás a Kréta ellenőrző funkcióihoz; a fejlesztő leállította a munkát.

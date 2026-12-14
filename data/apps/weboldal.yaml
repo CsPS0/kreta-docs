@@ -1,0 +1,13 @@
+slug: weboldal
+repo: Kreta-plus/Weboldal
+url: https://github.com/Kreta-plus/Weboldal
+commit: "893ccf3f3dd14c9e2d9a78f85aef17958f78e6dd"
+name: Fecnify
+kind: app
+family: kreta-js
+familyReason: A tanári README szerint a tanári végpontok és mezőnevek a kreta.js tárolóból és a Napló+ kódjából származnak; a tanulói rész szerkezete a kreta-plusz tárolóhoz hasonló.
+status: working
+statusReason: A v0.1 kiadás 2026-10-22-én jelent meg.
+license: null
+lastActive: "2026-12-13"
+summary: PostgreSQL-alapú Python webalkalmazás tanulói és tanári Kréta-felülettel.

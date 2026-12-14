@@ -1,0 +1,13 @@
+slug: firka
+repo: QwIT-Development/firka
+url: https://github.com/QwIT-Development/firka
+commit: "08568d074c43f553ef532125d1ffc98904cdf4fd"
+name: Firka
+kind: app
+family: firka
+familyReason: "A Firka a kiindulópont: a tinta-naplo, a grafit és a kreten-desktop saját dokumentációja szerint ebből vette a Kréta-kapcsolatot."
+status: unknown
+statusReason: A tároló egy tükör, a README nem állítja, hogy működik, és 2026-os kiadás vagy változásnapló nincs benne; az utolsó változtatás dátuma önmagában nem bizonyíték.
+license: CC-BY-NC-SA-4.0
+lastActive: "2026-12-13"
+summary: "Közösségi Flutter-alkalmazás tanulóknak: órarend, jegyek és személyre szabható felület a Kréta adataiból."

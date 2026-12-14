@@ -1,0 +1,13 @@
+slug: tinta-naplo
+repo: mlnlbrt10/tinta-naplo
+url: https://github.com/mlnlbrt10/tinta-naplo
+commit: "f238e8d4530d0f25056d03881de51db718279e16"
+name: Tinta Napló
+kind: app
+family: firka
+familyReason: A README szerint a kreta_api modulja a Firka kreta_api moduljára épül.
+status: working
+statusReason: A v4.1 kiadás 2026-12-13-án jelent meg.
+license: CC-BY-NC-SA-4.0
+lastActive: "2026-12-13"
+summary: Alternatív Kréta-kliens Androidra és Wear OS-re.

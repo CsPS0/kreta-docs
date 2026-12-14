@@ -1,0 +1,13 @@
+slug: kreta-plusz
+repo: simsononroad/kreta-plusz
+url: https://github.com/simsononroad/kreta-plusz
+commit: "7f7ea0c813f8342d6ef251eddc158de86d4d5c26"
+name: KRÉTA Plusz
+kind: app
+family: kreta-plusz
+familyReason: Közös a nevük, a Flask-szerkezetük (config, db, security, kreta kliens, blueprints) és a Kréta-kliens modul bevezető megjegyzése a kretaplusz és a weboldal tárolóval; a kretaplusz megjegyzése szerint a pontos belépési értékek a reFilc és a Firka kódjában vannak, de ez csak ugyanazon végpontok hívása, nem közös eredet.
+status: unknown
+statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik; az utolsó változtatás dátuma önmagában nem bizonyíték.
+license: null
+lastActive: "2026-10-22"
+summary: Python/Flask webalkalmazás, amely a Kréta adatait gyorsítótárazva, kevés kéréssel mutatja.

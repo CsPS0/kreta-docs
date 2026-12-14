@@ -1,0 +1,13 @@
+slug: school-dash
+repo: Johny34-pr/school-dash
+url: https://github.com/Johny34-pr/school-dash
+commit: "1884070a9459bfb24548260f8c9c1a33598ef3f3"
+name: Iskola Dashboard
+kind: app
+family: school-dash
+familyReason: Nem találtunk közös eredetre utaló jelet.
+status: unknown
+statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik; az utolsó változtatás dátuma önmagában nem bizonyíték.
+license: GPL-3.0
+lastActive: "2026-01-27"
+summary: Iskolai webes irányítópult LDAP-azonosítással, amely a Kréta bejelentkezési oldalára is hivatkozik.

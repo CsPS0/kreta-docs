@@ -1,0 +1,13 @@
+slug: radir
+repo: B3ni15/radir
+url: https://github.com/B3ni15/radir
+commit: "e9576df5ccd305b94447ea879fcde3df204932ab"
+name: Radír
+kind: app
+family: filc
+familyReason: A README szerint a Filc, a reFilc és a Firka nyílt forrású munkájára épül; a lánc elejéhez, a Filc családhoz soroltuk.
+status: unknown
+statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik; az utolsó változtatás dátuma önmagában nem bizonyíték.
+license: AGPL-3.0
+lastActive: "2026-12-08"
+summary: Natív iOS Kréta-kliens SwiftUI-ban jegyekkel, átlagokkal, órarenddel, házi feladatokkal és üzenetekkel.

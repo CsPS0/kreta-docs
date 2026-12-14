@@ -1,0 +1,13 @@
+slug: e-kreta-cli
+repo: szekelymilan/e-kreta-cli
+url: https://github.com/szekelymilan/e-kreta-cli
+commit: "5a884cdb470c11c4fa0378316022acdcff101ca5"
+name: e-Kréta CLI
+kind: app
+family: boapps
+familyReason: A README köszönetet mond a boapps e-kreta-api-docs dokumentációjáért, és csak a régi v1 címeket használja.
+status: retired
+statusReason: Az összes címe régi v1 (mapi/api/v1, idp/api/v1/token, integration-kretamobile-api/v1 és az intézménylista v1 címe).
+license: MIT
+lastActive: "2020-05-01"
+summary: Parancssoros program, amellyel a Kréta e-naplót a terminálból, akár interaktív módban is meg lehet nézni.

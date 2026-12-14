@@ -1,0 +1,13 @@
+slug: firka-extension
+repo: QwIT-Development/firka-extension
+url: https://github.com/QwIT-Development/firka-extension
+commit: "ae316675d9a7e7639331aac8d09ef548081a9c7f"
+name: firka-extension
+kind: app
+family: firka-extension
+familyReason: A folio-extension ennek a tárolónak a forkja (GitHub fork adat).
+status: unknown
+statusReason: A README szerint a fejlesztés átkerült a folio-extensionbe, és a tároló archivált; a 2026-03-28-i utolsó kiadás nem mutatja, hogy ma is működik.
+license: AGPL-3.0
+lastActive: "2026-10-20"
+summary: Böngészőbővítmény, amely modernebb, testre szabható felületet ad az e-Kréta webes felületének.

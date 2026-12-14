@@ -1,0 +1,13 @@
+slug: okos-kreta
+repo: Zsolt42466666/okos-kreta
+url: https://github.com/Zsolt42466666/okos-kreta
+commit: "44ff025d2529a96897fc996245ef3bc3a4f0b894"
+name: Okos Kréta
+kind: tool
+family: okos-kreta
+familyReason: Nem találtunk közös eredetre utaló jelet.
+status: working
+statusReason: A v1.1.0 kiadás 2026-12-01-én jelent meg.
+license: MIT
+lastActive: "2026-12-01"
+summary: Home Assistant integráció, amely gyerekenként szenzorokat és push értesítéseket ad a Kréta eseményeiből.

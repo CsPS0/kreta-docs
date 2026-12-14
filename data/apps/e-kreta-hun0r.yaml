@@ -1,0 +1,13 @@
+slug: e-kreta-hun0r
+repo: hun0r/e-kreta-hun0r
+url: https://github.com/hun0r/e-kreta-hun0r
+commit: "7180e3409efab80e18a4cb5ac236d58caf98604e"
+name: e-kreta-hun0r
+kind: library
+family: hun0r
+familyReason: Ugyanaz a tulajdonos (hun0r) és ugyanaz a PyPI-csomagnév, mint az e-kreta-hun0r-2.0 esetében.
+status: unknown
+statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik; az utolsó változtatás dátuma önmagában nem bizonyíték.
+license: MIT
+lastActive: "2024-10-12"
+summary: Python programkönyvtár a Kréta lekérdezéséhez; a README szerint az adatszerkezetek feldolgozása még csak terv.

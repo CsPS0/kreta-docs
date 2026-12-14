@@ -1,0 +1,13 @@
+slug: kreta-ical
+repo: herowarriors0/Kreta-iCal
+url: https://github.com/herowarriors0/Kreta-iCal
+commit: "cda5f568cdc893a96c071b7db79604d98b3ad4ff"
+name: Kréta iCal
+kind: tool
+family: kreta-ical
+familyReason: Nem találtunk közös eredetre utaló jelet.
+status: unknown
+statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik; az utolsó változtatás dátuma önmagában nem bizonyíték.
+license: MIT
+lastActive: "2026-04-24"
+summary: Flask alkalmazás, amely a Kréta bejelentett dolgozatait iCalendar naptárrá szinkronizálja.

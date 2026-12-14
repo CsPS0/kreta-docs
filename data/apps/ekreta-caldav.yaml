@@ -1,0 +1,13 @@
+slug: ekreta-caldav
+repo: herkaba/ekreta-caldav
+url: https://github.com/herkaba/ekreta-caldav
+commit: "28d120274d92b538cf930f3758d20995688d8429"
+name: ekreta-caldav
+kind: tool
+family: ekreta-caldav
+familyReason: Nem találtunk közös eredetre utaló jelet.
+status: unknown
+statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik; az utolsó változtatás dátuma önmagában nem bizonyíték.
+license: LicenseRef-Non-Sellable
+lastActive: "2026-12-07"
+summary: Python szkript, amely letölti a Kréta heti órarendjét, és CalDAV naptárba tölti.

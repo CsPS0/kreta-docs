@@ -1,0 +1,13 @@
+slug: kretasync
+repo: sarkozilenard/kretasync
+url: https://github.com/sarkozilenard/kretasync
+commit: "88c2315cfcd07c8dc48bcfc83281d660de77ff01"
+name: KrétaSync
+kind: tool
+family: kretasync
+familyReason: A README egy, a tárolóban nem szereplő kreta.py nevű programra hivatkozik, amelynek eredetét nem ismerjük; ezért önálló család.
+status: unknown
+statusReason: A README szerint a projektet valódi Kréta ellen még nem tesztelték.
+license: null
+lastActive: "2026-11-16"
+summary: Webszolgáltatás, amely a diákok órarendjét titkos ICS-naptárlinkre szinkronizálja.

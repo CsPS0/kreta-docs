@@ -1,0 +1,13 @@
+slug: homie
+repo: daaniiieel/homie
+url: https://github.com/daaniiieel/homie
+commit: "9b2987dec25bc39a45b16fa96d7b697745402741"
+name: Homie
+kind: tool
+family: homie
+familyReason: Nem találtunk közös eredetre utaló jelet.
+status: unknown
+statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik vagy hogy megszűnt; a régi utolsó változtatás dátuma önmagában nem bizonyíték.
+license: null
+lastActive: "2020-09-28"
+summary: Parancssoros Dart program, amely a Google Classroom és a Kréta feladatait Todoist feladatlistába szinkronizálja.
