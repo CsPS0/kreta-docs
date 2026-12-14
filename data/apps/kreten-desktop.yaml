@@ -4,8 +4,8 @@ url: https://github.com/bitiskola/kreten-desktop
 commit: "a5f1c5cc17e2d3f40d5df1c0a22ea467627f5dc3"
 name: KRETÉN Desktop
 kind: app
-family: firka
-familyReason: A README és az UPSTREAM.md szerint a Firka mobil OAuth/API protokollját használja, a felülete a KRETÉN webes kliens mintáját követi.
+family: filc-firka
+familyReason: A leírása szerint a Firka mobil OAuth/API protokollját használja, innen ismeri a címeket (docs/API.md).
 status: unknown
 statusReason: A README maga figyelmeztet, hogy éles fiókos és Windows-futtatási ellenőrzés nem történt; a 2026-11-13-i kiadás ezt nem pótolja.
 license: null

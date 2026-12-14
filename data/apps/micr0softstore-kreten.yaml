@@ -4,8 +4,8 @@ url: https://github.com/micr0softstore/KRETEN
 commit: "7dcde270d4fe4aa03f75ea76d07289affb51c67d"
 name: KRETÉN
 kind: app
-family: firka
-familyReason: A README szerint a belépést megtartotta, a felület viszont a Firka diák-központú navigációját és képernyőszerkezetét veszi át, és a kreten-desktop is erre a webes változatra hivatkozik.
+family: kreten-web
+familyReason: A README szerint csak a felület képernyőszerkezete követi a Firkát, a Kréta-kapcsolatot nem innen vette; közös kódot vagy API-forrást nem találtunk.
 status: unknown
 statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik; az utolsó változtatás dátuma önmagában nem bizonyíték.
 license: null

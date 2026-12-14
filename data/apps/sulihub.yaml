@@ -5,7 +5,7 @@ commit: "e8f2dda1448e7ec6117b71fd31fe7b5e841d0cf4"
 name: SuliHub
 kind: app
 family: hun0r
-familyReason: A THIRD_PARTY_NOTICES.md szerint az e-kreta-hun0r-2.0 kódját használja fel.
+familyReason: "A leírása szerint innen ismeri a belépés címeit: a THIRD_PARTY_NOTICES.md szerint a hun0r/e-kreta-hun0r-2.0 belépési folyamatát újraírta, kódot nem másolt."
 status: working
 statusReason: A v2.16.0 kiadás 2026-12-13-án jelent meg.
 license: MIT

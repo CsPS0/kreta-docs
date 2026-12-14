@@ -1,10 +1,10 @@
 import { afterAll, beforeEach, describe, expect, test } from "bun:test";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { loadDataset } from "@kreta-docs/schema";
 import { parse, stringify } from "yaml";
-import { importEndpoints, slugFor, toYaml, type Research, type ResearchEndpoint } from "../src/import.ts";
+import { cacheRoot, importEndpoints, parseArgs, UsageError, slugFor, toYaml, type Research, type ResearchEndpoint } from "../src/import.ts";
 
 const work = mkdtempSync(join(tmpdir(), "collect-import-"));
 afterAll(() => rmSync(work, { recursive: true, force: true }));
@@ -76,7 +76,7 @@ const setup = ({ repos, leftOut }: Setup) => {
   if (leftOut) write(dataDir, "left-out.yaml", stringify(leftOut));
   for (const r of repos) if (r.files) for (const [f, t] of Object.entries(r.files)) write(repoDir, `${r.slug}/${f}`, t);
 };
-const call = (r: Research) => importEndpoints(r, repoDir, dataDir);
+const call = (r: Research, options: { out?: string; force?: boolean } = { force: true }) => importEndpoints(r, repoDir, dataDir, options);
 const read = (id: string) => parse(readFileSync(join(dataDir, "endpoints", `${id}.yaml`), "utf8"));
 const url = (path: string) => `https://klik.e-kreta.hu${path}`;
 const js = (...lines: string[]) => lines.join("\n") + "\n";
@@ -121,8 +121,12 @@ describe("importEndpoints", () => {
   describe("the spelling of an endpoint comes from apps that are not retired", () => {
     const lower = url("/ellenorzo/v3/sajat/ertekelesek");
     const upper = url(PATH);
+    const appFile = (slug: string, status: string) => stringify({
+      slug, repo: `o/${slug}`, url: `https://x.invalid/${slug}`, commit: "a".repeat(40), name: slug, kind: "app",
+      family: slug, familyReason: "x", status, statusReason: "x", license: null, lastActive: "2026-01-01",
+    });
     const retire = (...slugs: string[]) => {
-      for (const slug of slugs) write(dataDir, `apps/${slug}.yaml`, stringify({ slug, status: "retired" }));
+      for (const slug of slugs) write(dataDir, `apps/${slug}.yaml`, appFile(slug, "retired"));
     };
     const twoApps = () => {
       setup({
@@ -150,7 +154,7 @@ describe("importEndpoints", () => {
 
     test("an app that is working or unknown counts", () => {
       twoApps();
-      write(dataDir, "apps/old.yaml", stringify({ slug: "old", status: "unknown" }));
+      write(dataDir, "apps/old.yaml", appFile("old", "unknown"));
       call(research2());
       expect(read("mobile/sajat-ertekelesek").path).toBe("/ellenorzo/v3/sajat/ertekelesek");
     });
@@ -160,6 +164,14 @@ describe("importEndpoints", () => {
       retire("old", "new");
       call(research2());
       expect(read("mobile/sajat-ertekelesek").path).toBe("/ellenorzo/v3/sajat/ertekelesek");
+    });
+
+    test("a broken app file stops the import and names the file", () => {
+      twoApps();
+      write(dataDir, "apps/old.yaml", stringify({ slug: "old", status: "retired" }));
+      expect(() => call(research2())).toThrow(/apps\/old\.yaml/);
+      write(dataDir, "apps/old.yaml", "slug: [unclosed");
+      expect(() => call(research2())).toThrow(/apps\/old\.yaml/);
     });
 
     test("a retired app's usage is still listed", () => {
@@ -388,6 +400,25 @@ describe("documentation comments, anchors and corrections", () => {
   });
 });
 
+describe("a placeholder word in a documentation address", () => {
+  test("a corrected address found in a documentation source is no endpoint; the source counts for its only target", () => {
+    setup({ repos: [
+      { slug: "alpha", files: { "x.js": js(`get("${url("/ellenorzo/v3/sajat/Real/{}")}");`) } },
+      { slug: "docs-repo", source: "the-docs", files: { "README.md": js(url("/ellenorzo/v3/sajat/Real/realid")) } },
+    ] });
+    write(dataDir, "corrections.yaml", stringify([{ from: "{school}/ellenorzo/v3/sajat/real/realid", to: ["mobile/sajat-real-id"], reason: "The docs wrote the placeholder word into the path." }]));
+    call(research({}));
+    expect(existsSync(join(dataDir, "endpoints/mobile/sajat-real-realid.yaml"))).toBe(false);
+    expect(read("mobile/sajat-real-id").sources).toEqual(["the-docs"]);
+  });
+
+  test("a correction that names a target nothing else makes is an error", () => {
+    setup({ repos: [{ slug: "docs-repo", source: "the-docs", files: { "README.md": js(url("/ellenorzo/v3/sajat/Real/realid")) } }] });
+    write(dataDir, "corrections.yaml", stringify([{ from: "{school}/ellenorzo/v3/sajat/real/realid", to: ["mobile/sajat-real-id"], reason: "x" }]));
+    expect(() => call(research({}))).toThrow(/mobile\/sajat-real-id/);
+  });
+});
+
 describe("running again", () => {
   const r = () => research({ [KEY]: ep({ code: { o_alpha: ["x.js:1"] } }) });
   const edit = (id: string, change: Record<string, unknown>) => {
@@ -587,5 +618,93 @@ describe("the hand-kept file", () => {
     setup({ repos: [{ slug: "alpha", files: { "api.js": base } }] });
     manual("add:\n  - {app: nope, group: mobile, host: school, path: /x, method: GET, file: api.js, line: 2}\n");
     expect(() => call(research({}))).toThrow(/unknown app/);
+  });
+});
+
+describe("writing over hand-written text", () => {
+  const r = () => research({ [KEY]: ep({ code: { o_alpha: ["x.js:1"] } }) });
+  const withTitle = () => {
+    setup({ repos: [{ slug: "alpha", files: { "x.js": js(`get("${url(PATH)}");`) } }] });
+    call(r());
+    const file = join(dataDir, "endpoints/mobile/sajat-ertekelesek.yaml");
+    writeFileSync(file, stringify({ ...parse(readFileSync(file, "utf8")), title: "T" }));
+    return file;
+  };
+
+  test("is refused when an endpoint has a title", () => {
+    const file = withTitle();
+    const before = readFileSync(file, "utf8");
+    expect(() => call(r(), {})).toThrow(/kézzel írt címe.*--force/s);
+    expect(readFileSync(file, "utf8")).toBe(before);
+  });
+  test("--force writes anyway", () => {
+    withTitle();
+    expect(call(r(), { force: true }).unchanged).toBe(1);
+  });
+  test("--out is always allowed and leaves the data folder alone", () => {
+    const file = withTitle();
+    const before = readFileSync(file, "utf8");
+    const out = join(work, `out${n}`);
+    expect(call(r(), { out }).created).toBe(1);
+    expect(existsSync(join(out, "endpoints/mobile/sajat-ertekelesek.yaml"))).toBe(true);
+    expect(readFileSync(file, "utf8")).toBe(before);
+  });
+  test("a data folder without titles is not refused", () => {
+    setup({ repos: [{ slug: "alpha", files: { "x.js": js(`get("${url(PATH)}");`) } }] });
+    expect(call(r(), {}).created).toBe(1);
+    expect(call(r(), {}).unchanged).toBe(1);
+  });
+});
+
+describe("cacheRoot", () => {
+  test("KRETA_DOCS_CACHE wins, otherwise .cache in the repository", () => {
+    expect(cacheRoot({ KRETA_DOCS_CACHE: "D:/x/cache" })).toBe("D:/x/cache");
+    expect(cacheRoot({})).toMatch(/[\\/]\.cache$/);
+  });
+});
+
+describe("guard details", () => {
+  const r = () => research({ [KEY]: ep({ code: { o_alpha: ["x.js:1"] } }) });
+  const prepare = () => {
+    setup({ repos: [{ slug: "alpha", files: { "x.js": js(`get("${url(PATH)}");`) } }] });
+    call(r());
+    return join(dataDir, "endpoints/mobile/sajat-ertekelesek.yaml");
+  };
+  test("--out that is the data folder itself does not get around it", () => {
+    const file = prepare();
+    writeFileSync(file, stringify({ ...parse(readFileSync(file, "utf8")), title: "T" }));
+    expect(() => call(r(), { out: join(dataDir, "..", basename(dataDir)) })).toThrow(/kézzel írt címe/);
+  });
+  test("a broken YAML file is named", () => {
+    const file = prepare();
+    writeFileSync(file, "title: [unclosed\n");
+    expect(() => call(r(), {})).toThrow(/endpoints\/mobile\/sajat-ertekelesek\.yaml/);
+  });
+});
+
+describe("command line", () => {
+  test("--force and --out on import", () => {
+    const a = parseArgs(["import", "--force", "--out", "x"]);
+    expect([a.force, a.out]).toEqual([true, "x"]);
+    expect(parseArgs(["import"]).force).toBe(false);
+  });
+  test("--group on evidence, and an unknown group is an error", () => {
+    expect(parseArgs(["evidence", "--group", "idp"]).group).toBe("idp");
+    expect(() => parseArgs(["evidence", "--group", "nope"])).toThrow(/Ismeretlen csoport/);
+  });
+  test("an option on a command that does not use it is an error", () => {
+    expect(() => parseArgs(["fetch", "--group", "idp"])).toThrow(UsageError);
+    expect(() => parseArgs(["import", "--group", "idp"])).toThrow(/nem használható/);
+    expect(() => parseArgs(["evidence", "--out", "x"])).toThrow(/nem használható/);
+    expect(() => parseArgs(["evidence", "--force"])).toThrow(/nem használható/);
+    expect(() => parseArgs(["import", "--only", "x"])).toThrow(/nem használható/);
+  });
+  test("collect evidence --group runs only that group", () => {
+    const root = join(import.meta.dir, "..", "..", "..");
+    const cache = process.env.KRETA_DOCS_CACHE ?? join(root, ".cache");
+    if (!existsSync(join(cache, "repos"))) return;
+    const p = Bun.spawnSync(["bun", "run", join(root, "scripts/collect/src/import.ts"), "evidence", "--group", "idp"], { env: { ...process.env, KRETA_DOCS_CACHE: cache } });
+    expect(p.exitCode).toBe(0);
+    expect(p.stdout.toString()).toMatch(/Végpont: 12,/);
   });
 });

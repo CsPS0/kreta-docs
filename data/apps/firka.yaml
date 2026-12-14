@@ -4,8 +4,8 @@ url: https://github.com/QwIT-Development/firka
 commit: "08568d074c43f553ef532125d1ffc98904cdf4fd"
 name: Firka
 kind: app
-family: firka
-familyReason: "A Firka a kiindulópont: a tinta-naplo, a grafit és a kreten-desktop saját dokumentációja szerint ebből vette a Kréta-kapcsolatot."
+family: filc-firka
+familyReason: Ugyanaz a szervezet (QwIT-Development) készítette, mint az app-legacy és a firka-extension tárolót; a tinta-naplo, a grafit és a kreten-desktop a leírása szerint innen ismeri a címeket.
 status: unknown
 statusReason: A tároló egy tükör, a README nem állítja, hogy működik, és 2026-os kiadás vagy változásnapló nincs benne; az utolsó változtatás dátuma önmagában nem bizonyíték.
 license: CC-BY-NC-SA-4.0

@@ -67,3 +67,10 @@ test("a missing option value prints usage and exits 1", () => {
   expect(r.code).toBe(1);
   expect(r.err).toContain("Használat:");
 });
+
+test("--complete prints how many endpoints are done", () => {
+  const r = run("--data", fixture("check-complete"), "--complete", "--group", "idp");
+  expect(r.out).toContain("Végpont: 1 / 1 kész.");
+  const m = run("--data", fixture("check-complete"), "--complete", "--group", "mobile");
+  expect(m.out).toMatch(/Végpont: 0 \/ \d+ kész\./);
+});

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { checkComplete, checkDataset, type Dataset, type Endpoint, type Operation } from "../src/index.ts";
+import { checkComplete, checkDataset, GroupSchema, type Dataset, type Endpoint, type Operation } from "../src/index.ts";
 import { app, dataset, endpoint, fieldList, source, usage } from "./helpers.ts";
 
 const op = (over: Partial<Operation> = {}): Operation => ({
@@ -185,4 +185,50 @@ describe("checkComplete", () => {
     expect(checkComplete(base({ endpoints: [incomplete] }), "mobile")).toEqual([]);
     expect(checkComplete(base({ endpoints: [incomplete] }), "idp").length).toBeGreaterThan(0);
   });
+});
+
+describe("field list problems name the real file", () => {
+  test("a bad sample points at its fields file", () => {
+    const ds = base({
+      fields: [fieldList("T", [{ name: "a", type: "string" }], {})],
+      fieldFiles: { T: "fields/web.yaml" },
+    });
+    expect(checkDataset(ds).map((p) => p.file)).toEqual(["fields/web.yaml"]);
+  });
+});
+
+describe("checkComplete usage rules by group", () => {
+  const full = (over: Partial<Endpoint>) =>
+    ep({ title: "T", summary: "S", why: { text: "w", origin: "our-reading" }, ...over });
+  const run = (e: Endpoint) => checkComplete(base({ endpoints: [e] }), e.group).map((p) => p.message);
+  const unchecked = usage("a", { state: "unchecked" });
+  const called = usage("b");
+
+  test("a lenient group accepts unchecked next to a checked usage", () => {
+    expect(run(full({ id: "web/x", group: "web", usage: [unchecked, called] }))).toEqual([]);
+  });
+  test("a lenient group rejects only-unchecked usages", () => {
+    expect(run(full({ id: "web/x", group: "web", usage: [unchecked] }))).toEqual([expect.stringContaining("unchecked")]);
+  });
+  test("a lenient group accepts no usage when there is a source", () => {
+    expect(run(full({ id: "web/x", group: "web", usage: [], sources: ["docs"] }))).toEqual([]);
+  });
+  test("a lenient group rejects no usage and no source", () => {
+    expect(run(full({ id: "web/x", group: "web", usage: [] }))).toEqual([expect.stringContaining("no usage and no source")]);
+  });
+  test("a strict group still needs every usage checked", () => {
+    expect(run(full({ id: "mobile/x", group: "mobile", usage: [unchecked, called] }))).toEqual([
+      expect.stringContaining("unchecked"),
+    ]);
+  });
+});
+
+test("only the eight named groups are relaxed; every other group is strict", () => {
+  const relaxed = ["dkt", "dkt-mobil", "dkt-web", "teacher", "web", "global", "config", "legacy"];
+  for (const group of GroupSchema.options) {
+    const e = ep({ id: `${group}/x`, group, title: "T", summary: "S", why: { text: "w", origin: "our-reading" },
+      usage: [usage("a", { state: "unchecked" }), usage("b")] });
+    const found = checkComplete(base({ endpoints: [e] }), group).some((p) => p.message.includes("unchecked"));
+    expect([group, found]).toEqual([group, !relaxed.includes(group)]);
+  }
 });

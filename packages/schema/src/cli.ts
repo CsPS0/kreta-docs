@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { checkComplete, checkDataset, type Problem } from "./check.ts";
+import { checkCompleteByEndpoint, checkDataset, type Problem } from "./check.ts";
 import { DataError, loadDataset } from "./load.ts";
 import { GroupSchema } from "./types.ts";
 
@@ -33,16 +33,22 @@ function parseArgs(argv: string[]) {
 const args = parseArgs(process.argv.slice(2));
 
 let problems: string[];
+let summary = "";
 try {
   const ds = loadDataset(args.data);
-  const found: Problem[] = args.complete
-    ? (args.group ? [args.group] : GroupSchema.options).flatMap((g) => checkComplete(ds, g))
-    : checkDataset(ds);
+  let found: Problem[];
+  if (args.complete) {
+    const results = (args.group ? [args.group] : GroupSchema.options).flatMap((g) => checkCompleteByEndpoint(ds, g));
+    found = results.flatMap((r) => r.problems);
+    const done = results.filter((r) => r.problems.length === 0).length;
+    summary = `Végpont: ${done} / ${results.length} kész.`;
+  } else found = checkDataset(ds);
   problems = found.map((p) => `${p.file}: ${p.message}`);
 } catch (e) {
   if (!(e instanceof DataError)) throw e;
   problems = e.problems;
 }
 
+if (summary) console.log(summary);
 if (problems.length) fail(problems);
 console.log(args.complete ? "Kész: minden végpont teljes." : "Rendben: nincs hiba az adatokban.");

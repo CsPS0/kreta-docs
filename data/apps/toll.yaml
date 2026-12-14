@@ -4,8 +4,8 @@ url: https://github.com/doomhyena/toll
 commit: "454a6df9c4b50c0499c5db2d93eeccb9058d2e08"
 name: Toll
 kind: app
-family: filc
-familyReason: A README szerint a Kréta-integrációhoz a Zan1456/folio projektet is felhasználta, és a reFilc ihlette.
+family: filc-firka
+familyReason: "A leírása szerint innen ismeri a címeket: a README szerint a Kréta-integrációhoz a Folio projektet is felhasználta."
 status: unknown
 statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik; az utolsó változtatás dátuma önmagában nem bizonyíték.
 license: AGPL-3.0

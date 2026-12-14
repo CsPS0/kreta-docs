@@ -4,8 +4,8 @@ url: https://github.com/NovySoft/novyNaplo
 commit: "a5af54dbb32ed2ceb954a0e4adced3234fc1b4af"
 name: Novy Napló
 kind: app
-family: filc
-familyReason: A README szerint az új v3 API-t a filc/naplo tárolóból vette, a régi logikát és kéréseket a Szivacs Naplóból és a boapps dokumentációjából.
+family: filc-firka
+familyReason: "A leírása szerint innen ismeri a címeket: a README a boapps dokumentációját és az új v3 API-nál a filc/naplo tárolót nevezi meg; a v3 miatt a Filc családba soroltuk."
 status: unknown
 statusReason: A README 2023-as állapotleírása a Flutter-frissítés miatti korlátokról szól, nem arról, hogy működik; 2026-os kiadás nincs.
 license: MIT

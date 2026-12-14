@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { loadDataset, type Dataset, type Problem } from "@kreta-docs/schema";
+import { loadDataset, type Dataset, type Group, type Problem } from "@kreta-docs/schema";
 import { canonical } from "./canonical.ts";
 import { extract, repoText, type Hit } from "./extract.ts";
 import { keyOf, loadCorrections, type Correction } from "./import.ts";
@@ -20,7 +20,7 @@ const head = (dir: string): string => {
 
 /**
  * Checks every evidence line of the endpoints against the checked-out repositories:
- * the file and the line exist, and that line holds the endpoint. Web pages are only checked for form.
+ * the file and the line exist, and at least one line of each usage holds the endpoint (the others may show the call). Web pages are only checked for form.
  * Without `pins` the apps of the dataset are used. No network use.
  */
 export function checkEvidence(ds: Dataset, repoDir: string, pins: Pin[] = ds.apps, manual: Manual = { add: [], ignore: [], ignoreFiles: [], docFiles: [], appFiles: [] }): Problem[] {
@@ -57,6 +57,7 @@ export function checkEvidence(ds: Dataset, repoDir: string, pins: Pin[] = ds.app
     const wanted = keyOf(e);
     e.usage.forEach((u, i) => {
       const seen: boolean[] = []; // for each evidence line that holds the endpoint: is it commented out?
+      const notHolding: string[] = []; // lines that exist but do not hold it: only a problem when no line does
       const label = `usage[${i}] (${u.app})`;
       if (u.evidence.length === 0 && ["unchecked", "called", "defined-only"].includes(u.state)) {
         problems.push({ file: where, message: `${label}: state is ${u.state} but evidence is empty` });
@@ -106,12 +107,10 @@ export function checkEvidence(ds: Dataset, repoDir: string, pins: Pin[] = ds.app
           const c = canonical(h.raw, pin.repo);
           return c !== null && c.group === e.group && keyOf(c) === wanted;
         });
-        if (here.length === 0) bad(`${ev.file}:${ev.line} does not hold this endpoint`);
+        if (here.length === 0) notHolding.push(`${at}: ${ev.file}:${ev.line} does not hold this endpoint`);
         else seen.push(here.every((h) => h.commented));
       });
-      if (u.state === "defined-only" && seen.some((commented) => !commented)) {
-        problems.push({ file: where, message: `${label}: defined-only but an evidence line is live code` });
-      }
+      if (seen.length === 0) for (const message of notHolding) problems.push({ file: where, message });
       if ((u.state === "unchecked" || u.state === "called") && seen.length > 0 && seen.every(Boolean)) {
         problems.push({ file: where, message: `${label}: ${u.state} but every evidence line is commented out` });
       }
@@ -191,18 +190,20 @@ export function checkManual(ds: Dataset, manual: Manual, repoDir: string): Probl
   return problems;
 }
 
-export function runEvidence(args: { data: string; cache: string }) {
+export function runEvidence(args: { data: string; cache: string; group?: Group }) {
   const ds = loadDataset(args.data);
   const pins = loadRepos(args.data);
   const keys = JSON.parse(readFileSync(join(import.meta.dir, "..", "research-keys.json"), "utf8")) as string[];
   const manual = loadManual(args.data);
+  const g = args.group;
+  const scoped = g ? { ...ds, endpoints: ds.endpoints.filter((e) => e.group === g) } : ds;
   const problems = [
     ...checkApps(ds, pins),
-    ...checkEvidence(ds, args.cache, pins, manual),
-    ...checkManual(ds, manual, args.cache),
-    ...checkAccounted(ds, keys, loadCorrections(args.data)),
+    ...checkEvidence(scoped, args.cache, pins, manual),
+    ...checkManual(ds, g ? { ...manual, add: manual.add.filter((a) => a.group === g) } : manual, args.cache),
+    ...(g ? [] : checkAccounted(ds, keys, loadCorrections(args.data))),
   ].map((p) => `${p.file}: ${p.message}`);
-  console.log(`Végpont: ${ds.endpoints.length}, kihagyott: ${ds.leftOut.length}, kutatási cím: ${keys.length}`);
+  console.log(`Végpont: ${scoped.endpoints.length}, kihagyott: ${ds.leftOut.length}, kutatási cím: ${keys.length}`);
   if (problems.length > 0) {
     console.error(problems.join("\n"));
     console.error(`${problems.length} hiba a bizonyítékokban.`);

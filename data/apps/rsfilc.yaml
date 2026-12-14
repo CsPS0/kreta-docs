@@ -5,7 +5,7 @@ commit: "c4b9d1604c102898b312124b55534f5655592eb6"
 name: RozsdásFilc
 kind: app
 family: jark
-familyReason: Ugyanaz a tulajdonos (jark), és a Kréta-kéréseit az ekreta-rs crate-en keresztül végzi, ezért a mi adatainkban nincs saját végpont-használata.
+familyReason: Ugyanaz a készítő (jark); a Kréta-kéréseit az ekreta-rs crate-en keresztül végzi.
 status: working
 statusReason: A v0.13.4 kiadás 2026-11-01-én jelent meg a Codebergen.
 license: MIT

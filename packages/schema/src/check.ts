@@ -94,7 +94,8 @@ function checkFieldLists(ds: Dataset): Problem[] {
         out.push(`${at}: type "${field.type}" names an unknown field list "${type.base}"`);
     }
     checkSample(list.sample, list, lists, `${list.name}.sample`, out);
-    problems.push(...out.map((message) => ({ file: "fields.yaml", message })));
+    const file = ds.fieldFiles?.[list.name] ?? "fields";
+    problems.push(...out.map((message) => ({ file, message })));
   }
   return problems;
 }
@@ -156,15 +157,19 @@ export function checkDataset(ds: Dataset): Problem[] {
   for (const e of ds.endpoints) emoji(fileOf(e), e);
   for (const a of ds.apps) emoji(`apps/${a.slug}.yaml`, a);
   emoji("sources.yaml", ds.sources);
-  emoji("fields.yaml", ds.fields);
+  for (const list of ds.fields) emoji(ds.fieldFiles?.[list.name] ?? "fields", list);
   emoji("left-out.yaml", ds.leftOut);
 
   return problems;
 }
 
-export function checkComplete(ds: Dataset, group: Group): Problem[] {
-  const problems: Problem[] = [];
-  for (const e of ds.endpoints.filter((x) => x.group === group)) {
+const RELAXED_GROUPS = new Set<Group>(["dkt", "dkt-mobil", "dkt-web", "teacher", "web", "global", "config", "legacy"]);
+
+/** The problems of each endpoint of the group, in order; an endpoint with none has an empty list. */
+export function checkCompleteByEndpoint(ds: Dataset, group: Group): { id: string; problems: Problem[] }[] {
+  const strict = !RELAXED_GROUPS.has(group);
+  return ds.endpoints.filter((x) => x.group === group).map((e) => {
+    const problems: Problem[] = [];
     const add = (message: string) => problems.push({ file: fileOf(e), message });
 
     if (blank(e.title)) add("title is missing");
@@ -173,8 +178,10 @@ export function checkComplete(ds: Dataset, group: Group): Problem[] {
     if (e.address === "assumed" && blank(e.addressNote))
       add("address is assumed and addressNote does not explain it");
 
+    const anyChecked = e.usage.some((u) => u.state !== "unchecked");
+    if (!strict && e.usage.length === 0 && e.sources.length === 0) add("no usage and no source");
     e.usage.forEach((u, i) => {
-      if (u.state === "unchecked") add(`usage[${i}] (${u.app}): state is unchecked`);
+      if (u.state === "unchecked" && (strict || !anyChecked)) add(`usage[${i}] (${u.app}): state is unchecked`);
       if (u.state === "called" && blank(u.how)) add(`usage[${i}] (${u.app}): called but has no how`);
     });
 
@@ -186,6 +193,9 @@ export function checkComplete(ds: Dataset, group: Group): Problem[] {
       if (op.response === undefined && blank(op.responseNote))
         add(`${at}: has neither response nor responseNote`);
     });
-  }
-  return problems;
+    return { id: e.id, problems };
+  });
 }
+
+export const checkComplete = (ds: Dataset, group: Group): Problem[] =>
+  checkCompleteByEndpoint(ds, group).flatMap((r) => r.problems);
