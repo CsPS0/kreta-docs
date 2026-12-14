@@ -9,7 +9,7 @@ why:
   text: A tanári fiók a tanmenetek lekérdezéséhez használja.
   origin: our-reading
 quirks:
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
   - Tanári fiókhoz tartozik, a webkreta tanári kliense használja.
 reviewed: false
 verified: null
@@ -27,7 +27,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "Könyvtári metódus: a tanári kliens `curriculum` rácsa kéri le, kiegészítő paraméter nélkül."
+    how: Könyvtári metódus. A tanári kliens `curriculum` rácsa kéri le, kiegészítő paraméter nélkül.
     evidence:
       - file: src/gradebook/teacher/endpoints.ts
         line: 11

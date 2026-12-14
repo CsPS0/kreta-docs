@@ -9,7 +9,7 @@ why:
   text: Az órarend- és számonkérés-szűrők napválasztó listája.
   origin: our-reading
 quirks:
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
   - A webkreta `filter[logic]=and` paraméterrel kéri; a lista szűrése további paraméterekkel nem ismert.
 reviewed: false
 verified: null
@@ -38,7 +38,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "Könyvtári metódus: a `lookups.get('weekdays')` hívás kéri le."
+    how: Könyvtári metódus. A `lookups.get('weekdays')` hívás kéri le.
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 43

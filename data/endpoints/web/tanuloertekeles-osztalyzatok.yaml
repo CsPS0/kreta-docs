@@ -9,7 +9,7 @@ why:
   text: A kliensek ebből a lapból veszik a jegyrács kérdéséhez szükséges azonosítókat, mert azokat máshonnan nem kapják meg.
   origin: our-reading
 quirks:
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
   - A webkreta hibát dob, ha a tanuló vagy az oktatási-nevelési feladat azonosítója hiányzik az oldalból.
   - A bővítmények a tanuló azonosítóját az oldal `#TanuloId` elemből veszik, az `oktatasiNevelesiFeladatId` értékét viszont rögzített számokkal (7895, majd 1160) próbálják.
 reviewed: false
@@ -63,7 +63,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "Könyvtári metódus: a jegyrács hívása előtt egyszer letölti, és kiolvassa belőle a tanuló azonosítóit."
+    how: Könyvtári metódus. A jegyrács hívása előtt egyszer letölti, és kiolvassa belőle a tanuló azonosítóit.
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 2

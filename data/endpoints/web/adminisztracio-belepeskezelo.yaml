@@ -4,12 +4,12 @@ host: school
 path: /Adminisztracio/BelepesKezelo
 address: confirmed
 title: Szerepválasztó oldal
-summary: "A bejelentkezés utáni szerepválasztó oldal: a diák/gondviselő (`Ellenorzo`) és a DKT szerepkör kártyáival."
+summary: A bejelentkezés utáni szerepválasztó oldal; az iOS app dokumentációja szerint a szerepköröket (például `Ellenorzo`) sorolja fel.
 why:
   text: Az iOS app és a böngészőbővítmények a szerepkör kiválasztásának helyeként ismerik; a bővítmények erről az oldalról lépnek tovább az ellenőrzőbe vagy a DKT-ba.
   origin: our-reading
 quirks:
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
   - Az iOS app a `ChangeRole` kérésben ezt az oldalt adja meg `Referer` fejlécnek.
 reviewed: false
 verified: null
@@ -18,7 +18,7 @@ operations:
     effect: read
     params: []
     errors: []
-    responseNote: HTML-oldal szerepkártyákkal. A bővítmények átalakítják; az iOS app a visszatérő OIDC-űrlapot keresi benne, ha az idp után nem a portálra jutott.
+    responseNote: HTML-oldal a szerepkörök listájával. A bővítmények saját kártyákra építik át; az iOS app a visszatérő OIDC-űrlapot keresi benne, ha az idp után nem a portálra jutott.
 usage:
   - app: folio-extension
     method: GET
@@ -29,6 +29,8 @@ usage:
         line: 203
       - file: roleselect/roleselect.js
         line: 204
+      - file: manifest.json
+        line: 135
   - app: kreta-student-ios-app
     method: GET
     state: called
@@ -45,5 +47,7 @@ usage:
     evidence:
       - file: roleselect/roleselect.js
         line: 204
+      - file: manifest.json
+        line: 135
 sources:
   - kreta-student-ios-docs

@@ -9,7 +9,7 @@ why:
   text: A bizonyítvány-letöltés tanévválasztó listája; az `Id` a letöltő kérés `TanevId` mezőjébe kerül.
   origin: our-reading
 quirks:
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
   - A webkreta `filter[logic]=and` paraméterrel kéri; a lista szűrése további paraméterekkel nem ismert.
   - Az iOS app dokumentációja szerint a mintában üres lista volt.
 reviewed: false
@@ -39,7 +39,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "Könyvtári metódus: a `lookups.schoolYears` hívás kéri le."
+    how: Könyvtári metódus. A `lookups.schoolYears` hívás kéri le.
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 42

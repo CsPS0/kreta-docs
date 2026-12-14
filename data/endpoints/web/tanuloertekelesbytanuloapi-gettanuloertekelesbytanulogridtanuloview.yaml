@@ -9,7 +9,7 @@ why:
   text: A jegyképernyők és a bővítmények ebből készítik a tantárgyi áttekintést és a kezdőlapi jegykártyát.
   origin: our-reading
 quirks:
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
   - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és az iOS app; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
   - A válasz `Total` értéke 0 lehet akkor is, ha a `Data` tele van (az iOS app megjegyzése).
   - A jegyek a hónap-oszlopokban HTML-jelvényként vannak (`data-tanuloertekelesid` attribútummal), nem külön mezőkben.
@@ -68,7 +68,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "Könyvtári metódus: a `grades` rács: tantárgyanként lekéri az átlagot és a havi jegyjelvényeket."
+    how: "Könyvtári metódus. A `grades` rács: tantárgyanként lekéri az átlagot és a havi jegyjelvényeket."
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 3

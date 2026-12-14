@@ -9,7 +9,7 @@ why:
   text: A webkreta ebből dönti el, hogy a félévi és az év végi értesítő letöltése elérhető-e, mielőtt kérné.
   origin: our-reading
 quirks:
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
 reviewed: false
 verified: null
 operations:
@@ -22,7 +22,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "Könyvtári metódus: a `documents.reports()` hívás tölti le, és a két gomb állapotából mondja meg, mi tölthető le."
+    how: Könyvtári metódus. A `documents.reports()` hívás tölti le, és a két gomb állapotából mondja meg, mi tölthető le.
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 24

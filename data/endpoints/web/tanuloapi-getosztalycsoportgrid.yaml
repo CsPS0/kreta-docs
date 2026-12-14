@@ -9,7 +9,7 @@ why:
   text: A tanári kliens ebből tudja meg egy tanuló csoportjait, és ebből választja ki a jegyek lekéréséhez kellő azonosítókat és az órarend csoportjait.
   origin: our-reading
 quirks:
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
   - Tanári fiókhoz tartozik, a webkreta tanári kliense használja.
   - A `FeladatKategoriaId` értéke a webkreta kódjában rögzített 7553.
 reviewed: false
@@ -32,7 +32,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "Könyvtári metódus: a `studentGroups` hívás kéri le; a jegy- és az órarend-lekérdezés is ebből dolgozik."
+    how: Könyvtári metódus. A `studentGroups` hívás kéri le; a jegy- és az órarend-lekérdezés is ebből dolgozik.
     evidence:
       - file: src/gradebook/teacher/endpoints.ts
         line: 18

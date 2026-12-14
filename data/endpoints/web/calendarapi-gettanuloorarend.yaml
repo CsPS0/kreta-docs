@@ -9,12 +9,12 @@ why:
   text: Az órarend képernyők és bővítmények ebből építik a heti vagy napi nézetet.
   origin: our-reading
 quirks:
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
   - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és az iOS app; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
   - "A `title` mező háromsoros szöveg: tantárgy és csoport, tanár, terem; a kliensek ezt bontják fel."
   - Ha nincs `end`, a webkreta a `start` utáni napot használja zárónak.
   - A válaszban a törölt eseményeket `Torolt` jelzi; az iOS app kiszűri őket.
-  - "Az `oraType` értéke: 1 tervezett, 2 megtartott, 6 elmaradt (iOS app); az 5 a bővítmények szerint külön nap (például tanítási szünet). Az iOS app és a bővítmények az 6-os típust és az `isElmaradt` jelzőt is elmaradásnak veszik, a webkreta csak az `isElmaradt` jelzőt."
+  - "Az `oraType` értéke: 1 tervezett, 2 megtartott, 6 elmaradt (iOS app); az 5-öt a bővítmények különleges napként kezelik. Az iOS app és a bővítmények a 6-os típust és az `isElmaradt` jelzőt is elmaradásnak veszik, a webkreta csak az `isElmaradt` jelzőt."
 reviewed: false
 verified: null
 operations:
@@ -116,7 +116,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "Könyvtári metódus: a `timetable()` hívás: egy napra vagy tartományra kéri a saját órarendet, majd egységes bejegyzésekké alakítja."
+    how: "Könyvtári metódus. A `timetable()` hívás: egy napra vagy tartományra kéri a saját órarendet, majd egységes bejegyzésekké alakítja."
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 5
