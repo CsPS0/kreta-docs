@@ -4,8 +4,9 @@ import { createServer } from "node:net";
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import type { RepoEntry } from "@kreta-docs/schema";
 import { isInside, MARKER, realPath } from "../src/own-folder.ts";
-import { fetchAll, fetchNewest, fetchRepo, type RepoEntry } from "../src/repos.ts";
+import { fetchAll, fetchNewest, fetchRepo } from "../src/repos.ts";
 
 // Only small repositories that this file creates in a temporary folder. Never point a test here at a real one.
 const work = mkdtempSync(join(tmpdir(), "collect-own-"));

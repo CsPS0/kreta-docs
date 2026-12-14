@@ -33,22 +33,13 @@ describe("history", () => {
   test.each(["2023-02-30", "2023-13", "2023-00", "2023-1", "20230101", "2023-01-01T10:00", "", "tavaly"])(
     "%p is not a date", (date) => {
       expect(messages(event({ date }))).toEqual([expect.stringContaining(`"${date}" is not a date`)]);
-      expect(messages(readOn(date))).toEqual([expect.stringContaining(`"${date}" is not a`)]);
     });
-
-  test("the day a source was read is a whole date", () =>
-    expect(messages(readOn("2026-03"))).toEqual([expect.stringContaining('readOn "2026-03" is not a whole date')]));
 
   test("nothing happened in the future", () => {
     for (const date of ["2026", "2026-03", TODAY]) expect(check(event({ date }))).toEqual([]);
     for (const date of ["2027", "2026-04", "2026-03-16"])
       expect(messages(event({ date }))).toEqual([expect.stringContaining("in the future")]);
     expect(messages(readOn("2026-03-16"))).toEqual([expect.stringContaining("in the future")]);
-  });
-
-  test("links are https", () => {
-    for (const url of ["http://example.invalid/", "javascript:alert(1)", "example.invalid", "https://"])
-      expect(messages(event({ sources: [{ title: "S", url, readOn: TODAY }] }))).toEqual([expect.stringContaining("https")]);
   });
 
   test("is in order: a year before its months, a month before its days", () => {

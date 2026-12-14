@@ -3,7 +3,8 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fetchAll, fetchRepo, isRefusedCommit, loadRepos, type RepoEntry } from "../src/repos.ts";
+import { loadRepos, type RepoEntry } from "@kreta-docs/schema";
+import { fetchAll, fetchRepo, isRefusedCommit } from "../src/repos.ts";
 
 const work = mkdtempSync(join(tmpdir(), "collect-repos-"));
 afterAll(() => rmSync(work, { recursive: true, force: true }));

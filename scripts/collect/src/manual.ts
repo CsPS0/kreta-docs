@@ -1,12 +1,12 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { DataError, GroupSchema, MethodSchema, excludedKey, FilePathSchema, readExcludedSources, readManualFiles } from "@kreta-docs/schema";
+import { DataError, GroupSchema, MethodSchema, excludedKey, FilePathSchema, readExcludedSources, readManualFiles, SlugSchema } from "@kreta-docs/schema";
 import { parse } from "yaml";
 import { z } from "zod";
 
 /** An address a person followed by hand: the extractor cannot find it because the code joins it to a base. */
 export const AddSchema = z.strictObject({
-  app: z.string(),
+  app: SlugSchema,
   group: GroupSchema,
   host: z.string(), // "school" or a host name
   path: z.string().startsWith("/"),
@@ -24,7 +24,7 @@ export const AddSchema = z.strictObject({
 
 /** A line the extractor finds that is no request: a comment, a check on an address, a Referer value. */
 export const IgnoreSchema = z.strictObject({
-  app: z.string(),
+  app: SlugSchema,
   file: FilePathSchema,
   line: z.number().int().positive(),
   reason: z.string(),
@@ -32,7 +32,7 @@ export const IgnoreSchema = z.strictObject({
 
 /** A whole file of an app that the general rules would read wrongly; the list it stands in says how. */
 export const FileRuleSchema = z.strictObject({
-  app: z.string(),
+  app: SlugSchema,
   file: FilePathSchema,
   reason: z.string(),
 });

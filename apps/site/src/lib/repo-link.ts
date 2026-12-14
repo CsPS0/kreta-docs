@@ -8,7 +8,8 @@ const AT_COMMIT: Record<string, { folder: string; file: string }> = {
 
 /** The repository at the version we read, or one file or line in it. */
 export function repoLink(app: App, file?: string, line?: number): string {
-  const { hostname } = new URL(app.url);
+  const { protocol, hostname } = new URL(app.url);
+  if (protocol !== "https:") throw new Error(`${app.slug}: ${app.url} is not an https address`);
   const at = AT_COMMIT[hostname];
   if (!at) throw new Error(`${app.slug}: no address form is known for files on ${hostname}`);
   if (file === undefined) return `${app.url}/${at.folder}/${app.commit}`;

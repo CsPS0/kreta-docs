@@ -46,6 +46,14 @@ describe("loadManual", () => {
     rmSync(join(work, "excluded-sources.yaml"));
   });
 
+  test("an app name that would lead out of the checkouts is refused", () => {
+    for (const body of ["ignore:\n  - {app: ../.., file: f.ts, line: 9, reason: r}", "appFiles:\n  - {app: .., file: f.ts, reason: r}",
+      "add:\n  - {app: a/b, group: mobile, host: school, path: /x, method: GET, file: f, line: 1}"]) {
+      writeFileSync(join(work, "manual.yaml"), `${body}\n`);
+      expect(() => loadManual(work)).toThrow(/manual\.yaml: \w+\.0\.app/);
+    }
+  });
+
   test("an unknown key is refused", () => {
     writeFileSync(join(work, "manual.yaml"), "add:\n  - {app: a, group: mobile, host: school, path: /x, method: GET, file: f, line: 1, oops: 1}\n");
     expect(() => loadManual(work)).toThrow(/manual\.yaml/);

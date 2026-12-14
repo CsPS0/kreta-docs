@@ -1,19 +1,8 @@
 import type { Problem } from "./check.ts";
 import type { Dataset } from "./types.ts";
+import { isDate } from "./values.ts";
 
 export const HISTORY_FILE = "history.yaml";
-
-const DATE = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/;
-const HTTPS_LINK = /^https:\/\/[^\s/]+\.[^\s/]+(\/\S*)?$/;
-
-/** A year, a month or a day that exists. */
-function isDate(date: string): boolean {
-  const m = DATE.exec(date);
-  if (!m) return false;
-  const [, year, month = "01", day = "01"] = m;
-  const time = new Date(`${year}-${month}-${day}T00:00:00Z`);
-  return !Number.isNaN(time.getTime()) && time.toISOString().slice(0, 10) === `${year}-${month}-${day}`;
-}
 
 /** "ekreta-docs-v3" for https://github.com/bczsalba/ekreta-docs-v3, the same name that repos.yaml gives it. */
 const repositoryOf = (url: string): string | undefined =>
@@ -43,11 +32,7 @@ export function checkHistory(ds: Dataset, today: string): Problem[] {
 
     for (const slug of event.apps ?? []) if (!known.has(slug)) add(`unknown app "${slug}"`);
 
-    for (const { url, readOn } of event.sources) {
-      if (!HTTPS_LINK.test(url)) add(`"${url}" is not an https link`);
-      if (!isDate(readOn) || readOn.length !== today.length) add(`readOn "${readOn}" is not a whole date`);
-      else if (inFuture(readOn)) add(`readOn ${readOn} is in the future`);
-    }
+    for (const { readOn } of event.sources) if (inFuture(readOn)) add(`readOn ${readOn} is in the future`);
   });
   return problems;
 }

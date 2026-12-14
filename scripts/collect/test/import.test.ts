@@ -737,10 +737,9 @@ describe("command line", () => {
     expect(() => parseArgs(["evidence", "--force"])).toThrow(/nem használható/);
     expect(() => parseArgs(["import", "--only", "x"])).toThrow(/nem használható/);
   });
-  test("collect evidence --group runs only that group", () => {
-    const root = join(import.meta.dir, "..", "..", "..");
-    const cache = process.env.KRETA_DOCS_CACHE ?? join(root, ".cache");
-    if (!existsSync(join(cache, "repos"))) return;
+  const root = join(import.meta.dir, "..", "..", "..");
+  const cache = cacheRoot();
+  test.skipIf(!existsSync(join(cache, "repos")))("collect evidence --group runs only that group", () => {
     const p = Bun.spawnSync(["bun", "run", join(root, "scripts/collect/src/import.ts"), "evidence", "--group", "idp"], { env: { ...process.env, KRETA_DOCS_CACHE: cache } });
     expect(p.exitCode).toBe(0);
     const count = readdirSync(join(root, "data/endpoints/idp")).filter((f) => f.endsWith(".yaml")).length;

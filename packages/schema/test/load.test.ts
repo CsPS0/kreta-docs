@@ -74,7 +74,7 @@ test("a malformed YAML file is reported with its path", () => {
 });
 
 test("repos.yaml is not part of the dataset and is ignored", () => {
-  expect(() => loadDataset(fixture("valid"))).not.toThrow();
+  expect(() => loadDataset(fixture("bad-repos"))).not.toThrow();
 });
 
 test("a file that does not end in .yaml is reported, not skipped", () => {

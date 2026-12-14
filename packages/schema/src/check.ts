@@ -1,5 +1,6 @@
 import { checkHistory, HISTORY_FILE } from "./check-history.ts";
 import { excludedKey, type Dataset, type Endpoint, type FieldList, type Group, type Why } from "./types.ts";
+import { dayInHungary } from "./values.ts";
 
 export type Problem = { file: string; message: string };
 
@@ -145,13 +146,7 @@ function checkExcluded(ds: Dataset, apps: Set<string>, targets: [string, unknown
   return problems;
 }
 
-/** The day here, not in UTC, or an entry written just after midnight would be in the future. */
-function localToday(): string {
-  const now = new Date();
-  return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
-}
-
-export function checkDataset(ds: Dataset, today = localToday()): Problem[] {
+export function checkDataset(ds: Dataset, today = dayInHungary()): Problem[] {
   const problems: Problem[] = [];
   const apps = new Set(ds.apps.map((a) => a.slug));
   const sources = new Set(ds.sources.map((s) => s.slug));

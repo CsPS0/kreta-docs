@@ -1,48 +1,14 @@
 import { execFile, spawnSync, type ChildProcess } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, statfsSync } from "node:fs";
+import { existsSync, mkdirSync, statfsSync } from "node:fs";
 import { join } from "node:path";
 import { promisify } from "node:util";
-import { DataError } from "@kreta-docs/schema";
-import { parse } from "yaml";
-import { z } from "zod";
+import type { RepoEntry } from "@kreta-docs/schema";
 import { claimFolder, type OldCache } from "./own-folder.ts";
 
 const run = promisify(execFile);
 
 /** The least free disk space with which repositories are still downloaded. */
 export const MIN_FREE_BYTES = 2e9;
-
-export const RepoEntrySchema = z.strictObject({
-  slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "lowercase letters, digits and single dashes"),
-  repo: z.string().regex(/^[^/\s]+\/[^/\s]+$/, "owner/name"),
-  url: z.string().min(1),
-  commit: z.string().regex(/^[0-9a-f]{40}$/, "a full 40 character commit hash"),
-  source: z.string().optional(),
-});
-export type RepoEntry = z.infer<typeof RepoEntrySchema>;
-
-/** Reads and checks data/repos.yaml. */
-export function loadRepos(dataDir: string): RepoEntry[] {
-  const rel = "repos.yaml";
-  let raw: unknown;
-  try {
-    raw = parse(readFileSync(join(dataDir, rel), "utf8"));
-  } catch (e) {
-    throw new DataError([`${rel}: (file): ${(e as Error).message.split("\n")[0]}`]);
-  }
-  const result = z.array(RepoEntrySchema).safeParse(raw);
-  if (!result.success) {
-    throw new DataError(result.error.issues.map((i) => `${rel}: ${i.path.join(".") || "(file)"}: ${i.message}`));
-  }
-  const seen = new Set<string>();
-  const problems: string[] = [];
-  result.data.forEach((entry, index) => {
-    if (seen.has(entry.slug)) problems.push(`${rel}: ${index}.slug: "${entry.slug}" is used twice`);
-    seen.add(entry.slug);
-  });
-  if (problems.length > 0) throw new DataError(problems);
-  return result.data;
-}
 
 /** Variables that would lead git to another repository than the folder it runs in. */
 const REPOSITORY_VARS = [

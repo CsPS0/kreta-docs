@@ -191,6 +191,45 @@ describe("apps", () => {
     expect(count(html, "/alkalmazasok/")).toBe(11);
   });
 
+  describe("with several methods", () => {
+    const twice = (app: string, state: Usage["state"] = "called"): Usage[] => [usage(app, state, { method: "POST" }), usage(app, state, { method: "GET" })];
+    const rowsOf = (html: string) => [...html.matchAll(/<tr role="row" class="border-b.*?<\/tr>/gs)].map((m) => m[0]);
+
+    test("count once, with one name and a row for each method", () => {
+      const html = htmlOf(x({ usage: [...twice("ora"), usage("kek", "called", { method: "GET" })] }));
+      expect(headingsOf(html)).toContain("Hívják (2)");
+      expect(count(html, 'href="/alkalmazasok/ora"')).toBe(1);
+      const rows = rowsOf(html);
+      expect(rows.map((r) => [/alkalmazasok\/(\w+)/.exec(r)?.[1], /rowSpan="(\d)"/i.exec(r)?.[1], /GET|POST/.exec(read(r))![0]])).toEqual([
+        ["kek", undefined, "GET"], ["ora", "2", "GET"], [undefined, undefined, "POST"],
+      ]);
+      // no line inside a project on phones, where the rows are blocks
+      expect(rows.map((r) => r.includes("max-sm:border-b-0"))).toEqual([false, true, false]);
+    });
+
+    test("stand together also when another project has the same name", () => {
+      const ds = { ...data, apps: [github, { ...codeberg, name: github.name }] };
+      const html = htmlOf(x({ usage: [usage("ora", "called", { method: "GET" }), usage("kek", "called", { method: "GET" }), usage("ora", "called", { method: "POST" })] }), ds);
+      expect(headingsOf(html)).toContain("Hívják (2)");
+      expect(count(html, "/alkalmazasok/")).toBe(2);
+    });
+
+    test("count in every state they have", () => {
+      const html = htmlOf(x({ usage: [usage("ora", "called", { method: "GET" }), usage("ora", "defined-only", { method: "POST" })] }));
+      expect(headingsOf(html).filter((h) => /\(\d+\)$/.test(h))).toEqual(["Hívják (1)", "Benne van, de nem hívják (1)"]);
+    });
+
+    test("fold by project, never in the middle of one", () => {
+      const all = x({ usage: Array.from({ length: 9 }, (_, i) => twice(`a${i}`)).flat() });
+      const html = htmlOf(all, many(9));
+      expect(headingsOf(html)).toContain("Hívják (9)");
+      expect(read(html)).toContain("További 1 projekt");
+      const folded = /<details.*<\/details>/s.exec(html)![0];
+      expect(rowsOf(folded)).toHaveLength(2);
+      expect(rowsOf(html)).toHaveLength(18);
+    });
+  });
+
   test("a method is shown only where it is known", () => {
     const html = htmlOf(x({ usage: [usage("ora", "called", { method: "PUT" }), usage("kek", "called")] }));
     const table = html.slice(html.indexOf("Hívják (2)"));
@@ -235,6 +274,9 @@ describe("evidence", () => {
   });
   test("on a page", () =>
     expect(evidenceUrl(github, { url: "https://example.org/x", readOn: "2026-12-13" })).toBe("https://example.org/x"));
+  test("only over https", () => {
+    for (const url of ["javascript://github.com/a/b", "http://github.com/a/b"]) expect(() => evidenceUrl({ ...github, url }, e)).toThrow("https");
+  });
   test("on a host whose addresses we do not know stops the build", () =>
     expect(() => evidenceUrl({ ...github, url: "https://gitlab.com/a/b" }, e)).toThrow("gitlab.com"));
 });
@@ -360,6 +402,12 @@ describe("title and description for search engines", () => {
 
 describe("built pages", () => {
   const { endpoints } = getData();
+  const STATES = [
+    ["called", "Hívják"],
+    ["unchecked", "Benne van a kódjukban, de még nem néztük meg, hogyan hívják"],
+    ["defined-only", "Benne van, de nem hívják"],
+    ["docs-only", "Csak a leírásukban szerepel"],
+  ] as const;
 
   test("there is one for every endpoint file", () => {
     const files = readdirSync(`${dataRoot(process.env, process.cwd())}/endpoints`, { recursive: true, encoding: "utf8" })
@@ -368,7 +416,7 @@ describe("built pages", () => {
   });
 
   // One test each: the first read of hundreds of new files can be slow on Windows.
-  test.each(endpoints.map((e) => [e.id, e] as const))("%s has its operations and projects, and no id twice", (id, e) => {
+  test.each(endpoints.map((e) => [e.id, e] as const))("%s has its operations and projects, counted once each, and no id twice", (id, e) => {
     const html = builtPage(`/vegpontok/${id}`);
     const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
     const apps = new Set([...main.matchAll(/href="\/alkalmazasok\/([^"]+)"/g)].map((m) => m[1]!));
@@ -378,5 +426,18 @@ describe("built pages", () => {
     expect(main.includes("A cím nincs megerősítve.")).toBe(e.address === "assumed");
     const ids = [...main.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
     expect(ids).toEqual([...new Set(ids)]);
+
+    const plain = main.replaceAll("<!-- -->", "");
+    for (const [state, heading] of STATES) {
+      const projects = new Set(e.usage.filter((u) => u.state === state).map((u) => u.app)).size;
+      const at = plain.indexOf(`>${heading} (`);
+      const section = at < 0 ? "" : plain.slice(at, plain.indexOf("</section>", at));
+      expect({
+        state,
+        counted: Number(/\((\d+)\)/.exec(section)?.[1] ?? 0),
+        named: count(section, 'href="/alkalmazasok/'),
+        folded: Number(/További (\d+) projekt/.exec(section)?.[1] ?? 0),
+      }).toEqual({ state, counted: projects, named: projects, folded: Math.max(0, projects - 8) });
+    }
   });
 });

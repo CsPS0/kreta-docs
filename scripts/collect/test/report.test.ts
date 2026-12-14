@@ -3,11 +3,11 @@ import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { loadDataset, type Dataset, type Endpoint } from "@kreta-docs/schema";
+import { loadDataset, loadRepos, type Dataset, type Endpoint } from "@kreta-docs/schema";
 import type { Hit } from "../src/extract.ts";
 import { loadManual } from "../src/manual.ts";
 import { report, reportRules, reportText, runReport, scanNewest, type Found } from "../src/report.ts";
-import { fetchNewest, loadRepos } from "../src/repos.ts";
+import { fetchNewest } from "../src/repos.ts";
 
 const endpoint = (path: string, evidence: { file: string; line: number }[], over: Partial<Endpoint> = {}): Endpoint => ({
   id: "mobile/x", group: "mobile", host: "school", path, address: "confirmed", quirks: [], reviewed: false, verified: null,
@@ -217,8 +217,7 @@ const root = join(import.meta.dir, "..", "..", "..");
 const cacheRepos = join(process.env.KRETA_DOCS_CACHE?.trim() ? process.env.KRETA_DOCS_CACHE : join(root, ".cache"), "repos");
 
 describe("nothing changed", () => {
-  test("the pinned checkouts taken as the newest code give an empty report", () => {
-    if (!existsSync(cacheRepos)) return;
+  test.skipIf(!existsSync(cacheRepos))("the pinned checkouts taken as the newest code give an empty report", () => {
     const data = join(root, "data");
     const dataset = loadDataset(data);
     const repos = loadRepos(data).filter((r) => existsSync(join(cacheRepos, r.slug)));

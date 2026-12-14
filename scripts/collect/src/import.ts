@@ -1,8 +1,8 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import {
-  AppSchema, DataError, GroupSchema, isCanonicalFile, LeftOutSchema, MethodSchema, readExcludedSources,
-  type Evidence, type Group, type Method, type Usage,
+  AppSchema, DataError, GroupSchema, isCanonicalFile, LeftOutSchema, loadRepos, MethodSchema, readExcludedSources,
+  type Evidence, type Group, type Method, type RepoEntry, type Usage,
 } from "@kreta-docs/schema";
 import { Document, parse, parseDocument, visit } from "yaml";
 import { z } from "zod";
@@ -11,7 +11,7 @@ import { type Candidate } from "./canonical.ts";
 import { extract, extractRepo, isTestPath, type Hit } from "./extract.ts";
 import { appFilesOf, excludedFilesOf, loadManual } from "./manual.ts";
 import { isInside } from "./own-folder.ts";
-import { fetchAll, loadRepos, MIN_FREE_BYTES, type RepoEntry } from "./repos.ts";
+import { fetchAll, MIN_FREE_BYTES } from "./repos.ts";
 
 const ResearchEndpointSchema = z.object({
   group: GroupSchema,

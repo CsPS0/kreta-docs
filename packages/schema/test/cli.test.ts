@@ -22,6 +22,20 @@ test("a problem is printed as one line with its file and exits 1", () => {
   expect(r.err.trim().split("\n")).toEqual(['endpoints/mobile/a.yaml: usage[0]: unknown app "ghost"']);
 });
 
+test("an app that differs from repos.yaml fails", () => {
+  const r = run("--data", fixture("other-commit"));
+  expect(r.code).toBe(1);
+  expect(r.err.trim().split("\n")).toEqual([expect.stringMatching(/^apps\/demo-app\.yaml: commit is "0{40}", repos\.yaml has "1{40}"$/)]);
+});
+
+test("a missing or broken repos.yaml fails", () => {
+  for (const name of ["bad-repos", "does-not-exist"]) {
+    const r = run("--data", fixture(name));
+    expect(r.code).toBe(1);
+    expect(r.err).toMatch(/^repos\.yaml: /);
+  }
+});
+
 test("loader errors are printed the same way, one line each", () => {
   const r = run("--data", fixture("broken"));
   expect(r.code).toBe(1);

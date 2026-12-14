@@ -1,13 +1,12 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { excludedKey, loadDataset, type Dataset, type Group, type Problem } from "@kreta-docs/schema";
+import { excludedKey, loadDataset, loadRepos, type Dataset, type Group, type Problem } from "@kreta-docs/schema";
 import { CODE_REFS, type CodeRef } from "../../../apps/site/src/lib/code-refs.ts";
 import { canonical } from "./canonical.ts";
 import { extract, repoText, type Hit } from "./extract.ts";
 import { keyOf, loadCorrections, type Correction } from "./addresses.ts";
 import { appFilesOf, checkAdd, excludedFilesOf, loadManual, type Manual } from "./manual.ts";
-import { loadRepos, type RepoEntry } from "./repos.ts";
 
 type Pin = { slug: string; repo: string; commit: string };
 
@@ -21,7 +20,7 @@ const head = (dir: string): string => {
 
 /**
  * Checks every evidence line of the endpoints against the checked-out repositories:
- * the file and the line exist, and at least one line of each usage holds the endpoint (the others may show the call). Web pages are only checked for form.
+ * the file and the line exist, and at least one line of each usage holds the endpoint (the others may show the call). Web pages are not opened.
  * Without `pins` the apps of the dataset are used. No network use.
  */
 export function checkEvidence(ds: Dataset, repoDir: string, pins: Pin[] = ds.apps, manual: Manual = { add: [], ignore: [], ignoreFiles: [], docFiles: [], appFiles: [] }): Problem[] {
@@ -67,15 +66,7 @@ export function checkEvidence(ds: Dataset, repoDir: string, pins: Pin[] = ds.app
       u.evidence.forEach((ev, j) => {
         const at = `usage[${i}] (${u.app}).evidence[${j}]`;
         const bad = (message: string) => problems.push({ file: where, message: `${at}: ${message}` });
-        if ("url" in ev) {
-          let ok = false;
-          try {
-            ok = new URL(ev.url).protocol === "https:";
-          } catch {}
-          if (!ok) bad(`url "${ev.url}" is not an https address`);
-          if (!/^\d{4}-\d{2}-\d{2}$/.test(ev.readOn)) bad(`readOn "${ev.readOn}" is not a date`);
-          return;
-        }
+        if ("url" in ev) return;
         const pin = pinOf.get(u.app);
         if (!pin) return void bad(`app "${u.app}" is not in the repository list`);
         if (!state.has(u.app)) {
@@ -118,24 +109,6 @@ export function checkEvidence(ds: Dataset, repoDir: string, pins: Pin[] = ds.app
         problems.push({ file: where, message: `${label}: ${u.state} but every evidence line is commented out` });
       }
     });
-  }
-  return problems;
-}
-
-/** The repo, url and commit of every app must be those of data/repos.yaml. */
-export function checkApps(ds: Dataset, repos: RepoEntry[]): Problem[] {
-  const problems: Problem[] = [];
-  const pinOf = new Map(repos.map((r) => [r.slug, r]));
-  for (const a of ds.apps) {
-    const file = `apps/${a.slug}.yaml`;
-    const pin = pinOf.get(a.slug);
-    if (!pin) {
-      problems.push({ file, message: `"${a.slug}" is not in repos.yaml` });
-      continue;
-    }
-    for (const key of ["repo", "url", "commit"] as const) {
-      if (a[key] !== pin[key]) problems.push({ file, message: `${key} is "${a[key]}", repos.yaml has "${pin[key]}"` });
-    }
   }
   return problems;
 }
@@ -225,7 +198,6 @@ export function runEvidence(args: { data: string; cache: string; group?: Group }
   const g = args.group;
   const scoped = g ? { ...ds, endpoints: ds.endpoints.filter((e) => e.group === g) } : ds;
   const problems = [
-    ...checkApps(ds, pins),
     ...checkExcludedFiles(ds, args.cache),
     ...checkEvidence(scoped, args.cache, pins, manual),
     ...checkCodeRefs(CODE_REFS, ds, args.cache),
