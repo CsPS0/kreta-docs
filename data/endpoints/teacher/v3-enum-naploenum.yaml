@@ -20,7 +20,7 @@ operations:
       - name: engedelyezettEnumName
         in: query
         required: unknown
-        note: A szótár neve (Napló+ és Fecnify formában).
+        note: A szótár neve; a Napló+ és a Fecnify így küldi.
       - name: hash
         in: query
         required: unknown

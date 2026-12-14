@@ -10,7 +10,7 @@ why:
   text: Az iOS app dokumentációja ezzel írja le, hogyan jut el a portál az üzenetek felületéhez; az app maga nem hívja.
   origin: our-reading
 quirks:
-  - Üzenetek eléréséhez a kliensek közvetlenül az eugyintezes.e-kreta.hu címet használják (eadmin-web csoport).
+  - Üzenetek eléréséhez a kliensek közvetlenül az eugyintezes.e-kreta.hu címet használják (Ügyintézés (web) csoport).
 reviewed: false
 verified: null
 operations:

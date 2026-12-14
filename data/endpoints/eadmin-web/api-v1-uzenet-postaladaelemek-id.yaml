@@ -7,7 +7,7 @@ addressNote: A KRÉTA Student dokumentációja (`endpoints.md`, 10. szakasz) csa
 title: Üzenet részletei (feltételezett)
 summary: Egy üzenet teljes szövege a böngészős felület `uzenet` útvonalán. Rögzített minta nincs; a dokumentáció a mintából következtetett címként említi.
 why:
-  text: A szerzők nem írják le, miért.
+  text: Nem ismert, mire használják.
   origin: our-reading
 quirks:
   - "A böngészős e-ügyintézés címe: a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet várja (forrás: KRÉTA Student); hogy Bearer-tokennel is elérhető-e, nem ismert."

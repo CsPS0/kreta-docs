@@ -16,7 +16,7 @@ operations:
   - method: GET
     effect: read
     params: []
-    response: EadminTipus[]
+    response: EadminKerelemTipus[]
     errors: []
 usage:
   - app: kreta-api

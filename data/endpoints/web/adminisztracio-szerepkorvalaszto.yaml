@@ -6,7 +6,7 @@ address: confirmed
 title: Szerepkör-választó lap
 summary: A szerepkörök választására szolgáló oldal. A régi Coware alkalmazások bejelentkezés után egyszer lekérnék.
 why:
-  text: "A régi belépési folyamat lépése volt: a Coware alkalmazások belépés után egyszer lekérték volna. A szerzők nem írják le, miért."
+  text: "A régi belépési folyamat lépése volt: a Coware alkalmazások belépés után egyszer lekérték volna. Hogy miért, azt a szerzők nem írják le."
   origin: our-reading
 quirks:
   - Az Arisztokréta kódja a 302 választ nem naplózza hibaként.

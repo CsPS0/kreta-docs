@@ -4,7 +4,7 @@ host: school
 path: /naplo/V3/HaziFeladat
 address: confirmed
 quirks:
-  - A Fecnify szerint a szerver az órát a pontos kezdési időpontjából (`OraDatum`) keresi meg; a nap éjfelére, ami nem óra, 404 jön (`Az óra vagy az órához tartozó tanár nem található`). A Fecnify saját hibaüzenete szerint a Kréta csak naplózott órához enged házi feladatot kiadni, ezért csak a csoport legutóbbi naplózott órájához ad ki házit. Hogy naplózatlan órára is ez a válasz, nem bizonyított.
+  - "A Fecnify szerint az `OraDatum` mezőbe az óra pontos kezdetét kell írni: ha csak a napot kapja éjféli időponttal, a szerver 404-gyel válaszol. Házit a projekt szerint csak már naplózott órához lehet adni, ezért a csoport legutóbbi ilyen óráját választja. Hogy naplózatlan óránál mit válaszol a szerver, nem ismert."
   - A válasz egész szám, a házi azonosítója.
 reviewed: false
 verified: null

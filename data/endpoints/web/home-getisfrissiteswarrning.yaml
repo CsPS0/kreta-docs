@@ -4,7 +4,7 @@ host: school
 path: /Home/GetIsFrissitesWarrning
 address: confirmed
 title: Karbantartás figyelmeztetés
-summary: Jelzi, hogy a KRÉTA frissítés alatt áll-e, és meddig tart. A név elírása (`Warrning`) a szerveré.
+summary: Jelzi, hogy a Kréta frissítés alatt áll-e, és meddig tart. A név elírása (`Warrning`) a szerveré.
 why:
   text: Az iOS app ebből tudja, hogy karbantartási figyelmeztetést kell mutatnia.
   origin: our-reading

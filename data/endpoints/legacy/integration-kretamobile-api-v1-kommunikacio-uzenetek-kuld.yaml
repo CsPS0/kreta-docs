@@ -26,7 +26,8 @@ operations:
         in: body
         required: unknown
     responseNote: A Tinta Napló csak az állapotkódot nézi (2xx), a törzset nem olvassa.
-    errors: []
+    errors:
+      - "405: a kliens PUT-tal ismétli a kérést."
 usage:
   - app: tinta-naplo
     method: POST

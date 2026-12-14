@@ -18,7 +18,7 @@ operations:
   - method: GET
     effect: read
     params: []
-    response: EadminTipus[]
+    response: EadminCimezhetoTipus[]
     errors: []
 usage:
   - app: app-legacy

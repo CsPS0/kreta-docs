@@ -67,5 +67,5 @@ sources:
 title: Tanuló adatai (mapi)
 summary: A tanuló jegyeit, átlagait, mulasztásait, feljegyzéseit, osztályfőnökét és gondviselőit adja egyben.
 why:
-  text: A kliensek a jegyek, hiányzások és átlagok képernyőit ebből építik. A mai megfelelői a mobil csoport `TanuloAdatlap`, `Ertekelesek`, `Mulasztasok` és `Feljegyzesek` címei.
+  text: A kliensek a jegyek, hiányzások és átlagok képernyőit ebből építik. A mai megfelelői a Mobil API csoport `TanuloAdatlap`, `Ertekelesek`, `Mulasztasok` és `Feljegyzesek` címei.
   origin: our-reading

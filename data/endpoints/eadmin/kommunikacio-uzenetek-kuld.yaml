@@ -10,7 +10,7 @@ why:
   text: A Tinta Napló ezzel próbálkozik másodikként, ha a régi mobil előtagú küldés nem sikerül.
   origin: our-reading
 quirks:
-  - A Tinta Napló először a legacy csoport `/integration-kretamobile-api/v1/kommunikacio/uzenetek/kuld` címét hívja, és csak ha az hibát ad, ezt; a hiba csendben elmarad, a kliens ilyenkor a küldött üzenetet helyben elmenti.
+  - A Tinta Napló először a Régi API csoport `/integration-kretamobile-api/v1/kommunikacio/uzenetek/kuld` címét hívja, és csak ha az hibát ad, ezt; a hiba csendben elmarad, a kliens ilyenkor a küldött üzenetet helyben elmenti.
   - A Tinta Napló POST-tal próbál, 405-ös válasznál PUT-tal.
   - A többi kliens a `kommunikacio/uzenetek` címre küld.
   - "Küldés: az üzenet kimegy a címzettnek, ha a hívás sikerül."

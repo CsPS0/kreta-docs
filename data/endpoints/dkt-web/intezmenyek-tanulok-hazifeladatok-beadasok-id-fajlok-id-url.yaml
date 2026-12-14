@@ -3,14 +3,15 @@ group: dkt-web
 host: kretadktapi.e-kreta.hu
 path: /dktapi/intezmenyek/tanulok/hazifeladatok/beadasok/{}/fajlok/{}/url
 address: assumed
-addressNote: Az /intezmenyek/ kezdetű rész a kódból biztos; a gazdagép és a /dktapi előtag a bff/url válaszától függ (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). Az e-kreta-hun0r-2.0 a https://kretadktapi.e-kreta.hu/dktapi/ címet írja be fixen.
+addressNote: Az /intezmenyek/ kezdetű rész a kódból biztos; a gépnév és a /dktapi előtag a bff/url válaszától függ (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). Az e-kreta-hun0r-2.0 a https://kretadktapi.e-kreta.hu/dktapi/ címet rögzítve tartalmazza.
 title: Házi feladat beadott fájljának linkje
 summary: Egyszer használható letöltési linket ad a házi feladat beadásához csatolt saját fájlhoz.
 why:
   text: A kliens ezzel a linkkel tölti le a tanuló saját csatolmányát.
   origin: our-reading
 quirks:
-  - A link egyszer használható, és token nélkül nyílik meg; a fájlkiszolgáló (files.e-kreta.hu) az alkalmazások user agentjét üres 500-as válasszal utasítja el, ezért a kreta-tui böngészős user agenttel tölti le.
+  - A link egyszer használható, és token nélkül nyílik meg.
+  - A kreta-tui szerint a fájlkiszolgáló (files.e-kreta.hu) nem minden klienstől fogadja el a letöltést.
   - A Radír leírása szerint minden DKT-kéréshez el kell küldeni az IntezmenyId és a TanevId fejlécet (index.html:405).
 reviewed: false
 verified: null

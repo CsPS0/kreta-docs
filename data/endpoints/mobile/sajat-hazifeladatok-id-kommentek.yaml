@@ -7,7 +7,7 @@ addressNote: Csak az Arisztokréta kódjában szerepel, és ott sem hívja semmi
 title: Hozzászólások egy házi feladathoz
 summary: Egy házi feladat alatti hozzászólásokat kérné le.
 why:
-  text: A szerzők nem írják le, miért.
+  text: Nem ismert, mire használják.
   origin: our-reading
 quirks:
   - Az Arisztokréta kódjában megvan a lekérdezés, de semmi nem hívja, és a válasz típusa is üres.

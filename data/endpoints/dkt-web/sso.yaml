@@ -26,7 +26,7 @@ usage:
   - app: app-legacy
     method: GET
     state: called
-    how: A beállítások képernyő DKT-gombja nyitja meg a böngészőben (settings_screen.dart:453); a menüsor másik változata ki van kommentezve.
+    how: "Hivatkozás: a Firka - reFilc legacy beállítások képernyőjének DKT-gombja a böngészőben nyitja meg a címet. A menüsor másik változata ki van kommentezve."
     evidence:
       - file: refilc_mobile_ui/lib/screens/settings/settings_screen.dart
         line: 261
@@ -35,7 +35,7 @@ usage:
   - app: folio
     method: GET
     state: called
-    how: A profil képernyő DKT-gombja nyitja meg a böngészőben (profile_screen.dart:589).
+    how: "Hivatkozás: a Folio profilképernyőjének DKT-gombja a böngészőben nyitja meg a címet."
     evidence:
       - file: folio_mobile_ui/lib/screens/settings/profile_screen.dart
         line: 268
@@ -44,7 +44,7 @@ usage:
   - app: tinta
     method: GET
     state: called
-    how: A profil képernyő DKT-gombja nyitja meg a böngészőben (profile_screen.dart:624).
+    how: "Hivatkozás: a Tinta profilképernyőjének DKT-gombja a böngészőben nyitja meg a címet."
     evidence:
       - file: folio_mobile_ui/lib/screens/settings/profile_screen.dart
         line: 270

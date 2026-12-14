@@ -7,7 +7,7 @@ kind: app
 family: coware
 familyReason: Ugyanaz a szervezet (Coware-Apps) készítette, mint az Arisztokréta alkalmazást.
 status: unknown
-statusReason: A README a készítők beszámolója szerint az eKréta Zrt. szerzői jogi okokra hivatkozva eltávolíttatta az alkalmazást az áruházakból; azt nem mondja, hogy a kliens már nem működik.
+statusReason: A README szerint a fejlesztőcég szerzői jogi kifogása miatt az alkalmazás kikerült az áruházakból, és a fejlesztése befejeződött; 2021 januárjában még működött.
 license: GPL-3.0
 lastActive: "2021-01-26"
 login: Jelszavas belépés tanároknak, külön tokennel a naplóhoz és az e-ügyintézéshez. Mindkettőt a frissítő tokennel újítja meg.

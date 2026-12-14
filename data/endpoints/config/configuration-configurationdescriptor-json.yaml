@@ -4,7 +4,7 @@ host: kretamobile.blob.core.windows.net
 path: /configuration/ConfigurationDescriptor.json
 address: confirmed
 quirks:
-  - "Az éles cím a két dokumentációban különbözik: az e-kreta-api-docs a `kretaglobalmobileapi.ekreta.hu`, az ekreta-docs v3 a `kretaglobalmobileapi2.ekreta.hu` nevet mutatja. Ezért van két host az intézménylistáknál."
+  - "Az éles cím a két dokumentációban különbözik: az e-kreta-api-docs a `kretaglobalmobileapi.ekreta.hu`, az ekreta-docs v3 a `kretaglobalmobileapi2.ekreta.hu` nevet mutatja. Ezért van két gépnév az intézménylistáknál."
   - Titkosítatlan `http://` címen is hívják (Táblafilc, e-kreta-api-docs); a kreta.js `https://`-t használ.
   - Nem kell hozzá bejelentkezés és kulcs.
 reviewed: false

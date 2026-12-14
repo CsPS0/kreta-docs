@@ -10,10 +10,10 @@ why:
   origin: our-reading
 quirks:
   - A KRETÉN kódkommentje szerint (kreta_utils.py 396-397. sor) ez a cím üres listát adhat akkor is, ha a mappákban van üzenet, ezért a hivatalos webes kliens mappánkénti címeit követi; a Pala is a `beerkezett` címhez fordul, ha ez üres.
-  - A SuliHub a `isToroltElem` mezővel és a `tipus.kod` értékkel szűri ki a törölteket és az elküldötteket.
+  - A SuliHub az `isToroltElem` mezővel és a `tipus.kod` értékkel szűri ki a törölteket és az elküldötteket.
   - A Pala kódkommentje szerint a lista az üzenetszövegnek csak az első 100 karakterét hordozza, a teljeset az egyenkénti lekérés adja.
   - A Firka - reFilc legacy, a kreten, a Folio, a Novy Napló és a Tinta kódjában a címet kikommentezték, a mappánkénti címeket használják.
-  - Ugyanennek a szolgáltatásnak van régi mobil változata is, `/integration-kretamobile-api/v1/...` előtaggal (legacy csoport). A Tinta Napló ezt az `/api/v1` címet és a régi mobil előtagút is kéri.
+  - Ugyanennek a szolgáltatásnak van régi mobil változata is, `/integration-kretamobile-api/v1/...` előtaggal (Régi API csoport). A Tinta Napló ezt az `/api/v1` címet és a régi mobil előtagút is kéri.
   - "A Kréta API könyvtár, a kreta.js és a SuliHub `X-Uzenet-Lokalizacio: hu-HU` fejlécet is küld; hogy a szerver megköveteli-e, nem ismert."
 reviewed: false
 verified: null

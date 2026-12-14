@@ -27,9 +27,9 @@
 - path: "{school}/ellenorzo/v3/sajat/tanulo"
   reason: Csak a SuliHub megjegyzéseiben szerepel, amelyek szerint tanulói fiókkal 403-as választ ad; a kód nem kéri le.
 - path: eugyintezes.e-kreta.hu/api/v1/kreta/alkalmazottak/{}
-  reason: "Csak egy sablon a Radír kódjában: az alkalmazott neve helyén a `tanar` vagy az `igazgatosag` szó áll, azonosító nem. Ezt a két címet külön végpont írja le."
+  reason: "Csak egy sablon a Radír kódjában: az alkalmazott neve helyén a tanar vagy az igazgatosag szó áll, azonosító nem. Ezt a két címet külön végpont írja le."
 - path: eugyintezes.e-kreta.hu/api/v1/kreta/uzenetek
-  reason: "Nem adatcím: a KRÉTA Student dokumentációja a belépés után a `/kreta/uzenetek` weboldalra irányító átirányítást írja le."
+  reason: "Nem adatcím: a KRÉTA Student dokumentációja a belépés után a /kreta/uzenetek weboldalra irányító átirányítást írja le."
 - path: eugyintezes.e-kreta.hu/api/v1/kommunikacio/uzenetek/{}
   reason: Egyetlen kliens sem kéri le ezt a címet az új e-ügyintézési API-n; a régi mobil előtagú változatot a Neo Napló használja, az más csoportban van.
 - path: eugyintezes.e-kreta.hu/api/v1/kommunikacio/uzenetek/sajat

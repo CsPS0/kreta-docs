@@ -6,7 +6,7 @@ address: confirmed
 title: Régi jelszavas belépés
 summary: Űrlapos belépés az iskolai portálra felhasználónévvel és jelszóval. A régi Coware alkalmazások használták.
 why:
-  text: "A régi webes belépés: ezzel nyitottak munkamenetet, hogy a rácsok és az oldalak elérhetők legyenek. A mai kliensek az idp-n át lépnek be, lásd az idp csoportot."
+  text: "A régi webes belépés: ezzel nyitottak munkamenetet, hogy a rácsok és az oldalak elérhetők legyenek. A mai kliensek az idp-n át lépnek be, lásd a Bejelentkezés csoportot."
   origin: our-reading
 quirks:
   - Nem ismert, hogy a szerver ma még elfogadja-e; a többi kliens az idp-n át lép be.

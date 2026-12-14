@@ -23,7 +23,8 @@ operations:
         required: unknown
         note: Az üzenetek azonosítóinak listája.
     responseNote: Az Arisztokréta és a Szivacs Napló nem olvassa a választ; a Tinta Napló csak az állapotkódot nézi.
-    errors: []
+    errors:
+      - "405: a Tinta Napló PUT-tal ismétli a kérést."
 usage:
   - app: atlantisz
     method: POST

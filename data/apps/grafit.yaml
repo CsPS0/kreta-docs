@@ -12,4 +12,4 @@ license: CC-BY-NC-SA-4.0
 lastActive: "2026-12-10"
 login: Webnézetben nyitja meg a Kréta belépő oldalát, és PKCE értékkel váltja tokenre a kapott kódot. A tokent a frissítő tokennel újítja meg.
 loginWays: [page]
-summary: Natív Android Kréta-kliens Kotlinban, személyre szabható Material 3 felülettel.
+summary: Androidos Kréta-kliens, Kotlinban írva; a kinézetét a felhasználó átállíthatja.

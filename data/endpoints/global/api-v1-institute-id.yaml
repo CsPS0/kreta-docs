@@ -28,6 +28,6 @@ sources:
 title: Intézmény azonosító szerint (v1)
 summary: Egy intézmény adatait adja a számazonosítója alapján.
 why:
-  text: A szerzők nem írják le, miért.
+  text: Nem ismert, mire használják.
   origin: our-reading
 addressNote: Csak az e-kreta-api-docs írja le egy `Institute/<szám>` alakú példával a `kretaglobalmobileapi.ekreta.hu` címen; az adatban az útvonal a közös szolgáltatás `2`-es nevű címére került. Kód nem hívja.

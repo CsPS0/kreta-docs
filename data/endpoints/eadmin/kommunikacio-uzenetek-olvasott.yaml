@@ -3,7 +3,7 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kommunikacio/uzenetek/olvasott
 address: assumed
-addressNote: Csak a Tinta Napló hívja, a régi mobil előtagú címmel együtt, tartaléknak; más kliens vagy dokumentáció nem említi. A régi előtagú változatot (legacy csoport) a Neo Napló is használja.
+addressNote: Csak a Tinta Napló hívja, a régi mobil előtagú címmel együtt, tartaléknak; más kliens vagy dokumentáció nem említi. A régi előtagú változatot (Régi API csoport) a Neo Napló is használja.
 title: Olvasottnak jelölés (tartalék)
 summary: Üzeneteket jelöl olvasottnak az üzenet azonosítója alapján, a postaládaelem azonosítója helyett.
 why:
@@ -11,7 +11,7 @@ why:
   origin: our-reading
 quirks:
   - A törzs `uzenetAzonositoLista` mezőt hordoz; a `postaladaelemek/olvasott` cím `postaladaElemAzonositoLista` mezőt vár.
-  - A Tinta Napló először a legacy csoport megfelelő címét hívja; a hibát csendben nyeli el, az olvasottságot helyben is elmenti. POST-tal próbál, 405-nél PUT-tal.
+  - A Tinta Napló először a Régi API csoport megfelelő címét hívja; a hibát csendben nyeli el, az olvasottságot helyben is elmenti. POST-tal próbál, 405-nél PUT-tal.
   - "Úgy néz ki, mint egy lekérdezés, de változtat: az üzenetek olvasottsági jelzőjét írja."
 reviewed: false
 verified: null

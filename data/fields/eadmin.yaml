@@ -5,7 +5,6 @@
       note: A kreta.js szövegnek írja a típusát, az Arisztokréta és az ekreta-rs számnak.
     - name: kod
       type: string
-      note: Két külön lista adja a címzett típusokat, eltérő kóddal és azonosítóval; lásd a `kommunikacio/cimezhetotipusok` és az `adatszotarak/cimzetttipusok` végpontot. A minta az utóbbi (TANAR, 9); a postaládaelem `tipus` mezőjében a SuliHub a BEERKEZETT kódot ismeri.
     - name: rovidNev
       type: string
     - name: nev
@@ -18,6 +17,66 @@
     rovidNev: Tanár
     nev: Tanár
     leiras: Tanár
+- name: EadminCimezhetoTipus
+  fields:
+    - name: azonosito
+      type: integer
+      note: A kreta.js szövegnek írja a típusát, az Arisztokréta és az ekreta-rs számnak.
+    - name: kod
+      type: string
+      note: A címezhető csoport kódja, többes számban.
+    - name: rovidNev
+      type: string
+    - name: nev
+      type: string
+    - name: leiras
+      type: string
+  sample:
+    azonosito: 1
+    kod: TANAROK
+    rovidNev: Tanárok
+    nev: Tanárok
+    leiras: Tanárok
+- name: EadminKerelemTipus
+  fields:
+    - name: azonosito
+      type: integer
+      note: A kreta.js szövegnek írja a típusát, az Arisztokréta és az ekreta-rs számnak.
+    - name: kod
+      type: string
+      note: A kérelem típusának kódja, például TMGI.
+    - name: rovidNev
+      type: string
+    - name: nev
+      type: string
+    - name: leiras
+      type: string
+  sample:
+    azonosito: 1
+    kod: TMGI
+    rovidNev: Tanulói mulasztás igazolása
+    nev: Tanulói mulasztás igazolása
+    leiras: Tanulói mulasztás igazolása
+- name: EadminIgazolasTipus
+  fields:
+    - name: azonosito
+      type: integer
+      note: A kreta.js szövegnek írja a típusát, az Arisztokréta és az ekreta-rs számnak.
+    - name: kod
+      type: string
+      note: "Az igazolás típusának kódja. A Tinta négyet ismer: ORVOSI, HIVATALOS_TAVOLLET, SZOLGALTATOI és KIKERO."
+    - name: rovidNev
+      type: string
+    - name: nev
+      type: string
+    - name: leiras
+      type: string
+  sample:
+    azonosito: 1
+    kod: ORVOSI
+    rovidNev: Orvosi igazolás
+    nev: Orvosi igazolás
+    leiras: Orvosi igazolás
 - name: EadminCimzett
   fields:
     - name: azonosito
@@ -112,6 +171,7 @@
       type: boolean
     - name: tipus
       type: EadminTipus
+      note: A SuliHub a BEERKEZETT kódot ismeri.
     - name: uzenet
       type: EadminUzenet
   sample:

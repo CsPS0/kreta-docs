@@ -52,5 +52,5 @@ sources: []
 title: Tanuló adatai (mapi, Ami)
 summary: A tanuló jegyeit, átlagait, mulasztásait és feljegyzéseit adja dátumok szerint szűrve.
 why:
-  text: "A Neo Napló fő adatforrása a jegyekhez és a hiányzásokhoz, az Atlantisz-Proxy is továbbítja. Az Arisztokréta kódjában is megvan, de ott semmi nem hívja: a képernyők a v3 címeket használják. A mai megfelelői a mobil csoport `TanuloAdatlap`, `Ertekelesek`, `Mulasztasok` és `Feljegyzesek` címei."
+  text: "A Neo Napló fő adatforrása a jegyekhez és a hiányzásokhoz, az Atlantisz-Proxy is továbbítja. Az Arisztokréta kódjában is megvan, de ott semmi nem hívja: a képernyők a v3 címeket használják. A mai megfelelői a Mobil API csoport `TanuloAdatlap`, `Ertekelesek`, `Mulasztasok` és `Feljegyzesek` címei."
   origin: our-reading

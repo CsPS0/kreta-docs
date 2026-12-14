@@ -4,14 +4,14 @@ host: eugyintezes.e-kreta.hu
 path: /api/v1/kommunikacio/postaladaelemek/kuka
 address: confirmed
 title: Üzenet kukába tétele
-summary: Postaládaelemeket tesz a kukába, vagy visszaállít onnan, a `isKuka` jelző szerint. A törlés nem végleges.
+summary: Postaládaelemeket tesz a kukába, vagy visszaállít onnan, az `isKuka` jelző szerint. A törlés nem végleges.
 why:
   text: A kliensek üzenetet így törölnek, és így hozzák vissza a kukából.
   origin: our-reading
 quirks:
   - "A mobilkliensek (Arisztokréta, Kréta API, kreta.js, Napló+ és Tinta) Bearer-tokennel hívják ezt a címet; a firka-extension és a folio-extension a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
   - A cím neve `kuka`, a kuka tartalmát viszont a `torolt` mappa adja.
-  - A Tinta kódkommentje szerint visszaállításkor a KRÉTA az üzenetet az eredeti mappába (beérkezett vagy elküldött) teszi.
+  - A Tinta kódkommentje szerint visszaállításkor a Kréta az üzenetet az eredeti mappába (beérkezett vagy elküldött) teszi.
   - "Úgy néz ki, mint egy lekérdezés, de változtat: POST, és a postaláda állapotát módosítja."
   - "A Kréta API könyvtár, a kreta.js és a Tinta `X-Uzenet-Lokalizacio: hu-HU` fejlécet is küld; hogy a szerver megköveteli-e, nem ismert."
 reviewed: false
