@@ -2,28 +2,32 @@
 
 import Link from "next/link";
 import { useDeferredValue, useState } from "react";
+import { NO_FILTERS, writeFilters } from "@/lib/filters";
 import { GROUPS } from "@/lib/groups";
-import { cleanQuery, groupOf, LONGEST_QUERY, pageOf, search, type SearchEntry, type SearchIndex } from "@/lib/search";
+import { cleanQuery, groupOf, LONGEST_INPUT, pageOf, search, shareableQuery, type SearchEntry, type SearchIndex } from "@/lib/search";
 import { AddressParts } from "./AddressParts";
 import { AddressText } from "./AddressText";
 
 type Props = { index: SearchIndex; example?: SearchEntry };
 
-/** The address field of the home page. Enter opens the list with the same question, also before React starts. */
+/**
+ * The address field of the home page. Enter opens the list with the same question. The form sends only the
+ * hidden field, so nothing private from pasted code gets into an address, also when Enter comes before React.
+ */
 export function AddressSearch({ index, example }: Props) {
   const [q, setQ] = useState("");
   return (
     <div className="mt-8">
       <form action="/vegpontok" className="needs-script mb-7">
+        <input type="hidden" name="q" value={shareableQuery(q)} />
         <label htmlFor="cim" className="mb-2 block">Illessz be egy címet, vagy írj be egy szót</label>
         <input
           id="cim"
-          name="q"
           type="search"
           autoComplete="off"
           autoCapitalize="none"
           spellCheck={false}
-          maxLength={LONGEST_QUERY}
+          maxLength={LONGEST_INPUT}
           placeholder="https://klik123.e-kreta.hu/ellenorzo/v3/sajat/…"
           value={q}
           onChange={(e) => setQ(e.target.value)}
@@ -76,11 +80,11 @@ export function Found({ index, example, q }: Props & { q: string }) {
       )}
       <p>
         <Link
-          href={ids.length > MORE + 1 ? `/vegpontok?${new URLSearchParams({ q })}` : "/vegpontok"}
+          href={ids.length > 1 ? `/vegpontok${writeFilters({ ...NO_FILTERS, q })}` : "/vegpontok"}
           prefetch={false}
           className={BOARD_LINK}
         >
-          {ids.length > MORE + 1 ? `Mind a ${ids.length} találat` : `Mind a ${index.endpoints.length} végpont`}
+          {ids.length > 1 ? `Mind a ${ids.length} találat` : `Mind a ${index.endpoints.length} végpont`}
         </Link>
       </p>
     </div>

@@ -1,6 +1,6 @@
 import type { Confidence, Group, Operation } from "@kreta-docs/schema";
 import { GROUP_ORDER } from "./groups";
-import { cleanQuery, groupOf, search, type SearchEntry, type SearchIndex } from "./search";
+import { cleanQuery, groupOf, search, shareableQuery, type SearchEntry, type SearchIndex } from "./search";
 
 type Effect = Operation["effect"];
 
@@ -37,12 +37,16 @@ export function readFilters(query: string, { apps, confidences, effects, groups 
   };
 }
 
-export function writeFilters({ q, app, confidence, effect, groups }: Filters): string {
+/** All filters as a query, with the text as it was typed. Not for the page's address: the text may hold a token or a name. */
+export function keepFilters({ q, app, confidence, effect, groups }: Filters): string {
   const params = new URLSearchParams();
   const values = { q, app, forras: confidence, hatas: effect, csoport: groups.join(",") };
   for (const [name, value] of Object.entries(values)) if (value) params.set(name, value);
   return params.size > 0 ? `?${params.toString().replaceAll("%2C", ",")}` : "";
 }
+
+/** The filters for the page's address and for links. */
+export const writeFilters = (filters: Filters): string => keepFilters({ ...filters, q: shareableQuery(filters.q) });
 
 /** What is left, and how many each group would have if no group were chosen. */
 export function applyFilters(index: SearchIndex, { q, app, confidence, effect, groups }: Filters):

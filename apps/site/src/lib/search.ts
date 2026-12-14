@@ -51,11 +51,14 @@ export function buildIndex(ds: Dataset): SearchIndex {
 /** Longer than any address or question. What comes after it is not read. */
 export const LONGEST_QUERY = 1000;
 
+/** How far an address is looked for in pasted code. A login header alone can be longer than LONGEST_QUERY. */
+export const LONGEST_INPUT = 10_000;
+
 /** Without accents and in lower case, and as long as the text in its composed (NFC) form. */
 const fold = (text: string): string =>
   text.normalize("NFC").replace(/[^\0-\x7f]/g, (c) => c.normalize("NFD").charAt(0)).toLowerCase();
 
-function decode(text: string): string {
+function decodeOnce(text: string): string {
   return text.replace(/(?:%[0-9a-f]{2})+/gi, (encoded) => {
     try {
       return decodeURIComponent(encoded);
@@ -65,41 +68,120 @@ function decode(text: string): string {
   });
 }
 
+/** Undoes what code does to an address: escapes, up to three deep, and variables, which all become {}. */
+const readable = (text: string): string =>
+  decodeOnce(decodeOnce(decodeOnce(text))).replaceAll("\\/", "/").replace(/\$?\{\{?[^{}"'`/]*\}?\}/g, "{}");
+
+/** "name:password@", and the first part of an e-mail address. */
+const USER = /(^|[\s"'`<>(=]|:\/\/)[^\s"'`<>/?#(=]*@/g;
+
+/** Where an address ends in code. An id such as 8842,TanitasiOra keeps its comma, and {} its braces. */
+const AROUND_ADDRESS =
+  /[\s"'`\u2018-\u201f\u00ab\u00bb()[\]<>|\\\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff]|(?<!\d),|,(?!\p{L})|\{(?!\})|(?<!\{)\}/u;
+
+const KRETA_HOST = /kreta.*\.(hu|net)$/i;
+const ANY_HOST = /^\{\}$|^localhost$|:\d+$|^[^.].*\.[a-z]{2,}$/i;
+const PROPER_HOST = /^(?:localhost|[\p{L}\p{N}{}_-]+(?:\.[\p{L}\p{N}{}_-]+)+)(?::\d+)?$/iu;
+
 /**
- * What is worth searching for in what somebody typed or pasted: words and addresses, folded, one space
- * between them. An address keeps its host and path; every variable in it, however named, becomes {}.
+ * The first address in what somebody typed or pasted, as host and path alone. "" when an address has begun
+ * but has neither yet. Undefined when there is none: then the input is words.
  */
-export function cleanQuery(input: string): string {
-  return fold(decode(input.slice(0, LONGEST_QUERY)))
-    .replace(/\$?\{[^{}]*\}/g, "{}")
-    .replace(/[?#].*$/s, "")
+function addressIn(input: string): string | undefined {
+  // The user part goes before decoding too: an encoded slash in a password would hide where it ends.
+  const text = readable(input.slice(0, LONGEST_INPUT).replace(USER, "$1")).replace(USER, "$1");
+  let begun = false;
+  for (const piece of text.split(AROUND_ADDRESS)) {
+    const scheme = /^[^?#]*?:\/\//.exec(piece)?.[0];
+    const rest = scheme !== undefined ? piece.slice(scheme.length) : piece.replace(/^\/\/+(?=[^/]+\.[^/]+\/)/, "");
+    const cut = rest.replace(/[?#;&].*$/s, "");
+    const first = cut.split("/", 1)[0]!;
+    const isAddress = scheme !== undefined || first === ""
+      || (cut.includes("/") ? ANY_HOST.test(first) || /^\$\w+$/.test(first) : KRETA_HOST.test(first));
+    if (!isAddress) continue;
+
+    const host = first.replace(/^.*@/, "").replace(/[.:]+$/, "");
+    const hidesUser = /^[^/]*[?#][^/]*@/.test(rest);
+    const path = cut.slice(first.length).replace(/[.:!]+$/, "").split("/").filter((segment) => segment !== "");
+    const address = (PROPER_HOST.test(host) && !hidesUser ? host : "") + path.map((segment) => `/${segment}`).join("");
+    if (address !== "" && !hidesUser) return address.slice(0, LONGEST_QUERY);
+    begun ||= scheme !== undefined;
+  }
+  return begun ? "" : undefined;
+}
+
+function wordsIn(input: string): string[] {
+  return readable(input.slice(0, LONGEST_QUERY))
     .trim()
     .replace(/^["'`(]+|["'`(),;]+$/g, "")
-    .replace(/^(get|post|put|patch|delete)\s+(?=\S*\/)/, "")
-    .replace(/^[a-z][a-z0-9+.-]*:\/\//, "")
-    .replace(/\/+/g, "/")
-    .replace(/\/(?=\s|$)/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
+    .replace(/^(get|post|put|patch|delete)\s+(?=\S*\/)/i, "")
+    .split(/\s+/)
+    .map((word) => word.replace(/[?#].*$/, "").replace(/\/+/g, "/").replace(/\/$/, ""))
+    .filter((word) => word !== "");
 }
+
+/**
+ * What is worth searching for in what somebody typed or pasted, folded: the first address in it, without
+ * scheme, user part and query, or else its words with one space between them.
+ */
+export const cleanQuery = (input: string): string => fold(addressIn(input) ?? wordsIn(input).join(" "));
+
+/** Letters that change between small and capital too often for words, as in a random code. */
+function looksRandom(text: string): boolean {
+  const changes = text.match(/(?<=\p{Ll})\p{Lu}|(?<=\p{Lu})\p{Ll}/gu)?.length ?? 0;
+  return text.length >= 16 && changes >= text.length / 2;
+}
+
+/** Puts {} in place of every part of a path that is no plain word: numbers, ids, codes, name=value. */
+const withoutIds = (path: string): string =>
+  path.split("/").map((segment) =>
+    /^v\d+$/i.test(segment) || (/^[\p{L}\p{M}{}._~-]{0,64}$/u.test(segment) && !looksRandom(segment)) ? segment : "{}",
+  ).join("/");
+
+const isPlainWord = (word: string): boolean =>
+  /^[\p{L}\p{M}\p{N}{}()/.,+!_-]+$/u.test(word) && !(word.length >= 16 && /\d/.test(word) && !word.includes("/")) && !looksRandom(word);
+
+/**
+ * What may stand in the page's own address, where it gets into the history, into links and into logs.
+ * Of an address only its host and path, without ids. Words only if all of them are plain ones.
+ * Searching for it finds what the input finds.
+ */
+export function shareableQuery(input: string): string {
+  const address = addressIn(input);
+  if (address !== undefined) {
+    const slash = address.indexOf("/");
+    return slash < 0 ? address : address.slice(0, slash) + withoutIds(address.slice(slash));
+  }
+  const words = wordsIn(input);
+  return words.every(isPlainWord) ? words.map((word) => (word.includes("/") ? withoutIds(word) : word)).join(" ") : "";
+}
+
+/** Words of a question that say nothing about what is asked. */
+const SMALL_WORDS = new Set("a az egy es is mi mit mire valo van melyik hogy hogyan an the what which how of to for do does".split(" "));
 
 type Term =
   | { kind: "word"; text: string }
   /** `path` is "" when only a host was given. */
   | { kind: "address"; host?: string; path: string };
 
-const KRETA_HOST = /kreta.*\.(hu|net)$/;
-const ANY_HOST = /^\{\}$|^localhost$|:\d+$|^[^.].*\.[a-z]{2,}$/;
-
-function termsOf(input: string): Term[] {
-  const texts = new Set(cleanQuery(input).split(" ").filter((text) => text !== ""));
-  return [...texts].map((text) => {
+function readTerms(input: string): Term[] {
+  const all = [...new Set(cleanQuery(input).split(" ").filter((text) => text !== ""))];
+  const telling = all.filter((text) => !SMALL_WORDS.has(text));
+  return (telling.length > 0 ? telling : all).map((text) => {
     const slash = text.indexOf("/");
     const first = slash < 0 ? text : text.slice(0, slash);
     if (slash < 0 ? KRETA_HOST.test(first) : ANY_HOST.test(first))
       return { kind: "address", host: first.replace(/:\d+$/, ""), path: text.slice(first.length) };
     return slash < 0 ? { kind: "word", text } : { kind: "address", path: text };
   });
+}
+
+let lastRead: { input: string; terms: Term[] } | undefined;
+
+/** Every row of a list asks for the terms of the same input, which can be long pasted code. */
+function termsOf(input: string): Term[] {
+  if (lastRead?.input !== input) lastRead = { input, terms: readTerms(input) };
+  return lastRead.terms;
 }
 
 /** From and to, as in slice(). */
@@ -143,7 +225,7 @@ function matchAddress(entry: SearchEntry, asked: string): Match | undefined {
     let guessed = 0;
     const fits = wanted.every((segment, i) => {
       const there = own[at + i]!;
-      if (segment === there) return true;
+      if (segment === there || segment === `${there}.json`) return true;
       if (there === "{}") {
         if (!isId(segment)) guessed++;
         return true;

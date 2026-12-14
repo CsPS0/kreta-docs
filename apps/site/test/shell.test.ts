@@ -119,7 +119,7 @@ describe("home page", () => {
 
   test("keeps the fixed example and hides the field where scripts do not run", () => {
     expect(main).toContain("Így áll össze egy cím:");
-    expect(tagsOf(html).filter((t) => t.name === "input")).toHaveLength(1);
+    expect(tagsOf(html).filter((t) => t.name === "input").map((t) => t.attributes.type)).toEqual(["hidden", "search"]);
     expect(tagsOf(html).filter((t) => t.name === "form").map((t) => t.attributes.class)).toEqual([
       expect.stringContaining("needs-script"),
     ]);

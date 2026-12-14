@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { applyFilters, choicesOf, NO_FILTERS, readFilters, writeFilters, type Filters } from "@/lib/filters";
+import { applyFilters, choicesOf, keepFilters, NO_FILTERS, readFilters, writeFilters, type Filters } from "@/lib/filters";
 import { buildIndex } from "@/lib/search";
 import { fixture } from "./fixture";
 
@@ -8,7 +8,7 @@ const choices = choicesOf(ix);
 const ids = (filters: Partial<Filters>) => applyFilters(ix, { ...NO_FILTERS, ...filters }).endpoints.map((e) => e.id);
 
 describe("the address", () => {
-  const all: Filters = { q: "Őszi lista & más", app: "ora", confidence: "multiple", effect: "write", groups: ["mobile", "idp"] };
+  const all: Filters = { q: "Őszi lista, más", app: "ora", confidence: "multiple", effect: "write", groups: ["mobile", "idp"] };
 
   test("keeps every filter", () => expect(readFilters(writeFilters(all), choices)).toEqual(all));
   test("uses the agreed names", () =>
@@ -21,9 +21,10 @@ describe("the address", () => {
     expect(readFilters("?app=nope&forras=__proto__&hatas=WRITE&csoport=nope,,legacy&x=1", choices)).toEqual(NO_FILTERS);
     expect(readFilters("?csoport=nope,idp,idp,mobile&app=never-used", choices)).toEqual({ ...NO_FILTERS, groups: ["mobile", "idp"] });
   });
-  test("keeps a pasted address as the query", () => {
-    const q = "https://klik123.e-kreta.hu/a?b=1&c=2#d, 100%";
-    expect(readFilters(writeFilters({ ...NO_FILTERS, q }), choices).q).toBe(q);
+  test("gets only the clean part of a pasted address, while the list keeps it whole", () => {
+    const q = "https://anna:titok@klik123.e-kreta.hu/a/77?b=1&c=2#d, 100%";
+    expect(writeFilters({ ...all, q })).toBe("?q=klik123.e-kreta.hu%2Fa%2F%7B%7D&app=ora&forras=multiple&hatas=write&csoport=mobile,idp");
+    expect(readFilters(keepFilters({ ...all, q }), choices)).toEqual({ ...all, q });
   });
   test("does not break on half a character or a bad escape", () => {
     expect(() => writeFilters({ ...NO_FILTERS, q: "\ud83d" })).not.toThrow();
