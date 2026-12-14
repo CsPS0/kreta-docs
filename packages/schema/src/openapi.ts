@@ -118,7 +118,7 @@ function operationOf(e: Endpoint, op: Operation, blanks: string[], ds: Dataset):
     summary: e.title,
     description: paragraphs(
       e.summary,
-      e.address === "assumed" ? `A teljes cím feltételezés. ${e.addressNote ?? ""}`.trim() : undefined,
+      e.address === "assumed" ? `A cím nincs megerősítve. ${e.addressNote ?? ""}`.trim() : undefined,
       ...e.quirks,
       token && `Authorization: ${token}`,
     ),
@@ -143,7 +143,7 @@ const infoText = (leftOut: number) => paragraphs(
     "Saját mezők minden műveletnél:",
     "- x-confidence: mennyire megbízható a cím (verified: valódi fiókkal ellenőrzött, multiple: legalább két független forrás, single: egyetlen független forrás, old: csak régi leírás vagy már nem működő alkalmazás).",
     "- x-effect: read, ha a kérés csak olvas, write, ha változtat is valamit, unknown, ha nem ismert.",
-    "- x-address: assumed, ha a teljes cím csak feltételezés.",
+    "- x-address: assumed, ha a címet nem tudtuk megerősíteni.",
     "- x-sources: a projektek (apps) és leírások (docs), amelyekben a cím szerepel, bármelyik módszerrel.",
   ].join("\n"),
   "A minták kitalált adatok.",
