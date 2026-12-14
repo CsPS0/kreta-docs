@@ -3,22 +3,33 @@ group: teacher
 host: school
 path: /naplo/V3/HaziFeladat/Csatolmany/{}
 address: confirmed
-quirks: []
+quirks:
+  - Csak a kreta.js könyvtár ismeri; nincs olyan alkalmazás a gyűjteményben, ami meghívja.
 reviewed: false
 verified: null
 operations:
   - method: DELETE
-    effect: unknown
+    effect: write
     params:
       - name: id
         in: path
         required: true
+        note: A csatolmány azonosítója.
+    responseNote: A kreta.js nem olvassa a választ.
     errors: []
 usage:
   - app: kreta-js
     method: DELETE
-    state: unchecked
+    state: called
     evidence:
       - file: src/api.ts
         line: 139
+      - file: src/lib/NaploApiV3.ts
+        line: 134
+    how: A `deleteHomeworkAttachment` metódus hívja.
 sources: []
+title: Házi feladat csatolmányának törlése
+summary: Egy házi feladathoz csatolt fájlt töröl az azonosítója alapján.
+why:
+  text: A szerzők nem írják le, miért.
+  origin: our-reading

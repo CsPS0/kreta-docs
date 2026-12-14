@@ -2,22 +2,42 @@ id: teacher/v2-ora-mulasztas
 group: teacher
 host: school
 path: /Naplo/v2/Ora/Mulasztas
-address: assumed
-quirks: []
+address: confirmed
+quirks:
+  - A v2 válasz egy `Adatcsomag` nevű mezőbe csomagolva érkezik, a kliens ezt bontja ki; a lenti mezők a kicsomagolt tartalomra vonatkoznak.
+  - Mentés után a kliens kitörli a gyorsítótárból ezt a címet.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: hash
+        in: query
+        required: unknown
+        note: A kliens üresen küldi.
+      - name: tanoraId
+        in: query
+        required: unknown
+        note: A tanítási óra azonosítója (TanitasiOraId).
+    response: teacher.v2.Mulasztas[]
+    responseNote: A v2 válasz egy `Adatcsomag` nevű mezőbe csomagolva érkezik, a kliens ezt bontja ki; a lenti mezők a kicsomagolt tartalomra vonatkoznak.
     errors: []
 usage:
   - app: naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: src/app/_services/kreta.service.ts
         line: 324
       - file: src/app/_services/kreta.service.ts
         line: 391
+      - file: src/app/logging-form/logging-form.page.ts
+        line: 177
+    how: A naplózó űrlap megnyitásakor betölti az óra rögzített mulasztásait.
 sources: []
+title: Óra mulasztásai (v2)
+summary: "Egy tanítási óra már rögzített mulasztásait adja: tanulónként a típust és a késés idejét."
+why:
+  text: A naplózó űrlap az óra korábbi jelenlét-adatait tölti vele vissza.
+  origin: our-reading

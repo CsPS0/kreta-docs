@@ -2,20 +2,34 @@ id: teacher/v3-orarend-oranaplozastorles
 group: teacher
 host: school
 path: /naplo/V3/Orarend/OraNaplozasTorles
-address: assumed
-quirks: []
+address: confirmed
+quirks:
+  - DELETE kérés, az óra azonosítója lekérdezési paraméter, nem az útvonal része.
+  - Csak a kreta.js ismeri; nincs olyan alkalmazás a gyűjteményben, ami meghívja.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: DELETE
+    effect: write
+    params:
+      - name: orarendElemUid
+        in: query
+        required: unknown
+    response: teacher.OrarendElem
     errors: []
 usage:
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: DELETE
+    state: called
     evidence:
       - file: src/api.ts
         line: 79
+      - file: src/lib/NaploApiV3.ts
+        line: 268
+    how: A `deleteLogging` metódus hívja.
 sources: []
+title: Óra naplózásának törlése
+summary: Egy óra naplózását visszavonja, és az órarendi elemet adja vissza.
+why:
+  text: A szerzők nem írják le, miért.
+  origin: our-reading

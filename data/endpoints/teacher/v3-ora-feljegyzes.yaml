@@ -3,19 +3,30 @@ group: teacher
 host: school
 path: /naplo/V3/Ora/Feljegyzes
 address: confirmed
-quirks: []
+quirks:
+  - A kreta.js kérésében nincs óra- vagy tanulóazonosító paraméter; hogy a szerver mit szűr, a kódból nem látszik.
+  - Csak a kreta.js ismeri; nincs olyan alkalmazás a gyűjteményben, ami meghívja.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    response: teacher.TanuloFeljegyzesek[]
     errors: []
 usage:
   - app: kreta-js
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: src/api.ts
         line: 85
+      - file: src/lib/NaploApiV3.ts
+        line: 196
+    how: A `getNotes` metódus hívja.
 sources: []
+title: Óra feljegyzései (v3)
+summary: Tanulónként a naplózott feljegyzések típusait listázza.
+why:
+  text: A szerzők nem írják le, miért.
+  origin: our-reading

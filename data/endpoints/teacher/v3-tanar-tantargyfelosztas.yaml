@@ -3,25 +3,36 @@ group: teacher
 host: school
 path: /naplo/V3/Tanar/Tantargyfelosztas
 address: confirmed
-quirks: []
+quirks:
+  - A weboldal egy napig tartja a gyorsítótárban, és az órarend alapján is kiegészíti (helyettesítés vagy hiányzó felosztás miatt).
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    response: teacher.Tantargyfelosztas[]
     errors: []
 usage:
   - app: kreta-js
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: src/api.ts
         line: 93
+      - file: src/lib/NaploApiV3.ts
+        line: 527
+    how: A `getSubjectDivision` metódus hívja.
   - app: weboldal
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: tanar/kreta_tanar/providers/kreta.py
         line: 156
+    how: Ebből áll össze az osztály és tantárgy párok listája.
 sources: []
+title: Tantárgyfelosztás
+summary: Azokat az osztály-tantárgy párokat adja, amelyeket a tanár tanít.
+why:
+  text: A kliensek ebből tudják, mely osztályokban és tantárgyakból adhat jegyet és naplózhat.
+  origin: our-reading

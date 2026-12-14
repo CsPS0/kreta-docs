@@ -2,30 +2,66 @@ id: teacher/v3-osztalycsoport-tanulok-ertekeles-id
 group: teacher
 host: school
 path: /naplo/V3/OsztalyCsoport/Tanulok/Ertekeles/{}
-address: assumed
-quirks: []
+address: confirmed
+quirks:
+  - A weboldal módosításkor a dátumot, az osztályzat azonosítóját (`1500 + érték`), a módot és a témát küldi; a mód azonosítóját a jegyből veszi, ha nem változott.
+  - A weboldal a módosítást és a törlést egyaránt úgy ellenőrzi, hogy a tanuló jegyeit újra lekéri.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: PUT
+    effect: write
     params:
       - name: id
         in: path
         required: true
+        note: Az értékelés azonosítója (ErtekelesId).
+      - name: ErtekelesDatum
+        in: body
+        required: unknown
+      - name: ErtekelesOsztalyzatId
+        in: body
+        required: unknown
+      - name: ErtekelesSzazalek
+        in: body
+        required: unknown
+      - name: ErtekelesSzoveg
+        in: body
+        required: unknown
+      - name: ErtekelesModId
+        in: body
+        required: unknown
+      - name: ErtekelesTema
+        in: body
+        required: unknown
+    response: teacher.Ertekeles
+    responseNote: A kreta.js egyetlen értékelést olvas a válaszból; a mintában lista szerepel a közös mező-lista miatt.
+    errors: []
+  - method: DELETE
+    effect: write
+    params:
+      - name: id
+        in: path
+        required: true
+    responseNote: A kreta.js nem olvassa a választ.
     errors: []
 usage:
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: PUT
+    state: called
     evidence:
       - file: src/api.ts
         line: 137
       - file: src/api.ts
         line: 145
+      - file: src/lib/NaploApiV3.ts
+        line: 470
+      - file: src/lib/NaploApiV3.ts
+        line: 482
+    how: Az `updateEvaluation` és a `deleteEvaluation` metódus hívja.
   - app: weboldal
-    method: unknown
-    state: unchecked
+    method: PUT
+    state: called
     evidence:
       - file: tanar/kreta_tanar/providers/kreta.py
         line: 13
@@ -33,4 +69,10 @@ usage:
         line: 369
       - file: tanar/kreta_tanar/providers/kreta.py
         line: 372
+    how: A jegy szerkesztése és törlése a felületen.
 sources: []
+title: Jegy módosítása vagy törlése
+summary: Egy tanuló egy jegyét módosítja vagy törli az értékelés azonosítója alapján.
+why:
+  text: A tanári kliensek ezzel javítják vagy vonják vissza a jegyet.
+  origin: our-reading

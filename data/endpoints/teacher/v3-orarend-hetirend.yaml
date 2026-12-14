@@ -2,20 +2,36 @@ id: teacher/v3-orarend-hetirend
 group: teacher
 host: school
 path: /naplo/V3/Orarend/Hetirend
-address: assumed
-quirks: []
+address: confirmed
+quirks:
+  - Csak a kreta.js ismeri; nincs olyan alkalmazás a gyűjteményben, ami meghívja.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: orarendElemKezdoNapDatuma
+        in: query
+        required: unknown
+      - name: orarendElemVegNapDatuma
+        in: query
+        required: unknown
+    response: teacher.Hetirend[]
     errors: []
 usage:
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: src/api.ts
         line: 97
+      - file: src/lib/NaploApiV3.ts
+        line: 240
+    how: A `getTimetableWeeks` metódus hívja.
 sources: []
+title: Órarendi hetek
+summary: "Egy időszak hetei: sorszám, a hét első és utolsó napja, a hetirend jele."
+why:
+  text: A szerzők nem írják le, miért.
+  origin: our-reading

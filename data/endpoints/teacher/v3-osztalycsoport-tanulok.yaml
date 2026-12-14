@@ -3,25 +3,43 @@ group: teacher
 host: school
 path: /naplo/V3/OsztalyCsoport/Tanulok
 address: confirmed
-quirks: []
+quirks:
+  - A weboldal 12 órán át tartja a gyorsítótárban.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
+    effect: read
+    params:
+      - name: osztalyCsoportId
+        in: query
+        required: unknown
+      - name: datum
+        in: query
+        required: unknown
+        note: Üres szöveg, ha nincs megadva (kreta.js).
+    response: teacher.Tanulo[]
     errors: []
 usage:
   - app: kreta-js
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: src/api.ts
         line: 92
+      - file: src/lib/NaploApiV3.ts
+        line: 409
+    how: A `getStudents` metódus hívja.
   - app: weboldal
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: tanar/kreta_tanar/providers/kreta.py
         line: 187
+    how: Az osztály névsorának betöltése.
 sources: []
+title: Osztály tanulói (v3)
+summary: Egy osztály vagy csoport tanulóinak azonosítóját és nevét adja.
+why:
+  text: A tanári kliensek ebből töltik a névsort naplózáshoz és jegyadáshoz.
+  origin: our-reading

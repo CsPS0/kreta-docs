@@ -2,20 +2,36 @@ id: teacher/v3-osztalycsoport-ertekeles-mondatbank
 group: teacher
 host: school
 path: /naplo/V3/OsztalyCsoport/Ertekeles/Mondatbank
-address: assumed
-quirks: []
+address: confirmed
+quirks:
+  - Csak a kreta.js ismeri; nincs olyan alkalmazás a gyűjteményben, ami meghívja.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: tantargyId
+        in: query
+        required: unknown
+      - name: osztalyCsoportId
+        in: query
+        required: unknown
+    response: teacher.Mondat[]
     errors: []
 usage:
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: src/api.ts
         line: 88
+      - file: src/lib/NaploApiV3.ts
+        line: 391
+    how: A `getSentenceBankItems` metódus hívja.
 sources: []
+title: Mondatbank
+summary: A szöveges értékeléshez használható kész mondatok listáját adja egy tantárgyhoz és osztályhoz.
+why:
+  text: A szerzők nem írják le, miért.
+  origin: our-reading

@@ -2,22 +2,42 @@ id: teacher/v2-ora-feljegyzes
 group: teacher
 host: school
 path: /Naplo/v2/Ora/Feljegyzes
-address: assumed
-quirks: []
+address: confirmed
+quirks:
+  - A v2 válasz egy `Adatcsomag` nevű mezőbe csomagolva érkezik, a kliens ezt bontja ki; a lenti mezők a kicsomagolt tartalomra vonatkoznak.
+  - Mentés után a kliens kitörli a gyorsítótárból ezt a címet, hogy újra lekérje.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: hash
+        in: query
+        required: unknown
+        note: A kliens üresen küldi.
+      - name: tanoraId
+        in: query
+        required: unknown
+        note: A tanítási óra azonosítója (TanitasiOraId).
+    response: teacher.v2.Feljegyzes[]
+    responseNote: A v2 válasz egy `Adatcsomag` nevű mezőbe csomagolva érkezik, a kliens ezt bontja ki; a lenti mezők a kicsomagolt tartalomra vonatkoznak.
     errors: []
 usage:
   - app: naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: src/app/_services/kreta.service.ts
         line: 330
       - file: src/app/_services/kreta.service.ts
         line: 397
+      - file: src/app/logging-form/logging-form.page.ts
+        line: 197
+    how: A naplózó űrlap megnyitásakor tölti be az óra eddigi feljegyzéseit.
 sources: []
+title: Óra feljegyzései (v2)
+summary: "Egy tanítási óra tanulónkénti feljegyzéseit adja: házi feladat hiánya, felszereléshiány, felmentés, dicséret."
+why:
+  text: A naplózó űrlap ezekkel tölti elő a tanulók mellé tett jelöléseket.
+  origin: our-reading

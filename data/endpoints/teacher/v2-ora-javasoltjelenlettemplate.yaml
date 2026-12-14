@@ -2,20 +2,40 @@ id: teacher/v2-ora-javasoltjelenlettemplate
 group: teacher
 host: school
 path: /Naplo/v2/Ora/JavasoltJelenletTemplate
-address: assumed
-quirks: []
+address: confirmed
+quirks:
+  - A v2 válasz egy `Adatcsomag` nevű mezőbe csomagolva érkezik, a kliens ezt bontja ki; a lenti mezők a kicsomagolt tartalomra vonatkoznak.
+  - Az `oraAllapot` értéke `Nem_naplozott` vagy `Naplozott` lehet.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: hash
+        in: query
+        required: unknown
+        note: A kliens üresen küldi.
+      - name: oraAllapot
+        in: query
+        required: unknown
+        note: Nem_naplozott vagy Naplozott.
+    response: teacher.v2.JavasoltJelenletTemplate[]
+    responseNote: A v2 válasz egy `Adatcsomag` nevű mezőbe csomagolva érkezik, a kliens ezt bontja ki; a lenti mezők a kicsomagolt tartalomra vonatkoznak.
     errors: []
 usage:
   - app: naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: src/app/_services/kreta.service.ts
         line: 295
+      - file: src/app/logging-form/logging-form.page.ts
+        line: 236
+    how: A naplózó űrlap a jelenlét-gombok kiosztásához kéri le.
 sources: []
+title: Jelenlét-javaslat sablonja
+summary: "A javasolt jelenlét gombjainak sablonja az óra állapota szerint: melyik típus az alapértelmezett, melyik választható."
+why:
+  text: A naplózó űrlap ebből építi fel a jelenlét-választó gombokat.
+  origin: our-reading

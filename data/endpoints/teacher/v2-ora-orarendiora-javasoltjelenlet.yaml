@@ -2,20 +2,41 @@ id: teacher/v2-ora-orarendiora-javasoltjelenlet
 group: teacher
 host: school
 path: /Naplo/v2/Ora/OrarendiOra/JavasoltJelenlet
-address: assumed
-quirks: []
+address: confirmed
+quirks:
+  - "A paraméterek tömbszerű kulcsok: `key[0].OrarendiOraId`, `key[0].OraKezdetDatumaUtc`, `key[0].OraVegDatumaUtc`. A válasz lista, a kliens az első elemet használja."
+  - "Az óra azonosítójától függ, melyik címet hívja a kliens: órarendi órához ezt, tanítási órához a `TanitasiOra/JavasoltJelenlet` címet."
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: key[0].OrarendiOraId
+        in: query
+        required: unknown
+      - name: key[0].OraKezdetDatumaUtc
+        in: query
+        required: unknown
+      - name: key[0].OraVegDatumaUtc
+        in: query
+        required: unknown
+    response: teacher.v2.OraJavasoltJelenlet[]
+    responseNote: A válasz nem `Adatcsomag` mezőben jön, hanem közvetlenül lista.
     errors: []
 usage:
   - app: naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: src/app/_services/kreta.service.ts
         line: 305
+      - file: src/app/logging-form/logging-form.page.ts
+        line: 217
+    how: Ha az óra órarendi óra, a naplózó űrlap ezzel kéri a javasolt jelenlétet.
 sources: []
+title: Jelenlét-javaslat órarendi órához
+summary: Az órarendi órához tanulónként javasolt jelenlét-típusokat adja.
+why:
+  text: A naplózó űrlap az előző óra és az igazolások alapján előre kitöltött jelenlétet mutat.
+  origin: our-reading

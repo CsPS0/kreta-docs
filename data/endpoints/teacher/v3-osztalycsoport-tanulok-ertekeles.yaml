@@ -2,25 +2,41 @@ id: teacher/v3-osztalycsoport-tanulok-ertekeles
 group: teacher
 host: school
 path: /naplo/V3/OsztalyCsoport/Tanulok/Ertekeles
-address: assumed
-quirks: []
+address: confirmed
+quirks:
+  - A weboldal az osztályzatot az `ErtekelesOsztalyzatId` (1501-1505) vagy az `Ertekeles` szöveg alapján olvassa; a szöveges és százalékos értékeléseket kihagyja.
+  - "A súly mező eltérő léptékű lehet: a weboldal a 10 alatti értéket szorzónak, a többit százaléknak veszi."
+  - A kreta.js alapnévvel `getEvaluations`; a gyorsítótárból a weboldal 10 percig tartja.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: tanuloId
+        in: query
+        required: unknown
+      - name: tantargyId
+        in: query
+        required: unknown
+      - name: osztalyCsoportId
+        in: query
+        required: unknown
+    response: teacher.Ertekeles[]
     errors: []
 usage:
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: src/api.ts
         line: 83
+      - file: src/lib/NaploApiV3.ts
+        line: 451
+    how: A `getEvaluations` metódus hívja.
   - app: weboldal
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: tanar/kreta_tanar/kreta_client.py
         line: 278
@@ -30,4 +46,10 @@ usage:
         line: 296
       - file: tanar/kreta_tanar/providers/kreta.py
         line: 409
+    how: Egy tanuló jegyeinek lekérése a jegylistához és a mentés utáni ellenőrzéshez.
 sources: []
+title: Tanuló értékelései
+summary: "Egy tanuló összes értékelését adja egy tantárgyból és osztályból: jegy, mód, téma, súly, rögzítés és értékelés ideje."
+why:
+  text: A tanári kliensek ebből mutatják egy tanuló jegyeit és számolják az átlagát.
+  origin: our-reading

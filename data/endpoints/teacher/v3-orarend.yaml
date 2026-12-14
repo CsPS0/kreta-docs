@@ -3,25 +3,47 @@ group: teacher
 host: school
 path: /naplo/V3/Orarend
 address: confirmed
-quirks: []
+quirks:
+  - A weboldal hetenként kér (hétfőtől vasárnapig), mert a szerver hosszabb időszakra 400-at adott (a forrás szerint).
+  - A kreta.js alapból az elmúlt 7 napot kéri.
+  - A kreta.js alapból a `hu.ekreta.teacher/1.0.5/Android/0/0` User-Agent fejlécet küldi; hogy a szerver ezt várja-e, nem ismert.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
-    errors: []
+    effect: read
+    params:
+      - name: datumTol
+        in: query
+        required: unknown
+        note: Dátum, ÉÉÉÉ-HH-NN.
+      - name: datumIg
+        in: query
+        required: unknown
+        note: Dátum, ÉÉÉÉ-HH-NN.
+    response: teacher.OrarendElem[]
+    errors:
+      - 400, ha az időszak túl hosszú (a weboldal forrása szerint).
 usage:
   - app: kreta-js
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: src/api.ts
         line: 95
+      - file: src/lib/NaploApiV3.ts
+        line: 207
+    how: A `getTimetable` metódus hívja.
   - app: weboldal
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: tanar/kreta_tanar/providers/kreta.py
         line: 142
+    how: "A heti órák lekérése: ebből épül a csoportlista, a házik és a számonkérések listája."
 sources: []
+title: Tanári órarend
+summary: A tanár óráit adja egy időszakra, órarendi elemenként.
+why:
+  text: Az órarend és a naplózott órák, házik, számonkérések összes tanári kliens számára innen jönnek.
+  origin: our-reading

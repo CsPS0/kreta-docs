@@ -2,20 +2,75 @@ id: teacher/v2-orarend-oranaplozas
 group: teacher
 host: school
 path: /Naplo/v2/Orarend/OraNaplozas
-address: assumed
-quirks: []
+address: confirmed
+quirks:
+  - A kérés egyelemű lista. Elmaradt óránál `IsElmaradt` igaz, a téma `Elmaradt tanóra`, a `TanuloLista` üres.
+  - Hibánál az első válaszelem `Exception` mezője írja le a problémát; ezt a kliens nem naplózza, hanem megmutatja.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
-    errors: []
+  - method: POST
+    effect: write
+    params:
+      - name: MobilId
+        in: body
+        required: unknown
+        note: A kliens mindig 9-et küld.
+      - name: OrarendiOraId
+        in: body
+        required: unknown
+      - name: TanitasiOraId
+        in: body
+        required: unknown
+      - name: TantargyId
+        in: body
+        required: unknown
+      - name: DatumUtc
+        in: body
+        required: unknown
+      - name: RogzitesDatumUtc
+        in: body
+        required: unknown
+      - name: OraVegDatumaUtc
+        in: body
+        required: unknown
+      - name: IsElmaradt
+        in: body
+        required: unknown
+      - name: Tema
+        in: body
+        required: unknown
+      - name: Hazifeladat
+        in: body
+        required: unknown
+      - name: HazifeladatId
+        in: body
+        required: unknown
+      - name: HazifeladatHataridoUtc
+        in: body
+        required: unknown
+      - name: TanuloLista
+        in: body
+        required: unknown
+        note: Tanulónként a jelenlét és a feljegyzések.
+    responseNote: Sikeres válasz mintája nincs a kódban; hibánál az első elem `Exception` mezője tölti ki az üzenetet.
+    errors:
+      - A kliens az `Exception` mezőt megmutatja a tanárnak.
 usage:
   - app: naplo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
     evidence:
       - file: src/app/_services/kreta.service.ts
         line: 359
+      - file: src/app/logging-form/logging-form.page.ts
+        line: 390
+      - file: src/app/logging-form/logging-form.page.ts
+        line: 469
+    how: A naplózó űrlap Mentés gombja és az Elmaradt gomb küldi.
 sources: []
+title: Óra naplózása (v2)
+summary: "Egy tanítási órát naplóz: témát, házi feladatot, tanulónkénti jelenlétet és feljegyzéseket rögzít, vagy elmaradtnak jelöl."
+why:
+  text: "A Napló+ legfontosabb írási művelete: a tanár ezzel zárja le az órát."
+  origin: our-reading
