@@ -9,7 +9,7 @@ why:
   text: A számonkérés-képernyők és a kezdőlapi kártyák ebből készülnek, és a bővítmények az órarendi eseményhez ebből keresik ki a részleteket.
   origin: our-reading
 quirks:
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
   - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és az iOS app; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
   - Az `ID` mező szöveg, nem szám (az iOS app megjegyzése).
   - A bővítmények `pageSize=1000` méretet kérnek, az iOS app 100-at.
@@ -70,7 +70,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "Könyvtári metódus: az `assessments` rács a bejelentett számonkéréseket adja vissza."
+    how: Könyvtári metódus. Az `assessments` rács a bejelentett számonkéréseket adja vissza.
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 11

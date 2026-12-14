@@ -9,7 +9,7 @@ why:
   text: Az iOS app ebből veszi az iskola városát, e-mail- és telefonszámát a profil képernyőre.
   origin: our-reading
 quirks:
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
   - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és az iOS app; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
   - Az iOS app a székhely jelzésű sort választja, ha nincs, az elsőt.
 reviewed: false
@@ -45,7 +45,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "Könyvtári metódus: az `institute()` hívás a működési helyeket adja vissza."
+    how: Könyvtári metódus. Az `institute()` hívás a működési helyeket adja vissza.
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 19

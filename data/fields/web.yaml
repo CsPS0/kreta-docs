@@ -261,9 +261,9 @@
     - name: LathatosagIdopont
       type: string?
     - name: HfBeadandoTipusId
-      type: integer?
+      type: unknown?
     - name: HaziFeladatCsatolasEngedelyezesTipusId
-      type: integer?
+      type: unknown?
   sample: &a2
     ID: 3001
     TantargyId: 301
@@ -1101,6 +1101,6 @@
       type: string
   sample:
     ErrorCode: Ok
-    ErrorMessage: Sikeres bejelentkezés.
+    ErrorMessage: A belépés megtörtént.
     Success: true
     WarningMessage: ""

@@ -9,7 +9,7 @@ why:
   text: A tanári fiók más tanár, osztály vagy terem órarendjének megnézéséhez használja.
   origin: our-reading
 quirks:
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
   - Tanári fiókhoz tartozik; a webkreta a tanár azonosítóját a `/Orarend/TanariOrarend` oldal `setCalendarTanarId(...)` hívásából olvassa ki.
   - "Tanári nézetben a `title` szövege: `tantárgy - csoport`, terem, tanár (a webkreta README-je szerint), nem a diákoldali sorrend."
   - Az osztály- és teremkereséshez a `tanarId` értéke -1, és a megfelelő azonosítót kell kitölteni; a tanári keresésnél a `tanarId` kap értéket.
@@ -85,7 +85,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "Könyvtári metódus: a `timetable({ teacherId | classId | roomId })` hívás ezzel keres tanár, osztály vagy terem szerint."
+    how: Könyvtári metódus. A `timetable({ teacherId | classId | roomId })` hívás ezzel keres tanár, osztály vagy terem szerint.
     evidence:
       - file: src/gradebook/teacher/endpoints.ts
         line: 4

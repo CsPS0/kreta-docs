@@ -9,7 +9,7 @@ why:
   text: A hétválasztó listához kell, hogy a kliens a hetekre lépegethessen.
   origin: our-reading
 quirks:
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
   - A `Value` a hét kezdő napja, az iOS app ISO-dátumként olvassa.
 reviewed: false
 verified: null
@@ -44,7 +44,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "Könyvtári metódus: a `weeks()` hívás adja vissza a tanév heteit."
+    how: Könyvtári metódus. A `weeks()` hívás adja vissza a tanév heteit.
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 6
