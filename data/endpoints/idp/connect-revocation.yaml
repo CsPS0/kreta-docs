@@ -101,8 +101,12 @@ usage:
   - app: proxy
     method: POST
     state: called
-    how: A /revoke útvonalon kapott tokent küldi tovább, és a válasz állapotkódját adja vissza.
+    how: Az /auth/revoke és az /auth/logout útvonalon kapott tokent küldi tovább, és a sikertelen válasz állapotkódját is jelzi.
     evidence:
+      - file: src/routes/auth.ts
+        line: 143
+      - file: src/routes/auth.ts
+        line: 187
       - file: src/services/token.ts
         line: 128
       - file: src/services/token.ts
@@ -139,7 +143,7 @@ usage:
   - app: uzenofuzet
     method: POST
     state: called
-    how: Egy karbantartó szkript vonja vissza vele a korábban tárolt frissítő tokeneket.
+    how: A szerver vonja vissza a frissítő tokent, ha a kapcsolatot lecserélik vagy kikapcsolják, a gyerekprofilt törlik, vagy a mentés nem sikerül. Egy karbantartó szkript a korábban tárolt tokenekkel teszi ugyanezt.
     evidence:
       - file: core/src/kreta/auth.ts
         line: 234
@@ -147,6 +151,14 @@ usage:
         line: 13
       - file: server/scripts/cleanup-legacy-children.ts
         line: 86
+      - file: server/src/profiles/router.ts
+        line: 234
+      - file: server/src/profiles/router.ts
+        line: 246
+      - file: server/src/profiles/router.ts
+        line: 288
+      - file: server/src/profiles/router.ts
+        line: 319
 sources:
   - ekreta-api-2023
   - nzx
