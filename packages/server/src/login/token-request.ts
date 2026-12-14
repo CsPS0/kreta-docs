@@ -90,7 +90,7 @@ export function registerTokenAnswerers(
       if (instituteCode !== "" && instituteCode.toLowerCase() !== "gyakorloiskola") {
         return invalidGrant();
       }
-      return issueTokenResponse(state, entry.account, clientId || entry.clientId, entry.scope, now, undefined, true);
+      return issueTokenResponse(state, entry.account, clientId || entry.clientId, entry.scope, now, undefined, call.situation === "lejart-token");
     }
 
     if (grantType === "password") {
