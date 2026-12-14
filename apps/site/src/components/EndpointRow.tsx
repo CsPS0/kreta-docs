@@ -1,14 +1,10 @@
 import Link from "next/link";
-import { splitPath } from "@/lib/address";
 import { hitsIn, pageOf, type SearchEntry } from "@/lib/search";
-import { AddressText } from "./AddressText";
+import { EndpointName } from "./EndpointName";
 import { Label } from "./Label";
-import { Marked } from "./Marked";
 
 /** One endpoint in a list, as an <li>. What matches the query `q` is highlighted. */
 export function EndpointRow({ entry, q = "" }: { entry: SearchEntry; q?: string }) {
-  const { base, own } = splitPath(entry.path);
-  const hits = hitsIn(entry, q);
   return (
     <li>
       <Link
@@ -20,15 +16,7 @@ export function EndpointRow({ entry, q = "" }: { entry: SearchEntry; q?: string 
           {entry.methods.map((method) => <Label key={method} kind="method" value={method} />)}
         </span>
         <span className="max-sm:col-span-full max-sm:row-start-1">
-          {entry.title !== undefined && (
-            <span className="block font-bold"><Marked text={entry.title} hits={hits.title} /></span>
-          )}
-          <span className="font-mono text-base group-hover:underline">
-            <span className="text-soft"><AddressText address={base} hits={hits.path} /></span>
-            <span className={entry.title === undefined ? "font-bold" : ""}>
-              <AddressText address={own} from={base.length} hits={hits.path} />
-            </span>
-          </span>
+          <EndpointName path={entry.path} title={entry.title} hits={hitsIn(entry, q)} />
         </span>
         {entry.confidence ? <Label kind="confidence" value={entry.confidence} /> : <span />}
         <span className="text-small tabular-nums text-soft max-sm:col-span-full sm:text-right">

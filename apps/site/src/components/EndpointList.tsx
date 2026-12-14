@@ -91,7 +91,7 @@ export function EndpointList({ index }: { index: SearchIndex }) {
 
 const CONTROL = "min-h-touch w-full rounded-control border-[1.5px] border-soft bg-paper px-3";
 
-function Field({ id, label, wide = false, children }: { id: string; label: string; wide?: boolean; children: ReactNode }) {
+export function Field({ id, label, wide = false, children }: { id: string; label: string; wide?: boolean; children: ReactNode }) {
   return (
     <div className={wide ? "col-span-full" : ""}>
       <label htmlFor={id} className="mb-1.5 block font-bold">{label}</label>
@@ -100,7 +100,7 @@ function Field({ id, label, wide = false, children }: { id: string; label: strin
   );
 }
 
-function Choice<T extends string>({ id, value, onChange, children }: {
+export function Choice<T extends string>({ id, value, onChange, children }: {
   id: string; value: T | ""; onChange: (value: T | "") => void; children: ReactNode;
 }) {
   return (

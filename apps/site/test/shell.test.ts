@@ -8,11 +8,6 @@ import { builtFiles, builtPage, builtRoutes, isBuilt } from "./built";
 import { isOtherHost, requestsInCss, requestsInHtml, requestsInJs } from "./requests";
 
 const ENDPOINT_PAGES = new Set(getData().endpoints.map((e) => `/vegpontok/${e.id}`));
-/** Task 9 builds these pages and removes this exception from the link test. */
-const APP_PAGES = new Set(getData().apps.map((a) => `/alkalmazasok/${a.slug}`));
-
-/** A file, not a page. text-pages.test.ts checks that it was built. */
-const OPENAPI_FILE = "/openapi.json";
 
 /** Pages of one type share their layout, so the first of each stands for the rest. */
 const typeOf = (route: string): string => (ENDPOINT_PAGES.has(route) ? "endpoint" : route);
@@ -80,7 +75,7 @@ describe.each(builtRoutes())("built page %s", (route) => {
     for (const { attributes } of tags.filter((t) => t.name === "a")) {
       const href = attributes.href ?? "";
       if (isOtherHost(href)) expect(attributes.rel).toContain("noreferrer");
-      else if (href.startsWith("/") && href !== OPENAPI_FILE && !APP_PAGES.has(href))
+      else if (href.startsWith("/"))
         expect({ href, built: isBuilt(href) }).toEqual({ href, built: true });
     }
   });

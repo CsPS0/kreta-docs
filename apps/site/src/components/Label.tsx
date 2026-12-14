@@ -1,11 +1,16 @@
 import type { ReactNode } from "react";
-import type { Confidence, HistoryEvent, Method, Operation, Usage } from "@kreta-docs/schema";
+import type { App, Confidence, HistoryEvent, Method, Operation, Usage } from "@kreta-docs/schema";
 
 type Props =
   | { kind: "method"; value: Method }
   | { kind: "effect"; value: Operation["effect"] }
   | { kind: "confidence"; value: Confidence }
   | { kind: "state"; value: Usage["state"] }
+  /** Only an address that nobody has seen in full is labelled. */
+  | { kind: "address"; value: "assumed" }
+  | { kind: "app-kind"; value: App["kind"] }
+  /** Always next to the app's statusReason: nobody has tried the apps. */
+  | { kind: "status"; value: App["status"] }
   | { kind: "history"; value: HistoryEvent["kind"] }
   /** Only an endpoint nobody has reviewed is labelled: {!e.reviewed && <Label kind="review" value={e.reviewed} />} */
   | { kind: "review"; value: false };
@@ -42,6 +47,21 @@ const STATE: Record<Usage["state"], Look> = {
   unchecked: { text: "még nem néztük meg", mark: <Round className="border-dashed" /> },
 };
 
+const ASSUMED: Look = { text: "feltételezett cím", tone: "font-bold text-ink" };
+
+const APP_KIND: Record<App["kind"], Look> = {
+  app: { text: "alkalmazás" },
+  library: { text: "könyvtár" },
+  tool: { text: "eszköz" },
+  docs: { text: "leírás" },
+};
+
+const STATUS: Record<App["status"], Look> = {
+  working: { text: "friss kiadása van" },
+  retired: { text: "valószínűleg már nem működik" },
+  unknown: { text: "nem tudjuk, működik-e" },
+};
+
 /** A piece of chalk's round end, the two slashes of an address, a phone. */
 const HISTORY: Record<HistoryEvent["kind"], Look> = {
   kreta: { text: "Kréta", mark: <span className="size-[13px] rounded-full bg-current" /> },
@@ -59,6 +79,9 @@ function lookOf(props: Exclude<Props, { kind: "method" }>): Look {
     case "effect": return EFFECT[props.value];
     case "confidence": return CONFIDENCE[props.value];
     case "state": return STATE[props.value];
+    case "address": return ASSUMED;
+    case "app-kind": return APP_KIND[props.value];
+    case "status": return STATUS[props.value];
     case "history": return HISTORY[props.value];
     case "review": return NOT_REVIEWED;
   }

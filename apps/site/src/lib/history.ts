@@ -19,6 +19,10 @@ export function historyOf(ds: Dataset): HistoryItem[] {
   }));
 }
 
+/** The year of an entry, and the id of its heading on the history page. */
+export const yearOf = (date: string): string => date.slice(0, 4);
+export const yearAnchor = (year: string): string => `ev-${year}`;
+
 export function kindCounts(items: readonly HistoryItem[]): [Kind, number][] {
   return KINDS.map((kind) => [kind, items.filter((item) => item.kind === kind).length]);
 }
@@ -37,7 +41,7 @@ export function byYear(items: readonly HistoryItem[], kinds: readonly Kind[]): {
   const years = new Map<string, HistoryItem[]>();
   for (const item of items) {
     if (kinds.length > 0 && !kinds.includes(item.kind)) continue;
-    const year = item.date.slice(0, 4);
+    const year = yearOf(item.date);
     years.set(year, [...(years.get(year) ?? []), item]);
   }
   return [...years].map(([year, items]) => ({ year, items }));
