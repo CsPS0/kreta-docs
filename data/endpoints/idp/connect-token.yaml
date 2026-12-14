@@ -3,66 +3,148 @@ group: idp
 host: idp.e-kreta.hu
 path: /connect/token
 address: confirmed
-quirks: []
+title: Tokenkérés és megújítás
+summary: A belépés végén kapott kódot hozzáférési és frissítő tokenre váltja. Ugyanitt újítható meg a lejárt hozzáférési token is.
+why:
+  text: A mobil API minden lekérdezése hozzáférési tokent vár, és az rövid ideig él. A frissítő tokennel az alkalmazás új belépés nélkül kérhet másikat.
+  origin: our-reading
+quirks:
+  - "Az itt vizsgált, 2025-ben vagy 2026-ban is módosított alkalmazások többsége a hivatalos tanulói alkalmazás kliensnevét küldi: kreta-ellenorzo-student-mobile-ios vagy kreta-ellenorzo-student-mobile-android. A Firka a futtató rendszer szerint választ a kettő közül."
+  - A Tinta a szülői belépéshez alapértelmezésben a hivatalos szülői alkalmazás nevét (kreta-ellenorzo-guardian-mobile-android) és visszatérési címét, a weboldal tanári része a kreta-naplo-mobile-ios nevet használja; a webkreta a DKT beállításaiból olvassa ki a nevet.
+  - A 2024-ben vagy korábban utoljára módosított kliensek jelszavas kérésében kreta-ellenorzo-mobile vagy kreta-ellenorzo-mobile-android, a naplo tanári alkalmazásnál kreta-naplo-mobile, annak e-ügyintézési részénél kozelkep-js-web szerepel. A kreta-plusz, a kretaplusz és a weboldal a tartaléknak szánt jelszavas kérésben is a kódos belépés kliensnevét küldi.
+  - "Háromféle kérés fut ugyanezen a címen, a grant_type mező dönt köztük: authorization_code (kódbeváltás), refresh_token (megújítás) és password (jelszavas belépés, amelyet a Radír dokumentációja elavultnak ír le)."
+  - Megújításkor a kliensek többsége az institute_code mezőt is elküldi. A kreta-api, a pala, az uzenofuzet, a kreta-plusz, a kretaplusz, a weboldal, valamint az ellenorzo és a naplo fő kérése enélkül küldi.
+  - A megújítás új frissítő tokent is adhat, ezért azt rögtön menteni kell. Több kliens megtartja a korábbit, ha a válaszból hiányzik az új.
+  - A pala megjegyzése szerint a frissítő token csak egyszer használható, a Tintáé szerint az ugyanazzal a tokennel egyszerre küldött megújításokat a szerver elutasíthatja. Mindkettő egyszerre csak egy megújítást enged.
+  - A refresh_user_data mezőt több kliens false értékkel küldi megújításkor, a kreta-js alapértéke viszont true. A mező hatását egyik forrás sem írja le.
+  - A Radír leírása szerint a frissítő token + jelét az űrlap törzsében %2B alakban kell küldeni.
+  - A jelszavas kéréshez a chalkbot és a kreta-js X-AuthorizationPolicy-Nonce, -Key és -Version fejlécet is küld, és a bru02-kreten meg a naplo-archive is tesz hozzá a /nonce értékéből képzett fejlécet. Az e-kreta-hun0r a megújításhoz küldi a -Key és a -Version fejlécet. Az itt vizsgált, 2025-ben vagy 2026-ban is módosított alkalmazások élő kódja ezek nélkül kér tokent.
+  - A naplo minden tokenkérése és az ellenorzo e-ügyintézési kérése a /connect/Token írásmódot használja; az ellenorzo fő kérése kisbetűs.
 reviewed: false
 verified: null
 operations:
   - method: POST
-    effect: unknown
-    params: []
-    errors: []
+    effect: write
+    params:
+      - name: grant_type
+        in: body
+        required: unknown
+        note: authorization_code, refresh_token vagy password; minden kliens küldi.
+      - name: client_id
+        in: body
+        required: unknown
+        note: Az alkalmazás kliensneve; minden kliens küldi.
+      - name: code
+        in: body
+        required: unknown
+        note: "Kódbeváltásnál: a belépés végén kapott kód."
+      - name: code_verifier
+        in: body
+        required: unknown
+        note: "Kódbeváltásnál: a PKCE ellenőrző értéke."
+      - name: redirect_uri
+        in: body
+        required: unknown
+        note: "Kódbeváltásnál: ugyanaz a visszatérési cím, mint a belépés indításakor."
+      - name: refresh_token
+        in: body
+        required: unknown
+        note: "Megújításnál: a legutóbb kapott frissítő token."
+      - name: institute_code
+        in: body
+        required: unknown
+        note: "Megújításnál és jelszavas kérésnél: az intézmény kódja."
+      - name: refresh_user_data
+        in: body
+        required: unknown
+        note: Megújításnál, csak egyes kliensek küldik.
+      - name: scope
+        in: body
+        required: unknown
+        note: Megújításnál csak a kretenkreta küldi.
+      - name: userName
+        in: body
+        required: unknown
+        note: A jelszavas kérésben. A kreta-js username néven küldi, megújításkor is.
+      - name: password
+        in: body
+        required: unknown
+        note: Csak a jelszavas kérésben.
+    response: IdpToken
+    errors:
+      - "400 vagy 401: a kód vagy a frissítő token nem érvényes, a legtöbb kliens ilyenkor új belépést kér. Az okos-kreta és a kreta-homeassistant a 403-at is így kezeli."
+      - "invalid_grant az error mezőben: lejárt vagy már felhasznált token, jelszavas kérésnél hibás név vagy jelszó."
+      - "invalid_client és unauthorized_client az error mezőben: a toll és a kreta-recap külön üzenetet ad rájuk."
 usage:
   - app: app-legacy
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre, lejáratkor pedig a frissítő tokennel kér újat. Egy jelszavas belépés is benne maradt a kódban, de az azt hívó képernyőt már semmi nem nyitja meg.
     evidence:
+      - file: refilc/lib/api/login.dart
+        line: 230
       - file: refilc_kreta_api/lib/client/api.dart
         line: 104
+      - file: refilc_kreta_api/lib/client/client.dart
+        line: 289
   - app: asztal
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Felhasználónévvel, jelszóval és iskolakóddal kér tokent; a válaszból csak a hozzáférési tokent olvassa ki.
     evidence:
       - file: api.py
         line: 47
   - app: bru02-kreten
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Egyszer használatos értéket kér, majd névvel és jelszóval kér tokent. Megújítás helyett újra belép.
     evidence:
       - file: lib/client/api.dart
         line: 51
+      - file: lib/client/client.dart
+        line: 140
   - app: chalkbot
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Egyszer használatos értéket kér, majd a regisztrált felhasználó nevével és jelszavával kér tokent.
     evidence:
       - file: utils/commonEndpoints.json
         line: 2
       - file: utils/getToken.js
         line: 21
   - app: e-kreta-hun0r
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre; a megújításhoz és a kódbeváltáshoz más kliensnevet küld.
     evidence:
       - file: e_kreta/api/idp_api.py
         line: 26
       - file: e_kreta/api/idp_api.py
         line: 82
   - app: e-kreta-hun0r-2-0
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre, a megújítás a token objektum saját függvénye.
     evidence:
       - file: src/kreta/idp/auth_token.py
         line: 188
       - file: src/kreta/idp/login.py
         line: 62
   - app: ekreta-rs
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre, külön függvénnyel pedig megújítja azt. Az rsfilc is ezen keresztül kér tokent.
     evidence:
+      - file: src/account.rs
+        line: 185
+      - file: src/account.rs
+        line: 287
       - file: src/endpoints/token.rs
         line: 29
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Névvel és jelszóval kér tokent külön a mobil API-hoz és az e-ügyintézéshez, később a frissítő tokennel újítja meg mindkettőt.
     evidence:
       - file: src/app/_services/administration.service.ts
         line: 139
@@ -73,38 +155,54 @@ usage:
       - file: src/app/_services/kreta-v3.service.ts
         line: 228
   - app: firka
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre. Megújításkor sikertelen kérés után legfeljebb háromszor próbálja újra, 400 és 401 esetén azonnal leáll.
     evidence:
+      - file: firka/lib/api/token_grant.dart
+        line: 27
+      - file: firka/lib/api/token_grant.dart
+        line: 80
       - file: firka_common/lib/core/consts.dart
         line: 65
   - app: folio
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre, lejáratkor pedig a frissítő tokennel kér újat.
     evidence:
+      - file: folio/lib/api/login.dart
+        line: 54
       - file: folio_kreta_api/lib/client/api.dart
         line: 117
+      - file: folio_kreta_api/lib/client/client.dart
+        line: 421
   - app: grafit
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre, a megújítást hiba esetén növekvő várakozással ismétli.
     evidence:
       - file: app/src/main/java/hu/grafit/data/KretaApi.kt
         line: 13
+      - file: app/src/main/java/hu/grafit/data/KretaSync.kt
+        line: 41
   - app: homie
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A beállításfájlból olvasott névvel és jelszóval kér tokent minden futáskor.
     evidence:
       - file: bin/homie.dart
         line: 296
   - app: kr-ta-api-try
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A böngészőből bemásolt címben lévő kódot váltja be, később ugyanezzel a függvénnyel újítja meg a tokent.
     evidence:
       - file: server.js
         line: 86
   - app: kreta
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre; a könyvtár kliense lejáratkor megújítja.
     evidence:
       - file: kreta-rs/src/client/refresh.rs
         line: 35
@@ -119,58 +217,75 @@ usage:
       - file: thanks.py
         line: 49
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre. A megújító függvény kap iskolakódot, de nem küldi el.
     evidence:
       - file: IDP.cs
         line: 99
       - file: IDP.cs
         line: 111
   - app: kreta-api-new
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Az /api/refresh útvonala a kapott frissítő tokennel kér új tokent.
     evidence:
-      - file: routes/login.js
-        line: 99
       - file: routes/refresh.js
         line: 20
   - app: kreta-homeassistant
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre, utána a mentett frissítő tokennel kér újat. Ha azt a szerver elutasítja, törli.
     evidence:
       - file: custom_components/kreta/api/client.py
         line: 85
+      - file: custom_components/kreta/api/client.py
+        line: 467
+      - file: custom_components/kreta/api/client.py
+        line: 646
   - app: kreta-ical
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre, a naptár frissítésekor pedig megújítja.
     evidence:
       - file: tests_ical.py
         line: 75
       - file: tests_ical.py
         line: 92
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A login függvény névvel és jelszóval kér tokent, az extendToken függvény a frissítő tokennel.
     evidence:
       - file: src/api.ts
         line: 36
       - file: src/api.ts
         line: 38
+      - file: src/lib/IdpApiV1.ts
+        line: 78
+      - file: src/lib/IdpApiV1.ts
+        line: 120
   - app: kreta-ora
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre, és a megújítás is ugyanezt a kérést használja Androidon és iOS-en is.
     evidence:
       - file: android/core/src/main/kotlin/hu/kretaora/core/auth/TokenResponse.kt
         line: 21
       - file: android/core/src/main/kotlin/hu/kretaora/core/net/KretaApi.kt
         line: 73
+      - file: android/core/src/main/kotlin/hu/kretaora/core/net/KretaApi.kt
+        line: 82
       - file: apple/KretaKit/Sources/KretaKit/Auth/TokenResponse.swift
         line: 3
       - file: apple/KretaKit/Sources/KretaKit/Net/KretaAPI.swift
         line: 70
+      - file: apple/KretaKit/Sources/KretaKit/Net/KretaAPI.swift
+        line: 77
   - app: kreta-plusz
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre és megújítja. Ha az űrlapos belépés nem ad kódot, jelszavas kérést is megpróbál.
     evidence:
       - file: kreta_plusz/kreta.py
         line: 135
@@ -179,26 +294,30 @@ usage:
       - file: kreta_plusz/kreta.py
         line: 225
   - app: kreta-recap
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre; megújítást nem kér.
     evidence:
       - file: src/lib/kreta/api.ts
         line: 121
   - app: kreta-student-ios-app
-    method: unknown
+    method: POST
     state: docs-only
+    how: A dokumentáció csak megemlíti, hogy a felvételeiben nem szerepelt ilyen kérés; az alkalmazás a webes belépést használja.
     evidence:
       - file: api-docs/endpoints.md
         line: 128
   - app: kreta-tui
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre, a megújítás ugyanezt a függvényt hívja.
     evidence:
       - file: src/api/auth.rs
         line: 303
   - app: kretaplusz
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre és megújítja. Ha az űrlapos belépés nem ad kódot, jelszavas kérést is megpróbál.
     evidence:
       - file: app.py
         line: 156
@@ -207,36 +326,49 @@ usage:
       - file: app.py
         line: 237
   - app: kretasync
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre, a naptár frissítése előtt pedig megújítja. 400 és 401 esetén új belépést kér.
     evidence:
       - file: src/kreta/client.ts
         line: 96
   - app: kreten-desktop
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre és lejárat előtt megújítja; az új frissítő tokent azonnal lemezre írja.
     evidence:
       - file: crates/kreten-core/src/api.rs
         line: 55
+      - file: crates/kreten-core/src/lib.rs
+        line: 91
+      - file: crates/kreten-core/src/lib.rs
+        line: 365
   - app: kretenkreta
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre, külön modulból pedig megújítja, és a választ fájlba menti.
     evidence:
       - file: kreten - kreta/Form1.cs
         line: 25
+      - file: kreten - kreta/Form1.cs
+        line: 99
       - file: kreten - kreta/modules/tokenRefresh.cs
         line: 19
+      - file: kreten - kreta/modules/tokenRefresh.cs
+        line: 35
   - app: micr0softstore-kreten
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre és megújítja; ha nem jön új frissítő token, a régit tartja meg.
     evidence:
       - file: kreta_utils.py
         line: 178
       - file: kreta_utils.py
         line: 230
   - app: naplo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A tanár nevével és jelszavával kér tokent, külön a naplóhoz és az e-ügyintézéshez; később mindkettőt megújítja.
     evidence:
       - file: src/app/_services/kreta-eugy.service.ts
         line: 143
@@ -247,108 +379,176 @@ usage:
       - file: src/app/_services/kreta.service.ts
         line: 182
   - app: nexus-chat
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre, a megújítás ugyanezt a függvényt hívja.
     evidence:
       - file: src/lib/kreta/server.ts
         line: 36
   - app: novynaplo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre, utána a frissítő tokennel lép be. Elutasítás után másodpercenként újrapróbálja, majd az adatbázisban keres frissebb tokent.
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 29
+      - file: lib/API/requestHandler.dart
+        line: 1118
+      - file: lib/API/requestHandler.dart
+        line: 1204
   - app: okos-kreta
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre, utána megújítja; 1800 másodperccel számol, ha a válasz nem ad lejáratot.
     evidence:
       - file: custom_components/okos_kreta/api.py
         line: 29
+      - file: custom_components/okos_kreta/api.py
+        line: 179
+      - file: custom_components/okos_kreta/api.py
+        line: 266
   - app: pala
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre, majd lejárat előtt vagy elutasított lekérdezés után megújítja. A bővítmény zárolja a megújítást, hogy két ablak ne küldje el ugyanazt a tokent.
     evidence:
       - file: extension/shared/kreta_api.js
         line: 902
       - file: extension/shared/kreta_api.js
+        line: 911
+      - file: extension/shared/kreta_api.js
         line: 961
+      - file: extension/shared/kreta_api.js
+        line: 970
       - file: lib/api/api.dart
         line: 135
+      - file: lib/api/client.dart
+        line: 291
+      - file: lib/api/client.dart
+        line: 292
+      - file: lib/api/client.dart
+        line: 929
+      - file: lib/api/client.dart
+        line: 931
       - file: website/src/app/docs/page.tsx
         line: 2857
   - app: proxy
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépés és a megújítás útvonala ugyanazt a tokenkérő függvényt hívja.
     evidence:
       - file: src/services/token.ts
         line: 8
   - app: radir
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre és megújítja; az invalid_grant hibából tudja, hogy újra be kell lépni.
     evidence:
       - file: RadirKit/Sources/RadirKit/Kreta/AuthClient.swift
         line: 51
       - file: marketing/og/og-api.html
         line: 35
   - app: rm2-vellum-packages
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre, a Tinta csomag pedig hiányzó vagy lejárt hozzáférési tokennél újat kér. Az új frissítő tokent használat előtt menti.
     evidence:
       - file: tinta/backend/login.go
         line: 113
       - file: tinta/backend/login.go
         line: 140
   - app: study-nest
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre; a frissítő tokent elteszi, de megújító kérést nem küld.
     evidence:
       - file: lib/services/login.dart
         line: 92
   - app: sulihub
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre, majd lejárat előtt megújítja.
     evidence:
       - file: kreta_api.py
         line: 85
+      - file: kreta_api.py
+        line: 460
+      - file: kreta_api.py
+        line: 494
   - app: tablafilc
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A szerver a böngészőből kapott névvel, jelszóval és iskolakóddal kér tokent.
     evidence:
       - file: api.js
         line: 122
+      - file: index.js
+        line: 67
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre. Elutasított megújításnál megnézi, nincs-e mentve újabb frissítő token, és azzal is megpróbálja.
     evidence:
+      - file: folio/lib/api/login.dart
+        line: 59
       - file: folio_kreta_api/lib/client/api.dart
         line: 175
+      - file: folio_kreta_api/lib/client/client.dart
+        line: 463
   - app: tinta-naplo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre; a megújítást a telefonos alkalmazás, a háttérben futó szinkron és az órára írt rész is el tudja végezni.
     evidence:
+      - file: android/app/src/main/kotlin/hu/mlnlbrt/tintanaplo/KretaSyncWorker.kt
+        line: 888
       - file: lib/core/kreta_auth_config.dart
         line: 55
       - file: lib/services/kreta_client.dart
         line: 949
+      - file: lib/services/kreta_client.dart
+        line: 956
+      - file: lib/services/token_storage_service.dart
+        line: 2887
       - file: shared/kreta_config.json
         line: 5
       - file: wear/src/main/kotlin/hu/mlnlbrt/tintanaplo/wear/data/KretaWearApiClient.kt
         line: 66
+      - file: wear/src/main/kotlin/hu/mlnlbrt/tintanaplo/wear/data/KretaWearApiClient.kt
+        line: 103
   - app: toll
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre, a megújítás ugyanezt a függvényt hívja.
     evidence:
+      - file: backend/kreta/auth.go
+        line: 201
+      - file: backend/kreta/auth.go
+        line: 209
       - file: backend/kreta/client.go
         line: 13
   - app: uzenofuzet
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre és megújítja; azt is figyeli, hogy változott-e a frissítő token.
     evidence:
+      - file: core/src/kreta/auth.ts
+        line: 257
       - file: core/src/kreta/constants.ts
         line: 12
+  - app: webkreta
+    method: POST
+    state: called
+    how: DKT-belépésnél váltja be a kódot, ha a DKT beállítása nem a közvetítő szervert (bff) jelöli ki. A címet a belépési szolgáltatás leírásából olvassa.
+    evidence:
+      - file: src/dkt/sign-in.ts
+        line: 36
+      - file: src/dkt/sign-in.ts
+        line: 69
   - app: weboldal
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépéskor kapott kódot váltja tokenre és megújítja, a tanári és a tanulói részben is. Ha az űrlapos belépés nem ad kódot, jelszavas kérést is megpróbál.
     evidence:
       - file: tanar/kreta_tanar/kreta_client.py
         line: 85

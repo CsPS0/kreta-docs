@@ -3,66 +3,130 @@ group: mobile
 host: school
 path: /ellenorzo/v3/sajat/GondviseloAdatlap
 address: confirmed
-quirks: []
+title: Gondviselő adatlapja
+summary: A bejelentkezett gondviselő nevét, születési adatait és anyja nevét adja vagy módosítja.
+why:
+  text: A könyvtárak a tárgyi eszköz igénylésénél ugyanezeket az adatokat küldik, ezért valószínűleg ahhoz kell. Az uzenofuzet a gondviselő adatait mutatja meg belőle.
+  origin: our-reading
+quirks:
+  - Tanulói fiókkal a kreten-desktop 403-as választ vár.
+  - Módosításkor a törzsben az `IsElfogadottAszf` mező is szerepel, ez a lekérdezés válaszában nincs.
+  - A módosítást a kreta-api és a kreta-js JSON-ban, az e-kreta-hun0r-2-0 űrlapként küldi.
+  - A válasz személyes adat; naplóba ne kerüljön.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
-    errors: []
+    response: MobilGondviseloAdatlap
+    errors:
+      - "403: a kreten-desktop tanulói fióknál üres adatnak veszi."
   - method: PUT
-    effect: unknown
-    params: []
+    effect: write
+    params:
+      - name: Elotag
+        in: body
+        required: unknown
+      - name: Vezeteknev
+        in: body
+        required: unknown
+      - name: Utonev
+        in: body
+        required: unknown
+      - name: SzuletesiVezeteknev
+        in: body
+        required: unknown
+      - name: SzuletesiUtonev
+        in: body
+        required: unknown
+      - name: SzuletesiHely
+        in: body
+        required: unknown
+      - name: SzuletesiDatum
+        in: body
+        required: unknown
+      - name: AnyjaVezeteknev
+        in: body
+        required: unknown
+      - name: AnyjaUtonev
+        in: body
+        required: unknown
+      - name: IsElfogadottAszf
+        in: body
+        required: unknown
+        note: Igaz, ha a gondviselő elfogadta a feltételeket.
+    responseNote: Nem ismert; egyik kliens sem olvas ki belőle adatot.
     errors: []
 usage:
   - app: e-kreta-hun0r
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `getGuardian4T` függvénye kéri le.
     evidence:
       - file: e_kreta/api/kreta_api.py
         line: 162
       - file: e_kreta/api/kreta_api.py
         line: 165
   - app: e-kreta-hun0r-2-0
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `get_guardian4t` függvénye kéri le az adatlapot, a `update_guardian4T` pedig PUT kéréssel, űrlapként küldi a módosítást.
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 188
       - file: src/kreta/mobile/endpoints.py
         line: 490
+      - file: src/kreta/mobile/endpoints.py
+        line: 186
+      - file: src/kreta/mobile/endpoints.py
+        line: 488
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `GetGuardian4T` függvénye kéri le az adatlapot, a `updateGuardian4T` pedig PUT kéréssel, JSON-ban küldi a módosítást.
     evidence:
       - file: MobileApi.cs
         line: 95
       - file: MobileApi.cs
         line: 246
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `getGuardian4T` függvénye kéri le az adatlapot, a `updateGuardian4T` pedig PUT kéréssel, JSON-ban küldi a módosítást.
     evidence:
       - file: src/api.ts
         line: 53
       - file: src/api.ts
         line: 74
+      - file: src/lib/MobileApiV3.ts
+        line: 293
+      - file: src/lib/MobileApiV3.ts
+        line: 613
   - app: kreten-desktop
     method: GET
-    state: unchecked
+    state: called
+    how: Minden szinkronizáláskor lekéri. A 403-as választ tanulói fióknál várható esetként kezeli.
     evidence:
       - file: crates/kreten-core/src/sync.rs
         line: 89
+      - file: crates/kreten-core/src/sync.rs
+        line: 173
+      - file: crates/kreten-core/src/sync.rs
+        line: 280
   - app: micr0softstore-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A `get_guardian_data` függvény lekérné, de semmi nem hívja.
     evidence:
       - file: kreta_utils.py
         line: 90
+      - file: kreta_utils.py
+        line: 406
   - app: uzenofuzet
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az MCP-kiszolgáló egyik eszköze adja vissza a választ.
     evidence:
       - file: core/src/mcp/kretaTools.ts
         line: 230

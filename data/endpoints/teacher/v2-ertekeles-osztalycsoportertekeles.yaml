@@ -2,20 +2,57 @@ id: teacher/v2-ertekeles-osztalycsoportertekeles
 group: teacher
 host: school
 path: /Naplo/v2/Ertekeles/OsztalyCsoportErtekeles
-address: assumed
-quirks: []
+address: confirmed
+quirks:
+  - A kérés egyelemű lista, és a válasz is lista. Hiba esetén az első elem `Exception` mezője tartalmazza az üzenetet és a `ValidationItems` listát, amit a kliens kiír.
+  - A weboldal (Fecnify) jegyzete szerint a v2-es kérésforma 500-as hibát adott, ezért az az app a v3 `OsztalyCsoport/Ertekeles` címet használja.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
-    errors: []
+  - method: POST
+    effect: write
+    params:
+      - name: DatumUtc
+        in: body
+        required: unknown
+        note: Az értékelés napja, idő nélkül.
+      - name: Mod
+        in: body
+        required: unknown
+        note: Az értékelési mód szótárelem.
+      - name: Tipus
+        in: body
+        required: unknown
+        note: Az `Évközi jegy/értékelés` szótárelem.
+      - name: Tema
+        in: body
+        required: unknown
+      - name: OsztalycsoportId
+        in: body
+        required: unknown
+      - name: TantargyId
+        in: body
+        required: unknown
+      - name: TanuloLista
+        in: body
+        required: unknown
+        note: Tanulónként MobilId, TanuloId és Ertekeles (OsztalyzatTipus, Szazalek vagy Szoveg).
+    responseNote: "A válasz tartalma csak hibánál ismert: az első elemben `Exception` mező van. Sikeres válasz mintája nincs a kódban."
+    errors:
+      - A kliens az `Exception.Message` és a `ValidationItems` tartalmát megmutatja a tanárnak.
 usage:
   - app: naplo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
     evidence:
+      - file: src/app/_components/evaluation/evaluation.component.ts
+        line: 168
       - file: src/app/_services/kreta.service.ts
         line: 371
+    how: Az értékelő képernyő Mentés gombja küldi el az új értékeléseket.
 sources: []
+title: Értékelések rögzítése (v2)
+summary: Egy osztály vagy csoport tanulóinak jegyeit, százalékos vagy szöveges értékeléseit küldi el egyszerre.
+why:
+  text: A Napló+ ezzel menti az új értékeléseket, naplózás közben vagy a csoport kiválasztása után.
+  origin: our-reading

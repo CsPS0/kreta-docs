@@ -3,21 +3,34 @@ group: legacy
 host: school
 path: /mapi/api/v1/Student
 address: confirmed
-quirks: []
+quirks:
+  - Régi, `mapi` néven ismert cím az iskola saját szerverén (`<intézménykód>.e-kreta.hu`).
+  - A Radír leírása szerint a régi v1/v2 címeket (`/idp/api/v1/Token`, `/mapi/api/v1/…`) az IdP és az `/ellenorzo/V3/Sajat/` címek váltották fel.
+  - "A Neo Napló az osztályátlagot is innen veszi: `fromDate=1970-01-01&toDate=1970-01-01` paraméterrel, és csak a `SubjectAverages` mezőt olvassa."
+  - A Szivacs Napló és az e-kreta-cli paraméter nélkül hívja.
+  - "Az e-kreta-api-docs szerint az `EvaluationId` nem egyedi azonosító: az összetartozó magatartás- és szorgalomjegy ugyanazt kapja."
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
+    effect: read
+    params:
+      - name: fromDate
+        in: query
+        required: unknown
+      - name: toDate
+        in: query
+        required: unknown
+    response: legacy.Tanulo
     errors: []
 usage:
   - app: e-kreta-cli
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: src/averages.js
         line: 12
+    how: Az átlagok kiírásához kéri le.
   - app: efilc
     method: unknown
     state: unchecked
@@ -26,21 +39,33 @@ usage:
         line: 250
   - app: kreta-api-python
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: kreta_api.py
         line: 80
+    how: "Könyvtár: a nyilvános `get_student` függvény kéri le a tanuló adatait."
   - app: neo-naplo
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: app/KretaApi.php
         line: 151
+      - file: app/User.php
+        line: 157
+    how: Az osztályátlagokat olvassa ki belőle.
   - app: szivacs-naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: lib/Helpers/RequestHelper.dart
         line: 94
+      - file: lib/Helpers/UserInfoHelper.dart
+        line: 71
+    how: A `getEvaluations` tölti a jegyeket.
 sources:
   - e-kreta-api-docs
+title: Tanuló adatai (mapi)
+summary: A tanuló jegyeit, átlagait, mulasztásait, feljegyzéseit, osztályfőnökét és gondviselőit adja egyben.
+why:
+  text: A kliensek a jegyek, hiányzások és átlagok képernyőit ebből építik. A mai megfelelői a mobil csoport `TanuloAdatlap`, `Ertekelesek`, `Mulasztasok` és `Feljegyzesek` címei.
+  origin: our-reading

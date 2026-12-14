@@ -3,26 +3,37 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/belepteto/kartyaesemenyek/sajat
 address: confirmed
-quirks: []
+title: Beléptetőkártya-események
+summary: "A felhasználó beléptetőkártyájának eseményei: időpont, irány és megjegyzés."
+why:
+  text: A beléptetőrendszerrel rendelkező iskoláknál a be- és kilépések megtekintéséhez.
+  origin: our-reading
+quirks:
+  - Csak a két könyvtár ismeri; rögzített minta nincs hozzá.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    response: EadminKartyaEsemeny[]
     errors: []
 usage:
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "A könyvtár `EAdminApi.getAccessControlSystemEvents` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: EAdminApi.cs
         line: 56
   - app: kreta-js
     method: GET
-    state: unchecked
+    state: called
+    how: "A könyvtár `EAdminApiV1.getAccessControlSystemEvents` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/api.ts
         line: 5
+      - file: src/lib/EAdminApiV1.ts
+        line: 115
 sources:
   - nzx

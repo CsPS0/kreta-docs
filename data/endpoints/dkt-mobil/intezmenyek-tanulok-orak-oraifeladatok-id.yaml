@@ -2,22 +2,38 @@ id: dkt-mobil/intezmenyek-tanulok-orak-oraifeladatok-id
 group: dkt-mobil
 host: school
 path: /dktapi/mobil/intezmenyek/tanulok/orak/oraifeladatok/{}
-address: assumed
+address: confirmed
+title: Órai feladat részletei
+summary: "Egy órai feladat adatai: cím, szöveg, tantárgy, tanár, az óra ideje és a beadás típusa."
+why:
+  text: A kliens ebből mutatja a feladat leírását.
+  origin: our-reading
 quirks: []
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
-      - name: id
+      - name: apiKey
+        in: header
+        required: unknown
+        note: A kreta-api könyvtár alapértelmezetten küldi; az értéke a DktApi konstruktorának paramétere.
+      - name: Accept-Language
+        in: header
+        required: unknown
+        note: A könyvtár alapértelmezése hu-HU.
+      - name: feladat
         in: path
         required: true
+        note: Az órai feladat azonosítója.
+    response: DktMobilFeladat
     errors: []
 usage:
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "Nyilvános könyvtári metódus: a kreta-api DktApi.getClasswork metódusa küldi (DktApi.cs:40); a hívó adja meg a kérés azonosítóit."
     evidence:
       - file: DktApi.cs
         line: 42

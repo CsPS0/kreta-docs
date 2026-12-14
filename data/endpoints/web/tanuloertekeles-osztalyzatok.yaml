@@ -2,27 +2,38 @@ id: web/tanuloertekeles-osztalyzatok
 group: web
 host: school
 path: /TanuloErtekeles/Osztalyzatok
-address: assumed
-quirks: []
+address: confirmed
+title: Jegyek oldal
+summary: A tanuló jegyeinek oldala. Az oldalba van beágyazva a tanuló azonosítója és a rácsokhoz kellő paraméterek.
+why:
+  text: A kliensek ebből a lapból veszik a jegyrács kérdéséhez szükséges azonosítókat, mert azokat máshonnan nem kapják meg.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
+  - A webkreta hibát dob, ha a tanuló vagy az oktatási-nevelési feladat azonosítója hiányzik az oldalból.
+  - A bővítmények a tanuló azonosítóját az oldal `#TanuloId` elemből veszik, az `oktatasiNevelesiFeladatId` értékét viszont rögzített számokkal (7895, majd 1160) próbálják.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
     errors: []
+    responseNote: 'HTML-oldal. A webkreta a `TanuloId` űrlapmezőből vagy a `tanuloId: "..."` szövegből, az `oktatasiNevelesiFeladatId` és a `tanuloCsoportId` értéket reguláris kifejezéssel olvassa ki. Az iOS app ugyanezeket veszi ki, és az `isOsztalyAtlagMegjelenik` jelzőt is.'
 usage:
   - app: firka-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A menü és a kezdőlapi kártya hivatkozik rá.
     evidence:
       - file: dashboard/dashboard.js
         line: 399
       - file: tools/createTemplate.js
         line: 22
   - app: folio-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kezdőlap letölti, és a `#TanuloId` elemből olvassa ki a tanuló azonosítóját; a menü és az oldalcím-lista is hivatkozik rá.
     evidence:
       - file: dashboard/dashboard.js
         line: 353
@@ -35,8 +46,9 @@ usage:
       - file: tools/createTemplate.js
         line: 22
   - app: kreta-student-ios-app
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A jegyek betöltése előtt egyszer letölti (5 percig gyorsítótárazva), és kiolvassa a rácsparamétereket.
     evidence:
       - file: KretaStudent/App/Core/HTMLUtilities.swift
         line: 102
@@ -46,11 +58,16 @@ usage:
         line: 119
       - file: api-tester/kreta_tester/client.py
         line: 228
+      - file: KretaStudent/App/Networking/KretaDataProvider.swift
+        line: 349
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Könyvtári metódus. A jegyrács hívása előtt egyszer letölti, és kiolvassa belőle a tanuló azonosítóit.
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 2
+      - file: src/gradebook/student/grades.ts
+        line: 41
 sources:
   - kreta-student-ios-docs

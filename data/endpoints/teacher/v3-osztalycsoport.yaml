@@ -3,19 +3,29 @@ group: teacher
 host: school
 path: /naplo/V3/OsztalyCsoport
 address: confirmed
-quirks: []
+quirks:
+  - "A weboldal nem ezt hívja: a csoportokat a tantárgyfelosztásból és az órarendből állítja össze."
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    response: teacher.OsztalyCsoport[]
     errors: []
 usage:
   - app: kreta-js
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: src/api.ts
         line: 81
+      - file: src/lib/NaploApiV3.ts
+        line: 437
+    how: "Könyvtár: a `getClassGroups` metódus hívja."
 sources: []
+title: Osztályok és csoportok
+summary: A tanárhoz tartozó osztályok és csoportok listáját adja, jelezve, melyiket tanítja.
+why:
+  text: A szerzők nem írják le, miért.
+  origin: our-reading

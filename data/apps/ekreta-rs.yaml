@@ -10,4 +10,5 @@ status: unknown
 statusReason: A Codeberg-tárolónak nincs kiadása, és a README nem állítja, hogy működik; az utolsó változtatás dátuma önmagában nem bizonyíték.
 license: MIT
 lastActive: "2026-09-25"
+login: A hívó által megadott névvel és jelszóval megy végig a Kréta belépő oldalán, PKCE értékkel. A megújításhoz külön függvénye van.
 summary: "Rust programkönyvtár a Kréta lekérdezéséhez: iskolák, jegyek, órarend, üzenetek és hiányzások; főleg az rsfilc használja. A licenc a Cargo.toml-ból való (licencfájl nincs)."

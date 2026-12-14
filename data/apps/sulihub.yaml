@@ -10,4 +10,5 @@ status: working
 statusReason: A v2.16.0 kiadás 2026-12-13-án jelent meg.
 license: MIT
 lastActive: "2026-12-06"
+login: A gyerekenként beállított névvel és jelszóval megy végig a Kréta belépő oldalán. A tokent a frissítő tokennel újítja meg.
 summary: Önállóan üzemeltethető Flask webalkalmazás, amely több gyerek Kréta-adatait egy helyen mutatja, és zsebpénzt is kezel.

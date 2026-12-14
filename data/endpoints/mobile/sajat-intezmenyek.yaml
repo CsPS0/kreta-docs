@@ -3,78 +3,101 @@ group: mobile
 host: school
 path: /ellenorzo/V3/Sajat/Intezmenyek
 address: confirmed
-quirks: []
+title: Iskola beállításai
+summary: Az iskola bekapcsolt moduljait és az ellenőrzőre vonatkozó beállításait adja.
+why:
+  text: Több kliens `capabilities` néven tartja számon, mert ebből derül ki, mit enged az iskola.
+  origin: our-reading
+quirks:
+  - Ugyanezek az adatok a tanuló adatlapján, az `Intezmeny` mezőben is megvannak. Az app-legacy, a folio és a tinta ezért sosem hívja.
+  - A kreta-js típusában nincs `TeljesNev`, csak `RovidNev`.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    response: MobilIntezmeny
     errors: []
 usage:
   - app: app-legacy
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A cím `capabilities` néven szerepel, de semmi nem hívja.
     evidence:
       - file: refilc_kreta_api/lib/client/api.dart
         line: 120
   - app: bru02-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A cím `capabilities` néven szerepel, de semmi nem hívja.
     evidence:
       - file: lib/client/api.dart
         line: 64
   - app: chalkbot
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: Csak a címek listájában szerepel, semmi nem hívja.
     evidence:
       - file: utils/commonEndpoints.json
         line: 13
   - app: folio
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A cím `capabilities` néven szerepel, de semmi nem hívja.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 134
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `getInstitution` függvénye kéri le.
     evidence:
       - file: src/api.ts
         line: 56
+      - file: src/lib/MobileApiV3.ts
+        line: 519
   - app: kreten-desktop
     method: GET
-    state: unchecked
+    state: called
+    how: Minden szinkronizáláskor lekéri.
     evidence:
       - file: crates/kreten-core/src/sync.rs
         line: 90
+      - file: crates/kreten-core/src/sync.rs
+        line: 173
   - app: micr0softstore-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: Csak a cím szerepel a kódban, semmi nem hívja.
     evidence:
       - file: kreta_utils.py
         line: 87
   - app: novynaplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A cím `capabilities` néven szerepel, de semmi nem hívja.
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 51
   - app: pala
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: Csak a cím szerepel a kódban, semmi nem hívja.
     evidence:
       - file: lib/api/api.dart
         line: 153
   - app: radir
-    method: unknown
+    method: GET
     state: docs-only
+    how: Csak a projekt API-leírásában szerepel.
     evidence:
       - file: web/public/kreta-api/index.html
         line: 351
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A cím `capabilities` néven szerepel, de semmi nem hívja.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 204

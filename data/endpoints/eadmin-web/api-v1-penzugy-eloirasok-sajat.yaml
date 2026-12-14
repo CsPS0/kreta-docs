@@ -3,19 +3,39 @@ group: eadmin-web
 host: eugyintezes.e-kreta.hu
 path: /api/v1/penzugy/eloirasok/sajat
 address: confirmed
-quirks: []
+title: Befizetési előírások
+summary: A felhasználóra előírt befizetések listája (megnevezés, összeg, határidő, állapot).
+why:
+  text: A befizetések és a hátralék megtekintéséhez.
+  origin: our-reading
+quirks:
+  - "A webkreta a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet küldi; hogy Bearer-tokennel is elérhető-e, nem ismert."
+  - Csak a webkreta ismeri; más forrás nem erősíti meg. A kód több lehetséges mezőnevet is megpróbál olvasni (`megnevezes` vagy `eloirasTipusNev`), így a pontos alak nem biztos.
+  - Az iskolaév a `tanev` lekérdezési paraméterrel szűrhető (webkreta).
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
+    effect: read
+    params:
+      - name: X-CSRF
+        in: header
+        required: unknown
+        note: Értéke 1 (webkreta).
+      - name: tanev
+        in: query
+        required: unknown
+        note: Iskolaév.
+    response: EadminWebDij[]
     errors: []
 usage:
   - app: webkreta
     method: GET
-    state: unchecked
+    state: called
+    how: "A könyvtár `fees` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 25
+      - file: src/eugyintezes/cases.ts
+        line: 28
 sources: []

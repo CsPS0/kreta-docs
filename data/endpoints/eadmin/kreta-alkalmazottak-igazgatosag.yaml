@@ -3,62 +3,89 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kreta/alkalmazottak/igazgatosag
 address: confirmed
-quirks: []
+title: Igazgatóság címzettlistája
+summary: "Az igazgatóság tagjainak listája: azonosító, név és titulus."
+why:
+  text: A küldő kliensek ebből töltik az igazgatóság címzettjeinek választóját.
+  origin: our-reading
+quirks:
+  - A tinta jegyzete szerint azokban az iskolákban, ahol a diák csak válaszolhat, a lista 403-at ad.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    response: EadminAlkalmazott[]
     errors: []
 usage:
   - app: app-legacy
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az igazgatóság címzettlistáját tölti be az új üzenethez.
     evidence:
       - file: refilc_kreta_api/lib/client/api.dart
         line: 137
+      - file: refilc_kreta_api/lib/providers/message_provider.dart
+        line: 154
   - app: ellenorzo
     method: GET
-    state: unchecked
+    state: called
+    how: Az igazgatóság címzettlistáját tölti be (`getAddresseeListByCategory`).
     evidence:
       - file: src/app/_services/administration.service.ts
         line: 62
+      - file: src/app/_services/administration.service.ts
+        line: 534
   - app: folio
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az igazgatóság címzettlistáját tölti be az új üzenethez.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 157
+      - file: folio_kreta_api/lib/providers/message_provider.dart
+        line: 141
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "A könyvtár `EAdminApi.getDirectors` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: EAdminApi.cs
         line: 140
   - app: kreta-js
     method: GET
-    state: unchecked
+    state: called
+    how: "A könyvtár `EAdminApiV1.getDirectors` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/api.ts
         line: 17
+      - file: src/lib/EAdminApiV1.ts
+        line: 281
   - app: naplo
     method: GET
-    state: unchecked
+    state: called
+    how: Az igazgatóság címzettlistáját tölti be.
     evidence:
       - file: src/app/_services/kreta-eugy.service.ts
         line: 55
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 460
   - app: radir
     method: GET
-    state: unchecked
+    state: called
+    how: A tanárok és az igazgatóság listáját tölti be (`MessagingService.recipients`).
     evidence:
       - file: RadirKit/Sources/RadirKit/Messaging/Messaging.swift
         line: 155
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az igazgatóság címzettlistáját tölti be az új üzenethez.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 227
+      - file: folio_kreta_api/lib/providers/message_provider.dart
+        line: 268
 sources:
   - nzx

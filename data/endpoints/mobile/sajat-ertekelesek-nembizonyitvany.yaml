@@ -2,20 +2,30 @@ id: mobile/sajat-ertekelesek-nembizonyitvany
 group: mobile
 host: school
 path: /ellenorzo/v3/sajat/Ertekelesek/NemBizonyitvany
-address: assumed
-quirks: []
+address: confirmed
+title: Évközi értékelések
+summary: Az értékelések közül az évközieket és az egyéb, nem bizonyítványba kerülőket adja.
+why:
+  text: A vizsgált kliensek közül csak a kreta-js könyvtárban szerepel. Nem ismert, hogy valamelyik alkalmazás használja-e.
+  origin: our-reading
+quirks:
+  - A párja a `Bizonyitvany` végű cím.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
+    response: MobilErtekeles[]
     errors: []
 usage:
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `getNonCertificateEvaluations` függvénye kéri le.
     evidence:
       - file: src/api.ts
         line: 60
+      - file: src/lib/MobileApiV3.ts
+        line: 271
 sources: []

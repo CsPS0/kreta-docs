@@ -2,29 +2,53 @@ id: web/informacioktanorakapi-gettanitasioragrid
 group: web
 host: school
 path: /api/InformaciokTanorakApi/GetTanitasiOraGrid
-address: assumed
-quirks: []
+address: confirmed
+title: Naplózott órák rács
+summary: "A tanuló csoportjának naplózott óráit adja rácsban: dátum, tantárgy, tanár, terem, csoport, óraszám és a téma."
+why:
+  text: A webkreta a naplóba rögzített órákat és témáikat ebből olvassa; az órarendi JSON csak az ütemezést adja.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
+  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: WebRacsKerdes
+        in: query
+        required: unknown
+        note: "Közös rácsparaméterek: sort, page, pageSize, group, filter, data és _ (időbélyeg a gyorsítótár ellen); lásd a WebRacsKerdes mezőlistát."
+      - name: sort
+        in: query
+        required: unknown
+        note: Datum-desc~OraSorsz-desc
+      - name: data
+        in: query
+        required: unknown
+        note: "{} (üres JSON-objektum)"
     errors: []
+    response: WebOraNaploRacs
 usage:
   - app: kreta-student-ios-app
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A válasz típusa és a tesztkliens (api-tester) hívása megvan, az iOS app maga nem kéri.
     evidence:
       - file: KretaStudent/App/Models/TimetableModels.swift
         line: 235
       - file: api-tester/kreta_tester/client.py
         line: 217
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "Könyvtári metódus. A `lessons` rács: a naplózott órákat és témáikat adja vissza, lapozva."
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 9
+      - file: src/gradebook/student/records.ts
+        line: 33
 sources:
   - kreta-student-ios-docs

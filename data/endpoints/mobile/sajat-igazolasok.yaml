@@ -3,19 +3,32 @@ group: mobile
 host: school
 path: /ellenorzo/v3/sajat/Igazolasok
 address: confirmed
-quirks: []
+title: Hiányzások igazolásai
+summary: A rögzített igazolásokat adja, típussal, kezdő és záró nappal.
+why:
+  text: A mulasztások listája csak az igazolás állapotát mutatja; a sulihub innen tudja meg, melyik napokra szól az igazolás.
+  origin: our-reading
+quirks:
+  - A sulihub által olvasott típus neve itt `Tipusa`, nem `Tipus`.
+  - Csak a sulihub használja, ezért a többi mező nem ismert.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    response: MobilIgazolas[]
     errors: []
 usage:
   - app: sulihub
     method: GET
-    state: unchecked
+    state: called
+    how: Az igazolásokat tölti le, és a saját adatbázisába menti.
     evidence:
       - file: kreta_api.py
         line: 658
+      - file: kreta_api_sync.py
+        line: 161
+      - file: kreta_playwright.py
+        line: 790
 sources: []

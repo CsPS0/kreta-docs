@@ -3,18 +3,30 @@ group: web
 host: school
 path: /Orarend/InformaciokTanorak/OpenTanitasiOraInfoPopUp
 address: assumed
+addressNote: Csak az iOS app dokumentációjában szerepel (endpoints.md:59), kód nem hívja.
+title: Tanítási óra felugró
+summary: Egy tanítási óra információs felugró ablakának HTML-je.
+why:
+  text: A portál ezzel mutatja a naplózott óra adatait; az iOS app nem használja.
+  origin: our-reading
 quirks: []
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: POST
+    effect: read
+    params:
+      - name: (űrlapadatok)
+        in: body
+        required: unknown
+        note: A dokumentáció "Form data"-t említ, a mezők nincsenek felsorolva.
+    responseNote: HTML-részlet, mezői nem ismertek.
     errors: []
 usage:
   - app: kreta-student-ios-app
-    method: unknown
+    method: POST
     state: docs-only
+    how: Csak a dokumentációban szerepel; kód nem hívja.
     evidence:
       - file: api-docs/endpoints.md
         line: 59

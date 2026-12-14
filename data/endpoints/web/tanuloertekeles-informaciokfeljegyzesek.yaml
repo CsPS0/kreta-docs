@@ -2,25 +2,34 @@ id: web/tanuloertekeles-informaciokfeljegyzesek
 group: web
 host: school
 path: /TanuloErtekeles/InformaciokFeljegyzesek
-address: assumed
-quirks: []
+address: confirmed
+title: Feljegyzések oldal
+summary: A tanári feljegyzések oldala az iskolai portálon.
+why:
+  text: A bővítmények kezdőlapi kártyáról ide hivatkoznak.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
     errors: []
+    responseNote: HTML-oldal, az adatokat a `GetInformaciokFeljegyzesekGrid` adja.
 usage:
   - app: firka-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kezdőlapi feljegyzés-kártya hivatkozása.
     evidence:
       - file: dashboard/dashboard.js
         line: 449
   - app: folio-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kezdőlapi feljegyzés-kártya hivatkozása.
     evidence:
       - file: dashboard/dashboard.js
         line: 955

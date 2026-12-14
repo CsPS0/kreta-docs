@@ -2,20 +2,43 @@ id: web/comboboxhelperapi-gettanarnemtanitottfoglalkozaslist
 group: web
 host: school
 path: /api/ComboBoxHelperApi/GetTanarNemTanitottFoglalkozasList
-address: assumed
-quirks: []
+address: confirmed
+title: Nem tanított foglalkozások
+summary: Osztályokat és foglalkozásokat ad listában; az útvonal neve a nem tanított foglalkozásokra utal.
+why:
+  text: A tanári fiók ebből kapja az osztályok azonosítóit a névsor lekéréséhez.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
+  - A webkreta `filter[logic]=and` paraméterrel kéri; a lista szűrése további paraméterekkel nem ismert.
+  - Tanári fiókhoz tartozik, a webkreta tanári kliense használja.
+  - A webkreta README-je szerint a lista az iskola összes osztályát és csoportját adja, azokat is, amelyeket a tanár nem tanít; az útvonal neve szűkebb jelentést sugall, a két forrás nem egyezik.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: filter[logic]
+        in: query
+        required: unknown
+        note: and; a webkreta ezt küldi.
+      - name: X-Requested-With
+        in: header
+        required: unknown
+        note: XMLHttpRequest.
     errors: []
+    response: WebOpcio[]
 usage:
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Könyvtári metódus. A tanári kliens `classes()` hívása kéri le.
     evidence:
       - file: src/gradebook/teacher/endpoints.ts
         line: 8
+      - file: src/gradebook/teacher/client.ts
+        line: 39
+      - file: src/gradebook/lookups.ts
+        line: 14
 sources: []

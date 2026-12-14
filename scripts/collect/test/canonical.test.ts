@@ -60,7 +60,11 @@ test("kreta/tanulok is the e-administration API", () =>
   expect(canonical("kreta/tanulok/osztalyok", "x/y")).toMatchObject({ group: "eadmin", path: "/api/v1/kreta/tanulok/osztalyok" }));
 
 test("a bare /intezmenyek address is DKT", () => {
-  expect(canonical("/intezmenyek/bff/url", "x/y")).toMatchObject({ group: "dkt", path: "/dktapi/intezmenyek/bff/url", address: "assumed" });
+  expect(canonical("/intezmenyek/bff/url", "x/y")).toMatchObject({ group: "dkt-web", host: "kretadktapi-kk.e-kreta.hu", path: "/dktapi/intezmenyek/bff/url", address: "assumed" });
+  expect(canonical("https://kretadktapi-kk.e-kreta.hu/dktapi/intezmenyek/bff/url", "x/y")).toMatchObject({ group: "dkt-web", host: "kretadktapi-kk.e-kreta.hu", address: "confirmed" });
+  expect(canonical("/intezmenyek/munkaterek/tanulok", "x/y")).toMatchObject({ group: "dkt", host: "school", path: "/dktapi/intezmenyek/munkaterek/tanulok" });
+  expect(canonical("/intezmenyek/munkaterek/toroltek/tanulok", "x/y")).toMatchObject({ group: "dkt-web", host: "kretadktapi.e-kreta.hu" });
+  expect(canonical("https://{}.e-kreta.hu/dktapi/intezmenyek/munkaterek/tanulok", "x/y")).toMatchObject({ group: "dkt", host: "school", address: "confirmed" });
   expect(canonical("/intezmenyek/tanulok/hazifeladatok", "x/y")).toMatchObject({ group: "dkt-web", host: "kretadktapi.e-kreta.hu", path: "/dktapi/intezmenyek/tanulok/hazifeladatok" });
   expect(canonical("/intezmenyek/mobil/tanulok/orak", "x/y")?.group).toBe("dkt-mobil");
 });

@@ -1,0 +1,58 @@
+id: idp/account-loginwithtwofactorrecoverycode
+group: idp
+host: idp.e-kreta.hu
+path: /account/loginwithtwofactorrecoverycode
+address: confirmed
+title: Belépés helyreállító kóddal
+summary: "Annak szól, aki bekapcsolta a kétfaktoros belépést, de nem fér hozzá a készülékéhez: a hatjegyű kód helyett a saját helyreállító kódjával léphet be."
+why:
+  text: A kétfaktoros oldal gombja vezet ide, hogy a felhasználó a készüléke nélkül se maradjon ki a saját fiókjából.
+  origin: our-reading
+quirks:
+  - A folio-extension űrlapján nincs külön mező a helyreállító kódnak, és a hat kódmező kitöltése nélkül ez a gomb sem küld kérést.
+  - A firka-extension ugyanerre a célra a /account/loginwithrecoverycode címet írja a gombjára. A forrásokból nem derül ki, melyik cím él.
+reviewed: false
+verified: null
+operations:
+  - method: POST
+    effect: write
+    params:
+      - name: VerificationValue
+        in: body
+        required: unknown
+        note: A folio-extension a kétfaktoros oldal hat kódmezőjét küldi el.
+      - name: VerificationType
+        in: body
+        required: unknown
+      - name: PredefinedVerificationValue
+        in: body
+        required: unknown
+      - name: RememberLogin
+        in: body
+        required: unknown
+      - name: TrustDevice
+        in: body
+        required: unknown
+      - name: ReturnUrl
+        in: body
+        required: unknown
+      - name: ClientId
+        in: body
+        required: unknown
+      - name: __RequestVerificationToken
+        in: body
+        required: unknown
+        note: Az oldalból kiolvasott ellenőrző érték.
+    responseNote: A válasz nem ismert, a források nem írják le.
+    errors: []
+usage:
+  - app: folio-extension
+    method: POST
+    state: called
+    how: A saját kinézetű kétfaktoros oldal „Bejelentkezés helyreállító kóddal” gombja erre a címre küldi az űrlapot.
+    evidence:
+      - file: login/twofactor.js
+        line: 44
+      - file: login/twofactor.js
+        line: 79
+sources: []

@@ -3,25 +3,104 @@ group: idp
 host: idp.e-kreta.hu
 path: /account/loginwithtwofactor
 address: confirmed
-quirks: []
+title: Kétfaktoros belépés
+summary: Ha a fiókhoz kétfaktoros belépés tartozik, a belépő űrlap után ez az oldal kéri be a hitelesítő alkalmazás hatjegyű kódját.
+why:
+  text: Aki bekapcsolta a kétfaktoros belépést, ezen a lépésen át jut be. A saját űrlapot használó kliensek vagy bekérik tőle a kódot, vagy a Kréta oldalára küldik.
+  origin: our-reading
+quirks:
+  - A folio-extension, a kreta-api és a webkreta a hat számjegyet hat külön, azonos nevű VerificationValue mezőben küldi. A firka-extension ehelyett egyetlen VerificationCode mezőt és egy IsRecoveryCode mezőt küld.
+  - "A többi, űrlapot küldő kliens ezt a lépést nem végzi el: a kreta-recap hibát ad, a pala és a kreta-student-ios-app a Kréta saját oldalára küldi a felhasználót."
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    responseNote: HTML oldal űrlappal. A kreta-api a ReturnUrl, a ClientId és a __RequestVerificationToken rejtett mezőt olvassa ki belőle.
     errors: []
   - method: POST
-    effect: unknown
-    params: []
-    errors: []
+    effect: write
+    params:
+      - name: VerificationValue
+        in: body
+        required: unknown
+        note: Hatszor szerepel, mindegyikben egy számjegy.
+      - name: VerificationCode
+        in: body
+        required: unknown
+        note: Csak a firka-extension küldi, benne az egész kóddal.
+      - name: IsRecoveryCode
+        in: body
+        required: unknown
+        note: "Csak a firka-extension küldi: az oldalon kapott értéket, ennek hiányában False értéket."
+      - name: VerificationType
+        in: body
+        required: unknown
+        note: Értéke Totp. A firka-extension nem küldi.
+      - name: PredefinedVerificationValue
+        in: body
+        required: unknown
+        note: A kreta-api üresen, a folio-extension az oldalon kapott értékkel küldi.
+      - name: RememberLogin
+        in: body
+        required: unknown
+      - name: TrustDevice
+        in: body
+        required: unknown
+        note: "A felhasználó döntése arról, hogy az eszköz megbízható-e: true vagy false. A két bővítmény és a webkreta küldi."
+      - name: ReturnUrl
+        in: body
+        required: unknown
+        note: Az oldalból kiolvasott cím.
+      - name: ClientId
+        in: body
+        required: unknown
+        note: Az oldalból kiolvasott érték.
+      - name: __RequestVerificationToken
+        in: body
+        required: unknown
+        note: Az oldalból kiolvasott ellenőrző érték.
+    responseNote: Jó kód esetén átirányítás a /connect/authorize/callback címre. A kreta-api olyan HTML oldalra is felkészült, amely csak hivatkozást tartalmaz erre a címre, vagy hibaüzenetet ad.
+    errors:
+      - Elutasított kódnál nem jön átirányítás; a kreta-api és a webkreta ilyenkor hibát jelez.
 usage:
+  - app: firka-extension
+    method: POST
+    state: called
+    how: A kódot kérő oldal helyére saját kinézetű űrlapot tesz; a kódot a felhasználó írja be, és az űrlap az eredeti címre megy.
+    evidence:
+      - file: login/twofactor.js
+        line: 182
+      - file: manifest.json
+        line: 99
+  - app: folio-extension
+    method: POST
+    state: called
+    how: A kódot kérő oldal helyére saját kinézetű űrlapot tesz; a kódot a felhasználó írja be, és az űrlap az eredeti címre megy.
+    evidence:
+      - file: login/twofactor.js
+        line: 73
+      - file: manifest.json
+        line: 99
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Ha a belépés ide irányít, lekéri az oldalt, és elküldi a hívó által megadott hatjegyű kódot.
     evidence:
       - file: IDP.cs
         line: 125
       - file: IDP.cs
         line: 139
+  - app: webkreta
+    method: POST
+    state: called
+    how: Ha a belépés ide irányít, kitölti az oldal űrlapját a felhasználótól kapott kóddal, és a benne megadott címre küldi el.
+    evidence:
+      - file: src/auth/login.ts
+        line: 39
+      - file: src/auth/login.ts
+        line: 53
+      - file: src/auth/login.ts
+        line: 55
 sources: []

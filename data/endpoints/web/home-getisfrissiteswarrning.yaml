@@ -3,26 +3,44 @@ group: web
 host: school
 path: /Home/GetIsFrissitesWarrning
 address: confirmed
-quirks: []
+title: Karbantartás figyelmeztetés
+summary: Jelzi, hogy a KRÉTA frissítés alatt áll-e, és meddig tart. A név elírása (`Warrning`) a szerveré.
+why:
+  text: Az iOS app ebből tudja, hogy karbantartási figyelmeztetést kell mutatnia.
+  origin: our-reading
+quirks:
+  - Az útvonal elírással (`Warrning`) szerepel; mindkét kliens így írja.
+  - POST, bár csak olvas. A Novy Napló kódjában csak megjegyzés hivatkozik rá.
+  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld az iOS app; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
 reviewed: false
 verified: null
 operations:
-  - method: GET
-    effect: unknown
-    params: []
+  - method: POST
+    effect: read
+    params:
+      - name: X-Requested-With
+        in: header
+        required: unknown
+        note: XMLHttpRequest.
     errors: []
+    response: WebKarbantartasValasz
 usage:
   - app: kreta-student-ios-app
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A karbantartási figyelmeztetést kéri le; ha a hívás nem sikerül, alapértelmezett (nincs karbantartás) értéket használ.
     evidence:
       - file: KretaStudent/App/Networking/KretaEndpoint.swift
         line: 86
       - file: api-tester/kreta_tester/client.py
         line: 174
+      - file: KretaStudent/App/Networking/KretaDataProvider.swift
+        line: 331
   - app: novynaplo
-    method: GET
+    method: unknown
     state: defined-only
+    how: Csak egy megjegyzés említi a fájl elején; a frissítés-ellenőrzés a belépési oldalt kéri le.
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 4

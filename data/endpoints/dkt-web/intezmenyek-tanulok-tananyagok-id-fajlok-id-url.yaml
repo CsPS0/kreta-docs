@@ -2,26 +2,42 @@ id: dkt-web/intezmenyek-tanulok-tananyagok-id-fajlok-id-url
 group: dkt-web
 host: kretadktapi.e-kreta.hu
 path: /dktapi/intezmenyek/tanulok/tananyagok/{}/fajlok/{}/url
-address: confirmed
-quirks: []
+address: assumed
+addressNote: Az /intezmenyek/ kezdetű rész a kódból biztos; a gazdagép és a /dktapi előtag a bff/url válaszától függ (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). Az e-kreta-hun0r-2-0 a https://kretadktapi.e-kreta.hu/dktapi/ címet írja be fixen.
+title: Tananyag fájljának linkje
+summary: Letöltési linket ad az intézményi vagy a saját tananyagtár egy tananyagának fájljához.
+why:
+  text: A webkreta ezzel a linkkel tölti le a tananyag fájlját (api.downloadMaterial).
+  origin: our-reading
+quirks:
+  - A saját és az intézményi tananyagtár ugyanezt a címet használja.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
-      - name: id
+      - name: X-version
+        in: header
+        required: unknown
+        note: A webkreta 2.0 értékkel küldi.
+      - name: tananyag
         in: path
         required: true
-      - name: id2
+      - name: fajl
         in: path
         required: true
-    errors: []
+    responseNote: "A válasz egyetlen JSON-szöveg: a letöltési link."
+    errors:
+      - "401 vagy 498 (lejárt munkamenet): a webkreta eldobja a DKT-munkamenetet, újra belép, és egyszer megismétli a kérést."
 usage:
   - app: webkreta
     method: GET
-    state: unchecked
+    state: called
+    how: "Nyilvános könyvtári metódus: a tananyag letöltése: előbb a linket kéri, aztán azt (files.ts:23)."
     evidence:
       - file: src/dkt/endpoints.ts
         line: 46
+      - file: src/dkt/files.ts
+        line: 23
 sources: []

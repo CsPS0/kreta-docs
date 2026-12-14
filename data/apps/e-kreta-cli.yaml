@@ -10,4 +10,5 @@ status: retired
 statusReason: Az összes címe régi v1 (mapi/api/v1, idp/api/v1/token, integration-kretamobile-api/v1 és az intézménylista v1 címe).
 license: MIT
 lastActive: "2020-05-01"
+login: Az iskola saját címén (/idp/api/v1/Token), névvel és jelszóval kér tokent. Megújítás nincs benne.
 summary: Parancssoros program, amellyel a Kréta e-naplót a terminálból, akár interaktív módban is meg lehet nézni.
