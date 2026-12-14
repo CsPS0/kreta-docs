@@ -88,10 +88,10 @@
       note: Az óra sorszáma a napon.
     - name: oraszam
       type: string?
-      note: Az óra sorszámának felirata.
+      note: Az óra sorszámának felirata, például `1. óra`.
     - name: oraType
       type: integer?
-      note: Az esemény típusa.
+      note: 1 tervezett, 2 megtartott, 6 elmaradt (iOS app); az 5-öt a bővítmények külön napként kezelik.
     - name: Tantargy
       type: string?
     - name: TantargyKategoria
@@ -100,7 +100,7 @@
       type: string?
     - name: title
       type: string
-      note: "Háromsoros szöveg: tantárgy és csoport, tanár, terem."
+      note: "Diákoldalon háromsoros szöveg: tantárgy és csoport, tanár, terem (zárójelben); tanári nézetben `tantárgy - csoport`, terem, tanár."
     - name: hetirend
       type: string?
     - name: isElmaradt
@@ -139,30 +139,39 @@
       type: string?
     - name: orarendViewStart
       type: string?
-      note: Csak a tanári lekérdezésekben.
+      note: A tanári lekérdezésekben kitöltve, a tanulóiban null.
     - name: orarendViewEnd
       type: string?
-      note: Csak a tanári lekérdezésekben.
     - name: OraKezdete
       type: string?
-      note: Csak a tanári lekérdezésekben.
     - name: OraVege
       type: string?
-      note: Csak a tanári lekérdezésekben.
+    - name: IsDigitalisOra
+      type: boolean?
+    - name: DigitalisEszkozTipus
+      type: string?
+    - name: DigitalisPlatformTipus
+      type: string?
+    - name: DigitalisTamogatoEszkozTipusList
+      type: unknown[]?
+    - name: TantargyKategoriaId
+      type: integer?
+    - name: CsengetesiRendId
+      type: integer?
   sample:
     id: 1001
     datum: 2026-09-07T00:00:00
     start: 2026-09-07T08:00:00
     end: 2026-09-07T08:45:00
     hanyadikora: 1
-    oraszam: "1"
+    oraszam: 1. óra
     oraType: 1
     Tantargy: Matematika
     Tema: Törtek
     title: |-
       Matematika - 9.A
       Minta Márta
-      204
+      (204)
     isElmaradt: false
     Torolt: false
     hasHaziFeladat: true
@@ -245,6 +254,16 @@
       type: integer?
     - name: OsztalyCsoport
       type: string?
+    - name: TanitasiOraId
+      type: integer?
+    - name: OsztalyCsoportId
+      type: integer?
+    - name: LathatosagIdopont
+      type: string?
+    - name: HfBeadandoTipusId
+      type: integer?
+    - name: HaziFeladatCsatolasEngedelyezesTipusId
+      type: integer?
   sample: &a2
     ID: 3001
     TantargyId: 301
@@ -344,7 +363,17 @@
       note: A mulasztás típusának neve.
     - name: Perc
       type: integer?
-      note: Késés percben.
+      note: Késés percben (az iOS app ezt olvassa).
+    - name: KesesPercben
+      type: integer?
+      note: Késés percben (a bővítmények ezt olvassák).
+    - name: MulasztasTipus
+      type: integer?
+      note: "A mulasztás típusának kódja: 1500 hiányzás, 1499 késés (a bővítmények szerint)."
+    - name: IgazolasTipus
+      type: integer?
+    - name: TanoraiCeluMulasztas_BNAME
+      type: string?
     - name: Igazolt_BOOL
       type: boolean
     - name: IgazolasTipus_DNAME
@@ -424,6 +453,7 @@
       type: number?
     - name: AtlagSzazalek
       type: number?
+      note: "Tört: 0.62 jelent 62%-ot (az iOS app dokumentációja szerint)."
     - name: OsztalyAtlag
       type: number?
     - name: IsJegyekAtlagaMegjelenik
@@ -432,20 +462,25 @@
       type: boolean?
     - name: Szeptember
       type: string?
-      note: A hónap jegyei HTML-jelvényekként, `data-tanuloertekelesid` attribútummal; a többi hónap (Október ... Augusztus) és az `I`, `II` oszlop ugyanígy épül fel.
+      note: "A hónap jegyei HTML-jelvényekként, `data-tanuloertekelesid` attribútummal. A többi oszlop kulcsa ékezet nélkül: Oktober, November, December, JanuarI, I, JanuarII, Februar, Marcius, Aprilis, Majus, Junius, Julius, Augusztus, II; ugyanígy épülnek fel."
     - name: I
       type: string?
-      note: Félévi jegy jelvénye (HTML).
+      note: A `JanuarI` és `JanuarII` között álló oszlop (HTML-jelvények).
     - name: II
       type: string?
-      note: Év végi jegy jelvénye (HTML).
+      note: Az `Augusztus` utáni oszlop (HTML-jelvények).
+    - name: Szeptember_HaviAtlag
+      type: string?
+      note: Havi súlyozott átlag JSON-szövegként; minden hónaphoz van `<hónap>_HaviAtlag` és `<hónap>_HaviSzazalekAtlag` oszlop (az iOS app dokumentációja szerint).
+    - name: Szeptember_HaviSzazalekAtlag
+      type: string?
   sample: &a6
     ID: 7001
     TanuloId: 100001
     TantargyId: 301
     TantargyNev: Matematika
     Atlag: 4.5
-    AtlagSzazalek: 85.5
+    AtlagSzazalek: 0.855
     OsztalyAtlag: 3.9
     IsJegyekAtlagaMegjelenik: true
     TantargyIsTanulmanyiAtlagbaNemSzamit: false
@@ -482,6 +517,8 @@
     - name: ErtekelesModId_DNAME
       type: string?
     - name: ErtekelesOsztalyzatId_DNAME
+      type: string?
+    - name: ErtekelesSzoveg
       type: string?
     - name: TanuloErtekelesText
       type: string?
@@ -580,6 +617,7 @@
       type: string?
     - name: Idopont
       type: string?
+      note: A bővítmények `/Date(ezredmásodperc)/` alakot várnak.
     - name: EsemenyCime
       type: string
     - name: EsemenySzovege
@@ -595,7 +633,7 @@
   sample:
     Nev: Minta Márta
     Munkakor: tanár
-    Idopont: 2026-09-07T09:00:00
+    Idopont: /Date(1788771600000)/
     EsemenyCime: Szülői értekezlet
     EsemenySzovege: Hétfőn 17 órakor.
     DatumEv: "2026"
@@ -1033,7 +1071,7 @@
       note: Karbantartás van.
     - name: duration
       type: integer
-      note: Várható hossza.
+      note: Várható hossza percben.
     - name: frequencyRate
       type: integer
       note: Ajánlott lekérdezési gyakoriság ezredmásodpercben.
@@ -1051,3 +1089,18 @@
   sample:
     Url: /Intezmeny/Faliujsag
     Success: true
+- name: WebBelepesEllenorzesValasz
+  fields:
+    - name: ErrorCode
+      type: string
+    - name: ErrorMessage
+      type: string
+    - name: Success
+      type: boolean
+    - name: WarningMessage
+      type: string
+  sample:
+    ErrorCode: Ok
+    ErrorMessage: Sikeres bejelentkezés.
+    Success: true
+    WarningMessage: ""

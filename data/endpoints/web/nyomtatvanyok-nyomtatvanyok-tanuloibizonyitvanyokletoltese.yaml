@@ -6,11 +6,11 @@ address: confirmed
 title: Bizonyítványok letöltése
 summary: Egy tanév bizonyítványait adja letölthető fájlként.
 why:
-  text: A bizonyítványok letöltése tanév szerint.
+  text: A tanévre kiállított bizonyítványokat a webkreta innen tölti le a tanév azonosítójával.
   origin: our-reading
 quirks:
   - "POST, de csak olvas: a kérés űrlapot küld, a válasz fájl."
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
 reviewed: false
 verified: null
 operations:
@@ -31,8 +31,10 @@ usage:
   - app: webkreta
     method: POST
     state: called
-    how: A `documents.downloadCertificates` hívás küldi a tanév azonosítójával.
+    how: "Könyvtári metódus: a `documents.downloadCertificates` hívás küldi a tanév azonosítójával."
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 30
+      - file: src/gradebook/student/documents.ts
+        line: 65
 sources: []

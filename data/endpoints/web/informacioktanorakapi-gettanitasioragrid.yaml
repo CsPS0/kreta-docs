@@ -9,8 +9,8 @@ why:
   text: A webkreta a naplóba rögzített órákat és témáikat ebből olvassa; az órarendi JSON csak az ütemezést adja.
   origin: our-reading
 quirks:
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
-  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és az iOS app; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
+  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
 reviewed: false
 verified: null
 operations:
@@ -44,9 +44,11 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "A `lessons` rács: a naplózott órákat és témáikat adja vissza, lapozva."
+    how: "Könyvtári metódus: a `lessons` rács: a naplózott órákat és témáikat adja vissza, lapozva."
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 9
+      - file: src/gradebook/student/records.ts
+        line: 33
 sources:
   - kreta-student-ios-docs

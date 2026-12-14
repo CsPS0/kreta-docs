@@ -6,11 +6,11 @@ address: confirmed
 title: Év végi értesítő letöltése
 summary: Az év végi értesítő fájlját adja.
 why:
-  text: Az év végi értesítő letöltése.
+  text: Az év végi értesítő fájlját innen tölti le a webkreta, ha a nyomtatványok oldalon a gomb elérhető.
   origin: our-reading
 quirks:
   - "POST, de csak olvas: a kérés űrlapot küld, a válasz fájl."
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
 reviewed: false
 verified: null
 operations:
@@ -27,8 +27,10 @@ usage:
   - app: webkreta
     method: POST
     state: called
-    how: A `documents.downloadReport('yearEnd')` hívás küldi, ha a nyomtatványok oldalon a gomb elérhető.
+    how: "Könyvtári metódus: a `documents.downloadReport('yearEnd')` hívás küldi, ha a nyomtatványok oldalon a gomb elérhető."
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 28
+      - file: src/gradebook/student/documents.ts
+        line: 60
 sources: []

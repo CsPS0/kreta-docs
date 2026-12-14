@@ -9,7 +9,7 @@ why:
   text: A házi feladat képernyők ebből készítik a listát.
   origin: our-reading
 quirks:
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
   - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és az iOS app; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
   - Az iOS app dokumentációja a mintát üres válasszal rögzítette; a mezők az oldal rácsából és a webkreta olvasásából származnak.
   - A webkreta a `data` mezőben a `RegiHaziFeladatokElrejtese` értékét alapból true-ra teszi; a lejárt feladatokhoz false kell.
@@ -45,12 +45,16 @@ usage:
         line: 173
       - file: api-tester/kreta_tester/client.py
         line: 292
+      - file: KretaStudent/App/Networking/KretaDataProvider.swift
+        line: 373
   - app: webkreta
     method: GET
     state: called
-    how: "A `homework` rács: lekéri a feladatokat, az órához kötött `EventId`-vel együtt."
+    how: "Könyvtári metódus: a `homework` rács: lekéri a feladatokat, az órához kötött `EventId`-vel együtt."
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 10
+      - file: src/gradebook/student/records.ts
+        line: 41
 sources:
   - kreta-student-ios-docs

@@ -9,7 +9,7 @@ why:
   text: A kliensek ebből a lapból veszik a jegyrács kérdéséhez szükséges azonosítókat, mert azokat máshonnan nem kapják meg.
   origin: our-reading
 quirks:
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
   - A webkreta hibát dob, ha a tanuló vagy az oktatási-nevelési feladat azonosítója hiányzik az oldalból.
   - A bővítmények a tanuló azonosítóját az oldal `#TanuloId` elemből veszik, az `oktatasiNevelesiFeladatId` értékét viszont rögzített számokkal (7895, majd 1160) próbálják.
 reviewed: false
@@ -33,7 +33,7 @@ usage:
   - app: folio-extension
     method: GET
     state: called
-    how: A menü, a kezdőlapi kártya és az oldalcím-lista hivatkozik rá.
+    how: A kezdőlap letölti, és a `#TanuloId` elemből olvassa ki a tanuló azonosítóját; a menü és az oldalcím-lista is hivatkozik rá.
     evidence:
       - file: dashboard/dashboard.js
         line: 353
@@ -58,12 +58,16 @@ usage:
         line: 119
       - file: api-tester/kreta_tester/client.py
         line: 228
+      - file: KretaStudent/App/Networking/KretaDataProvider.swift
+        line: 349
   - app: webkreta
     method: GET
     state: called
-    how: A jegyrács hívása előtt egyszer letölti, és kiolvassa belőle a tanuló azonosítóit.
+    how: "Könyvtári metódus: a jegyrács hívása előtt egyszer letölti, és kiolvassa belőle a tanuló azonosítóit."
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 2
+      - file: src/gradebook/student/grades.ts
+        line: 41
 sources:
   - kreta-student-ios-docs

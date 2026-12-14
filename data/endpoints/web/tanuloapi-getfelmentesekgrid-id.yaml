@@ -9,7 +9,7 @@ why:
   text: A tanári fiók egy kiválasztott tanuló felmentéseit olvassa vele.
   origin: our-reading
 quirks:
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
   - Tanári fiókhoz tartozik, a webkreta tanári kliense használja.
   - A tanuló azonosítója az útvonal utolsó szakasza.
 reviewed: false
@@ -36,8 +36,10 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: A `studentExemptions` hívás kéri le egy tanulóra.
+    how: "Könyvtári metódus: a `studentExemptions` hívás kéri le egy tanulóra."
     evidence:
       - file: src/gradebook/teacher/endpoints.ts
         line: 16
+      - file: src/gradebook/teacher/students.ts
+        line: 48
 sources: []

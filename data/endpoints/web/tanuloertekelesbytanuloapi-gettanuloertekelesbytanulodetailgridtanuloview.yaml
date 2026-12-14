@@ -6,10 +6,10 @@ address: confirmed
 title: Egy tantárgy jegyei
 summary: "Egy tantárgy egyes jegyeit adja részletesen: dátum, érték, mód, téma, százalék, súly és az értékelő neve."
 why:
-  text: Az egyes jegyek témája, súlya és időpontja csak innen olvasható, a tantárgyi rács csak jelvényeket ad.
+  text: A jegyek rögzítésének ideje, százalékos értéke, a hozzájuk tartozó óra azonosítója és a törölt jelzés csak innen olvasható; a tantárgyi rács jelvényei az értéket, dátumot, témát és súlyt is hordozzák.
   origin: our-reading
 quirks:
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
   - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és az iOS app; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
   - A `Suly` a súly százalékban (például 100 vagy 200). Az `ErtekelesSzazalek` szám vagy üres.
   - "Az iOS app és a webkreta eltérő paraméterekkel hívja: az iOS app a `TanuloCsoportId`-t is küldi."
@@ -53,12 +53,16 @@ usage:
         line: 142
       - file: api-tester/kreta_tester/client.py
         line: 261
+      - file: KretaStudent/App/Networking/KretaDataProvider.swift
+        line: 365
   - app: webkreta
     method: GET
     state: called
-    how: A `grades.bySubject` és a `details` hívás egy tantárgy jegyeit kéri le, a jegyjelvényekkel összevetve.
+    how: "Könyvtári metódus: a `grades.bySubject` és a `details` hívás egy tantárgy jegyeit kéri le, a jegyjelvényekkel összevetve."
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 4
+      - file: src/gradebook/student/grades.ts
+        line: 73
 sources:
   - kreta-student-ios-docs

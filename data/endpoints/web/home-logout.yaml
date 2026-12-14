@@ -17,13 +17,18 @@ operations:
   - method: GET
     effect: write
     params: []
-    responseNote: Átirányítás/HTML. A szerepválasztó oldalon a bővítmény `POST /Home/LogOut` kérést is küld (nagy L-lel), majd az idp kijelentkezésére lép.
+    responseNote: Átirányítás/HTML; a böngésző navigációja kijelentkeztet.
+    errors: []
+  - method: POST
+    effect: write
+    params: []
+    responseNote: A szerepválasztó oldal kijelentkezés kártyája `POST /Home/LogOut` kérést küld (nagy L-lel), majd az idp kijelentkezésére (`https://idp.e-kreta.hu/Account/Logout`) lép; a választ nem olvassa.
     errors: []
 usage:
   - app: firka-extension
     method: GET
     state: called
-    how: A menü kijelentkezés pontja és a lejárati számláló nullánál az automatikus kijelentkezés.
+    how: A menü kijelentkezés pontja és a lejárati számláló nullánál az automatikus kijelentkezés (GET); a szerepválasztón POST is.
     evidence:
       - file: global/navigation.js
         line: 58
@@ -40,7 +45,7 @@ usage:
   - app: folio-extension
     method: GET
     state: called
-    how: A menü kijelentkezés pontja és a lejárati számláló nullánál az automatikus kijelentkezés.
+    how: A menü kijelentkezés pontja és a lejárati számláló nullánál az automatikus kijelentkezés (GET); a szerepválasztón POST is.
     evidence:
       - file: global/navigation.js
         line: 58

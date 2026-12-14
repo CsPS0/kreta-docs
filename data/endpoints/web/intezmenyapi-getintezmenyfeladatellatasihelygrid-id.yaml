@@ -9,7 +9,7 @@ why:
   text: A webkreta az intézmény feladattípusainak lekérdezéséhez használja.
   origin: our-reading
 quirks:
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
   - Az azonosító az útvonal utolsó szakasza.
 reviewed: false
 verified: null
@@ -42,9 +42,11 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: Az `institute.sites(workplaceId)` hívás kéri le egy működési hely helyeit.
+    how: "Könyvtári metódus: az `institute.sites(workplaceId)` hívás kéri le egy működési hely helyeit."
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 21
+      - file: src/gradebook/institute.ts
+        line: 14
 sources:
   - kreta-student-ios-docs

@@ -4,12 +4,12 @@ host: school
 path: /Adminisztracio/BelepesKezelo
 address: confirmed
 title: Szerepválasztó oldal
-summary: Bejelentkezés után ide érkezik a felhasználó, ha az iskolai portálon több szerepkör közül kell választania.
+summary: "A bejelentkezés utáni szerepválasztó oldal: a diák/gondviselő (`Ellenorzo`) és a DKT szerepkör kártyáival."
 why:
-  text: Az iOS app és a böngészőbővítmények a szerepkör kiválasztásának helyeként ismerik; a kliensek erről az oldalról lépnek tovább az ellenőrzőbe.
+  text: Az iOS app és a böngészőbővítmények a szerepkör kiválasztásának helyeként ismerik; a bővítmények erről az oldalról lépnek tovább az ellenőrzőbe vagy a DKT-ba.
   origin: our-reading
 quirks:
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
   - Az iOS app a `ChangeRole` kérésben ezt az oldalt adja meg `Referer` fejlécnek.
 reviewed: false
 verified: null
@@ -18,15 +18,17 @@ operations:
     effect: read
     params: []
     errors: []
-    responseNote: HTML-oldal a szerepkörök kártyáival. Az iOS app nem olvassa ki, csak a bejelentkezés végén keresi fel, ha az idp nem a portálra irányította.
+    responseNote: HTML-oldal szerepkártyákkal. A bővítmények átalakítják; az iOS app a visszatérő OIDC-űrlapot keresi benne, ha az idp után nem a portálra jutott.
 usage:
   - app: folio-extension
     method: GET
-    state: defined-only
-    how: Csak a bővítmény oldalcím-listájában szerepel, kérést nem küld rá.
+    state: called
+    how: A szerepválasztó oldalon a tartalomszkript átépíti az oldalt; az oldalcím-listában is szerepel.
     evidence:
       - file: global/theme.js
         line: 203
+      - file: roleselect/roleselect.js
+        line: 204
   - app: kreta-student-ios-app
     method: GET
     state: called
@@ -36,5 +38,12 @@ usage:
         line: 221
       - file: KretaStudent/App/Authentication/OIDCAuthenticator.swift
         line: 222
+  - app: firka-extension
+    method: GET
+    state: called
+    how: A szerepválasztó oldalon a tartalomszkript átépíti az oldalt.
+    evidence:
+      - file: roleselect/roleselect.js
+        line: 204
 sources:
   - kreta-student-ios-docs

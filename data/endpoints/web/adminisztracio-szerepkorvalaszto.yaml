@@ -6,7 +6,7 @@ address: confirmed
 title: Szerepkör-választó lap
 summary: A szerepkörök választására szolgáló oldal. A régi Coware alkalmazások bejelentkezés után egyszer lekérik.
 why:
-  text: "A régi belépési folyamat utolsó lépése: a lekéréssel a munkamenet szerepkört kap."
+  text: "A régi belépési folyamat lépése: a Coware alkalmazások belépés után egyszer lekérik. A szerzők nem írják le, miért."
   origin: our-reading
 quirks:
   - A Coware ellenorzo kódja a 302 választ nem naplózza hibaként.
@@ -33,12 +33,5 @@ usage:
     evidence:
       - file: src/app/_services/kreta-web.service.ts
         line: 48
-  - app: neo-naplo
-    method: GET
-    state: defined-only
-    how: Egy vázlatfájlban (skeleton.blade.php) szerepel; az alkalmazás útvonalai nem hívják.
-    evidence:
-      - file: resources/views/skeleton.blade.php
-        line: 28
 sources:
   - webapi-documentation

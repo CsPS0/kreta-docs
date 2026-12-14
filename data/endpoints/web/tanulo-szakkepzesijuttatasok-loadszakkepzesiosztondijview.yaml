@@ -4,13 +4,13 @@ host: school
 path: /Tanulo/SzakkepzesiJuttatasok/LoadSzakkepzesiOsztondijView
 address: confirmed
 title: Szakképzési ösztöndíj nézet
-summary: "A juttatás adatlapjának HTML-nézete: mezők és táblázatok."
+summary: "A szakképzési ösztöndíj adatlapjának HTML-nézete: mezők és táblázatok."
 why:
-  text: A szakképzési ösztöndíj adatainak lekérése.
+  text: A webkreta a szakképzési ösztöndíj adatait így olvassa ki.
   origin: our-reading
 quirks:
   - POST, de csak olvas. Üres űrlappal küldi a webkreta.
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
 reviewed: false
 verified: null
 operations:
@@ -27,8 +27,12 @@ usage:
   - app: webkreta
     method: POST
     state: called
-    how: A `benefits.view('vocational')` hívás kéri le.
+    how: "Könyvtári metódus: a `benefits.view('vocational')` hívás kéri le."
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 33
+      - file: src/gradebook/student/benefits.ts
+        line: 14
+      - file: src/gradebook/student/benefits.ts
+        line: 15
 sources: []

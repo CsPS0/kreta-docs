@@ -10,7 +10,8 @@ why:
   origin: our-reading
 quirks:
   - "POST, de csak olvas: a bővítmény egy rejtett űrlapot küld be, így a böngésző kezeli a letöltést."
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - Az `id` értéke a `GetHaziFeladat_Tab` HTML-lapján lévő `csatolmany<azonosító>` azonosítójú gomb azonosítójából származik.
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
 reviewed: false
 verified: null
 operations:

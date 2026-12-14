@@ -9,8 +9,9 @@ why:
   text: A házi feladat szövege és csatolmányai így érhetők el egy órához, mert az órarendi JSON csak jelzi, hogy van házi.
   origin: our-reading
 quirks:
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
   - A bővítmények a mai dátumot küldik a `Date` mezőben, nem az óráét.
+  - A bővítmények a `.panel-body` mellett a `.panel-footer` (határidő) és a `.panel-heading` (tanár) elemet is olvassák, és a `csatolmany<azonosító>` azonosítójú gombokból veszik a csatolmányok azonosítóját és nevét; ez az azonosító kerül a `DownloadCsatolmanyFile` kérés `id` mezőjébe.
 reviewed: false
 verified: null
 operations:
@@ -40,7 +41,7 @@ operations:
       - name: X-Requested-With
         in: header
         required: unknown
-        note: XMLHttpRequest; a JSON-válaszhoz küldik.
+        note: XMLHttpRequest.
     errors: []
     responseNote: HTML-részlet; a bővítmény a `.panel-body` tartalmát olvassa. A dokumentáció szerint egy rejtett `TanarHaziFeladat_Id` mező kell a csatolmányok kereséséhez.
 usage:

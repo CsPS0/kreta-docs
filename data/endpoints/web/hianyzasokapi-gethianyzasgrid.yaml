@@ -9,9 +9,10 @@ why:
   text: A hiányzás-képernyők és -kártyák ebből számolják az igazolt és igazolatlan hiányzásokat, késéseket.
   origin: our-reading
 quirks:
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
   - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és az iOS app; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
   - A bővítmények `pageSize=500`, az iOS app 100 méretet kér.
+  - A késés percét a bővítmények a `KesesPercben` mezőből olvassák, az iOS app a `Perc` mezőből; a két név a kódokban eltér, hogy ugyanaz a mező-e, nem ismert. A típust a bővítmények a `MulasztasTipus` számból döntik el (1500 hiányzás, 1499 késés).
 reviewed: false
 verified: null
 operations:
@@ -60,12 +61,16 @@ usage:
         line: 187
       - file: api-tester/kreta_tester/client.py
         line: 307
+      - file: KretaStudent/App/Networking/KretaDataProvider.swift
+        line: 381
   - app: webkreta
     method: GET
     state: called
-    how: Az `absences` rács a mulasztásokat adja vissza.
+    how: "Könyvtári metódus: az `absences` rács a mulasztásokat adja vissza."
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 7
+      - file: src/gradebook/student/records.ts
+        line: 17
 sources:
   - kreta-student-ios-docs

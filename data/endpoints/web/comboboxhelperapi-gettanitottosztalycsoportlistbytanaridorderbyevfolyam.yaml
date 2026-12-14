@@ -9,10 +9,10 @@ why:
   text: A tanári fiók ebből választja ki a saját csoportjait.
   origin: our-reading
 quirks:
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
-  - A kliensek `filter[logic]=and` paraméterrel kérik, a lista szűrése további paraméterekkel nem ismert.
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
+  - A webkreta `filter[logic]=and` paraméterrel kéri; a lista szűrése további paraméterekkel nem ismert.
   - Tanári fiókhoz tartozik, a webkreta tanári kliense használja.
-  - Az útvonalban nincs tanár-azonosító; a szerver a munkamenet tanárát veszi, a név szerint (`ByTanarId`) ellentmondás nem ismert.
+  - Az útvonal nevében `ByTanarId` szerepel, de a webkreta nem küld tanár-azonosítót; hogy a szerver a munkamenet tanárát veszi-e, a kódból nem látszik.
 reviewed: false
 verified: null
 operations:
@@ -22,19 +22,23 @@ operations:
       - name: filter[logic]
         in: query
         required: unknown
-        note: and; minden kliens ezt küldi.
+        note: and; a webkreta ezt küldi.
       - name: X-Requested-With
         in: header
         required: unknown
-        note: XMLHttpRequest; a JSON-válaszhoz küldik.
+        note: XMLHttpRequest.
     errors: []
     response: WebOpcio[]
 usage:
   - app: webkreta
     method: GET
     state: called
-    how: A tanári kliens `classGroups()` hívása kéri le.
+    how: "Könyvtári metódus: a tanári kliens `classGroups()` hívása kéri le."
     evidence:
       - file: src/gradebook/teacher/endpoints.ts
         line: 6
+      - file: src/gradebook/teacher/client.ts
+        line: 40
+      - file: src/gradebook/lookups.ts
+        line: 14
 sources: []

@@ -9,7 +9,7 @@ why:
   text: A Novy Napló lekéri, és a válaszkódból dönti el, hogy a KRÉTA frissítés alatt áll-e, mert az idp működhet akkor is, ha az iskola oldala nem.
   origin: our-reading
 quirks:
-  - A Novy Napló kódjának megjegyzése szerint az idp és az iskolai oldal egymástól függetlenül le lehet állva.
+  - A Novy Napló kódjának megjegyzése szerint az idp működhet akkor is, ha az iskola oldala nem.
 reviewed: false
 verified: null
 operations:
@@ -19,13 +19,6 @@ operations:
     errors: []
     responseNote: "HTML-oldal; a Novy Napló csak a státuszkódot nézi: 200-tól eltérő válasznál frissítésnek veszi."
 usage:
-  - app: neo-naplo
-    method: GET
-    state: defined-only
-    how: Egy vázlatfájlban (skeleton.blade.php) szerepel; az alkalmazás útvonalai nem hívják.
-    evidence:
-      - file: resources/views/skeleton.blade.php
-        line: 15
   - app: novynaplo
     method: GET
     state: called
@@ -33,5 +26,7 @@ usage:
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 34
+      - file: lib/API/requestHandler.dart
+        line: 178
 sources:
   - webapi-documentation

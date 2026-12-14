@@ -9,11 +9,12 @@ why:
   text: Az órarend képernyők és bővítmények ebből építik a heti vagy napi nézetet.
   origin: our-reading
 quirks:
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
   - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és az iOS app; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
   - "A `title` mező háromsoros szöveg: tantárgy és csoport, tanár, terem; a kliensek ezt bontják fel."
   - Ha nincs `end`, a webkreta a `start` utáni napot használja zárónak.
   - A válaszban a törölt eseményeket `Torolt` jelzi; az iOS app kiszűri őket.
+  - "Az `oraType` értéke: 1 tervezett, 2 megtartott, 6 elmaradt (iOS app); az 5 a bővítmények szerint külön nap (például tanítási szünet). Az iOS app és a bővítmények az 6-os típust és az `isElmaradt` jelzőt is elmaradásnak veszik, a webkreta csak az `isElmaradt` jelzőt."
 reviewed: false
 verified: null
 operations:
@@ -79,7 +80,7 @@ operations:
       - name: X-Requested-With
         in: header
         required: unknown
-        note: XMLHttpRequest; a JSON-válaszhoz küldik.
+        note: XMLHttpRequest.
     errors: []
     response: WebOrarendEsemeny[]
 usage:
@@ -102,7 +103,7 @@ usage:
   - app: kreta-student-ios-app
     method: GET
     state: called
-    how: Az órarend nézet kéri le a hét eseményeit, az ideiglenes gyorsítótárral.
+    how: Az órarend nézet kéri le a hét eseményeit, két percig gyorsítótárba mentve.
     evidence:
       - file: KretaStudent/App/Models/TimetableModels.swift
         line: 46
@@ -110,20 +111,17 @@ usage:
         line: 97
       - file: api-tester/kreta_tester/client.py
         line: 193
-  - app: neo-naplo
-    method: GET
-    state: defined-only
-    how: Egy vázlatfájlban (skeleton.blade.php) szerepel, az `exit()` után; nem fut le.
-    evidence:
-      - file: resources/views/skeleton.blade.php
-        line: 41
+      - file: KretaStudent/App/Networking/KretaDataProvider.swift
+        line: 340
   - app: webkreta
     method: GET
     state: called
-    how: "A `timetable()` hívás: egy napra vagy tartományra kéri a saját órarendet, majd egységes bejegyzésekké alakítja."
+    how: "Könyvtári metódus: a `timetable()` hívás: egy napra vagy tartományra kéri a saját órarendet, majd egységes bejegyzésekké alakítja."
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 5
+      - file: src/gradebook/timetable.query.ts
+        line: 20
 sources:
   - kreta-student-ios-docs
   - webapi-documentation

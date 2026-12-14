@@ -9,7 +9,7 @@ why:
   text: A kezdőlap hírei és a faliújság képernyők ebből készülnek.
   origin: our-reading
 quirks:
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
   - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és az iOS app; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
   - A lapozást `startindex` és `range` adja, nem a rácsok `page` és `pageSize` mezői.
 reviewed: false
@@ -33,7 +33,7 @@ operations:
       - name: X-Requested-With
         in: header
         required: unknown
-        note: XMLHttpRequest; a JSON-válaszhoz küldik.
+        note: XMLHttpRequest.
     errors: []
     response: WebFaliujsagValasz
 usage:
@@ -62,12 +62,16 @@ usage:
         line: 213
       - file: api-tester/kreta_tester/client.py
         line: 327
+      - file: KretaStudent/App/Networking/KretaDataProvider.swift
+        line: 389
   - app: webkreta
     method: GET
     state: called
-    how: A `noticeboard()` hívás oldalanként 10 bejegyzést kér le.
+    how: "Könyvtári metódus: a `noticeboard()` hívás oldalanként 10 bejegyzést kér le."
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 18
+      - file: src/gradebook/student/noticeboard.ts
+        line: 21
 sources:
   - kreta-student-ios-docs

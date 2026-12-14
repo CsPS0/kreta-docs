@@ -9,7 +9,7 @@ why:
   text: A megjegyzések és dicséretek képernyő ebből készül.
   origin: our-reading
 quirks:
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
   - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és az iOS app; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
   - A `Tartalom` sima szöveg, a `TartalomWeb` HTML; a webkreta az utóbbit használja, ha van.
 reviewed: false
@@ -44,12 +44,16 @@ usage:
         line: 201
       - file: api-tester/kreta_tester/client.py
         line: 317
+      - file: KretaStudent/App/Networking/KretaDataProvider.swift
+        line: 385
   - app: webkreta
     method: GET
     state: called
-    how: A `notes` rács a feljegyzéseket adja vissza.
+    how: "Könyvtári metódus: a `notes` rács a feljegyzéseket adja vissza."
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 17
+      - file: src/gradebook/student/notes.ts
+        line: 8
 sources:
   - kreta-student-ios-docs

@@ -11,7 +11,7 @@ why:
 quirks:
   - A kérés frissíti a `kreta.application` sütit; az iOS app ezért a kérés után menti el a sütiket.
   - A bővítmény csak akkor irányít tovább, ha a válaszban `Success` igaz, és az `Url` mezőt nyitja meg.
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
 reviewed: false
 verified: null
 operations:
@@ -60,5 +60,7 @@ usage:
         line: 60
       - file: api-tester/kreta_tester/client.py
         line: 136
+      - file: KretaStudent/App/Core/AppState.swift
+        line: 249
 sources:
   - kreta-student-ios-docs

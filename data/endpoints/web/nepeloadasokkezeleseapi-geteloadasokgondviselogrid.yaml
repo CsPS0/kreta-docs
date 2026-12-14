@@ -4,12 +4,12 @@ host: school
 path: /api/NepEloadasokKezeleseApi/GetEloadasokGondviseloGrid
 address: confirmed
 title: Előadások rács (NEP)
-summary: "Előadásokat és programokat adja rácsban: név, időpont, helyszín, szervező, gondviselői elfogadás, megjelenés."
+summary: "A `programs.nep` rács forrása: előadás- és programlista külön szolgáltatásból; a webkreta ugyanazzal az átalakítóval dolgozza fel, mint a LEP-rácsot."
 why:
   text: A webkreta ezt a rácsot a `programs.nep` néven adja ki.
   origin: our-reading
 quirks:
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
   - A `EloadasokKezeleseApi` ugyanilyen nevű végpontja a `programs.lep` forrása.
 reviewed: false
 verified: null
@@ -27,8 +27,10 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: A `programs.nep` rács adja vissza.
+    how: "Könyvtári metódus: a `programs.nep` rács adja vissza."
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 14
+      - file: src/gradebook/student/records.ts
+        line: 54
 sources: []

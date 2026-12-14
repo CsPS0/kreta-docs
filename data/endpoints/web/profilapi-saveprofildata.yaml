@@ -7,7 +7,7 @@ addressNote: Csak egy `editProfile` állandóban szerepel (api.dart), kisbetűs 
 title: Profiladatok mentése
 summary: A név szerint a profiladatok mentésére szolgál; a kliensek csak az útvonalat őrzik, kérést nem küldenek rá.
 why:
-  text: A refilc-leszármazott kódokban a profilkezelés alá van sorolva; az érdemben használatáról nincs adat.
+  text: A refilc-leszármazott kódokban a profilkezelés alá van sorolva; hogy mire használható, arról nincs adat.
   origin: our-reading
 quirks:
   - Kisbetűs írásmód (`/api/profilapi/saveprofildata`), míg a többi `ProfilApi` hívás nagy P-vel kezdődik.
@@ -23,21 +23,21 @@ usage:
   - app: app-legacy
     method: unknown
     state: defined-only
-    how: Csak a `editProfile` állandó; nincs hívás.
+    how: Csak az `editProfile` állandó; nincs hívás.
     evidence:
       - file: refilc_kreta_api/lib/client/api.dart
         line: 144
   - app: folio
     method: unknown
     state: defined-only
-    how: Csak a `editProfile` állandó; nincs hívás.
+    how: Csak az `editProfile` állandó; nincs hívás.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 164
   - app: tinta
     method: unknown
     state: defined-only
-    how: Csak a `editProfile` állandó; nincs hívás.
+    how: Csak az `editProfile` állandó; nincs hívás.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 239

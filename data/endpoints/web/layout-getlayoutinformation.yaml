@@ -10,7 +10,7 @@ why:
   origin: our-reading
 quirks:
   - POST, bár csak olvas.
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
 reviewed: false
 verified: null
 operations:
@@ -28,7 +28,7 @@ operations:
       - name: X-Requested-With
         in: header
         required: unknown
-        note: XMLHttpRequest; a JSON-válaszhoz küldik.
+        note: XMLHttpRequest.
     response: WebElrendezesValasz
     errors: []
 usage:
@@ -42,7 +42,7 @@ usage:
   - app: kreta-student-ios-app
     method: POST
     state: called
-    how: A profil betöltésekor kéri le a felhasználó és az intézmény nevét; hiba esetén a belépés a profil képernyőn is hibát ad.
+    how: A profil betöltésekor kéri le a felhasználó és az intézmény nevét; ha a hívás nem sikerül, a profil betöltése hibával áll meg.
     evidence:
       - file: KretaStudent/App/Models/ProfileModels.swift
         line: 3
@@ -50,5 +50,7 @@ usage:
         line: 71
       - file: api-tester/kreta_tester/client.py
         line: 146
+      - file: KretaStudent/App/Networking/KretaDataProvider.swift
+        line: 301
 sources:
   - kreta-student-ios-docs

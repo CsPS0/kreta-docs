@@ -9,7 +9,7 @@ why:
   text: A digitális dokumentumok listája és letöltése ebből indul.
   origin: our-reading
 quirks:
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
   - A `selectedType` a webkreta kódjában az útvonal része, nem külön paraméter.
 reviewed: false
 verified: null
@@ -24,7 +24,7 @@ operations:
       - name: data
         in: query
         required: unknown
-        note: (nincs; a címben `selectedType=DigitalisBizonyitvany` áll)
+        note: "{} (üres JSON-objektum; a `selectedType=DigitalisBizonyitvany` az útvonalban áll)"
       - name: selectedType
         in: query
         required: unknown
@@ -35,8 +35,10 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: A `documents.digital` rács adja a digitális dokumentumok listáját.
+    how: "Könyvtári metódus: a `documents.digital` rács adja a digitális dokumentumok listáját."
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 23
+      - file: src/gradebook/student/documents.ts
+        line: 20
 sources: []

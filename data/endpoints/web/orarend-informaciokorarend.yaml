@@ -9,7 +9,7 @@ why:
   text: A bővítmények átalakítják és a menüből hivatkoznak rá; az ekreta-caldav a naptár-szinkronhoz tölti le.
   origin: our-reading
 quirks:
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
   - Az iOS app ezt az oldalt adja `Referer` fejlécnek az órarendi hívásoknál.
 reviewed: false
 verified: null
@@ -29,6 +29,10 @@ usage:
         line: 38
       - file: sync.py
         line: 290
+      - file: sync.py
+        line: 230
+      - file: sync.py
+        line: 291
   - app: firka-extension
     method: GET
     state: called

@@ -9,7 +9,7 @@ why:
   text: A hétválasztó listához kell, hogy a kliens a hetekre lépegethessen.
   origin: our-reading
 quirks:
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
   - A `Value` a hét kezdő napja, az iOS app ISO-dátumként olvassa.
 reviewed: false
 verified: null
@@ -24,7 +24,7 @@ operations:
       - name: X-Requested-With
         in: header
         required: unknown
-        note: XMLHttpRequest; a JSON-válaszhoz küldik.
+        note: XMLHttpRequest.
     errors: []
     response: WebHetekSor[]
 usage:
@@ -39,12 +39,16 @@ usage:
         line: 91
       - file: api-tester/kreta_tester/client.py
         line: 184
+      - file: KretaStudent/App/Networking/KretaDataProvider.swift
+        line: 336
   - app: webkreta
     method: GET
     state: called
-    how: A `weeks()` hívás adja vissza a tanév heteit.
+    how: "Könyvtári metódus: a `weeks()` hívás adja vissza a tanév heteit."
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 6
+      - file: src/gradebook/timetable.query.ts
+        line: 48
 sources:
   - kreta-student-ios-docs

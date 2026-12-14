@@ -9,8 +9,8 @@ why:
   text: A számonkérések és jegyek szűrőinek választólistája.
   origin: our-reading
 quirks:
-  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
-  - A kliensek `filter[logic]=and` paraméterrel kérik, a lista szűrése további paraméterekkel nem ismert.
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít; az iOS app dokumentációja szerint `X-Requested-With: XMLHttpRequest` mellett 401-et is adhat. A webkreta és az iOS app mindkettőt lejárt munkamenetnek veszi."
+  - A webkreta `filter[logic]=and` paraméterrel kéri; a lista szűrése további paraméterekkel nem ismert.
 reviewed: false
 verified: null
 operations:
@@ -20,19 +20,23 @@ operations:
       - name: filter[logic]
         in: query
         required: unknown
-        note: and; minden kliens ezt küldi.
+        note: and; a webkreta ezt küldi.
       - name: X-Requested-With
         in: header
         required: unknown
-        note: XMLHttpRequest; a JSON-válaszhoz küldik.
+        note: XMLHttpRequest.
     errors: []
     response: WebOpcio[]
 usage:
   - app: webkreta
     method: GET
     state: called
-    how: A `lookups.get('assessmentModes')` hívás kéri le.
+    how: "Könyvtári metódus: a `lookups.get('assessmentModes')` hívás kéri le."
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 47
+      - file: src/gradebook/lookups.ts
+        line: 10
+      - file: src/gradebook/lookups.ts
+        line: 14
 sources: []
