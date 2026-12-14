@@ -128,20 +128,20 @@ describe("scanNewest", () => {
   test("reads the folders, never an excluded file, and changes no file", () => {
     mkdirSync(join(work, "alpha"), { recursive: true });
     writeFileSync(join(work, "alpha", "api.js"), `get("${url("/ellenorzo/V3/Sajat/Uj")}");\n`);
-    writeFileSync(join(work, "alpha", "secret.js"), `get("${url("/ellenorzo/V3/Sajat/Titok")}");\n`);
+    writeFileSync(join(work, "alpha", "skipped.js"), `get("${url("/ellenorzo/V3/Sajat/Skipped")}");\n`);
     const before = readFileSync(join(work, "alpha", "api.js"), "utf8");
     const data = ds();
-    data.excluded = [{ app: "alpha", file: "secret.js", reason: "r" } as never];
+    data.excluded = [{ app: "alpha", file: "skipped.js", reason: "r" } as never];
     writeFileSync(join(work, "alpha", "base.js"), `const b = "/api/Rel";\nget(b + "/ellenorzo/Rel");\n`);
     const manual = { add: [
       { app: "alpha", group: "mobile", host: "school", path: "/ellenorzo/Rel", method: "GET", file: "base.js", line: 2 },
       { app: "alpha", group: "mobile", host: "school", path: "/ellenorzo/Nope", method: "GET", file: "base.js", line: 2 },
-      { app: "alpha", group: "mobile", host: "school", path: "/ellenorzo/Titok", method: "GET", file: "secret.js", line: 1 },
+      { app: "alpha", group: "mobile", host: "school", path: "/ellenorzo/Skipped", method: "GET", file: "skipped.js", line: 1 },
     ], ignore: [], ignoreFiles: [], docFiles: [], appFiles: [] } as never;
     const [one] = scanNewest(data, [{ slug: "alpha", repo: "o/alpha", url: "u", commit: "a".repeat(40) }], work, manual);
     expect(one!.hits.map((h) => h.file)).toEqual(["api.js"]);
     expect(one!.manual!.map((a) => a.path)).toEqual(["/ellenorzo/Rel"]);
-    expect(readdirSync(join(work, "alpha")).sort()).toEqual(["api.js", "base.js", "secret.js"]);
+    expect(readdirSync(join(work, "alpha")).sort()).toEqual(["api.js", "base.js", "skipped.js"]);
     expect(readFileSync(join(work, "alpha", "api.js"), "utf8")).toBe(before);
   });
 });

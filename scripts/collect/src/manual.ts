@@ -18,7 +18,7 @@ export const AddSchema = z.strictObject({
   commented: z.boolean().optional(),
   /** A Hungarian sentence for the endpoint's quirks. */
   quirk: z.string().optional(),
-  /** Why the search for the path's words is skipped: the address is written only where the check cannot look. */
+  /** Why the search for the path's words is skipped: the address is not written in the files that the search reads. */
   wordsNotChecked: z.string().min(10).optional(),
 });
 

@@ -126,7 +126,7 @@ export const HistoryEventSchema = obj({
   note: z.string().optional(),
 });
 
-/** A file of an app that is never linked or used as evidence: it holds private data or code that must not be spread. */
+/** A file of an app that is never read, linked or used as evidence. */
 export const ExcludedSourceSchema = obj({
   app: SlugSchema,
   file: FilePathSchema.refine((f) => !/[*?[\]{}]/.test(f), "no wildcard: name one file"),

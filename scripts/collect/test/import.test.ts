@@ -600,11 +600,11 @@ describe("the hand-kept file", () => {
 
   test("an excluded file gives no evidence, not even a line the research names", () => {
     const line = (name: string) => js(`get("${url(`/ellenorzo/v3/Sajat/${name}`)}")`);
-    setup({ repos: [{ slug: "alpha", files: { "secret.js": line("Hidden"), "api.js": line("Shown") } },
-      { slug: "beta", files: { "secret.js": line("Hidden") } }] });
-    write(dataDir, "excluded-sources.yaml", "- {app: alpha, file: secret.js, reason: Magánadat van benne.}\n");
+    setup({ repos: [{ slug: "alpha", files: { "skipped.js": line("Hidden"), "api.js": line("Shown") } },
+      { slug: "beta", files: { "skipped.js": line("Hidden") } }] });
+    write(dataDir, "excluded-sources.yaml", "- {app: alpha, file: skipped.js, reason: Nem alkalmas forrásnak.}\n");
     call(research({
-      "{school}/ellenorzo/v3/sajat/hidden": ep({ code: { o_alpha: ["secret.js:1"], o_beta: ["secret.js:1"] } }),
+      "{school}/ellenorzo/v3/sajat/hidden": ep({ code: { o_alpha: ["skipped.js:1"], o_beta: ["skipped.js:1"] } }),
       "{school}/ellenorzo/v3/sajat/shown": ep({ code: { o_alpha: ["api.js:1"] } }),
     }));
     expect(read("mobile/sajat-hidden").usage.map((u: { app: string }) => u.app)).toEqual(["beta"]);
@@ -613,9 +613,9 @@ describe("the hand-kept file", () => {
 
   test("an excluded file of an app that is not checked out gets no research evidence either", () => {
     setup({ repos: [{ slug: "alpha" }, { slug: "ekreta-rs", repo: "o/ekreta" }] });
-    write(dataDir, "excluded-sources.yaml", "- {app: alpha, file: secret.js, reason: r}\n- {app: ekreta-rs, file: src/endpoints/messages.rs, reason: r}\n");
+    write(dataDir, "excluded-sources.yaml", "- {app: alpha, file: skipped.js, reason: r}\n- {app: ekreta-rs, file: src/endpoints/messages.rs, reason: r}\n");
     call(research({
-      "{school}/ellenorzo/v3/sajat/x": ep({ code: { o_alpha: ["secret.js:1", "api.js:2"] }, docs: { o_ekreta: ["ekreta-0.4.5/src/endpoints/messages.rs:5", "ekreta-0.4.5/src/endpoints/other.rs:6"] } }),
+      "{school}/ellenorzo/v3/sajat/x": ep({ code: { o_alpha: ["skipped.js:1", "api.js:2"] }, docs: { o_ekreta: ["ekreta-0.4.5/src/endpoints/messages.rs:5", "ekreta-0.4.5/src/endpoints/other.rs:6"] } }),
     }));
     const usage = read("mobile/sajat-x").usage;
     expect(usage.find((u: { app: string }) => u.app === "alpha").evidence).toEqual([{ file: "api.js", line: 2 }]);
@@ -625,9 +625,9 @@ describe("the hand-kept file", () => {
 
   test("an excluded file is never opened by a line the research names", () => {
     setup({ repos: [{ slug: "alpha", files: { "api.js": js(`get("${url("/ellenorzo/v3/Sajat/Shown")}")`) } }] });
-    mkdirSync(join(repoDir, "alpha", "Secret.js"));
-    write(dataDir, "excluded-sources.yaml", "- {app: alpha, file: secret.js, reason: r}\n");
-    expect(() => call(research({ "{school}/ellenorzo/v3/sajat/hidden": ep({ code: { o_alpha: ["Secret.js:1"] } }) }))).not.toThrow();
+    mkdirSync(join(repoDir, "alpha", "Skipped.js"));
+    write(dataDir, "excluded-sources.yaml", "- {app: alpha, file: skipped.js, reason: r}\n");
+    expect(() => call(research({ "{school}/ellenorzo/v3/sajat/hidden": ep({ code: { o_alpha: ["Skipped.js:1"] } }) }))).not.toThrow();
   });
 
   test("a research line with a non-canonical file path is refused", () => {

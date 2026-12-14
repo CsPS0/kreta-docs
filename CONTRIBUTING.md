@@ -50,6 +50,9 @@ A szerkezetet a `packages/schema/src/types.ts` írja le, és a `bun run check` e
 ## Bizonyíték
 
 - Egy hívás bizonyítékai (`file` és `line`) a rögzített commitban (`data/repos.yaml`) vannak, és legalább az egyik sornak magát a címet kell tartalmaznia. Az ellenőrzés a `bun run collect evidence` paranccsal fut.
+- A `called` állapothoz kell az a sor is, amely a kérést elküldi, nem csak az, amelyikben a cím áll. Könyvtárnál elég egy nyilvános függvény, amely küld.
+- A böngészőben megnyitott hivatkozás vagy gomb csak akkor `called`, ha az alkalmazás maga állítja össze a címet, és a felhasználó műveletére megnyitja. Ilyenkor a `how` mondja meg, hogy hivatkozásról van szó.
+- A `collect evidence` figyelmeztetésként (nem hibaként) kiírja azokat a `called` használatokat, amelyeknek egyik sora sem látszik kérés küldésének. Ilyenkor vedd fel a küldő sort. Ha a hívás enélkül is kiderül a sorokból, és elolvastad a kódot, írd be a `data/checked-calls.yaml` fájlba, indoklással.
 - Dokumentációra webcímmel (`url`, `readOn` dátummal) hivatkozz.
 - A megbízhatóságot nem írjuk be: a függetlenül dolgozó forráscsaládok számából számolja az oldal. Ugyanannak a családnak két programja egy erősségnek számít.
 - A `data/history.yaml` eseményeihez (`date`, `kind`, `title`, `text`) legalább egy forrás kell, `url` és teljes dátumú `readOn` mezővel, és az eseményeknek időrendben kell állniuk.
@@ -60,7 +63,7 @@ A szerkezetet a `packages/schema/src/types.ts` írja le, és a `bun run check` e
 - Nem másolunk szöveget, kódot vagy mintaválaszt licenc nélküli forrásból. A Firka és a tinta-naplo (CC BY-NC-SA) is csak tényforrás. Saját szavaiddal írj.
 - Nem írunk valódi személyre vonatkozó adatot: se nevet, se jegyet, se azonosítót, se jelszót, se tokent. A mintaértékek kitaláltak.
 - Valódi iskolakód nem kerül be, csak közismert példa (például `klik123`).
-- A `data/excluded-sources.yaml` azokat a fájlokat sorolja fel, amelyekre nem hivatkozunk (belépési adat, captcha-megoldó kód, valódi személy tesztadatai). Ilyen fájlt nem olvasunk, nem linkelünk és nem használunk bizonyítéknak. Az indoklás nem idéz értéket. A lista fájlútvonalakra szól: ha egy tároló új commitra kerül, és egy ilyen fájl átnevezése után más néven jelenik meg, a listát frissíteni kell.
+- A `data/excluded-sources.yaml` azokat a fájlokat sorolja fel, amelyekre nem hivatkozunk, mert nem alkalmasak forrásnak. Ilyen fájlt nem olvasunk, nem linkelünk és nem használunk bizonyítéknak. A lista fájlútvonalakra szól: ha egy tároló új commitra kerül, és egy ilyen fájl átnevezése után más néven jelenik meg, a listát frissíteni kell.
 - Nincs Kréta-logó, és nem készítünk a belépő oldalhoz hasonlót.
 - Nem küldünk kérést KRÉTA-szervernek, és letöltött tárolóból semmit nem futtatunk.
 

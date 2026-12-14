@@ -236,7 +236,7 @@ describe("checkCodeRefs", () => {
   const data = (): Dataset => ({
     ...ds(endpoint([])),
     apps: [{ slug: "alpha" }, { slug: "ghost" }] as never,
-    excluded: [{ app: "alpha", file: "Secret.js", reason: "r" }],
+    excluded: [{ app: "alpha", file: "Skipped.js", reason: "r" }],
   });
   const messages = (...refs: [string, string, number, string][]) => checkCodeRefs({ a: refs }, data(), repoDir).map((p) => p.message);
 
@@ -258,5 +258,5 @@ describe("checkCodeRefs", () => {
   });
 
   test("an excluded file is refused without naming it", () =>
-    expect(messages(["alpha", "secret.js", 1, "x"])).toEqual(["a[0] (alpha): points to an excluded source"]));
+    expect(messages(["alpha", "skipped.js", 1, "x"])).toEqual(["a[0] (alpha): points to an excluded source"]));
 });

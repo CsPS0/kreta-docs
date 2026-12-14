@@ -49,6 +49,7 @@ A `data/` mappában, YAML fájlokban:
 - `data/fields/`: a válaszok mezőlistái, kitalált mintával
 - `data/manual.yaml`, `data/corrections.yaml`: kézzel javított vagy kihagyott címek az importhoz
 - `data/left-out.yaml`: ami nem végpont, indoklással
+- `data/checked-calls.yaml`: kézzel ellenőrzött hívások, amelyeket a `collect evidence` nem ismer fel
 - `data/excluded-sources.yaml`: fájlok, amelyekre nem hivatkozunk
 
 Az oldal ebből épül, az `apps/site` mappában.
