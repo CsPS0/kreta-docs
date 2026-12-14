@@ -285,12 +285,34 @@ describe("excluded sources", () => {
   });
 });
 
-test("one app may have a usage for each method of an endpoint", () => {
-  const ds = dataset({
-    apps: [app("a", "f")],
-    endpoints: [endpoint({ usage: [usage("a", { method: "GET" }), usage("a", { method: "POST" })] })],
+describe("usages and methods", () => {
+  const withUsages = (usages: ReturnType<typeof usage>[], methods: ("GET" | "POST" | "PUT")[] = ["GET", "POST"]) =>
+    checkDataset(dataset({
+      apps: [app("a", "f")],
+      endpoints: [endpoint({ usage: usages, operations: methods.map((method) => ({ method, effect: "read", params: [], errors: [] })) })],
+    })).map((p) => `${p.file}: ${p.message}`);
+
+  test("one app may have a usage for each method of an endpoint", () => {
+    expect(withUsages([usage("a", { method: "GET" }), usage("a", { method: "POST" })])).toEqual([]);
   });
-  expect(checkDataset(ds)).toEqual([]);
+
+  test("one app may not have two usages with the same method", () => {
+    expect(withUsages([usage("a", { method: "GET" }), usage("a", { method: "POST" }), usage("a", { method: "GET" })]))
+      .toEqual(["endpoints/mobile/a.yaml: usage[2] (a): method GET is already in usage[0]"]);
+  });
+
+  test("two apps may use the same method", () => {
+    expect(withUsages([usage("a", { method: "GET" }), usage("b", { method: "GET" })])).toEqual(["endpoints/mobile/a.yaml: usage[1]: unknown app \"b\""]);
+  });
+
+  test("a usage method must be one of the operations, unless it is unknown", () => {
+    expect(withUsages([usage("a", { method: "PUT" })])).toEqual(["endpoints/mobile/a.yaml: usage[0] (a): method PUT is not an operation of this endpoint"]);
+    expect(withUsages([usage("a", { method: "unknown" })])).toEqual([]);
+  });
+
+  test("an endpoint without operations has nothing to compare with", () => {
+    expect(withUsages([usage("a", { method: "GET" })], [])).toEqual([]);
+  });
 });
 
 describe("the ways an app signs in", () => {

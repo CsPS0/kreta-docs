@@ -161,8 +161,15 @@ export function checkDataset(ds: Dataset, today = localToday()): Problem[] {
     const file = fileOf(e);
     const add = (message: string) => problems.push({ file, message });
 
+    const methodOf = new Map<string, number>();
     e.usage.forEach((u, i) => {
       if (!apps.has(u.app)) add(`usage[${i}]: unknown app "${u.app}"`);
+      const key = `${u.app}\0${u.method}`;
+      const first = methodOf.get(key);
+      if (first !== undefined) add(`usage[${i}] (${u.app}): method ${u.method} is already in usage[${first}]`);
+      else methodOf.set(key, i);
+      if (u.method !== "unknown" && e.operations.length > 0 && !e.operations.some((o) => o.method === u.method))
+        add(`usage[${i}] (${u.app}): method ${u.method} is not an operation of this endpoint`);
       problems.push(...checkWhy(u.why, u.evidence.length > 0, `usage[${i}]`, file));
     });
     for (const s of e.sources) if (!sources.has(s)) add(`sources: unknown source "${s}"`);

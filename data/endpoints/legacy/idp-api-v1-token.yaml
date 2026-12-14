@@ -53,14 +53,14 @@ usage:
         line: 55
     how: A hívás kikommentezve szerepel a kódban; a program az újabb `connect/token` címet használja.
   - app: atlantisz
-    method: GET
+    method: unknown
     state: called
     evidence:
       - file: index.js
         line: 74
       - file: index.js
         line: 99
-    how: A `/kreta/getbearer` és a `/kreta/refreshtoken` útvonalon továbbítja a bejelentkezést és a frissítést.
+    how: A `/kreta/getbearer` és a `/kreta/refreshtoken` útvonalon továbbítja a bejelentkezést és a frissítést; a kódban `axios.get` hívás áll, a többi kliens POST-ot küld, ezért a módszert nem rögzítjük.
   - app: e-kreta-cli
     method: POST
     state: called
