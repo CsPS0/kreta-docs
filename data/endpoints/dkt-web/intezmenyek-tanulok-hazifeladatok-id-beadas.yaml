@@ -2,23 +2,50 @@ id: dkt-web/intezmenyek-tanulok-hazifeladatok-id-beadas
 group: dkt-web
 host: kretadktapi.e-kreta.hu
 path: /dktapi/intezmenyek/tanulok/hazifeladatok/{}/beadas
-address: confirmed
-quirks: []
+address: assumed
+addressNote: A kód az útvonalat a /intezmenyek/bff/url válaszában kapott alapcímhez fűzi, ezért a gazdagép iskolánként más lehet (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). A /dktapi előtag az alapcímből jön; az e-kreta-hun0r-2-0 a https://kretadktapi.e-kreta.hu/dktapi/ címet írja be fixen.
+title: Házi feladat saját beadása
+summary: "A tanuló saját beadása a házi feladathoz: a válaszszöveg, az állapot, a tanár megjegyzése és az értékelés."
+why:
+  text: A kliens ebből mutatja a megkezdett vagy beadott választ, és ebből kapja a beadás azonosítóját a további kérésekhez.
+  origin: our-reading
+quirks:
+  - Az első lekérdezés létrehozza a beadást 'Megnyitotta' állapotban, mint a weben a feladat megnyitása (a kreta-tui megjegyzése és a radir leírása szerint).
+  - Az időpontok időzóna nélküli helyi időként jönnek (a kreta-tui így értelmezi); a diákoknak szóló ellenőrző API UTC-t ad.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: write
     params:
-      - name: id
+      - name: IntezmenyId
+        in: header
+        required: unknown
+        note: A kreta-tui minden DKT-kéréshez elküldi (a felhasznalo/tanulo válaszából); a webkreta nem.
+      - name: TanevId
+        in: header
+        required: unknown
+        note: A kreta-tui minden DKT-kéréshez elküldi (a felhasznalo/tanulo válaszából); a webkreta nem.
+      - name: feladat
         in: path
         required: true
-    errors: []
+    response: DktBeadas
+    errors:
+      - "401: a kreta-tui új tokent kér, és egyszer megismétli a kérést; más hibánál a lekérdezés hibával áll meg."
 usage:
   - app: kreta-tui
     method: GET
-    state: unchecked
+    state: called
+    how: A feladat megnyitásakor kéri; a válaszból veszi a beadás azonosítóját (client.rs:141, app.rs:912).
     evidence:
       - file: src/api/client.rs
         line: 141
+      - file: src/app.rs
+        line: 912
+  - app: radir
+    method: GET
+    state: docs-only
+    evidence:
+      - file: web/public/kreta-api/index.html
+        line: 416
 sources: []

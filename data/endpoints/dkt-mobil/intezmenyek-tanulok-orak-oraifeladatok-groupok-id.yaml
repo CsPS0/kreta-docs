@@ -2,22 +2,38 @@ id: dkt-mobil/intezmenyek-tanulok-orak-oraifeladatok-groupok-id
 group: dkt-mobil
 host: school
 path: /dktapi/mobil/intezmenyek/tanulok/orak/oraifeladatok/groupok/{}
-address: assumed
-quirks: []
+address: confirmed
+title: Csoport órai feladatai
+summary: Egy csoport órai feladatainak listája.
+why:
+  text: A kliens ezzel listázza egy csoport feladatait.
+  origin: our-reading
+quirks:
+  - A könyvtár a paramétert groupId-nek hívja; a listaelemekben a csoportId szám és a groupId szöveg is szerepel, a kód nem mondja meg, melyik kell az útvonalba.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
-      - name: id
+      - name: apiKey
+        in: header
+        required: unknown
+        note: A kreta-api könyvtár alapértelmezetten küldi; az értéke a DktApi konstruktorának paramétere.
+      - name: Accept-Language
+        in: header
+        required: unknown
+        note: A könyvtár alapértelmezése hu-HU.
+      - name: csoport
         in: path
         required: true
+    response: DktMobilFeladat[]
     errors: []
 usage:
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kreta-api könyvtár getClassworkGroups metódusa küldi (DktApi.cs:57); a hívó adja meg a kérés azonosítóit.
     evidence:
       - file: DktApi.cs
         line: 59

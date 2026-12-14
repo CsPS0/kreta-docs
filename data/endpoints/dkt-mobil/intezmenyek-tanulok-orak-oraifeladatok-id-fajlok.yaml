@@ -2,22 +2,37 @@ id: dkt-mobil/intezmenyek-tanulok-orak-oraifeladatok-id-fajlok
 group: dkt-mobil
 host: school
 path: /dktapi/mobil/intezmenyek/tanulok/orak/oraifeladatok/{}/fajlok
-address: assumed
+address: confirmed
+title: Órai feladat csatolt fájljai
+summary: Az órai feladathoz a tanár által csatolt fájlok listája.
+why:
+  text: A kliens ebből mutatja a feladat mellékleteit.
+  origin: our-reading
 quirks: []
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
-      - name: id
+      - name: apiKey
+        in: header
+        required: unknown
+        note: A kreta-api könyvtár alapértelmezetten küldi; az értéke a DktApi konstruktorának paramétere.
+      - name: Accept-Language
+        in: header
+        required: unknown
+        note: A könyvtár alapértelmezése hu-HU.
+      - name: feladat
         in: path
         required: true
+    response: DktMobilFajl[]
     errors: []
 usage:
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kreta-api könyvtár getClassworkAttachments metódusa küldi (DktApi.cs:51); a hívó adja meg a kérés azonosítóit.
     evidence:
       - file: DktApi.cs
         line: 53

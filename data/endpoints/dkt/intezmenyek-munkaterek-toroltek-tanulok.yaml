@@ -3,19 +3,31 @@ group: dkt
 host: school
 path: /dktapi/intezmenyek/munkaterek/toroltek/tanulok
 address: assumed
-quirks: []
+addressNote: Csak a webkreta használja, az alapcímhez fűzve. A 'school' gazdagép feltevés; más forrás nem mutatja, hogy ez az útvonal az iskola saját címén is elérhető.
+title: Archivált munkaterek
+summary: A tanuló törölt, vagyis archivált munkaterei. Ugyanolyan elemeket ad, mint a munkaterek listája.
+why:
+  text: A webkreta ezzel egészíti ki a munkaterek listáját, ha a hívó kéri az archiváltakat is.
+  origin: our-reading
+quirks:
+  - A webkreta csak akkor kéri, ha a hívó az includeArchived beállítást megadja; a modulok listájában az ehhez tartozó jelző a module.munkater.inaktiv.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
-    errors: []
+    response: DktMunkater[]
+    errors:
+      - "401 vagy 498 (lejárt munkamenet): a webkreta eldobja a DKT-munkamenetet, újra belép, és egyszer megismétli a kérést."
 usage:
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az includeArchived beállításnál az alap munkaterek mellé ezt is lekéri (workspaces.ts:13).
     evidence:
       - file: src/dkt/endpoints.ts
         line: 19
+      - file: src/dkt/workspaces.ts
+        line: 13
 sources: []

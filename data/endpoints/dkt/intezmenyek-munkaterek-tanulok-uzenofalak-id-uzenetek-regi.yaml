@@ -3,22 +3,42 @@ group: dkt
 host: school
 path: /dktapi/intezmenyek/munkaterek/tanulok/uzenofalak/{}/uzenetek/regi
 address: assumed
-quirks: []
+addressNote: Csak a webkreta használja, az alapcímhez fűzve. A 'school' gazdagép feltevés; más forrás nem mutatja, hogy ez az útvonal az iskola saját címén is elérhető.
+title: Munkatér üzenetei
+summary: Egy munkatér üzenőfalának üzenetei, visszafelé lapozva egy időpont előtt.
+why:
+  text: A webkreta ebből olvassa a munkatérben írt üzeneteket (workspaceMessages).
+  origin: our-reading
+quirks:
+  - A kérés törzse egyetlen JSON-szöveg (időpont), nem objektum.
+  - A webkreta addig kéri újra, egyre régebbi időponttal, amíg el nem éri a kért darabszámot, vagy új üzenet már nem jön.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: POST
+    effect: read
     params:
-      - name: id
+      - name: uzenofal
         in: path
         required: true
-    errors: []
+        note: A munkatér üzenőfalának azonosítója (a munkatér uzenoFalId mezője).
+      - name: before
+        in: body
+        required: unknown
+        note: A törzs maga az ISO időpont JSON-szövegként; a webkreta az eddig talált legrégebbi üzenet időpontját küldi.
+    response: DktUzenet[]
+    errors:
+      - "401 vagy 498 (lejárt munkamenet): a webkreta eldobja a DKT-munkamenetet, újra belép, és egyszer megismétli a kérést."
 usage:
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A munkatér üzeneteinek lapozása (api.workspaceMessages); a kérést a history() küldi (messaging.ts:31 és :57).
     evidence:
       - file: src/dkt/endpoints.ts
+        line: 57
+      - file: src/dkt/messaging.ts
+        line: 31
+      - file: src/dkt/messaging.ts
         line: 57
 sources: []

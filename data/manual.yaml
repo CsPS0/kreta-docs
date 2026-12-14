@@ -373,6 +373,26 @@ add:
   - {"app":"weboldal","group":"teacher","host":"school","path":"/naplo/V3/HaziFeladat","method":"POST","file":"tanar/kreta_tanar/providers/kreta.py","line":385,"baseFile":"tanar/kreta_tanar/kreta_client.py","baseLine":247}
   - {"app":"weboldal","group":"teacher","host":"school","path":"/naplo/V3/HaziFeladat/{}","method":"DELETE","file":"tanar/kreta_tanar/providers/kreta.py","line":389,"baseFile":"tanar/kreta_tanar/kreta_client.py","baseLine":247}
   - {"app":"weboldal","group":"teacher","host":"school","path":"/naplo/V3/HaziFeladat/{}","method":"GET","file":"tanar/kreta_tanar/providers/kreta.py","line":436,"baseFile":"tanar/kreta_tanar/kreta_client.py","baseLine":247}
+  - {"app":"radir","group":"dkt-web","host":"kretadktapi.e-kreta.hu","path":"/dktapi/intezmenyek/tanulok/hazifeladatok","method":"GET","file":"web/public/kreta-api/index.html","line":414}
+  - {"app":"radir","group":"dkt-web","host":"kretadktapi.e-kreta.hu","path":"/dktapi/intezmenyek/tanulok/hazifeladatok/{}/fajlok","method":"GET","file":"web/public/kreta-api/index.html","line":415}
+  - {"app":"radir","group":"dkt-web","host":"kretadktapi.e-kreta.hu","path":"/dktapi/intezmenyek/tanulok/hazifeladatok/{}/beadas","method":"GET","file":"web/public/kreta-api/index.html","line":416}
+  - {"app":"radir","group":"dkt-web","host":"kretadktapi.e-kreta.hu","path":"/dktapi/intezmenyek/tanulok/hazifeladatok/beadasok/{}","method":"PUT","file":"web/public/kreta-api/index.html","line":417}
+  - {"app":"radir","group":"dkt-web","host":"kretadktapi.e-kreta.hu","path":"/dktapi/intezmenyek/tanulok/hazifeladatok/beadasok/{}/beadas","method":"GET","file":"web/public/kreta-api/index.html","line":418}
+  - {"app":"radir","group":"dkt-web","host":"kretadktapi.e-kreta.hu","path":"/dktapi/intezmenyek/tanulok/hazifeladatok/beadasok/{}/fajlok","method":"GET","file":"web/public/kreta-api/index.html","line":419}
+  - {"app":"radir","group":"dkt-web","host":"kretadktapi.e-kreta.hu","path":"/dktapi/intezmenyek/tanulok/hazifeladatok/beadasok/{}/fajlok/{}","method":"DELETE","file":"web/public/kreta-api/index.html","line":420}
+  - {"app":"radir","group":"dkt-web","host":"kretadktapi.e-kreta.hu","path":"/dktapi/intezmenyek/tanulok/hazifeladatok/beadasok/{}/fajlok/veglegesites","method":"POST","file":"web/public/kreta-api/index.html","line":427}
+  - {"app":"radir","group":"dkt-web","host":"kretadktapi.e-kreta.hu","path":"/dktapi/intezmenyek/tanulok/hazifeladatok/{}/fajlok/{}/url","method":"GET","file":"web/public/kreta-api/index.html","line":431}
+  - {"app":"radir","group":"dkt-web","host":"kretadktapi.e-kreta.hu","path":"/dktapi/intezmenyek/tanulok/hazifeladatok/beadasok/{}/fajlok/{}/url","method":"GET","file":"web/public/kreta-api/index.html","line":431}
+  - {"app":"radir","group":"dkt-web","host":"kretadktapi.e-kreta.hu","path":"/dktapi/intezmenyek/tanulok/oraifeladatok","method":"GET","file":"web/public/kreta-api/index.html","line":414}
+  - {"app":"radir","group":"dkt-web","host":"kretadktapi.e-kreta.hu","path":"/dktapi/intezmenyek/tanulok/oraifeladatok/{}/fajlok","method":"GET","file":"web/public/kreta-api/index.html","line":415}
+  - {"app":"radir","group":"dkt-web","host":"kretadktapi.e-kreta.hu","path":"/dktapi/intezmenyek/tanulok/oraifeladatok/{}/beadas","method":"GET","file":"web/public/kreta-api/index.html","line":416}
+  - {"app":"radir","group":"dkt-web","host":"kretadktapi.e-kreta.hu","path":"/dktapi/intezmenyek/tanulok/oraifeladatok/beadasok/{}","method":"PUT","file":"web/public/kreta-api/index.html","line":417}
+  - {"app":"radir","group":"dkt-web","host":"kretadktapi.e-kreta.hu","path":"/dktapi/intezmenyek/tanulok/oraifeladatok/beadasok/{}/beadas","method":"GET","file":"web/public/kreta-api/index.html","line":418}
+  - {"app":"radir","group":"dkt-web","host":"kretadktapi.e-kreta.hu","path":"/dktapi/intezmenyek/tanulok/oraifeladatok/beadasok/{}/fajlok","method":"GET","file":"web/public/kreta-api/index.html","line":419}
+  - {"app":"radir","group":"dkt-web","host":"kretadktapi.e-kreta.hu","path":"/dktapi/intezmenyek/tanulok/oraifeladatok/beadasok/{}/fajlok/{}","method":"DELETE","file":"web/public/kreta-api/index.html","line":420}
+  - {"app":"radir","group":"dkt-web","host":"kretadktapi.e-kreta.hu","path":"/dktapi/intezmenyek/tanulok/oraifeladatok/beadasok/{}/fajlok/veglegesites","method":"POST","file":"web/public/kreta-api/index.html","line":427}
+  - {"app":"radir","group":"dkt-web","host":"kretadktapi.e-kreta.hu","path":"/dktapi/intezmenyek/tanulok/oraifeladatok/{}/fajlok/{}/url","method":"GET","file":"web/public/kreta-api/index.html","line":431}
+  - {"app":"radir","group":"dkt-web","host":"kretadktapi.e-kreta.hu","path":"/dktapi/intezmenyek/tanulok/oraifeladatok/beadasok/{}/fajlok/{}/url","method":"GET","file":"web/public/kreta-api/index.html","line":431}
 ignore:
   - {"app":"e-kreta-hun0r-2-0","file":"src/kreta/idp/login.py","line":22,"reason":"The callback path is only the ReturnUrl form field of the login post here; the line is evidence of /Account/Login."}
   - {"app":"e-kreta-hun0r-2-0","file":"src/kreta/mobile/endpoints.py","line":326,"reason":"the line is evidence of /ellenorzo/v3/Intezmenyek/TanevRendjeElemek, not of sajat-intezmenyek-tanevrendjeelemek"}

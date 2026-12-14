@@ -3,25 +3,44 @@ group: dkt-web
 host: kretadktapi.e-kreta.hu
 path: /dktapi/intezmenyek/alkalmazottak/{}/uzenofalak/{}/tanulok/uzenetek/regi
 address: assumed
-quirks: []
+addressNote: A kód az útvonalat a /intezmenyek/bff/url válaszában kapott alapcímhez fűzi, ezért a gazdagép iskolánként más lehet (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). A /dktapi előtag az alapcímből jön; az e-kreta-hun0r-2-0 a https://kretadktapi.e-kreta.hu/dktapi/ címet írja be fixen.
+title: Tanár üzenőfalának üzenetei
+summary: Egy tanár üzenőfalán a tanulóknak szánt üzenetek, visszafelé lapozva egy időpont előtt.
+why:
+  text: A webkreta ebből építi a tanári hírfolyamot (api.newsfeed).
+  origin: our-reading
+quirks:
+  - A kérés törzse egyetlen JSON-szöveg (időpont), nem objektum.
+  - A webkreta egyre régebbi időponttal kéri újra, amíg el nem éri a kért darabszámot, vagy új üzenet már nem jön.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: POST
+    effect: read
     params:
-      - name: id
+      - name: alkalmazott
         in: path
         required: true
-      - name: id2
+      - name: uzenofal
         in: path
         required: true
-    errors: []
+      - name: before
+        in: body
+        required: unknown
+        note: A törzs maga az ISO időpont JSON-szövegként; a webkreta az eddig talált legrégebbi üzenet időpontját küldi.
+    response: DktUzenet[]
+    errors:
+      - "401 vagy 498 (lejárt munkamenet): a webkreta eldobja a DKT-munkamenetet, újra belép, és egyszer megismétli a kérést."
 usage:
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A hírfolyam lapozása (messaging.ts:31 és :74).
     evidence:
       - file: src/dkt/endpoints.ts
         line: 53
+      - file: src/dkt/messaging.ts
+        line: 31
+      - file: src/dkt/messaging.ts
+        line: 74
 sources: []

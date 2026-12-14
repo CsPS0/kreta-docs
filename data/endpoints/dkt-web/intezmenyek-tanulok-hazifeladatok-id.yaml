@@ -2,23 +2,35 @@ id: dkt-web/intezmenyek-tanulok-hazifeladatok-id
 group: dkt-web
 host: kretadktapi.e-kreta.hu
 path: /dktapi/intezmenyek/tanulok/hazifeladatok/{}
-address: confirmed
-quirks: []
+address: assumed
+addressNote: A kód az útvonalat a /intezmenyek/bff/url válaszában kapott alapcímhez fűzi, ezért a gazdagép iskolánként más lehet (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). A /dktapi előtag az alapcímből jön; az e-kreta-hun0r-2-0 a https://kretadktapi.e-kreta.hu/dktapi/ címet írja be fixen.
+title: Házi feladat részletei
+summary: Egy házi feladat adatai és a tanuló beadásának állapota; ugyanolyan elem, mint a lista egy sora.
+why:
+  text: A webkreta egyetlen házi feladat lekérdezésére használja (api.assignment).
+  origin: our-reading
+quirks:
+  - Az időpontok időzóna nélküli helyi időként jönnek (a kreta-tui így értelmezi); a diákoknak szóló ellenőrző API UTC-t ad.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
-      - name: id
+      - name: feladat
         in: path
         required: true
-    errors: []
+    response: DktFeladat
+    errors:
+      - "401 vagy 498 (lejárt munkamenet): a webkreta eldobja a DKT-munkamenetet, újra belép, és egyszer megismétli a kérést."
 usage:
   - app: webkreta
     method: GET
-    state: unchecked
+    state: called
+    how: Egy feladat lekérdezése azonosító alapján (assignments.ts:49).
     evidence:
+      - file: src/dkt/assignments.ts
+        line: 49
       - file: src/dkt/endpoints.ts
         line: 8
 sources: []

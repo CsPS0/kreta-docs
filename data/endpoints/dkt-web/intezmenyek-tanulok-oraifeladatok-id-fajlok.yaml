@@ -2,29 +2,58 @@ id: dkt-web/intezmenyek-tanulok-oraifeladatok-id-fajlok
 group: dkt-web
 host: kretadktapi.e-kreta.hu
 path: /dktapi/intezmenyek/tanulok/oraifeladatok/{}/fajlok
-address: confirmed
+address: assumed
+addressNote: A kód az útvonalat a /intezmenyek/bff/url válaszában kapott alapcímhez fűzi, ezért a gazdagép iskolánként más lehet (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). A /dktapi előtag az alapcímből jön; az e-kreta-hun0r-2-0 a https://kretadktapi.e-kreta.hu/dktapi/ címet írja be fixen.
+title: Órai feladat csatolt fájljai
+summary: A órai feladathoz a tanár által csatolt fájlok listája.
+why:
+  text: A kliens ebből mutatja a feladat mellékleteit, és ezekhez kér letöltőlinket.
+  origin: our-reading
 quirks: []
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
-      - name: id
+      - name: IntezmenyId
+        in: header
+        required: unknown
+        note: A kreta-tui minden DKT-kéréshez elküldi (a felhasznalo/tanulo válaszából); a webkreta nem.
+      - name: TanevId
+        in: header
+        required: unknown
+        note: A kreta-tui minden DKT-kéréshez elküldi (a felhasznalo/tanulo válaszából); a webkreta nem.
+      - name: feladat
         in: path
         required: true
-    errors: []
+    response: DktFajl[]
+    errors:
+      - "401 vagy 498 (lejárt munkamenet): a webkreta eldobja a DKT-munkamenetet, újra belép, és egyszer megismétli a kérést."
+      - "401: a kreta-tui új tokent kér, és egyszer megismétli a kérést; más hibánál a lekérdezés hibával áll meg."
 usage:
   - app: kreta-tui
     method: GET
-    state: unchecked
+    state: called
+    how: A feladat megnyitásakor kéri a tanár csatolmányait (client.rs:145, app.rs:914).
     evidence:
       - file: src/api/client.rs
         line: 145
+      - file: src/app.rs
+        line: 914
   - app: webkreta
     method: GET
-    state: unchecked
+    state: called
+    how: A feladat fájljainak listája (api.assignmentFiles, files.ts:12).
     evidence:
       - file: src/dkt/endpoints.ts
         line: 35
+      - file: src/dkt/files.ts
+        line: 12
+  - app: radir
+    method: GET
+    state: docs-only
+    evidence:
+      - file: web/public/kreta-api/index.html
+        line: 415
 sources: []

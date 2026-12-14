@@ -3,19 +3,31 @@ group: dkt-web
 host: kretadktapi.e-kreta.hu
 path: /dktapi/intezmenyek/tanulok/beallitasok/modulok
 address: assumed
-quirks: []
+addressNote: A kód az útvonalat a /intezmenyek/bff/url válaszában kapott alapcímhez fűzi, ezért a gazdagép iskolánként más lehet (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). A /dktapi előtag az alapcímből jön; az e-kreta-hun0r-2-0 a https://kretadktapi.e-kreta.hu/dktapi/ címet írja be fixen.
+title: DKT modulbeállítások
+summary: "Az iskola DKT-moduljainak kapcsolói: melyik funkció (házi feladat, órai feladat, tananyagtár, üzenőfal és a többi) elérhető a tanulónak."
+why:
+  text: A kliens ebből tudja, mely DKT-funkciókat érdemes lekérdeznie vagy megjelenítenie.
+  origin: our-reading
+quirks:
+  - A mezők neve 'module.' előtagú, és pontot tartalmaz; a webkreta csak a pontosan true értéket tekinti bekapcsoltnak.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
-    errors: []
+    response: DktModulok
+    errors:
+      - "401 vagy 498 (lejárt munkamenet): a webkreta eldobja a DKT-munkamenetet, újra belép, és egyszer megismétli a kérést."
 usage:
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A modulok listája (api.features, profile.ts:12).
     evidence:
       - file: src/dkt/endpoints.ts
         line: 17
+      - file: src/dkt/profile.ts
+        line: 12
 sources: []

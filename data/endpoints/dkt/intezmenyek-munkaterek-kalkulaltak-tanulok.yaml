@@ -3,19 +3,31 @@ group: dkt
 host: school
 path: /dktapi/intezmenyek/munkaterek/kalkulaltak/tanulok
 address: assumed
-quirks: []
+addressNote: Csak a webkreta használja, az alapcímhez fűzve. A 'school' gazdagép feltevés; más forrás nem mutatja, hogy ez az útvonal az iskola saját címén is elérhető.
+title: Kalkulált munkaterek
+summary: A tanuló kalkulált munkaterei. A webkreta ugyanazzal a feldolgozóval olvassa, mint a többi munkateret, ezért az elemek alakja azonos.
+why:
+  text: A webkreta ezzel egészíti ki a munkaterek listáját, ha a hívó kéri a kalkuláltakat is.
+  origin: our-reading
+quirks:
+  - A kalkulált munkatér jelentését a kód nem írja le; csak annyi látszik, hogy a module.munkater.kalkulalt modulkapcsoló tartozik hozzá.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
-    errors: []
+    response: DktMunkater[]
+    errors:
+      - "401 vagy 498 (lejárt munkamenet): a webkreta eldobja a DKT-munkamenetet, újra belép, és egyszer megismétli a kérést."
 usage:
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az includeCalculated beállításnál az alap munkaterek mellé ezt is lekéri (workspaces.ts:14).
     evidence:
       - file: src/dkt/endpoints.ts
         line: 20
+      - file: src/dkt/workspaces.ts
+        line: 14
 sources: []

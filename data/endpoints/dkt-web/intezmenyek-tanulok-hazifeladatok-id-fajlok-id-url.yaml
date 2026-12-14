@@ -2,32 +2,64 @@ id: dkt-web/intezmenyek-tanulok-hazifeladatok-id-fajlok-id-url
 group: dkt-web
 host: kretadktapi.e-kreta.hu
 path: /dktapi/intezmenyek/tanulok/hazifeladatok/{}/fajlok/{}/url
-address: confirmed
-quirks: []
+address: assumed
+addressNote: A kód az útvonalat a /intezmenyek/bff/url válaszában kapott alapcímhez fűzi, ezért a gazdagép iskolánként más lehet (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). A /dktapi előtag az alapcímből jön; az e-kreta-hun0r-2-0 a https://kretadktapi.e-kreta.hu/dktapi/ címet írja be fixen.
+title: Házi feladat fájljának linkje
+summary: Egyszer használható letöltési linket ad a házi feladathoz csatolt fájlhoz.
+why:
+  text: A kliens ezzel a linkkel tölti le a tanár mellékletét.
+  origin: our-reading
+quirks:
+  - A link egyszer használható, és token nélkül nyílik meg; a fájlkiszolgáló (files.e-kreta.hu) az alkalmazások user agentjét üres 500-as válasszal utasítja el, ezért a kreta-tui böngészős user agenttel tölti le.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
-      - name: id
+      - name: IntezmenyId
+        in: header
+        required: unknown
+        note: A kreta-tui minden DKT-kéréshez elküldi (a felhasznalo/tanulo válaszából); a webkreta nem.
+      - name: TanevId
+        in: header
+        required: unknown
+        note: A kreta-tui minden DKT-kéréshez elküldi (a felhasznalo/tanulo válaszából); a webkreta nem.
+      - name: feladat
         in: path
         required: true
-      - name: id2
+      - name: fajl
         in: path
         required: true
-    errors: []
+    responseNote: "A válasz egyetlen JSON-szöveg: a letöltési link."
+    errors:
+      - "401 vagy 498 (lejárt munkamenet): a webkreta eldobja a DKT-munkamenetet, újra belép, és egyszer megismétli a kérést."
+      - "401: a kreta-tui új tokent kér, és egyszer megismétli a kérést; más hibánál a lekérdezés hibával áll meg."
 usage:
   - app: kreta-tui
     method: GET
-    state: unchecked
+    state: called
+    how: A fájl letöltésekor ezen kéri a linket, majd a linket külön kéri le (client.rs:200, app.rs:1059).
     evidence:
       - file: src/api/client.rs
         line: 200
+      - file: src/app.rs
+        line: 1051
+      - file: src/app.rs
+        line: 1059
   - app: webkreta
     method: GET
-    state: unchecked
+    state: called
+    how: "A feladat fájljának letöltése (api.downloadAssignmentFile): előbb a linket kéri, aztán azt (files.ts:35)."
     evidence:
       - file: src/dkt/endpoints.ts
         line: 40
+      - file: src/dkt/files.ts
+        line: 35
+  - app: radir
+    method: GET
+    state: docs-only
+    evidence:
+      - file: web/public/kreta-api/index.html
+        line: 431
 sources: []

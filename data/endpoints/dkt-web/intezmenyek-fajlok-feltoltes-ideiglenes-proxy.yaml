@@ -3,23 +3,60 @@ group: dkt-web
 host: kretadktapi.e-kreta.hu
 path: /dktapi/intezmenyek/fajlok/feltoltes/ideiglenes/proxy
 address: assumed
-quirks: []
+addressNote: A kód az útvonalat a /intezmenyek/bff/url válaszában kapott alapcímhez fűzi, ezért a gazdagép iskolánként más lehet (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). A /dktapi előtag az alapcímből jön; az e-kreta-hun0r-2-0 a https://kretadktapi.e-kreta.hu/dktapi/ címet írja be fixen.
+title: Ideiglenes fájlfeltöltés
+summary: Fájlt tölt fel az ideiglenes tárba (multipart); a válasz azonosítóját a beadáshoz csatolás kéri.
+why:
+  text: A kreta-tui ezzel viszi fel a csatolandó fájlt, mielőtt a beadáshoz csatolná.
+  origin: our-reading
+quirks:
+  - A kérést a kiszolgáló továbbítja a fájlszolgáltatásnak, amely az alkalmazások user agentjét üres 500-as válasszal utasítja el; a kreta-tui böngészős user agentet küld (client.rs:177-180).
+  - Az Utvonal mező értéke DKT/{intezmenyId}/{tanevId}/{fajta}/{feladat}.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
-    errors: []
+  - method: POST
+    effect: write
+    params:
+      - name: IntezmenyId
+        in: header
+        required: unknown
+        note: A kreta-tui minden DKT-kéréshez elküldi (a felhasznalo/tanulo válaszából); a webkreta nem.
+      - name: TanevId
+        in: header
+        required: unknown
+        note: A kreta-tui minden DKT-kéréshez elküldi (a felhasznalo/tanulo válaszából); a webkreta nem.
+      - name: X-version
+        in: header
+        required: unknown
+        note: A kreta-tui 3.0 értékkel küldi.
+      - name: User-Agent
+        in: header
+        required: unknown
+        note: A kreta-tui böngészős user agentet küld.
+      - name: fajl
+        in: body
+        required: unknown
+        note: "Multipart rész: a fájl tartalma, a fájl nevével."
+      - name: Utvonal
+        in: body
+        required: unknown
+        note: Multipart szövegrész.
+    response: DktFeltoltes
+    errors:
+      - "401: a kreta-tui új tokent kér, és egyszer megismétli a kérést; más hibánál a lekérdezés hibával áll meg."
 usage:
   - app: kreta-tui
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: "Fájlcsatoláskor ez az első lépés: feltölti a fájlt, majd a véglegesítéssel csatolja (client.rs:177, app.rs:1026)."
     evidence:
       - file: src/api/client.rs
         line: 177
+      - file: src/app.rs
+        line: 1026
   - app: radir
-    method: unknown
+    method: POST
     state: docs-only
     evidence:
       - file: web/public/kreta-api/index.html

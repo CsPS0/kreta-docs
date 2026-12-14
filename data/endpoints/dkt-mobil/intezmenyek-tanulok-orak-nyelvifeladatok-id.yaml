@@ -2,22 +2,38 @@ id: dkt-mobil/intezmenyek-tanulok-orak-nyelvifeladatok-id
 group: dkt-mobil
 host: school
 path: /dktapi/mobil/intezmenyek/tanulok/orak/nyelvifeladatok/{}
-address: assumed
-quirks: []
+address: confirmed
+title: Nyelvi feladat részletei
+summary: Egy nyelvi feladat adatai az alfeladatokkal; az alfeladatok Xeropan-leckék százalékos eredménnyel.
+why:
+  text: A kliens ebből mutatja a nyelvi feladat leckéit és az eredményt.
+  origin: our-reading
+quirks:
+  - A könyvtár a paramétert groupId-nek hívja (getLanguageTask), pedig az útvonalban nyelvifeladatok/{} áll; a kód nem mondja meg, hogy a feladat vagy a csoport azonosítója kell.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
-      - name: id
+      - name: apiKey
+        in: header
+        required: unknown
+        note: A kreta-api könyvtár alapértelmezetten küldi; az értéke a DktApi konstruktorának paramétere.
+      - name: Accept-Language
+        in: header
+        required: unknown
+        note: A könyvtár alapértelmezése hu-HU.
+      - name: feladat
         in: path
         required: true
+    response: DktMobilNyelviFeladat
     errors: []
 usage:
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kreta-api könyvtár getLanguageTask metódusa küldi (DktApi.cs:86); a hívó adja meg a kérés azonosítóit.
     evidence:
       - file: DktApi.cs
         line: 88
