@@ -4,8 +4,8 @@ url: https://github.com/filc/naplo-archive
 commit: "1e15cc8a8c2a6f3b18f9b38ebccd10ac094fe892"
 name: Filc Napló
 kind: app
-family: filc
-familyReason: Ez a Filc Napló archivált tárolója (filc/naplo-archive).
+family: filc-firka
+familyReason: "Fork: a GitHub adat szerint másik tároló forkja (a reFilc egyik ága); a Filc Napló archivált tárolója."
 status: unknown
 statusReason: A tároló archivált, de ez önmagában nem bizonyíték arra, hogy az alkalmazás nem működik; 2026-os kiadás vagy változásnapló nincs.
 license: BSD-3-Clause

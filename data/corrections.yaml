@@ -36,3 +36,6 @@
 - from: files.e-kreta.hu/ideiglenesfajlok
   to: [eadmin/ideiglenesfajlok, eadmin/root-ideiglenesfajlok]
   reason: The apps post the upload to the e-administration host (base address plus /ideiglenesfajlok), never to files.e-kreta.hu.
+- from: "{school}/mapi/api/v1/hazifeladat/tanulohazifeladatlista/hazifeladatid"
+  to: [legacy/mapi-api-v1-hazifeladat-tanulohazifeladatlista-id]
+  reason: The documentation wrote the placeholder word hazifeladatid into the path; it is the same address as TanuloHaziFeladatLista/{id}.

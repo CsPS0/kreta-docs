@@ -4,8 +4,8 @@ url: https://github.com/Zan1456/folio
 commit: "c4b2242288567b79a0f16d5134c03bf2956241eb"
 name: Folio
 kind: app
-family: filc
-familyReason: Az app-legacy forkja (GitHub fork adat), és a README szerint a Filc, a reFilc és a Firka-Legacy alapjaira épül.
+family: filc-firka
+familyReason: "Fork: az app-legacy-ból készült (GitHub fork adat)."
 status: working
 statusReason: Az 1.2.1 kiadás 2026-10-20-án jelent meg.
 license: AGPL-3.0

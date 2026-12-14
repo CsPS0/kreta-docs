@@ -27,7 +27,7 @@
   url: https://github.com/bczsalba/ekreta-docs-v3
   license: MIT
   readOn: "2026-12-13"
-  family: filc
+  family: filc-firka
   covers: A mobil API 3-as változata, az e-ügyintézés, a bejelentkezés, az intézménylista és a beállításfájl.
   era: current
 - slug: kreta-student-ios-docs
@@ -43,7 +43,7 @@
   url: https://github.com/bitiskola/kreten-desktop/tree/a5f1c5cc17e2d3f40d5df1c0a22ea467627f5dc3/docs
   license: null
   readOn: "2026-12-13"
-  family: firka
+  family: filc-firka
   covers: A Firka mobil protokollján alapuló bejelentkezés, az intézménylista és a mobil API végpontjai.
   era: current
 - slug: nzx

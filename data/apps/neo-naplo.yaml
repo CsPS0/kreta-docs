@@ -4,8 +4,8 @@ url: https://github.com/bru02/neo-naplo
 commit: "aa5011f23d38da4bf704c6c4ad383f25e509327e"
 name: Neo Napló
 kind: app
-family: bru02
-familyReason: Ugyanaz a tulajdonos (bru02) írta, mint az efilc alkalmazást; közös kódra nem találtunk bizonyítékot.
+family: filc-firka
+familyReason: Ugyanaz a készítő (bru02), mint a bru02-kreten, amely közös kódot használ a Filc családdal.
 status: unknown
 statusReason: A tároló archivált, és a README szerint fejlesztés alatt állt; az archivált állapot nem bizonyíték, és a webes végpontokat is használta.
 license: null

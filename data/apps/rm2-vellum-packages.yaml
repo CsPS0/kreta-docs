@@ -4,10 +4,10 @@ url: https://github.com/Roli4441/rm2-vellum-packages
 commit: "a3d588fd490446c8454adbbecd3a2fba3a232c98"
 name: rm2 csomagok és appok
 kind: app
-family: filc
-familyReason: A tinta mappa README-je a főbb Tintához köti (a fő Tintába csak a tulajdonos kérésére kerül kód), és a felülete a Tinta stílusát követi.
+family: rm2-tinta
+familyReason: A README csak a Tinta stílusát és az együttműködést említi; közös kódot vagy API-forrást nem találtunk.
 status: unknown
 statusReason: A tinta mappa README-je szerint a program valódi tableten és valódi Kréta-fiókkal még nem futott.
 license: AGPL-3.0
 lastActive: "2026-12-01"
-summary: reMarkable 2 tabletre írt programgyűjtemény, benne egy Tinta nevű Kréta-klienssel órarenddel és jegyekkel.
+summary: reMarkable 2 tabletre írt programgyűjtemény, benne egy Tinta nevű Kréta-klienssel órarenddel és jegyekkel. A licenc a tinta mappa LICENSE fájljából való.

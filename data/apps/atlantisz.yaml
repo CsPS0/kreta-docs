@@ -5,9 +5,9 @@ commit: "a1e679ad9342634175a0650020007877344aabe3"
 name: Atlantisz-Proxy
 kind: tool
 family: boapps
-familyReason: A README a régi Kréta-kérések leírásaként a boapps e-kreta-api-docs dokumentációját nevezi meg.
+familyReason: "A leírása szerint innen ismeri a címeket: a README a boapps e-kreta-api-docs dokumentációját nevezi meg felhasznált dokumentációként."
 status: unknown
 statusReason: Az adatlekérései régi v1 címek, de az intézménylistához a v2 címet használja, a README pedig csak részleges változást említ; az archivált állapot nem bizonyíték.
-license: GPL-3.0-or-later
+license: GPL-3.0
 lastActive: "2024-03-18"
 summary: Node.js-ben írt közvetítő szerver, amely a Kréta és a Neptun lekérdezéseit egyszerűbb saját végpontokon adja tovább.

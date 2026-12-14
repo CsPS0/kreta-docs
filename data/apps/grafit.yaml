@@ -4,8 +4,8 @@ url: https://github.com/VKornel1031/Grafit-
 commit: "b559e6cf1902946001a123182c6fc1990fc8cdf3"
 name: Grafit
 kind: app
-family: firka
-familyReason: Az ATTRIBUTION.md szerint a Kréta-belépést, a végpontdefiníciókat és a szinkronlogikát a Firkából vette át.
+family: filc-firka
+familyReason: "Közös kód: az ATTRIBUTION.md szerint a Firka kódjának natív átültetése (belépés, végpontdefiníciók, szinkronlogika)."
 status: working
 statusReason: A 4.0.0 kiadás 2026-12-06-án jelent meg.
 license: CC-BY-NC-SA-4.0

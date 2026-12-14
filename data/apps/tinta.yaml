@@ -4,8 +4,8 @@ url: https://github.com/Pacuka/tinta
 commit: "c55c08891885da90f1925bc7db5c0effce30e478"
 name: Tinta
 kind: app
-family: filc
-familyReason: Az app-legacy forkja (GitHub fork adat), a GitHub-leírás szerint a Folio továbbfejlesztése.
+family: filc-firka
+familyReason: "Fork: az app-legacy-ból készült (GitHub fork adat)."
 status: working
 statusReason: Az 1.8.2 kiadás 2026-12-12-én jelent meg.
 license: AGPL-3.0

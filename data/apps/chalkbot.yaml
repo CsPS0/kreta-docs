@@ -10,4 +10,4 @@ status: unknown
 statusReason: A tároló archivált, de ez önmagában nem bizonyíték arra, hogy az alkalmazás nem működik; 2026-os kiadás vagy változásnapló nincs.
 license: MIT
 lastActive: "2022-04-11"
-summary: Discord bot, amely parancsra jegyeket, átlagot, hiányzásokat és házi feladatokat mutat a Kréta adataiból.
+summary: Discord bot, amely parancsra jegyeket, átlagot, hiányzásokat és házi feladatokat mutat a Kréta adataiból. A licenc a package.json-ból való (licencfájl nincs).

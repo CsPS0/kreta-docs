@@ -4,8 +4,8 @@ url: https://github.com/bru02/kreten
 commit: "9db535cb4aa33ebc76ad9b12f7d67904dad4614a"
 name: kreten
 kind: library
-family: filc
-familyReason: A lib mappa szerkezete és a függvénynevek (client/api.dart, client/client.dart, controllers, models, providers) megegyeznek a reFilc Kréta-moduljáéval.
+family: filc-firka
+familyReason: Közös kód a reFilc Kréta-moduljával (azonos mappaszerkezet és függvénynevek); ugyanaz a készítő (bru02) írta az eFilcet és a Neo Naplót is, az erősebb kapcsolat, a közös kód szerint soroltuk ide.
 status: unknown
 statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik vagy hogy megszűnt; a régi utolsó változtatás dátuma önmagában nem bizonyíték.
 license: BSD-3-Clause

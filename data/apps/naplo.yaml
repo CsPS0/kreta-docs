@@ -5,9 +5,9 @@ commit: "880a5c275a7f66d35c51aaf5518f6a3c648537f9"
 name: Napló+
 kind: app
 family: coware
-familyReason: Ugyanaz a szervezet (Coware-Apps) írta, mint az Arisztokréta alkalmazást, és a két projekt Ionic alapú, azonos nevű szolgáltatásfájlokkal.
+familyReason: Ugyanaz a szervezet (Coware-Apps) készítette, mint az Arisztokréta alkalmazást.
 status: unknown
-statusReason: A README a projekt végét közli (az alkalmazást eltávolíttatták az áruházakból), de azt nem mondja, hogy a kliens már nem működik; az archivált állapot nem bizonyíték.
+statusReason: A README a készítők beszámolója szerint az eKréta Zrt. szerzői jogi okokra hivatkozva eltávolíttatta az alkalmazást az áruházakból; azt nem mondja, hogy a kliens már nem működik.
 license: GPL-3.0
 lastActive: "2021-01-26"
 summary: Tanároknak szóló, független e-napló alkalmazás a Kréta tanári funkcióihoz.

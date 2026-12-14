@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import {
-  DataError, GroupSchema, LeftOutSchema, MethodSchema,
+  AppSchema, DataError, GroupSchema, LeftOutSchema, MethodSchema,
   type Evidence, type Group, type Method, type Usage,
 } from "@kreta-docs/schema";
 import { Document, parse, parseDocument, visit } from "yaml";
@@ -155,15 +155,25 @@ function readLeftOut(dataDir: string): Set<string> {
   return new Set(result.data.map((l) => l.path.toLowerCase()));
 }
 
-/** The slugs of the apps whose file says status "retired"; no apps folder means none. */
+/** The slugs of the apps whose file says status "retired"; no apps folder means none. A broken file is an error. */
 function readRetired(dataDir: string): Set<string> {
   const dir = join(dataDir, "apps");
   if (!existsSync(dir)) return new Set();
   const retired = new Set<string>();
-  for (const name of readdirSync(dir).filter((f) => f.endsWith(".yaml"))) {
-    const app = parse(readFileSync(join(dir, name), "utf8")) as { slug?: string; status?: string } | null;
-    if (app?.status === "retired") retired.add(name.slice(0, -".yaml".length));
+  const problems: string[] = [];
+  for (const name of readdirSync(dir).filter((f) => f.endsWith(".yaml")).sort()) {
+    let raw: unknown;
+    try {
+      raw = parse(readFileSync(join(dir, name), "utf8"));
+    } catch (e) {
+      problems.push(`apps/${name}: (file): ${(e as Error).message.split("\n")[0]}`);
+      continue;
+    }
+    const result = AppSchema.safeParse(raw);
+    if (!result.success) problems.push(...result.error.issues.map((i) => `apps/${name}: ${i.path.join(".") || "(file)"}: ${i.message}`));
+    else if (result.data.status === "retired") retired.add(name.slice(0, -".yaml".length));
   }
+  if (problems.length > 0) throw new DataError(problems);
   return retired;
 }
 
@@ -259,6 +269,7 @@ export function importEndpoints(research: Research, repoDir: string, dataDir: st
     return c;
   };
   const skipped = new Set<string>();
+  const redirected: { slug: string; hits: Located[]; to: string; key: string }[] = [];
   for (const [slug, index] of [...indexes].sort(([a], [b]) => byCode(a, b))) {
     for (const [gk, hits] of index) {
       const at = gk.indexOf(" ");
@@ -267,7 +278,9 @@ export function importEndpoints(research: Research, repoDir: string, dataDir: st
         skipped.add(key);
         continue;
       }
-      candidate(gk.slice(0, at) as Group, key).hits.set(slug, hits);
+      const target = corrections.find((x) => x.from.toLowerCase() === key && x.to.length === 1);
+      if (target) redirected.push({ slug, hits, to: target.to[0]!, key });
+      else candidate(gk.slice(0, at) as Group, key).hits.set(slug, hits);
     }
   }
   for (const a of manual.add) {
@@ -296,6 +309,11 @@ export function importEndpoints(research: Research, repoDir: string, dataDir: st
     if (foundKeys.has(lower) || fixed.has(lower)) continue;
     candidate(e.group, lower); // known only from docs or nzx
     foundKeys.add(lower);
+  }
+  for (const r of redirected) {
+    const target = [...candidates.values()].find((c) => c.id === r.to);
+    if (!target) throw new DataError([`corrections.yaml: ${r.key} is corrected to ${r.to}, which nothing else makes`]);
+    target.hits.set(r.slug, [...(target.hits.get(r.slug) ?? []), ...r.hits]);
   }
   summary.leftOut = skipped.size;
   const ids = new Map<string, string>();

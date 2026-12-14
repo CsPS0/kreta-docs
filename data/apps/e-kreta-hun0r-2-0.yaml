@@ -5,7 +5,7 @@ commit: "8a3b6724f8c42a868e1f58f549ff707c476ccbf9"
 name: e-kreta-hun0r-2.0
 kind: library
 family: hun0r
-familyReason: Ugyanaz a tulajdonos (hun0r) és ugyanaz a PyPI-csomagnév, mint az e-kreta-hun0r esetében; a sulihub is átvett belőle kódot.
+familyReason: Ugyanaz a készítő (hun0r) és ugyanaz a PyPI-csomagnév, mint az e-kreta-hun0r esetében.
 status: working
 statusReason: A 2.1.0 kiadás 2026-04-02-án jelent meg.
 license: MIT

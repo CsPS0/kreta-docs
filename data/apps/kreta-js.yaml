@@ -4,8 +4,8 @@ url: https://github.com/blazsmaster/kreta.js
 commit: "5fbc8785798e1032a91af510589a209276db4a42"
 name: kreta.js
 kind: library
-family: kreta-js
-familyReason: Nem találtunk közös eredetre utaló jelet.
+family: kreta-js-plusz
+familyReason: A weboldal tanári README-je szerint onnan ismeri a tanári címeket, a weboldal pedig közös kódot használ a kreta-plusz tárolóval, ezért egy családba soroltuk őket.
 status: unknown
 statusReason: Az archivált állapot és a 2024-es utolsó kiadás önmagában nem bizonyíték; a tanári API egyik fő forrása, ezért nem soroljuk a megszűntek közé.
 license: MIT

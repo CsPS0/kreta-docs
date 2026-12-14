@@ -5,7 +5,7 @@ commit: "068497ae9d44506f0795e5828c1e418f7478ad79"
 name: Jegyem
 kind: app
 family: kreta-api
-familyReason: A DEVELOPMENT.md az nzx.hu oldalait és az ekreta crate-et nevezi meg API-forrásként; az adatlekérdezéseknél az nzx.hu a megnevezett forrás, a döntés bizonytalan, ezért ide soroltuk.
+familyReason: "A leírása szerint innen ismeri a címeket: a DEVELOPMENT.md az nzx.hu oldalait és az ekreta crate-et nevezi meg; az adatlekérdezéseknél az nzx.hu a megnevezett forrás, ezért ide soroltuk."
 status: unknown
 statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik; az utolsó változtatás dátuma önmagában nem bizonyíték.
 license: MIT

@@ -121,8 +121,12 @@ describe("importEndpoints", () => {
   describe("the spelling of an endpoint comes from apps that are not retired", () => {
     const lower = url("/ellenorzo/v3/sajat/ertekelesek");
     const upper = url(PATH);
+    const appFile = (slug: string, status: string) => stringify({
+      slug, repo: `o/${slug}`, url: `https://x.invalid/${slug}`, commit: "a".repeat(40), name: slug, kind: "app",
+      family: slug, familyReason: "x", status, statusReason: "x", license: null, lastActive: "2026-01-01",
+    });
     const retire = (...slugs: string[]) => {
-      for (const slug of slugs) write(dataDir, `apps/${slug}.yaml`, stringify({ slug, status: "retired" }));
+      for (const slug of slugs) write(dataDir, `apps/${slug}.yaml`, appFile(slug, "retired"));
     };
     const twoApps = () => {
       setup({
@@ -150,7 +154,7 @@ describe("importEndpoints", () => {
 
     test("an app that is working or unknown counts", () => {
       twoApps();
-      write(dataDir, "apps/old.yaml", stringify({ slug: "old", status: "unknown" }));
+      write(dataDir, "apps/old.yaml", appFile("old", "unknown"));
       call(research2());
       expect(read("mobile/sajat-ertekelesek").path).toBe("/ellenorzo/v3/sajat/ertekelesek");
     });
@@ -160,6 +164,14 @@ describe("importEndpoints", () => {
       retire("old", "new");
       call(research2());
       expect(read("mobile/sajat-ertekelesek").path).toBe("/ellenorzo/v3/sajat/ertekelesek");
+    });
+
+    test("a broken app file stops the import and names the file", () => {
+      twoApps();
+      write(dataDir, "apps/old.yaml", stringify({ slug: "old", status: "retired" }));
+      expect(() => call(research2())).toThrow(/apps\/old\.yaml/);
+      write(dataDir, "apps/old.yaml", "slug: [unclosed");
+      expect(() => call(research2())).toThrow(/apps\/old\.yaml/);
     });
 
     test("a retired app's usage is still listed", () => {
@@ -385,6 +397,25 @@ describe("documentation comments, anchors and corrections", () => {
     call(research({ "{school}/ellenorzo/v3/sajat/cut": ep({ method: ["GET"], nzx: "name" }) }));
     expect(existsSync(join(dataDir, "endpoints/mobile/sajat-cut.yaml"))).toBe(false);
     expect(read("mobile/sajat-real")).toMatchObject({ sources: ["nzx"], operations: [{ method: "GET" }] });
+  });
+});
+
+describe("a placeholder word in a documentation address", () => {
+  test("a corrected address found in a documentation source is no endpoint; the source counts for its only target", () => {
+    setup({ repos: [
+      { slug: "alpha", files: { "x.js": js(`get("${url("/ellenorzo/v3/sajat/Real/{}")}");`) } },
+      { slug: "docs-repo", source: "the-docs", files: { "README.md": js(url("/ellenorzo/v3/sajat/Real/realid")) } },
+    ] });
+    write(dataDir, "corrections.yaml", stringify([{ from: "{school}/ellenorzo/v3/sajat/real/realid", to: ["mobile/sajat-real-id"], reason: "The docs wrote the placeholder word into the path." }]));
+    call(research({}));
+    expect(existsSync(join(dataDir, "endpoints/mobile/sajat-real-realid.yaml"))).toBe(false);
+    expect(read("mobile/sajat-real-id").sources).toEqual(["the-docs"]);
+  });
+
+  test("a correction that names a target nothing else makes is an error", () => {
+    setup({ repos: [{ slug: "docs-repo", source: "the-docs", files: { "README.md": js(url("/ellenorzo/v3/sajat/Real/realid")) } }] });
+    write(dataDir, "corrections.yaml", stringify([{ from: "{school}/ellenorzo/v3/sajat/real/realid", to: ["mobile/sajat-real-id"], reason: "x" }]));
+    expect(() => call(research({}))).toThrow(/mobile\/sajat-real-id/);
   });
 });
 
