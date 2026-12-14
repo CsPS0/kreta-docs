@@ -43,7 +43,7 @@ A szerkezetet a `packages/schema/src/types.ts` írja le, és a `bun run check` e
 
 ## Állapotok és hatás
 
-- `usage.state`: `called` (a kód meghívja), `defined-only` (megvan, de semmi nem hívja, vagy ki van kommentezve), `docs-only` (csak dokumentáció említi), `unchecked` (az import találta, még senki nem nézte meg).
+- `usage.state`: `called` (a kód elküldi a kérést, vagy megnyitja a maga által összerakott címet), `defined-only` (megvan, de semmi nem hívja, vagy ki van kommentezve), `docs-only` (csak dokumentáció említi), `unchecked` (az import találta, még senki nem nézte meg).
 - `operations.effect`: `read` (csak olvas), `write` (módosít vagy küld valamit), `unknown` (nem ismert).
 - Ha valami nem ismert, ne találd ki: a módszer és a hatás lehet `unknown`, de a `responseNote`-ban röviden írd le, mit nem tudunk. A `bun run check --complete` ezt kéri. Az oldal ilyenkor `Nem ismert`-et ír ki.
 
