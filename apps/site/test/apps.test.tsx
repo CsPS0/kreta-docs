@@ -214,12 +214,11 @@ describe("the comparison", () => {
 describe("the built pages", () => {
   const data = getData();
 
-  test("there is one for every app, with the state of every endpoint it has", () => {
-    for (const app of data.apps) {
-      const used = data.endpoints.filter((e) => e.usage.some((u) => u.app === app.slug)).map((e) => `/vegpontok/${e.id}`);
-      const links = hrefsOf(builtPage(`/alkalmazasok/${app.slug}`)).filter((href) => href.startsWith("/vegpontok/"));
-      expect({ app: app.slug, links: links.toSorted() }).toEqual({ app: app.slug, links: used.toSorted() });
-    }
+  // One test for each app: reading all pages for the first time after a build takes longer than one test may.
+  test.each(data.apps.map((app) => app.slug))("%s has a page with every endpoint it uses", (slug) => {
+    const used = data.endpoints.filter((e) => e.usage.some((u) => u.app === slug)).map((e) => `/vegpontok/${e.id}`);
+    const links = hrefsOf(builtPage(`/alkalmazasok/${slug}`)).filter((href) => href.startsWith("/vegpontok/"));
+    expect(links.toSorted()).toEqual(used.toSorted());
   });
 
   test("the list has every app without scripts", () => {

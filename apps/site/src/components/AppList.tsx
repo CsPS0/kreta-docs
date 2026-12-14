@@ -63,7 +63,7 @@ export function AppList({ apps }: { apps: readonly AppEntry[] }) {
 
 function AppRow({ app }: { app: AppEntry }) {
   return (
-    <li className="grid gap-x-8 border-b border-line py-3 lg:grid-cols-[17rem_minmax(0,1fr)_6rem]">
+    <li className="grid gap-x-8 border-b border-line py-3 lg:grid-cols-[17rem_minmax(0,1fr)_7rem]">
       <div>
         <Link
           href={`/alkalmazasok/${app.slug}`}
@@ -83,7 +83,7 @@ function AppRow({ app }: { app: AppEntry }) {
           <strong className="text-ink"><Label kind="status" value={app.status} /></strong>: {app.statusReason}
         </p>
       </div>
-      <p className="tabular-nums max-lg:mt-2 lg:pt-0.5 lg:text-right">{app.endpoints} végpont</p>
+      <p className="whitespace-nowrap tabular-nums max-lg:mt-2 lg:pt-0.5 lg:text-right">{app.endpoints} végpont</p>
     </li>
   );
 }
