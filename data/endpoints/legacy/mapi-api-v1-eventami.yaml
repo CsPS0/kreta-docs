@@ -6,7 +6,7 @@ address: confirmed
 quirks:
   - Régi, `mapi` néven ismert cím az iskola saját szerverén (`<intézménykód>.e-kreta.hu`).
   - A Radír leírása szerint a régi v1/v2 címeket (`/idp/api/v1/Token`, `/mapi/api/v1/…`) az IdP és az `/ellenorzo/V3/Sajat/` címek váltották fel.
-  - Az Atlantisz-Proxy dokumentációja is leírja, de kódban nem hívja.
+  - Egy régi közösségi leírás is említi.
 reviewed: false
 verified: null
 operations:
@@ -16,12 +16,6 @@ operations:
     response: legacy.Esemeny[]
     errors: []
 usage:
-  - app: atlantisz
-    method: unknown
-    state: docs-only
-    evidence:
-      - file: kreta_docs.md
-        line: 271
   - app: ellenorzo
     method: GET
     state: defined-only

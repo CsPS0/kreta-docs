@@ -4,7 +4,7 @@ host: kretamobile.blob.core.windows.net
 path: /configuration/EllenorzoMobilVersionInfo.json
 address: confirmed
 quirks:
-  - Csak az Atlantisz-Proxy dokumentációja írja le, kód nem hívja.
+  - Egy régi közösségi leírás is említi.
   - A minta 2018-2020-as adatokat mutat; a mai tartalmát nem ismerjük.
 reviewed: false
 verified: null
@@ -14,14 +14,7 @@ operations:
     params: []
     response: config.VerzioInfo
     errors: []
-usage:
-  - app: atlantisz
-    method: GET
-    state: docs-only
-    evidence:
-      - file: kreta_docs.md
-        line: 28
-    how: A dokumentációja a `kreta_docs.md` fájlban van; a kód nem hívja.
+usage: []
 sources: []
 title: Mobilverzió-információ
 summary: A mobil ellenőrző alkalmazás legújabb és legalacsonyabb támogatott verzióját, tiltott verzióit és áruházi címeit adja.
