@@ -30,7 +30,7 @@ export function EndpointRow({ entry, q = "" }: { entry: SearchEntry; q?: string 
             </span>
           </span>
         </span>
-        <Label kind="confidence" value={entry.confidence} />
+        {entry.confidence ? <Label kind="confidence" value={entry.confidence} /> : <span />}
         <span className="text-small tabular-nums text-soft max-sm:col-span-full sm:text-right">
           {entry.apps.length > 0 ? `${entry.apps.length} projekt` : "csak leírás"}
         </span>

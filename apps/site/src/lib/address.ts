@@ -1,3 +1,5 @@
+import type { Endpoint } from "@kreta-docs/schema";
+
 /** Beginnings that many endpoints share. What follows one of them is the endpoint's own part. */
 const SHARED_BASE =
   /^\/(ellenorzo\/v3(\/sajat)?|naplo\/v[23]|dktapi\/(mobil\/)?intezmenyek|integration-kretamobile-api\/v1|mapi\/api\/v1|idp\/api\/v1|api(\/v\d)?|configuration|connect|account)(?=\/)/i;
@@ -26,4 +28,13 @@ export function breakable(address: string): Run[][] {
       const name = /^\{(.*)\}$/.exec(text)?.[1];
       return name === undefined ? { text, blank: false } : { text: name || "{}", blank: true };
     }));
+}
+
+/** The path with the names of its parameters in the blanks, in order. Where that is not certain the blanks stay empty. */
+export function namedPath({ path, operations }: Pick<Endpoint, "path" | "operations">): string {
+  const [first = [], ...others] = operations.map(({ params }) => params.filter((p) => p.in === "path").map((p) => p.name));
+  const blanks = path.split("{}").length - 1;
+  if (first.length !== blanks || others.some((names) => names.join("/") !== first.join("/"))) return path;
+  let next = 0;
+  return path.replaceAll("{}", () => `{${first[next++]}}`);
 }
