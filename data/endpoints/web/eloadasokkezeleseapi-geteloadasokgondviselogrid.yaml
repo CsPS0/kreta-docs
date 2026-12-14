@@ -2,19 +2,32 @@ id: web/eloadasokkezeleseapi-geteloadasokgondviselogrid
 group: web
 host: school
 path: /api/EloadasokKezeleseApi/GetEloadasokGondviseloGrid
-address: assumed
-quirks: []
+address: confirmed
+title: Előadások rács (LEP)
+summary: "Előadásokat és programokat adja rácsban: név, időpont, helyszín, szervező, gondviselői elfogadás, megjelenés."
+why:
+  text: A webkreta ezt a rácsot a `programs.lep` néven adja ki.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - A `NepEloadasokKezeleseApi` ugyanilyen nevű végpontja a `programs.nep` forrása; a két rácsot a webkreta azonos módon dolgozza fel.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: WebRacsKerdes
+        in: query
+        required: unknown
+        note: "Közös rácsparaméterek: sort, page, pageSize, group, filter, data és _ (időbélyeg a gyorsítótár ellen); lásd a WebRacsKerdes mezőlistát."
     errors: []
+    response: WebEloadasRacs
 usage:
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A `programs.lep` rács adja vissza.
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 13

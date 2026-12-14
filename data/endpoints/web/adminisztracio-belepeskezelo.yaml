@@ -3,24 +3,34 @@ group: web
 host: school
 path: /Adminisztracio/BelepesKezelo
 address: confirmed
-quirks: []
+title: Szerepválasztó oldal
+summary: Bejelentkezés után ide érkezik a felhasználó, ha az iskolai portálon több szerepkör közül kell választania.
+why:
+  text: Az iOS app és a böngészőbővítmények a szerepkör kiválasztásának helyeként ismerik; a kliensek erről az oldalról lépnek tovább az ellenőrzőbe.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - Az iOS app a `ChangeRole` kérésben ezt az oldalt adja meg `Referer` fejlécnek.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
     errors: []
+    responseNote: HTML-oldal a szerepkörök kártyáival. Az iOS app nem olvassa ki, csak a bejelentkezés végén keresi fel, ha az idp nem a portálra irányította.
 usage:
   - app: folio-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: Csak a bővítmény oldalcím-listájában szerepel, kérést nem küld rá.
     evidence:
       - file: global/theme.js
         line: 203
   - app: kreta-student-ios-app
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A bejelentkezés végén felkeresi, ha az idp után nem ért a portálra; ha az idp nem a portálra irányított, itt keresi az OIDC visszatérő űrlapot.
     evidence:
       - file: KretaStudent/App/Authentication/OIDCAuthenticator.swift
         line: 221

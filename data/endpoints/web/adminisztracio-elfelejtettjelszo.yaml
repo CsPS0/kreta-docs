@@ -3,24 +3,33 @@ group: web
 host: school
 path: /Adminisztracio/ElfelejtettJelszo
 address: confirmed
-quirks: []
+title: Elfelejtett jelszó oldal
+summary: Az iskolai portál jelszó-visszaállító oldala. A bővítmények a bejelentkezési oldalról hivatkoznak rá.
+why:
+  text: A bővítmények saját bejelentkezési oldalukra tesznek egy hivatkozást, hogy a felhasználó elérje a jelszó-visszaállítást.
+  origin: our-reading
+quirks:
+  - A hivatkozásban az iskola OM-azonosítója adja az aldomaint (`<omkód>.e-kreta.hu`).
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
     errors: []
+    responseNote: HTML-oldal, a kliensek csak hivatkoznak rá.
 usage:
   - app: firka-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A bejelentkezési oldalon hivatkozásként jelenik meg; a böngésző nyitja meg.
     evidence:
       - file: login/login.js
         line: 98
   - app: folio-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A bejelentkezési oldalon hivatkozásként jelenik meg; az oldalcím-listában is szerepel.
     evidence:
       - file: global/theme.js
         line: 202

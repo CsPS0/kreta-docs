@@ -2,19 +2,36 @@ id: web/comboboxhelperapi-getosztalycsoportlistbytanulo
 group: web
 host: school
 path: /api/ComboBoxHelperApi/GetOsztalyCsoportListByTanulo
-address: assumed
-quirks: []
+address: confirmed
+title: Tanuló osztályai és csoportjai
+summary: Egy tanuló osztályait és csoportjait adja listában.
+why:
+  text: A csoportválasztó lista a tanuló érintett osztályaival.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - A kliensek `filter[logic]=and` paraméterrel kérik, a lista szűrése további paraméterekkel nem ismert.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: filter[logic]
+        in: query
+        required: unknown
+        note: and; minden kliens ezt küldi.
+      - name: X-Requested-With
+        in: header
+        required: unknown
+        note: XMLHttpRequest; a JSON-válaszhoz küldik.
     errors: []
+    response: WebOpcio[]
 usage:
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A `lookups.get('studentGroups')` hívás kéri le.
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 44

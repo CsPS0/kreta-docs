@@ -3,30 +3,46 @@ group: web
 host: school
 path: /Adminisztracio/Profil/SajatAdatlapPopUp
 address: confirmed
-quirks: []
+title: Saját adatlap
+summary: "A tanuló saját adatlapjának HTML-részlete: alapadatok, osztály, osztályfőnök, értesítési elérhetőségek."
+why:
+  text: A webkreta és a bővítmények ebből olvassák ki a tanuló nevét, születési adatait és elérhetőségeit; JSON-változat nincs.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - A webkreta POST-tal kéri üres űrlappal, a bővítmények egyszerű GET-tel (`fetch`).
+  - A webkreta a `token`, `password` és `verification` nevű mezőket kiszűri az eredményből.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: POST
+    effect: read
+    params:
+      - name: Content-Type
+        in: header
+        required: unknown
+        note: Üres űrlaptörzzsel küldi a webkreta (application/x-www-form-urlencoded).
+    responseNote: "HTML-részlet. A webkreta a `displayfor` attribútumú elemekből és az űrlapmezőkből olvassa: AlapAdat_Utonev, AlapAdat_CsaladiNev, AlapAdat_SzuletesiIdo_SDATE, AlapAdat_SzuletesiHely, AlapAdat_OsztalyNev, AlapAdat_OsztalyfonokNev, AlapAdat_BelepesiNev, Elerhetosegek.ErtesitesiEmail.EmailCim, Elerhetosegek.ErtesitesiTelefon.TelefonSzam."
     errors: []
 usage:
   - app: firka-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A profiloldal átalakításához tölti be az adatlapot.
     evidence:
       - file: profile/profile.js
         line: 16
   - app: folio-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A profiloldal átalakításához tölti be az adatlapot.
     evidence:
       - file: profile/profile.js
         line: 16
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: "A `profile()` hívás: üres űrlappal kéri, majd a mezőkből összerakja a tanuló adatlapját."
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 16

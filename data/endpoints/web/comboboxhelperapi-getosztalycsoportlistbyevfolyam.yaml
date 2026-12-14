@@ -2,19 +2,37 @@ id: web/comboboxhelperapi-getosztalycsoportlistbyevfolyam
 group: web
 host: school
 path: /api/ComboBoxHelperApi/GetOsztalyCsoportListByEvfolyam
-address: assumed
-quirks: []
+address: confirmed
+title: Osztályok évfolyam szerint
+summary: Az osztályokat és csoportokat adja évfolyam szerint rendezve.
+why:
+  text: A tanári fiók osztály szerinti órarend-keresésének listája.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - A kliensek `filter[logic]=and` paraméterrel kérik, a lista szűrése további paraméterekkel nem ismert.
+  - Tanári fiókhoz tartozik, a webkreta tanári kliense használja.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: filter[logic]
+        in: query
+        required: unknown
+        note: and; minden kliens ezt küldi.
+      - name: X-Requested-With
+        in: header
+        required: unknown
+        note: XMLHttpRequest; a JSON-válaszhoz küldik.
     errors: []
+    response: WebOpcio[]
 usage:
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A tanári kliens `classesByGrade()` hívása kéri le.
     evidence:
       - file: src/gradebook/teacher/endpoints.ts
         line: 10

@@ -2,19 +2,36 @@ id: web/calendarapi-gettanevhetek
 group: web
 host: school
 path: /api/CalendarApi/GetTanevHetek
-address: assumed
-quirks: []
+address: confirmed
+title: Tanév hetei
+summary: "A tanév hetei listában: kezdő dátum, felirat, a csoportnév és hogy az adott hét ki van-e választva."
+why:
+  text: A hétválasztó listához kell, hogy a kliens a hetekre lépegethessen.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít, a kliensek ezt lejárt munkamenetnek veszik."
+  - A `Value` a hét kezdő napja, az iOS app ISO-dátumként olvassa.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: _
+        in: query
+        required: unknown
+        note: Időbélyeg a gyorsítótár ellen.
+      - name: X-Requested-With
+        in: header
+        required: unknown
+        note: XMLHttpRequest; a JSON-válaszhoz küldik.
     errors: []
+    response: WebHetekSor[]
 usage:
   - app: kreta-student-ios-app
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A hétválasztó listához tölti be, 10 percig gyorsítótárazva.
     evidence:
       - file: KretaStudent/App/Models/TimetableModels.swift
         line: 3
@@ -23,8 +40,9 @@ usage:
       - file: api-tester/kreta_tester/client.py
         line: 184
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A `weeks()` hívás adja vissza a tanév heteit.
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 6
