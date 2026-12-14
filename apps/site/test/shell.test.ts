@@ -13,6 +13,9 @@ const ENDPOINT_PAGES = new Set(getData().endpoints.map((e) => `/vegpontok/${e.id
 /** Task 9 builds these pages. Remove this exception from the link test then. */
 const APP_PAGE = /^\/alkalmazasok\/[^/]+$/;
 
+/** A file, not a page. text-pages.test.ts checks that it was built. */
+const OPENAPI_FILE = "/openapi.json";
+
 const FOOTER = "Nem hivatalos oldal. Nincs kapcsolatban a KRÉTA üzemeltetőivel.";
 
 type Tag = { name: string; attributes: Record<string, string> };
@@ -65,7 +68,7 @@ describe.each(builtRoutes())("built page %s", (route) => {
     for (const { attributes } of tags.filter((t) => t.name === "a")) {
       const href = attributes.href ?? "";
       if (isOtherHost(href)) expect(attributes.rel).toContain("noreferrer");
-      else if (href.startsWith("/") && !ENDPOINT_PAGES.has(href) && !APP_PAGE.test(href) && !isBuilt(href)) expect(builtPage(href.replace(/[?#].*$/, ""))).not.toBe("");
+      else if (href.startsWith("/") && !ENDPOINT_PAGES.has(href) && !APP_PAGE.test(href) && href !== OPENAPI_FILE) expect(builtPage(href.replace(/[?#].*$/, ""))).not.toBe("");
     }
   });
 

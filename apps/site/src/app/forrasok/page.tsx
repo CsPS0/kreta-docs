@@ -164,8 +164,8 @@ function sections(): Section[] {
           <p>Ezekről tudunk, de semmi sem származik belőlük ezen az oldalon:</p>
           <ul>
             <li>
-              gokreta (thegergo02 és manen változata) és kreta-cli (daaniiieel): több leírás hivatkozik rájuk, de a
-              GitHubon 2026. december 14-én egyik sem volt elérhető.
+              gokreta és kreta-cli: a gokreta két változatára az e-kreta-api-docs és a Radír leírása hivatkozik, a
+              kreta-clire az ekreta-docs v3. A GitHubon 2026. december 14-én egyik sem volt elérhető.
             </li>
             <li>
               Postman-gyűjtemények: az Atlantisz-Proxy és a Radír leírása hivatkozik egyre-egyre. Mindkettő réginek

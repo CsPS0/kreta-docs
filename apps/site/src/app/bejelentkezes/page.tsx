@@ -104,14 +104,14 @@ function sections(): Section[] {
           </p>
           <h3>Kliensnév és visszatérési cím</h3>
           <p>
-            A kliensnév mondja meg a Krétának, melyik alkalmazás lép be. A 2025-ben vagy 2026-ban is módosított
-            projektek többsége a hivatalos tanulói alkalmazás nevét küldi: <code>kreta-ellenorzo-student-mobile-ios</code> vagy{" "}
+            A kliensnév mondja meg a Krétának, melyik alkalmazás lép be. A {TOKEN} oldala
+            szerint a ma is fejlesztett kliensek többsége a hivatalos tanulói alkalmazás nevét küldi: <code>kreta-ellenorzo-student-mobile-ios</code> vagy{" "}
             <code>kreta-ellenorzo-student-mobile-android</code>. Az ehhez tartozó visszatérési
             cím <code>https://mobil.e-kreta.hu/ellenorzo-student/prod/oauthredirect</code>. Ez a Kréta saját címe, ezért
-            az alkalmazásnak a webnézetben kell figyelnie, mikor ér oda a böngésző. A többi név
-            a {TOKEN} oldalán olvasható.
+            az alkalmazásnak a webnézetben kell figyelnie, mikor ér oda a böngésző.
+            A többi kliensnév is annak a végpontnak az oldalán olvasható.
           </p>
-          <CodeSource refs={[["kreta-ora", "README.md", 54], ["kreta-api", "README.md", 82]]} />
+          <CodeSource refs={[["kreta-ora", "README.md", 54], ["kreta-api", "README.md", 81]]} />
         </>
       ),
     },
@@ -294,14 +294,20 @@ function sections(): Section[] {
           <h3>Saját űrlap</h3>
           <p>
             Az alkalmazás maga kéri be a nevet és a jelszót, kitölti velük a Kréta belépő oldalának ({LOGIN}) űrlapját,
-            majd az átirányításokat követve jut el ugyanahhoz a kódhoz. Főleg olyan programok választják, amelyeknek
-            nincs ablakuk, vagy maguktól futnak.
+            majd az átirányításokat követve jut el ugyanahhoz a kódhoz. A Radír leírása
+            olyan klienshez említi, amelynek nincs böngészője, például parancssori programhoz, mobilalkalmazáshoz
+            viszont nem ajánlja.
           </p>
           <p>
             Három hátránya van. A jelszó átmegy az alkalmazáson, tehát a felhasználónak meg kell bíznia benne. Ha a
             Kréta átalakítja a belépő oldalát, a belépés elromolhat. Ha pedig captcha vagy
             kétfaktoros lépés jön, a felhasználót úgyis át kell küldeni a Kréta oldalára.
           </p>
+          <CodeSource refs={[
+            ["radir", "web/public/kreta-api/index.html", 147],
+            ["radir", "web/public/kreta-api/index.html", 152],
+            ["kreta-tui", "src/api/auth.rs", 213],
+          ]} />
           <h3>Token névért és jelszóért</h3>
           <p>
             A kérés közvetlenül a nevet és a jelszót küldi el a {TOKEN} címre, <code>grant_type=password</code>{" "}
@@ -315,6 +321,10 @@ function sections(): Section[] {
             Néhány projekt nem a mobil API-t használja, hanem a böngészős naplót. Ott a munkamenetet sütik tartják
             fenn, nem token.
           </p>
+          <CodeSource refs={[
+            ["webkreta", "README.md", 558],
+            ["kreta-student-ios-app", "KretaStudent/App/Authentication/OIDCAuthenticator.swift", 37],
+          ]} />
         </>
       ),
     },

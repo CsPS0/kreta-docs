@@ -8,7 +8,7 @@ import { licenseName } from "@/lib/license";
 import { loginWays } from "@/lib/login-ways";
 import { PAGES } from "@/lib/pages";
 import { repoLink } from "@/lib/repo-link";
-import { builtPage, isBuilt } from "./built";
+import { builtPage, builtRoutes, isBuilt } from "./built";
 
 const ds = getData();
 
@@ -132,9 +132,9 @@ test("/kimaradt lists every left-out address with its reason", () => {
 /** Many clients send the same key. It is public in their code but not ours to publish, so only its hash stands here. */
 const CLIENT_KEY = "3a67a121d2e794b819fb2d66802e1581f9f1b67a919105b0a93a810429e8e21e";
 
-test("no text page and no OpenAPI file holds the clients' key", () => {
+test("no page and no OpenAPI file holds the clients' key", () => {
   const json = readFileSync(join(import.meta.dir, "..", "out", "openapi.json"), "utf8");
-  for (const body of [json, ...TEXT_PAGES.map(builtPage)]) {
+  for (const body of [json, ...builtRoutes().map(builtPage)]) {
     for (const [id] of body.matchAll(/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/gi)) {
       expect(new Bun.CryptoHasher("sha256").update(id.toLowerCase()).digest("hex")).not.toBe(CLIENT_KEY);
     }

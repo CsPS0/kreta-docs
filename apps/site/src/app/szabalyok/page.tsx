@@ -82,12 +82,12 @@ const SECTIONS: Section[] = [
         <h3>A két átlag</h3>
         <ul>
           <li>
-            Tantárgyi átlag: a beszámító jegyek súlyozott átlaga. Egy 5-ös 200%-kal és egy 3-as 100%-kal
+            Tantárgyi átlag: a beszámított jegyek súlyozott átlaga. Egy 5-ös 200%-kal és egy 3-as 100%-kal
             (5 × 200 + 3 × 100) / 300 = 4,33.
           </li>
           <li>
             Tanulmányi átlag: a tantárgyi átlagok egyszerű átlaga, ahogy a bizonyítványban. Amelyik tantárgyból nincs
-            beszámító jegy, az kimarad.
+            beszámított jegy, az kimarad.
           </li>
         </ul>
         <CodeSource refs={RULES} />
