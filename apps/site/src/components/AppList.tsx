@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { Suspense, useRef, useSyncExternalStore } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import { currentQuery, replaceQuery, subscribeToQuery } from "@/lib/address-bar";
 import { filterApps, kindsOf, readAppFilters, statusesOf, writeAppFilters, type AppEntry, type AppFilters } from "@/lib/apps";
 import { licenseName } from "@/lib/license";
-import { Choice, Field, Navigations } from "./EndpointList";
+import { AddressWatch } from "./AddressWatch";
+import { Choice, Field } from "./EndpointList";
 import { Label, wordsOf } from "./Label";
 
 /** All apps with their filters, which live in the address. The built page has none, so it holds every app. */
@@ -22,7 +23,7 @@ export function AppList({ apps }: { apps: readonly AppEntry[] }) {
 
   return (
     <>
-      <Suspense><Navigations /></Suspense>
+      <AddressWatch />
       <form
         ref={form}
         aria-label="Szűrés"

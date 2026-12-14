@@ -84,13 +84,13 @@ export function EndpointList({ index }: { index: SearchIndex }) {
 }
 
 /** A link of the menu changes only the address when this page is already open. The router tells about that here. */
-export function Navigations() {
+function Navigations() {
   const params = useSearchParams();
   useEffect(tellListeners, [params]);
   return null;
 }
 
-export const CONTROL = "min-h-touch w-full rounded-control border-[1.5px] border-soft bg-paper px-3";
+const CONTROL = "min-h-touch w-full rounded-control border-[1.5px] border-soft bg-paper px-3";
 
 export function Field({ id, label, wide = false, children }: { id: string; label: string; wide?: boolean; children: ReactNode }) {
   return (

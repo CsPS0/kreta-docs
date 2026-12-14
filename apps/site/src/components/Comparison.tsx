@@ -1,10 +1,10 @@
 "use client";
 
-import { Suspense, useMemo, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { useMemo, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { currentQuery, replaceQuery, subscribeToQuery } from "@/lib/address-bar";
 import { MOST_APPS, readChoice, TOO_MANY, writeChoice, type Choice, type CompareData } from "@/lib/compare";
+import { AddressWatch } from "./AddressWatch";
 import { CompareLegend, CompareTable } from "./CompareTable";
-import { CONTROL, Navigations } from "./EndpointList";
 
 /** The comparison with the choice of apps, which lives in the address. The built page has the first choice. */
 export function Comparison({ data }: { data: CompareData }) {
@@ -32,7 +32,7 @@ export function Comparison({ data }: { data: CompareData }) {
   const offered = data.apps.filter(({ slug, endpoints }) => endpoints > 0 && !choice.apps.includes(slug));
   return (
     <>
-      <Suspense><Navigations /></Suspense>
+      <AddressWatch />
       <div className="needs-script mt-5">
         <ul aria-label="Kiválasztott alkalmazások" className="flex flex-wrap gap-2">
           {choice.apps.map((slug) => (
@@ -52,7 +52,14 @@ export function Comparison({ data }: { data: CompareData }) {
         <form onSubmit={add} className="mt-4 flex max-w-[34rem] flex-wrap items-end gap-3">
           <div className="min-w-[12rem] grow">
             <label htmlFor="uj-app" className="mb-1.5 block font-bold">Alkalmazás hozzáadása</label>
-            <select ref={field} id="uj-app" required value={next} onChange={(e) => setNext(e.target.value)} className={CONTROL}>
+            <select
+              ref={field}
+              id="uj-app"
+              required
+              value={next}
+              onChange={(e) => setNext(e.target.value)}
+              className="min-h-touch w-full rounded-control border-[1.5px] border-soft bg-paper px-3"
+            >
               <option value="">Válassz</option>
               {offered.map(({ slug, name }) => <option key={slug} value={slug}>{name}</option>)}
             </select>
