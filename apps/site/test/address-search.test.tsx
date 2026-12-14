@@ -41,6 +41,14 @@ describe("what is found", () => {
     expect(linksOf(found("belépő")).at(-1)).toBe("/vegpontok");
   });
 
+  test("promises no hits behind a link that cannot carry the question", () => {
+    const colon = { ...ix, endpoints: ix.endpoints.map((e) => ({ ...e, title: "Lista: minden" })) };
+    const html = found("lista: minden", colon);
+    expect(textOf(html)).toContain(`${ix.endpoints.length} találat`);
+    expect(linksOf(html).at(-1)).toBe("/vegpontok");
+    expect(textOf(html)).toContain(`Mind a ${ix.endpoints.length} végpont`);
+  });
+
   test("nothing found says so and leads to the list", () => {
     expect(textOf(found("xyzxyz"))).toContain("Nincs találat");
     expect(linksOf(found("xyzxyz"))).toEqual(["/vegpontok"]);

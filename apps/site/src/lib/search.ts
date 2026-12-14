@@ -126,10 +126,16 @@ function wordsIn(input: string): string[] {
  */
 export const cleanQuery = (input: string): string => fold(addressIn(input) ?? wordsIn(input).join(" "));
 
-/** Letters that change between small and capital too often for words, as in a random code. */
+/**
+ * Whether letters alone look like a random code. In the names of the API a capital starts a word of some
+ * length, at least every fourth letter or so is a vowel, and no more than five consonants follow each other.
+ */
 function looksRandom(text: string): boolean {
-  const changes = text.match(/(?<=\p{Ll})\p{Lu}|(?<=\p{Lu})\p{Ll}/gu)?.length ?? 0;
-  return text.length >= 16 && changes >= text.length / 2;
+  if (text.length < 12) return false;
+  const letters = fold(text).replace(/[^a-z]/g, "");
+  const words = text.split(/(?<=\p{Ll})(?=\p{Lu})|(?<=\p{Lu})(?=\p{Lu}\p{Ll})|[^\p{L}]/u).filter((word) => word !== "");
+  const vowels = letters.match(/[aeiouy]/g)?.length ?? 0;
+  return text.length < words.length * 3.2 || vowels < letters.length * 0.27 || /[^aeiouy]{6}/.test(letters);
 }
 
 /** Puts {} in place of every part of a path that is no plain word: numbers, ids, codes, name=value. */
@@ -139,7 +145,9 @@ const withoutIds = (path: string): string =>
   ).join("/");
 
 const isPlainWord = (word: string): boolean =>
-  /^[\p{L}\p{M}\p{N}{}()/.,+!_-]+$/u.test(word) && !(word.length >= 16 && /\d/.test(word) && !word.includes("/")) && !looksRandom(word);
+  /^[\p{L}\p{M}\p{N}{}()/.,+!_-]+$/u.test(word)
+  // The parts of a path are looked at one by one, in withoutIds().
+  && (word.includes("/") || (!(word.length >= 16 && /\d/.test(word)) && !looksRandom(word)));
 
 /**
  * What may stand in the page's own address, where it gets into the history, into links and into logs.

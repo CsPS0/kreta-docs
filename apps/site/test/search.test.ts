@@ -175,10 +175,17 @@ describe("what may stand in the page's address", () => {
     for (let end = 1; end <= whole.length; end++) expect(shareableQuery(whole.slice(0, end))).not.toMatch(PRIVATE);
   });
 
+  test.each(["kJHGfdsaQWERtyuiopLK", "QWxhZGRpbjpvcGVuIHNl", "dGhpcylzQVRva", "mXbQrTzzpLKwqNvB", "kdjfhgkjsdhfgkjhsdfgkj", "XKQZPWMVBNRTYHGF"])(
+    "a code of letters alone is no name: %s", (code) => {
+      expect(shareableQuery(`https://x.e-kreta.hu/a/${code}/b`)).toBe("x.e-kreta.hu/a/{}/b");
+      expect(shareableQuery(code)).toBe("");
+    });
+
   test("words stay, without what follows ?, unless something among them is no plain word", () => {
     expect(shareableQuery("  Házi  feladat ")).toBe("Házi feladat");
     expect(shareableQuery("ertekelesek?a=1 atlag")).toBe("ertekelesek atlag");
     expect(shareableQuery("Napló+")).toBe("Napló+");
+    expect(shareableQuery("api/v1/x/y/z megszentségteleníthetetlen")).toBe("api/v1/x/y/z megszentségteleníthetetlen");
     for (const input of ["token eyJhbGciOiJIUzI1NiJ9.eyJzdWIi", "token anna@x.hu", "code=abc", 'curl -H "Authorization: Bearer abc"'])
       expect({ input, shared: shareableQuery(input) }).toEqual({ input, shared: "" });
   });

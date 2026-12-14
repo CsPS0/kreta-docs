@@ -50,6 +50,8 @@ export function Found({ index, example, q }: Props & { q: string }) {
   const headline = nothing ? "Nincs találat. Próbáld a cím utolsó részével."
     : asked ? `${ids.length} találat${ids.length > 1 ? ", a legjobb" : ""}:`
     : best && "Így áll össze egy cím:";
+  // Empty also when the question holds something that may not stand in an address: then the link is the whole list.
+  const all = ids.length > 1 ? writeFilters({ ...NO_FILTERS, q }) : "";
 
   return (
     <div className="min-h-36">
@@ -80,11 +82,11 @@ export function Found({ index, example, q }: Props & { q: string }) {
       )}
       <p>
         <Link
-          href={ids.length > 1 ? `/vegpontok${writeFilters({ ...NO_FILTERS, q })}` : "/vegpontok"}
+          href={`/vegpontok${all}`}
           prefetch={false}
           className={BOARD_LINK}
         >
-          {ids.length > 1 ? `Mind a ${ids.length} találat` : `Mind a ${index.endpoints.length} végpont`}
+          {all !== "" ? `Mind a ${ids.length} találat` : `Mind a ${index.endpoints.length} végpont`}
         </Link>
       </p>
     </div>
