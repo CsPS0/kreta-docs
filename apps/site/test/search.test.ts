@@ -96,6 +96,14 @@ describe("an app's name", () => {
     const firka = getData().endpoints.filter((e) => e.usage.some((u) => u.app === "firka")).map((e) => e.id);
     expect(search(ix, "Firka")).toEqual(expect.arrayContaining(firka));
   });
+  test("every app is found by its full name, also one that looks like a host", () => {
+    for (const [place, { name }] of ix.apps.entries()) {
+      const using = ix.endpoints.filter((e) => e.apps.includes(place)).map((e) => e.id);
+      expect({ name, missing: using.filter((id) => !search(ix, name).includes(id)) }).toEqual({ name, missing: [] });
+    }
+    const kretaJs = ix.apps.findIndex(({ name }) => name === "kreta.js");
+    expect(search(ix, "kreta.js")).toHaveLength(ix.endpoints.filter((e) => e.apps.includes(kretaJs)).length);
+  });
   test("narrows other words", () => expect(search(small, "szurke lista")).toEqual(["mobile/lista-id"]));
   test("gives way to addresses that hold the word", () => {
     const found = search(ix, "naplo").map((id) => ix.endpoints.find((e) => e.id === id)!);

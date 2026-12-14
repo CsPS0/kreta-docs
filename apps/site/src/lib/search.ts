@@ -88,7 +88,7 @@ type Term =
   /** `path` is "" when only a host was given. */
   | { kind: "address"; host?: string; path: string };
 
-const KRETA_HOST = /kreta.*\.[a-z]{2,}$/;
+const KRETA_HOST = /kreta.*\.(hu|net)$/;
 const ANY_HOST = /^\{\}$|^localhost$|:\d+$|^[^.].*\.[a-z]{2,}$/;
 
 function termsOf(input: string): Term[] {
