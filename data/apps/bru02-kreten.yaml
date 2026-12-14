@@ -10,5 +10,5 @@ status: unknown
 statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik vagy hogy megszűnt; a régi utolsó változtatás dátuma önmagában nem bizonyíték.
 license: BSD-3-Clause
 lastActive: "2021-09-29"
-login: Régi, jelszavas belépés egyszer használatos értékkel. Megújítás helyett a tárolt adatokkal lép be újra.
+login: Jelszavas belépés egyszer használatos értékkel. Megújítás helyett a tárolt adatokkal lép be újra.
 summary: Dart csomag a Kréta kéréseihez és adatmodelljeihez; külön leírás nincs hozzá.

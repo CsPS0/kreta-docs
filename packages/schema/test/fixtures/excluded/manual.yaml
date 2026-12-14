@@ -1,0 +1,6 @@
+add:
+  - {app: alpha, group: mobile, host: school, path: /a, method: GET, file: src/secret.js, line: 3}
+ignore:
+  - {app: alpha, file: src/other.js, line: 2, reason: x}
+appFiles:
+  - {app: alpha, file: src/secret.js, reason: x}

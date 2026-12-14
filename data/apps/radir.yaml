@@ -4,8 +4,8 @@ url: https://github.com/B3ni15/radir
 commit: "e9576df5ccd305b94447ea879fcde3df204932ab"
 name: Radír
 kind: app
-family: b3ni15
-familyReason: Ugyanaz a készítő (B3ni15), mint a kreta-api-new projekté. A README köszönetet mond a Filc, a reFilc és a Firka fejlesztőinek.
+family: filc-firka
+familyReason: Ugyanaz a készítő (B3ni15), mint a kreta-api-new; a README szerint a Filc, a reFilc és a Firka munkájára épül.
 status: unknown
 statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik; az utolsó változtatás dátuma önmagában nem bizonyíték.
 license: AGPL-3.0

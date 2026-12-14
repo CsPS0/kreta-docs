@@ -3,19 +3,33 @@ group: mobile
 host: school
 path: /ellenorzo/v3/sajat/TanevRendjeElemek
 address: assumed
-quirks: []
+addressNote: Csak az ellenorzo kódjában szerepel, és ott sem hívja semmi. A többi kliens a `sajat/Intezmenyek/TanevRendjeElemek` címet használja. Nem ismert, hogy ez a cím létezik-e.
+title: Tanév rendje (`Intezmenyek` nélkül)
+summary: A tanév napjait kérné le egy olyan címen, amelyből hiányzik az `Intezmenyek/` rész.
+why:
+  text: A szerzők nem írják le, miért.
+  origin: our-reading
+quirks:
+  - Az ellenorzo a válaszhoz ugyanazokat a mezőket írja le, amelyeket a hosszabb cím ad.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
+    response: MobilTanevRendjeElem[]
+    responseNote: A típus az ellenorzo leírásából van; a kérést semmi nem hívja.
     errors: []
 usage:
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A `getSchoolYearPlan` függvény lekérné, de semmi nem hívja.
     evidence:
       - file: src/app/_services/kreta-v3.service.ts
         line: 56
+      - file: src/app/_services/kreta-v3.service.ts
+        line: 327
+      - file: src/app/_models/user.ts
+        line: 993
 sources: []

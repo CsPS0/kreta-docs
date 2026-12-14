@@ -30,7 +30,22 @@ describe("what is found", () => {
     expect(textOf(found("elem", many))).toContain("9 találat, a legjobb:");
     expect(linksOf(found("elem", many))).toHaveLength(6);
     expect(linksOf(found("elem", many)).at(-1)).toBe("/vegpontok?q=elem");
-    expect(linksOf(found("x/ elem", many)).at(-1)).toBe("/vegpontok?q=x%2F+elem");
+    expect(linksOf(found("x/ elem", many)).at(-1)).toBe("/vegpontok?q=x+elem");
+  });
+
+  test("from two hits on, links to the list with the same question, without its private parts", () => {
+    expect(textOf(found("lista sajat"))).toContain("Mind a 3 találat");
+    expect(linksOf(found("lista sajat")).at(-1)).toBe("/vegpontok?q=lista+sajat");
+    expect(linksOf(found("https://anna:titok@x.e-kreta.hu/ellenorzo/v3/sajat/Lista?code=abc")).at(-1))
+      .toBe("/vegpontok?q=%2Fellenorzo%2Fv3%2Fsajat%2FLista");
+    expect(linksOf(found("belépő")).at(-1)).toBe("/vegpontok");
+  });
+
+  test("promises no hits behind a link that cannot carry the question", () => {
+    const html = found("https://klik123.e-kreta.hu");
+    expect(textOf(html)).toContain("3 találat");
+    expect(linksOf(html).at(-1)).toBe("/vegpontok");
+    expect(textOf(html)).toContain(`Mind a ${ix.endpoints.length} végpont`);
   });
 
   test("nothing found says so and leads to the list", () => {
@@ -45,5 +60,6 @@ test("the field has a label, works as a plain form and is hidden where scripts d
   expect(html).toContain(`for="${id}"`);
   expect(html).toMatch(/<form[^>]*class="[^"]*needs-script/);
   expect(html).toMatch(/<form[^>]*action="\/vegpontok"/);
-  expect(html).toMatch(/<input[^>]*name="q"/);
+  expect(html).toMatch(/<input type="hidden" name="q" value=""/);
+  expect(/<input[^>]* id="cim"[^>]*>/.exec(html)?.[0]).not.toContain("name=");
 });

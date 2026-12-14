@@ -13,7 +13,7 @@
     - dkt-web/intezmenyek-uzenofalak-id-privat-tanulok-uzenetek-regi
   reason: The two code lines are the ends of two longer addresses that differ in their first parts.
 - from: kretadktapi.e-kreta.hu/dktapi/intezmenyek/tanulok/uzenofalak/{}
-  to: [dkt/intezmenyek-munkaterek-tanulok-uzenofalak-id-uzenetek-regi]
+  to: [dkt-web/intezmenyek-munkaterek-tanulok-uzenofalak-id-uzenetek-regi]
   reason: The code address is /intezmenyek/munkaterek/tanulok/uzenofalak/{id}/uzenetek/regi and the import had cut it on both sides.
 - from: "{school}/naplo/v3/tanulok/ertekeles"
   to: [teacher/v3-osztalycsoport-tanulok-ertekeles]
@@ -22,8 +22,8 @@
   to: [teacher/v3-osztalycsoport-tanulok-ertekeles-id]
   reason: The code address is OsztalyCsoport/Tanulok/Ertekeles/{id} and the import had lost its first segment.
 - from: eugyintezes.e-kreta.hu/api/v1/kreta/alkalmazottak
-  to: [eadmin/kreta-alkalmazottak-id]
-  reason: The code address ends in a variable (kreta/alkalmazottak/{role}) and the import had cut the variable off.
+  to: [eadmin/kreta-alkalmazottak-tanar, eadmin/kreta-alkalmazottak-igazgatosag]
+  reason: The code address ends in a variable (kreta/alkalmazottak/{role}) that is only ever tanar or igazgatosag, and the import had cut the variable off.
 - from: eugyintezes.e-kreta.hu/integration-kretamobile-api/v1/kommunikacio/postaladaelemek
   to: [legacy/integration-kretamobile-api-v1-kommunikacio-postaladaelemek-id]
   reason: The code and the docs append an id to this address, which the import had cut off.
@@ -39,3 +39,6 @@
 - from: "{school}/mapi/api/v1/hazifeladat/tanulohazifeladatlista/hazifeladatid"
   to: [legacy/mapi-api-v1-hazifeladat-tanulohazifeladatlista-id]
   reason: The documentation wrote the placeholder word hazifeladatid into the path; it is the same address as TanuloHaziFeladatLista/{id}.
+- from: "{school}/dktapi/intezmenyek/bff/url"
+  to: [dkt-web/intezmenyek-bff-url]
+  reason: The kreta-tui and the radir write the full address on the DKT entry host (kretadktapi-kk), not on the school's own host.

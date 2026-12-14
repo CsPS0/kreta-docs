@@ -2,39 +2,55 @@ id: eadmin/intezmenyek-sajat-modulok
 group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/intezmenyek/sajat/modulok
-address: assumed
-quirks: []
+address: confirmed
+title: Az iskola moduljai
+summary: Az iskolában bekapcsolt e-ügyintézési modulok nevét adja szövegek tömbjeként (pl. Ugy, Uzenetek).
+why:
+  text: A kliens ebből tudja, mely funkciók (üzenetek, ügyintézés) érhetők el az iskolában.
+  origin: our-reading
+quirks:
+  - "A mobilkliensek (kreta-api és kreta-js) Bearer-tokennel hívják ezt a címet; webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
+  - A kreta-student-ios-app dokumentációja a címet a böngészős munkamenetből rögzített kérésként írja le.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
+    responseNote: Szövegek tömbje, pl. ["Ugy", "Uzenetek", ...] (kreta-student-ios-app dokumentációja). Mezős objektum nincs benne.
     errors: []
 usage:
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "A könyvtár `EAdminApi.getCurrentInstitutionModules` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: EAdminApi.cs
         line: 134
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "A könyvtár `EAdminApiV1.getCurrentInstitutionModules` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/api.ts
         line: 16
+      - file: src/lib/EAdminApiV1.ts
+        line: 270
   - app: kreta-student-ios-app
-    method: unknown
+    method: GET
     state: docs-only
+    how: A dokumentáció a böngészős munkamenetből rögzítve „ellenőrzöttnek” jelöli; az alkalmazás kódja nem hívja.
     evidence:
       - file: api-docs/endpoints.md
         line: 119
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: "A könyvtár `capabilities` függvénye (a funkciójogosultságokkal együtt) (könyvtár: a nyilvános függvény elküldi a kérést)."
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 6
+      - file: src/eugyintezes/institution.ts
+        line: 12
 sources:
   - kreta-student-ios-docs

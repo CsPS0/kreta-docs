@@ -3,18 +3,27 @@ group: eadmin-web
 host: eugyintezes.e-kreta.hu
 path: /uzenetek
 address: confirmed
-quirks: []
+title: Üzenetek oldala
+summary: Az e-ügyintézés üzenetoldala; az átirányításos bejelentkezés ide tér vissza.
+why:
+  text: A bejelentkezés `returnUrl` értéke, és a pala műszerfalának gombja ide mutat.
+  origin: our-reading
+quirks:
+  - "Weboldal, nem adatcím: böngészőben nyílik, a `bff` munkamenettel."
+  - A webkreta a bejelentkezésnél `returnUrl=/uzenetek` értéket ad az `/api/bff/login` címnek.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    responseNote: A böngészős felület HTML-oldala; adat nem olvasható ki belőle.
     errors: []
 usage:
   - app: pala
     method: GET
-    state: unchecked
+    state: defined-only
+    how: "Csak hivatkozás: a műszerfal gombja új lapon nyitja meg az oldalt; az alkalmazás nem kér le semmit onnan."
     evidence:
       - file: extension/dashboard/dashboard.html
         line: 529

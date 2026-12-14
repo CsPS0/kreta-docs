@@ -2,22 +2,42 @@ id: teacher/v2-orarend-oralista
 group: teacher
 host: school
 path: /Naplo/v2/Orarend/OraLista
-address: assumed
-quirks: []
+address: confirmed
+quirks:
+  - A `datumUtc` az adott nap 20:00 UTC időpontja (a kliens `setUTCHours(20,0,0,0)`-val állítja be).
+  - Naplózás után a kliens kitörli ezt a címet a gyorsítótárból az adott napra.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: datumUtc
+        in: query
+        required: unknown
+        note: ISO időpont, a nap 20:00 UTC-je.
+    response: teacher.v2.Ora[]
+    responseNote: A v2 válasz egy `Adatcsomag` nevű mezőbe csomagolva érkezik, a kliens ezt bontja ki; a lenti mezők a kicsomagolt tartalomra vonatkoznak.
     errors: []
 usage:
   - app: naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: src/app/_services/kreta.service.ts
         line: 278
       - file: src/app/_services/kreta.service.ts
         line: 385
+      - file: src/app/evaluation/evaluation.page.ts
+        line: 73
+      - file: src/app/notlogged/notlogged.page.ts
+        line: 79
+      - file: src/app/timetable/timetable.page.ts
+        line: 76
+    how: Az órarend, a nem naplózott órák és az értékelés oldala ezzel tölti a nap óráit.
 sources: []
+title: Napi óralista
+summary: "Egy nap tanórái a tanár nézetében: tantárgy, osztály, terem, állapot, téma, házi feladat."
+why:
+  text: A Napló+ ebből rajzolja az órarendet, a nem naplózott órák listáját és az értékelés kezdőképernyőjét.
+  origin: our-reading

@@ -2,23 +2,49 @@ id: dkt-web/intezmenyek-tanulok-hazifeladatok-beadasok-id-fajlok
 group: dkt-web
 host: kretadktapi.e-kreta.hu
 path: /dktapi/intezmenyek/tanulok/hazifeladatok/beadasok/{}/fajlok
-address: confirmed
-quirks: []
+address: assumed
+addressNote: Az /intezmenyek/ kezdetű rész a kódból biztos; a gazdagép és a /dktapi előtag a bff/url válaszától függ (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). Az e-kreta-hun0r-2-0 a https://kretadktapi.e-kreta.hu/dktapi/ címet írja be fixen.
+title: Házi feladat beadott fájljai
+summary: A házi feladat beadásához a tanuló által csatolt fájlok listája.
+why:
+  text: A kliens ebből mutatja, mit csatolt már a tanuló a válaszához.
+  origin: our-reading
+quirks:
+  - A radir leírása szerint minden DKT-kéréshez el kell küldeni az IntezmenyId és a TanevId fejlécet (index.html:405).
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
-      - name: id
+      - name: IntezmenyId
+        in: header
+        required: unknown
+        note: A kreta-tui a legtöbb DKT-kéréshez elküldi (a felhasznalo/tanulo válaszából).
+      - name: TanevId
+        in: header
+        required: unknown
+        note: A kreta-tui a legtöbb DKT-kéréshez elküldi (a felhasznalo/tanulo válaszából).
+      - name: beadas
         in: path
         required: true
-    errors: []
+    response: DktFajl[]
+    errors:
+      - "401: a kreta-tui új tokent kér, és egyszer megismétli a kérést; más hibánál a lekérdezés hibával áll meg."
 usage:
   - app: kreta-tui
     method: GET
-    state: unchecked
+    state: called
+    how: A feladat megnyitásakor kéri a saját csatolt fájlok listájához (client.rs:149, app.rs:915).
     evidence:
       - file: src/api/client.rs
         line: 149
+      - file: src/app.rs
+        line: 915
+  - app: radir
+    method: GET
+    state: docs-only
+    evidence:
+      - file: web/public/kreta-api/index.html
+        line: 419
 sources: []

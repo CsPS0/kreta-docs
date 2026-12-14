@@ -3,28 +3,42 @@ group: mobile
 host: school
 path: /ellenorzo/v3/sajat/Fogadoorak/Idopontok/Jelentkezesek/{}
 address: confirmed
-quirks: []
+title: Fogadóóra-időpont foglalása
+summary: Egy fogadóóra kiválasztott időpontját foglalja le vagy mondja le a gondviselő nevében.
+why:
+  text: A foglalás így a kliensben is elintézhető, nem kell hozzá a webes felület.
+  origin: our-reading
+quirks:
+  - Az azonosító a lista `Idopontok` elemének `Uid` mezője (tinta), nem a fogadóóráé.
+  - Egyik kérésnek sincs törzse.
+  - A tinta hálózati hiba után bizonytalannak jelzi a foglalást, mert a szerver addigra rögzíthette.
 reviewed: false
 verified: null
 operations:
   - method: DELETE
-    effect: unknown
+    effect: write
     params:
       - name: id
         in: path
         required: true
+        note: A lefoglalt időpont azonosítója.
+    responseNote: Nem ismert; egyik kliens sem olvas ki belőle adatot.
     errors: []
   - method: POST
-    effect: unknown
+    effect: write
     params:
       - name: id
         in: path
         required: true
-    errors: []
+        note: A kiválasztott időpont azonosítója.
+    responseNote: Nem ismert; egyik kliens sem olvas ki belőle adatot.
+    errors:
+      - A tinta a hibaválasz `hibakod` és `uzenet` szövegéből állapítja meg, hogy az időpont már foglalt, vagy a felhasználónak már van foglalása.
 usage:
   - app: e-kreta-hun0r
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A könyvtár `postReservation` függvénye foglalja le az időpontot, törzs nélkül, a `deleteReservation` pedig DELETE kéréssel mondja le.
     evidence:
       - file: e_kreta/api/kreta_api.py
         line: 79
@@ -35,35 +49,47 @@ usage:
       - file: e_kreta/api/kreta_api.py
         line: 285
   - app: e-kreta-hun0r-2-0
-    method: unknown
-    state: unchecked
+    method: DELETE
+    state: called
+    how: A könyvtár `delete_reservation` függvénye mondja le az időpontot. A foglalást ugyanez a könyvtár a `sajat/` nélküli címre küldi.
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 50
+      - file: src/kreta/mobile/endpoints.py
+        line: 48
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A könyvtár `postReservation` függvénye foglalja le az időpontot, törzs nélkül, a `deleteReservation` pedig DELETE kéréssel mondja le.
     evidence:
       - file: MobileApi.cs
         line: 30
       - file: MobileApi.cs
         line: 234
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A könyvtár `postReservation` függvénye foglalja le az időpontot, törzs nélkül, a `deleteReservation` pedig DELETE kéréssel mondja le.
     evidence:
       - file: src/api.ts
         line: 124
       - file: src/api.ts
         line: 132
+      - file: src/lib/MobileApiV3.ts
+        line: 89
+      - file: src/lib/MobileApiV3.ts
+        line: 591
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: Lefoglalja a kiválasztott időpontot, törzs nélkül; lemondani DELETE kéréssel lehet.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 64
       - file: folio_kreta_api/lib/providers/consulting_provider.dart
         line: 151
+      - file: folio_kreta_api/lib/providers/consulting_provider.dart
+        line: 141
 sources:
   - ekreta-api-2023
   - nzx

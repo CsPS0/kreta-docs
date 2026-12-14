@@ -10,5 +10,5 @@ status: unknown
 statusReason: Az adatlekérései régi v1 címek, de az intézménylistához a v2 címet használja, a README pedig csak részleges változást említ; az archivált állapot nem bizonyíték.
 license: GPL-3.0
 lastActive: "2024-03-18"
-login: A régi, iskolánkénti címen, névvel és jelszóval kér tokent. A megújításhoz külön útvonala van.
+login: Az iskola saját címén (/idp/api/v1/Token), névvel és jelszóval kér tokent. A megújításhoz külön útvonala van.
 summary: Node.js-ben írt közvetítő szerver, amely a Kréta és a Neptun lekérdezéseit egyszerűbb saját végpontokon adja tovább.

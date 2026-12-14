@@ -3,19 +3,27 @@ group: config
 host: kretamobile.blob.core.windows.net
 path: /configuration/EllenorzoMobilVersionInfo.json
 address: confirmed
-quirks: []
+quirks:
+  - A minta 2018-2020-as adatokat mutat; a mai tartalmát nem ismerjük.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
+    response: config.VerzioInfo
     errors: []
 usage:
   - app: atlantisz
-    method: unknown
+    method: GET
     state: docs-only
     evidence:
-      - file: kreta_docs.md
-        line: 28
+      - url: https://github.com/RuzsaGergely/Atlantisz
+        readOn: "2026-12-13"
+    how: Csak a projekt régi leírása említi ezt a címet; a kód nem hívja.
 sources: []
+title: Mobilverzió-információ
+summary: A mobil ellenőrző alkalmazás legújabb és legalacsonyabb támogatott verzióját, tiltott verzióit és áruházi címeit adja.
+why:
+  text: A szerzők nem írják le, miért.
+  origin: our-reading

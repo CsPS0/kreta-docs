@@ -3,137 +3,204 @@ group: mobile
 host: school
 path: /ellenorzo/v3/sajat/FaliujsagElemek
 address: confirmed
-quirks: []
+title: Faliújság
+summary: Az iskola vagy a tanárok által a tanulónak kitett közleményeket adja, érvényességi idővel.
+why:
+  text: A közlemények nem az üzenetek között jönnek, ezért a kliensek külön kérik le és mutatják őket.
+  origin: our-reading
+quirks:
+  - Az app-legacy, a bru02-kreten, a folio, a novynaplo és a tinta kódjában `events` a neve.
+  - A micr0softstore-kreten és a tinta-naplo `TartalomText` mezőt is keres a `Tartalom` mellett; a többi kliens ilyet nem olvas.
+  - Kezdő napot csak a firka, a grafit, a kr-ta-api-try, a kreten-desktop és a micr0softstore-kreten küld vagy küldhet, a többi kliens szűrés nélkül kérdez. Nem ismert, hogy a szerver figyelembe veszi-e.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
+    effect: read
+    params:
+      - name: datumTol
+        in: query
+        required: false
+      - name: datumIg
+        in: query
+        required: false
+    response: MobilFaliujsagElem[]
     errors: []
 usage:
   - app: app-legacy
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Szinkronizáláskor tölti le a faliújság elemeit.
     evidence:
       - file: refilc_kreta_api/lib/client/api.dart
         line: 108
+      - file: refilc_kreta_api/lib/providers/event_provider.dart
+        line: 48
   - app: bru02-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `EventProvider` osztálya tölti le és tárolja el a faliújság elemeit.
     evidence:
       - file: lib/client/api.dart
         line: 54
+      - file: lib/providers/event_provider.dart
+        line: 42
   - app: chalkbot
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: Csak a cím szerepel a kódban, semmi nem hívja.
     evidence:
       - file: utils/commonEndpoints.json
         line: 4
   - app: e-kreta-hun0r
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `getNoticeBoardItems` függvénye kéri le, paraméter nélkül.
     evidence:
       - file: e_kreta/api/kreta_api.py
         line: 211
       - file: e_kreta/api/kreta_api.py
         line: 214
   - app: e-kreta-hun0r-2-0
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `get_noticeboard_items` függvénye kéri le.
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 289
+      - file: src/kreta/mobile/endpoints.py
+        line: 287
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A szolgáltatás függvénye a kérés előtt hibát dob, a hívója pedig ki van kommentezve.
     evidence:
       - file: src/app/_services/kreta-v3.service.ts
         line: 55
   - app: firka
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az értesítések összeállításakor kéri le a feljegyzésekkel együtt.
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 44
+      - file: firka/lib/api/client/kreta_client.dart
+        line: 662
+      - file: firka/lib/services/notification_diff_service.dart
+        line: 258
   - app: folio
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Szinkronizáláskor tölti le a faliújság elemeit.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 121
+      - file: folio_kreta_api/lib/providers/event_provider.dart
+        line: 48
   - app: grafit
     method: GET
-    state: unchecked
+    state: called
+    how: Szinkronizáláskor kéri le, az előző szinkronizálás napjától.
     evidence:
       - file: app/src/main/java/hu/grafit/data/KretaSync.kt
         line: 192
   - app: kr-ta-api-try
     method: GET
-    state: unchecked
+    state: called
+    how: A saját webes felületének szervere kéri le, a felületről kapott dátumokkal.
     evidence:
       - file: server.js
         line: 242
+      - file: server.js
+        line: 404
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `GetNoticeBoardItems` függvénye kéri le.
     evidence:
       - file: MobileApi.cs
         line: 135
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `getNoticeBoardItems` függvénye kéri le.
     evidence:
       - file: src/api.ts
         line: 62
+      - file: src/lib/MobileApiV3.ts
+        line: 404
   - app: kreten-desktop
     method: GET
-    state: unchecked
+    state: called
+    how: Szinkronizáláskor kéri le a feljegyzésekkel együtt.
     evidence:
       - file: crates/kreten-core/src/sync.rs
         line: 98
+      - file: crates/kreten-core/src/sync.rs
+        line: 173
   - app: micr0softstore-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az iskolai közlemények oldala kéri le a feljegyzésekkel együtt.
     evidence:
       - file: kreta_utils.py
         line: 77
+      - file: app.py
+        line: 363
   - app: novynaplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Szinkronizáláskor kéri le a faliújság elemeit.
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 36
+      - file: lib/API/requestHandler.dart
+        line: 736
   - app: pala
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Csak a böngészőbővítmény kéri le; a többi kliensben csak a cím van meg.
     evidence:
       - file: lib/api/api.dart
         line: 139
+      - file: extension/shared/kreta_api.js
+        line: 1237
   - app: radir
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az iskolai adatok frissítésekor kéri le.
     evidence:
       - file: RadirKit/Sources/RadirKit/Messaging/Messaging.swift
         line: 205
+      - file: Radir/App/SchoolModel.swift
+        line: 43
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Szinkronizáláskor tölti le a faliújság elemeit.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 179
+      - file: folio_kreta_api/lib/providers/event_provider.dart
+        line: 49
   - app: tinta-naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az üzenetek listájához kéri le.
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 45
+      - file: lib/services/kreta_client.dart
+        line: 2060
   - app: uzenofuzet
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az MCP-kiszolgáló `kreta_announcements` eszköze kéri le.
     evidence:
       - file: core/src/mcp/kretaTools.ts
         line: 237
+      - file: core/src/mcp/kretaTools.ts
+        line: 170
 sources:
   - ekreta-api-2023
   - ekreta-docs-v3

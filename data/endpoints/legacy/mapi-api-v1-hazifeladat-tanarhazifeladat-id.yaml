@@ -3,30 +3,38 @@ group: legacy
 host: school
 path: /mapi/api/v1/HaziFeladat/TanarHaziFeladat/{}
 address: confirmed
-quirks: []
+quirks:
+  - Régi, `mapi` néven ismert cím az iskola saját szerverén (`<intézménykód>.e-kreta.hu`).
+  - A Radír leírása szerint a régi v1/v2 címeket (`/idp/api/v1/Token`, `/mapi/api/v1/…`) az IdP és az `/ellenorzo/V3/Sajat/` címek váltották fel.
+  - Az azonosító az órarendi elem `TeacherHomeworkId` mezője.
+  - Az Arisztokréta jegyzete szerint a szerver néha HTML hibaoldalt küld JSON helyett.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
       - name: id
         in: path
         required: true
+        note: Az órarendi elem `TeacherHomeworkId` mezője.
+    response: legacy.TanarHazi
     errors: []
 usage:
   - app: atlantisz
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: index.js
         line: 245
+    how: A `/kreta/tanarihazifeladat/` útvonalon továbbítja.
   - app: e-kreta-cli
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: src/assignments.js
         line: 43
+    how: A házi feladatok kiírásához kéri le az órák házijait.
   - app: efilc
     method: unknown
     state: unchecked
@@ -34,29 +42,42 @@ usage:
       - file: lib.php
         line: 548
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
     evidence:
+      - file: src/app/_models/user.ts
+        line: 749
       - file: src/app/_services/kreta.service.ts
         line: 554
       - file: src/app/_services/kreta.service.ts
         line: 595
+    how: A `getTeacherHomeworks` függvény létezik, de egyetlen képernyő, útvonal vagy ütemezett feladat sem hívja. A házi feladatok lapja a v3 címeket használja.
   - app: kreta-api-python
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: kreta_api.py
         line: 27
+    how: "Könyvtár: a nyilvános `get_homework_teacher` függvény kéri le."
   - app: neo-naplo
     method: GET
-    state: unchecked
+    state: defined-only
     evidence:
       - file: app/KretaApi.php
         line: 412
+    how: A `getTeacherHomeWork` függvény létezik, de egyetlen képernyő, útvonal vagy ütemezett feladat sem hívja. A Neo Napló felülete és az értesítője ezt nem használja.
   - app: szivacs-naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
+      - file: lib/Helpers/HomeworkHelper.dart
+        line: 19
       - file: lib/Helpers/RequestHelper.dart
         line: 103
+    how: A `getHomeworkByTeacher` kéri le a házit.
 sources: []
+title: Tanári házi feladat
+summary: "A tanár által kiadott házi feladat részletei: szöveg, határidő, óra, tantárgy."
+why:
+  text: Az Atlantisz-Proxy, az e-kreta-cli és a Szivacs Napló az órarendben látott `TeacherHomeworkId` alapján ebből mutatja a házi szövegét.
+  origin: our-reading

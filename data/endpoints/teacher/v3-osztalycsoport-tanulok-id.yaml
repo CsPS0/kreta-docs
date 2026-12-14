@@ -3,22 +3,35 @@ group: teacher
 host: school
 path: /naplo/V3/OsztalyCsoport/Tanulok/{}
 address: confirmed
-quirks: []
+quirks:
+  - Csak a kreta.js ismeri; nincs olyan alkalmazás a gyűjteményben, ami meghívja.
+  - Személyes adatokat ad (születési dátum, anyja neve, gondviselők elérhetősége), ezért a minta kitalált.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
       - name: id
         in: path
         required: true
+        note: A tanuló azonosítója (TanuloId).
+    response: teacher.TanuloReszletek
+    responseNote: A kreta.js egyetlen elemet olvas.
     errors: []
 usage:
   - app: kreta-js
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: src/api.ts
         line: 143
+      - file: src/lib/NaploApiV3.ts
+        line: 426
+    how: "Könyvtár: a `getStudent` metódus hívja."
 sources: []
+title: Tanuló adatlapja
+summary: Egy tanuló nevét, születési idejét, anyja nevét, csoportjait és gondviselőit adja az azonosítója alapján.
+why:
+  text: A szerzők nem írják le, miért.
+  origin: our-reading

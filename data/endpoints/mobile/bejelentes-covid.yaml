@@ -3,44 +3,63 @@ group: mobile
 host: school
 path: /ellenorzo/v3/Bejelentes/Covid
 address: confirmed
-quirks: []
+title: Covid-fertőzés bejelentése
+summary: A bejelentkezett felhasználó nevében jelzi a fertőzöttséget, adatok megadása nélkül.
+why:
+  text: A könyvtárak a mobilalkalmazás API-ját képezik le, ezért ez is benne van. Nem ismert, hogy ma is működik-e.
+  origin: our-reading
+quirks:
+  - Nincs a kérésnek törzse, így egyetlen hívás is bejelentésnek számíthat. Próbának se hívd valódi fiókkal.
+  - A micr0softstore-kreten kódjában megvan a küldés, de semmi nem hívja.
 reviewed: false
 verified: null
 operations:
   - method: POST
-    effect: unknown
+    effect: write
     params: []
+    responseNote: Nem ismert; egyik kliens sem olvas ki belőle adatot.
     errors: []
 usage:
   - app: e-kreta-hun0r
     method: POST
-    state: unchecked
+    state: called
+    how: A könyvtár `postCovidForm` függvénye küldi el, törzs nélkül.
     evidence:
       - file: e_kreta/api/kreta_api.py
         line: 275
   - app: e-kreta-hun0r-2-0
     method: POST
-    state: unchecked
+    state: called
+    how: A könyvtár `post_covid_form` függvénye küldi el, törzs nélkül.
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 415
+      - file: src/kreta/mobile/endpoints.py
+        line: 413
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A könyvtár `postCovidForm` függvénye küldi el, törzs nélkül.
     evidence:
       - file: MobileApi.cs
         line: 218
   - app: kreta-js
     method: POST
-    state: unchecked
+    state: called
+    how: A könyvtár `postCovidReport` függvénye küldi el, törzs nélkül.
     evidence:
       - file: src/api.ts
         line: 72
+      - file: src/lib/MobileApiV3.ts
+        line: 579
   - app: micr0softstore-kreten
-    method: unknown
-    state: unchecked
+    method: POST
+    state: defined-only
+    how: A `submit_covid_form` függvény elküldené, de semmi nem hívja.
     evidence:
       - file: kreta_utils.py
         line: 95
+      - file: kreta_utils.py
+        line: 490
 sources:
   - nzx

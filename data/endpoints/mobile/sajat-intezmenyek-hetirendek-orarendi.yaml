@@ -2,76 +2,119 @@ id: mobile/sajat-intezmenyek-hetirendek-orarendi
 group: mobile
 host: school
 path: /ellenorzo/v3/sajat/Intezmenyek/Hetirendek/Orarendi
-address: assumed
-quirks: []
+address: confirmed
+title: A és B hetek
+summary: A megadott időszak heteit adja a tanévbeli sorszámukkal és a hetirendjükkel.
+why:
+  text: Ahol kéthetes órarend van, ebből derül ki, hogy A vagy B hét következik.
+  origin: our-reading
+quirks:
+  - "A két paraméter neve itt más, mint a többi listánál: `orarendElemKezdoNapDatuma` és `orarendElemVegNapDatuma`."
+  - A hetek nevét az iskola adja meg. A pala megjegyzése szerint a `Minden héten` az alapérték, amikor nincs váltakozó hét; ilyenkor a pala nem ír ki semmit.
+  - Az e-kreta-hun0r dátum nélkül kérdez. Nem ismert, hogy a szerver ezt elfogadja-e.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
+    effect: read
+    params:
+      - name: orarendElemKezdoNapDatuma
+        in: query
+        required: unknown
+        note: A legtöbben `yyyy-MM-dd` alakban küldik, a kreta-api és a pala időponttal, a tinta UTC-ben.
+      - name: orarendElemVegNapDatuma
+        in: query
+        required: unknown
+    response: MobilHetirend[]
     errors: []
 usage:
   - app: e-kreta-hun0r
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `getTimeTableWeeks` függvénye kéri le, dátum nélkül.
     evidence:
       - file: e_kreta/api/kreta_api.py
         line: 254
       - file: e_kreta/api/kreta_api.py
         line: 257
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `GetTimeTableWeeks` függvénye kéri le, kezdő és záró nappal.
     evidence:
       - file: MobileApi.cs
         line: 195
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `getTimeTableWeeks` függvénye kéri le, kezdő és záró nappal.
     evidence:
       - file: src/api.ts
         line: 69
+      - file: src/lib/MobileApiV3.ts
+        line: 503
   - app: micr0softstore-kreten
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A `get_timetable_weeks` függvény lekérné, de semmi nem hívja.
     evidence:
       - file: kreta_utils.py
         line: 99
+      - file: kreta_utils.py
+        line: 463
   - app: novynaplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: Csak a cím szerepel a kódban, semmi nem hívja.
     evidence:
       - file: lib/API/apiEndpoints.dart
         line: 45
   - app: pala
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A megnyitott hétre kéri le, hogy kiírja, A vagy B hét van-e. Ha nem sikerül, az órarend nélküle is megjelenik.
     evidence:
       - file: extension/shared/kreta_api.js
         line: 1239
       - file: lib/api/api.dart
         line: 150
+      - file: lib/api/client.dart
+        line: 713
+      - file: lib/api/client.dart
+        line: 714
   - app: rm2-vellum-packages
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A megjelenített két hét megnevezéséhez (A vagy B hét) kéri le.
     evidence:
       - file: tinta/backend/app.go
         line: 126
+      - file: tinta/backend/app.go
+        line: 130
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A hét megnevezéséhez (A vagy B hét) kér le két hetet, hétfőtől.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 194
       - file: folio_kreta_api/lib/models/school_calendar.dart
         line: 73
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 58
+      - file: folio_kreta_api/lib/providers/school_calendar_provider.dart
+        line: 58
+      - file: folio_kreta_api/lib/providers/school_calendar_provider.dart
+        line: 210
   - app: uzenofuzet
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A `kreta_week_schedule` eszköz kéri le, alapból 7 nappal ezelőttől 14 nappal későbbig.
     evidence:
       - file: core/src/mcp/kretaTools.ts
         line: 277
+      - file: core/src/mcp/kretaTools.ts
+        line: 197
 sources:
   - ekreta-api-2023
   - nzx

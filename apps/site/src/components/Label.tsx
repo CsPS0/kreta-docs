@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
-import type { Confidence, Method, Operation, Usage } from "@kreta-docs/schema";
+import type { Confidence, HistoryEvent, Method, Operation, Usage } from "@kreta-docs/schema";
 
 type Props =
   | { kind: "method"; value: Method }
   | { kind: "effect"; value: Operation["effect"] }
   | { kind: "confidence"; value: Confidence }
   | { kind: "state"; value: Usage["state"] }
+  | { kind: "history"; value: HistoryEvent["kind"] }
   /** Only an endpoint nobody has reviewed is labelled: {!e.reviewed && <Label kind="review" value={e.reviewed} />} */
   | { kind: "review"; value: false };
 
@@ -41,6 +42,16 @@ const STATE: Record<Usage["state"], Look> = {
   unchecked: { text: "még nem néztük meg", mark: <Round className="border-dashed" /> },
 };
 
+/** A piece of chalk's round end, the two slashes of an address, a phone. */
+const HISTORY: Record<HistoryEvent["kind"], Look> = {
+  kreta: { text: "Kréta", mark: <span className="size-[13px] rounded-full bg-current" /> },
+  api: { text: "API", mark: [0, 1].map((i) => <span key={i} className="h-[15px] w-[3.5px] -skew-x-[20deg] bg-current" />) },
+  app: { text: "Alkalmazás", mark: <span className="h-[17px] w-[11px] rounded-[3px] border-2 border-b-[4px] border-current" /> },
+};
+
+/** The same kinds where they stand for all their entries, as in a filter. */
+export const HISTORY_TOPICS: Record<HistoryEvent["kind"], string> = { kreta: "Kréta", api: "API", app: "Alkalmazások" };
+
 const NOT_REVIEWED: Look = { text: "még nem ellenőrizte ember", tone: "text-soft" };
 
 function lookOf(props: Exclude<Props, { kind: "method" }>): Look {
@@ -48,6 +59,7 @@ function lookOf(props: Exclude<Props, { kind: "method" }>): Look {
     case "effect": return EFFECT[props.value];
     case "confidence": return CONFIDENCE[props.value];
     case "state": return STATE[props.value];
+    case "history": return HISTORY[props.value];
     case "review": return NOT_REVIEWED;
   }
 }
@@ -55,13 +67,18 @@ function lookOf(props: Exclude<Props, { kind: "method" }>): Look {
 /** The words of a label alone, for places that hold only text, such as an <option>. */
 export const wordsOf = (props: Exclude<Props, { kind: "method" }>): string => lookOf(props).text;
 
+/** The drawn mark of a label alone, where its words stand somewhere else. */
+export const Mark = (props: Exclude<Props, { kind: "method" }>) => (
+  <span aria-hidden="true" className="inline-flex flex-none gap-0.5">{lookOf(props).mark}</span>
+);
+
 /** The only place where values from the data become Hungarian words. Group names are in lib/groups.ts. */
 export function Label(props: Props) {
   if (props.kind === "method") return <MethodBox method={props.value} />;
   const { text, mark, tone = "" } = lookOf(props);
   return (
     <span className={`inline-flex items-center gap-[.45rem] text-small ${tone}`}>
-      {mark && <span aria-hidden="true" className="inline-flex flex-none gap-0.5">{mark}</span>}
+      {mark && <Mark {...props} />}
       {text}
     </span>
   );

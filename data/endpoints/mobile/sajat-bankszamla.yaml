@@ -2,23 +2,48 @@ id: mobile/sajat-bankszamla
 group: mobile
 host: school
 path: /ellenorzo/v3/sajat/Bankszamla
-address: assumed
-quirks: []
+address: confirmed
+title: Tanuló bankszámlája
+summary: A tanulóhoz tartozó bankszámla adatait menti el vagy törli.
+why:
+  text: A kliensek a profiloldalon engedik szerkeszteni a számlát. Lekérdezni nem itt, hanem a tanuló adatlapján lehet.
+  origin: our-reading
+quirks:
+  - A folio, a kreten-desktop, a micr0softstore-kreten és a tinta is figyeli az adatlap `Bankszamla.IsReadOnly` mezőjét; ha igaz, a számla nem módosítható.
+  - A folio és a tinta a `SzamlavezetoBank` mezőt nem küldi. Nem ismert, hogy a szerver megköveteli-e.
+  - Az e-kreta-hun0r a mentésnél nem JSON-t küld, ezért az ő kérése valószínűleg nem működik.
 reviewed: false
 verified: null
 operations:
   - method: DELETE
-    effect: unknown
+    effect: write
     params: []
+    responseNote: Nem ismert; egyik kliens sem olvas ki belőle adatot.
     errors: []
   - method: POST
-    effect: unknown
-    params: []
+    effect: write
+    params:
+      - name: BankszamlaSzam
+        in: body
+        required: unknown
+      - name: BankszamlaTulajdonosNeve
+        in: body
+        required: unknown
+      - name: BankszamlaTulajdonosTipusId
+        in: body
+        required: unknown
+        note: Szám, a tulajdonos típusa.
+      - name: SzamlavezetoBank
+        in: body
+        required: unknown
+        note: A bank neve. Két alkalmazás nem küldi.
+    responseNote: Nem ismert; egyik kliens sem olvas ki belőle adatot.
     errors: []
 usage:
   - app: e-kreta-hun0r
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A könyvtár `postBankAccountNumber` függvénye rögzítené a számlát, de JSON helyett egy Kotlin-objektum szövegét küldi, a `deleteBankAccountNumber` pedig DELETE kéréssel törli.
     evidence:
       - file: e_kreta/api/kreta_api.py
         line: 72
@@ -29,55 +54,90 @@ usage:
       - file: e_kreta/api/kreta_api.py
         line: 264
   - app: e-kreta-hun0r-2-0
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A könyvtár `post_bank_account_number` függvénye rögzíti a számlát JSON-ban, a `delete_bank_account_number` pedig DELETE kéréssel törli.
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 40
       - file: src/kreta/mobile/endpoints.py
         line: 392
+      - file: src/kreta/mobile/endpoints.py
+        line: 38
+      - file: src/kreta/mobile/endpoints.py
+        line: 390
   - app: folio
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A profil képernyőről menti a számlát, a `SzamlavezetoBank` mező nélkül; törölni DELETE kéréssel lehet.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 140
+      - file: folio_mobile_ui/lib/screens/settings/profile_screen.dart
+        line: 240
+      - file: folio_mobile_ui/lib/screens/settings/profile_screen.dart
+        line: 216
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A könyvtár `postBankAccountNumber` függvénye rögzíti a számlát JSON-ban, a `deleteBankAccountNumber` pedig DELETE kéréssel törli.
     evidence:
       - file: MobileApi.cs
         line: 25
       - file: MobileApi.cs
         line: 206
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A könyvtár `postBankAccountNumber` függvénye rögzíti a számlát JSON-ban, a `deleteBankAccountNumber` pedig DELETE kéréssel törli.
     evidence:
       - file: src/api.ts
         line: 43
       - file: src/api.ts
         line: 70
+      - file: src/lib/MobileApiV3.ts
+        line: 77
+      - file: src/lib/MobileApiV3.ts
+        line: 552
   - app: kreten-desktop
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A profiloldalról menti a számlát JSON-ban, törölni DELETE kéréssel lehet. Előtte megnézi az adatlapon, módosítható-e.
     evidence:
       - file: crates/kreten-core/src/lib.rs
         line: 311
       - file: crates/kreten-core/src/lib.rs
         line: 324
+      - file: src/pages.tsx
+        line: 2029
+      - file: src/pages.tsx
+        line: 1731
   - app: micr0softstore-kreten
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A profiloldalról menti a számlát JSON-ban, törölni DELETE kéréssel lehet. Előtte megnézi az adatlapon, módosítható-e.
     evidence:
       - file: kreta_utils.py
         line: 93
+      - file: kreta_utils.py
+        line: 483
+      - file: app.py
+        line: 346
+      - file: kreta_utils.py
+        line: 473
+      - file: app.py
+        line: 350
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A profil képernyőről menti a számlát, a `SzamlavezetoBank` mező nélkül; törölni DELETE kéréssel lehet.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 210
+      - file: folio_mobile_ui/lib/screens/settings/profile_screen.dart
+        line: 242
+      - file: folio_mobile_ui/lib/screens/settings/profile_screen.dart
+        line: 218
 sources:
   - ekreta-api-2023
   - nzx
