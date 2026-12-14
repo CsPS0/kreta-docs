@@ -42,9 +42,11 @@ add:
   - {"app":"ekreta-rs","group":"idp","host":"idp.e-kreta.hu","path":"/Account/Login","method":"GET","file":"src/account.rs","line":206,"baseFile":"src/account.rs","baseLine":207}
   - {"app":"ekreta-rs","group":"idp","host":"idp.e-kreta.hu","path":"/account/login","method":"POST","file":"src/account.rs","line":235,"baseFile":"src/endpoints.rs","baseLine":60}
   - {"app":"ekreta-rs","group":"idp","host":"idp.e-kreta.hu","path":"/connect/authorize/callback","method":"GET","file":"src/account.rs","line":249,"baseFile":"src/endpoints.rs","baseLine":60}
-  - {"app":"ekreta-rs","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kommunikacio/postaladaelemek/beerkezett","method":"GET","file":"src/endpoints/messages.rs","line":63,"baseFile":"src/endpoints.rs","baseLine":61}
-  - {"app":"ekreta-rs","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kommunikacio/postaladaelemek/elkuldott","method":"GET","file":"src/endpoints/messages.rs","line":63,"baseFile":"src/endpoints.rs","baseLine":61}
-  - {"app":"ekreta-rs","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kommunikacio/postaladaelemek/torolt","method":"GET","file":"src/endpoints/messages.rs","line":63,"baseFile":"src/endpoints.rs","baseLine":61}
+  - {"app":"ekreta-rs","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kommunikacio/postaladaelemek/beerkezett","method":"GET","file":"src/account.rs","line":124,"baseFile":"src/endpoints/messages.rs","baseLine":63}
+  - {"app":"ekreta-rs","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kommunikacio/postaladaelemek/elkuldott","method":"GET","file":"src/account.rs","line":124,"baseFile":"src/endpoints/messages.rs","baseLine":63}
+  - {"app":"ekreta-rs","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kommunikacio/postaladaelemek/torolt","method":"GET","file":"src/account.rs","line":124,"baseFile":"src/endpoints/messages.rs","baseLine":63}
+  - {"app":"ekreta-rs","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kommunikacio/postaladaelemek/{}","method":"GET","file":"src/account.rs","line":113,"baseFile":"src/endpoints/messages.rs","baseLine":25}
+  - {"app":"ekreta-rs","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/dokumentumok/uzenetek/{}","method":"GET","file":"src/account.rs","line":139,"baseFile":"src/endpoints/messages.rs","baseLine":137}
   - {"app":"ellenorzo","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kreta/alkalmazottak/tanar","method":"GET","file":"src/app/_services/administration.service.ts","line":60,"baseFile":"src/app/_services/administration.service.ts","baseLine":49}
   - {"app":"ellenorzo","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kreta/alkalmazottak/oszalyfonok","method":"GET","file":"src/app/_services/administration.service.ts","line":61,"baseFile":"src/app/_services/administration.service.ts","baseLine":49}
   - {"app":"ellenorzo","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kreta/alkalmazottak/igazgatosag","method":"GET","file":"src/app/_services/administration.service.ts","line":62,"baseFile":"src/app/_services/administration.service.ts","baseLine":49}
@@ -410,7 +412,6 @@ ignore:
   - {"app":"e-kreta-hun0r-2-0","file":"src/kreta/idp/login.py","line":22,"reason":"The callback path is only the ReturnUrl form field of the login post here; the line is evidence of /Account/Login."}
   - {"app":"e-kreta-hun0r-2-0","file":"src/kreta/mobile/endpoints.py","line":326,"reason":"the line is evidence of /ellenorzo/v3/Intezmenyek/TanevRendjeElemek, not of sajat-intezmenyek-tanevrendjeelemek"}
   - {"app":"e-kreta-hun0r-2-0","file":"src/kreta/mobile/endpoints.py","line":370,"reason":"the line is evidence of /ellenorzo/v3/Intezmenyek/Hetirendek/Orarendi, not of sajat-intezmenyek-hetirendek-orarendi"}
-  - {"app":"ekreta-rs","file":"src/endpoints/messages.rs","line":63,"reason":"the line is evidence of /api/v1/kommunikacio/postaladaelemek/torolt, not of kommunikacio-postaladaelemek-id"}
   - {"app":"ekreta-rs","file":"src/endpoints/token.rs","line":39,"reason":"The callback path is only the ReturnUrl value of the login page here; the line is evidence of /Account/Login."}
   - {"app":"ellenorzo","file":"src/app/_services/administration.service.ts","line":72,"reason":"The code requests the form with the id appended; the extractor reads the map entry without it."}
   - {"app":"ellenorzo","file":"src/app/_services/administration.service.ts","line":73,"reason":"The code requests the form with the id appended; the extractor reads the map entry without it."}
@@ -431,8 +432,8 @@ ignore:
   - {"app":"kreta-tui","file":"src/api/client.rs","line":193,"reason":"the line is evidence of /dktapi/intezmenyek/tanulok/oraifeladatok/beadasok/id/fajlok/id, not of intezmenyek-tanulok-id-beadasok-id-fajlok-id"}
   - {"app":"kreta-tui","file":"src/api/client.rs","line":257,"reason":"A manual test at the end of the client, not part of the app; the real requests are the ones the audit lists."}
   - {"app":"kreta-tui","file":"src/api/client.rs","line":263,"reason":"A manual test at the end of the client, not part of the app; the real requests are the ones the audit lists."}
-  - {"app":"kreta-tui","file":"src/app.rs","line":1051,"reason":"the line is evidence of /dktapi/intezmenyek/tanulok/oraifeladatok/id/fajlok/id, not of intezmenyek-tanulok-id-id-fajlok-id"}
-  - {"app":"kreta-tui","file":"src/app.rs","line":1052,"reason":"the line is evidence of /dktapi/intezmenyek/tanulok/oraifeladatok/beadasok/id/fajlok/id, not of intezmenyek-tanulok-id-beadasok-id-fajlok-id"}
+  - {"app":"kreta-tui","file":"src/app.rs","line":1051,"reason":"the line builds an address prefix only; the request goes to the /url endpoint"}
+  - {"app":"kreta-tui","file":"src/app.rs","line":1052,"reason":"the line builds an address prefix only; the request goes to the /url endpoint"}
   - {"app":"kreten-desktop","file":"crates/kreten-core/src/auth.rs","line":66,"reason":"The callback path is only inside the ReturnUrl parameter of the login page here; the line is evidence of /Account/Login."}
   - {"app":"micr0softstore-kreten","file":"kreta_utils.py","line":136,"reason":"The callback path is only the ReturnUrl value of the login page here; the line is evidence of /Account/Login."}
   - {"app":"naplo","file":"src/app/_services/kreta-eugy.service.ts","line":65,"reason":"The code requests the form with the id appended; the extractor reads the map entry without it."}

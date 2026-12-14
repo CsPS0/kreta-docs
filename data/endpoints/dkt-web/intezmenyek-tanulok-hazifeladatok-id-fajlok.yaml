@@ -45,7 +45,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "Nyilvános könyvtári metódus: A feladat fájljainak listája (api.assignmentFiles, files.ts:12)."
+    how: "Nyilvános könyvtári metódus: a feladat fájljainak listája (api.assignmentFiles, files.ts:12)."
     evidence:
       - file: src/dkt/endpoints.ts
         line: 35

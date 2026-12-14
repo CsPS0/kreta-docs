@@ -112,7 +112,7 @@ usage:
   - app: webkreta
     method: POST
     state: called
-    how: "Nyilvános könyvtári metódus: A globális tananyagok egy oldalának lekérése (materials.query.ts:68)."
+    how: "Nyilvános könyvtári metódus: a globális tananyagok egy oldalának lekérése (materials.query.ts:68)."
     evidence:
       - file: src/dkt/endpoints.ts
         line: 33

@@ -51,7 +51,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "Nyilvános könyvtári metódus: A feladat fájljának letöltése (api.downloadAssignmentFile): előbb a linket kéri, aztán azt (files.ts:35)."
+    how: "Nyilvános könyvtári metódus: a feladat fájljának letöltése (api.downloadAssignmentFile): előbb a linket kéri, aztán azt (files.ts:35)."
     evidence:
       - file: src/dkt/endpoints.ts
         line: 40

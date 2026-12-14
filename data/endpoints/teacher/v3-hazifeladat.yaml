@@ -3,25 +3,54 @@ group: teacher
 host: school
 path: /naplo/V3/HaziFeladat
 address: confirmed
-quirks: []
+quirks:
+  - A weboldal szerint a szerver az órát a pontos kezdési időpontjából (`OraDatum`) keresi meg; a nap éjfelére, ami nem óra, 404 jön (`Az óra vagy az órához tartozó tanár nem található`). A weboldal saját hibaüzenete szerint a Kréta csak naplózott órához enged házi feladatot kiadni, ezért csak a csoport legutóbbi naplózott órájához ad ki házit. Hogy naplózatlan órára is ez a válasz, nem bizonyított.
+  - A válasz egész szám, a házi azonosítója.
 reviewed: false
 verified: null
 operations:
   - method: POST
-    effect: unknown
-    params: []
-    errors: []
+    effect: write
+    params:
+      - name: OsztalyCsoportId
+        in: body
+        required: unknown
+      - name: TantargyId
+        in: body
+        required: unknown
+      - name: OraDatum
+        in: body
+        required: unknown
+        note: Az óra kezdete, ahogy az órarendben áll.
+      - name: HataridoDatuma
+        in: body
+        required: unknown
+      - name: Szoveg
+        in: body
+        required: unknown
+    responseNote: "Egész szám: az új házi feladat azonosítója (a kreta.js és a weboldal egyaránt így olvassa)."
+    errors:
+      - 404, ha az `OraDatum` nem egy óra kezdete (a weboldal szerint a nap éjfelére ezt kapja).
 usage:
   - app: kreta-js
     method: POST
-    state: unchecked
+    state: called
     evidence:
       - file: src/api.ts
         line: 100
+      - file: src/lib/NaploApiV3.ts
+        line: 97
+    how: "Könyvtár: a `postHomework` metódus hívja."
   - app: weboldal
     method: POST
-    state: unchecked
+    state: called
     evidence:
       - file: tanar/kreta_tanar/providers/kreta.py
         line: 385
+    how: A házi kiadása a csoport legutóbbi naplózott órájához megy.
 sources: []
+title: Házi feladat kiadása
+summary: Új házi feladatot ad ki egy órához, és az új házi azonosítóját adja vissza.
+why:
+  text: A weboldal és a kreta.js így adja ki a házi feladatot az osztálynak.
+  origin: our-reading

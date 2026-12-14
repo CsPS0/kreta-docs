@@ -3,25 +3,42 @@ group: teacher
 host: school
 path: /naplo/V3/Tanar/Beallitasok
 address: confirmed
-quirks: []
+quirks:
+  - A kreta.js írásnál csak az `ElozoOranHianyzoAjanlasa` mezőt küldi; olvasásnál a számonkérési korlátot és a korlátozott típusokat is megkapja.
+  - Csak a kreta.js ismeri; nincs olyan alkalmazás a gyűjteményben, ami meghívja.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    response: teacher.Beallitasok
     errors: []
   - method: POST
-    effect: unknown
-    params: []
+    effect: write
+    params:
+      - name: ElozoOranHianyzoAjanlasa
+        in: body
+        required: unknown
+    responseNote: A kreta.js nem olvassa a választ.
     errors: []
 usage:
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: src/api.ts
         line: 89
       - file: src/api.ts
         line: 103
+      - file: src/lib/NaploApiV3.ts
+        line: 504
+      - file: src/lib/NaploApiV3.ts
+        line: 516
+    how: "Könyvtár: a `getSettings` (GET) és a `postSettings` (POST) metódus hívja."
 sources: []
+title: Tanári beállítások
+summary: A tanár naplózási beállításait adja (az előző órán hiányzók jelölésének javaslata, napi számonkérési korlát), és az előző órán hiányzók javaslatának beállítását módosítja.
+why:
+  text: A szerzők nem írják le, miért.
+  origin: our-reading

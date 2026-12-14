@@ -9,7 +9,7 @@ why:
   text: A mobilalkalmazások ebből töltik fel a tantárgylistát (Grafit, kreten-desktop; a Firka és a tinta-naplo kódja is tartalmazza).
   origin: our-reading
 quirks:
-  - A webkreta ugyanezt az útvonalat nem az iskola címén, hanem a bff/url alapcímén kéri (workspaces.ts:16); a sémában egy útvonal csak egy gazdagéphez tartozhat, ezért ez a végpont a mobilalkalmazások címét írja le. A források nem mondják, hogy a két cím ugyanazt adja-e.
+  - A webkreta ugyanezt az útvonalat nem az iskola címén, hanem a bff/url alapcímén kéri (workspaces.ts:16); ez a leírás a mobilalkalmazások címére vonatkozik. A források nem mondják, hogy a két cím ugyanazt adja-e.
   - "A tipusId 0 értékű elemek a nem törölt munkaterek: a Grafit csak ezeket mutatja."
 reviewed: false
 verified: null
@@ -59,7 +59,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "Nyilvános könyvtári metódus: A munkaterek listája (api.workspaces), de nem az iskola címén, hanem a bff/url alapcímén (workspaces.ts:16); az archivált és a kalkulált munkaterek külön útvonalról érkeznek."
+    how: "Nyilvános könyvtári metódus: a munkaterek listája (api.workspaces), de nem az iskola címén, hanem a bff/url alapcímén (workspaces.ts:16); az archivált és a kalkulált munkaterek külön útvonalról érkeznek."
     evidence:
       - file: src/dkt/endpoints.ts
         line: 18

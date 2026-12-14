@@ -3,25 +3,36 @@ group: teacher
 host: school
 path: /naplo/V3/Tanar/Profil
 address: confirmed
-quirks: []
+quirks:
+  - A kreta.js alapból a `hu.ekreta.teacher/1.0.5/Android/0/0` User-Agent fejlécet küldi; hogy a szerver ezt várja-e, nem ismert.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    response: teacher.TanarProfilV3
     errors: []
 usage:
   - app: kreta-js
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: src/api.ts
         line: 86
+      - file: src/lib/NaploApiV3.ts
+        line: 493
+    how: "Könyvtár: a `getProfile` metódus hívja."
   - app: weboldal
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: tanar/kreta_tanar/providers/kreta.py
         line: 149
+    how: A tanár nevét és iskolájának nevét veszi belőle a felület fejléce.
 sources: []
+title: Tanár profilja (v3)
+summary: A bejelentkezett tanár nevét, intézményét, feladatellátási helyét és elérhetőségeit adja.
+why:
+  text: A kliensek ebből írják ki, ki van bejelentkezve, és hová tartozik.
+  origin: our-reading

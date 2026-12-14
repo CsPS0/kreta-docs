@@ -1,0 +1,58 @@
+- name: config.Beallitasok
+  fields:
+    - name: GlobalMobileApiUrlDEV
+      type: string?
+    - name: GlobalMobileApiUrlTEST
+      type: string?
+    - name: GlobalMobileApiUrlUAT
+      type: string?
+    - name: GlobalMobileApiUrlPROD
+      type: string
+      note: A beállításfájlban megadott globális mobil szolgáltatás címe (a kreta.js ezt olvassa).
+  sample:
+    GlobalMobileApiUrlUAT: https://example.invalid
+    GlobalMobileApiUrlPROD: https://example.invalid
+- name: config.TiltottVerzio
+  fields:
+    - name: MobileBuildVersions
+      type: string
+    - name: Platform
+      type: string
+  sample:
+    MobileBuildVersions: 2.6.2.2018092801
+    Platform: Android
+- name: config.VerzioInfo
+  fields:
+    - name: LatestVersion
+      type: integer
+    - name: MinimumSupportedVersion
+      type: integer
+    - name: BlacklistPlatformByMobileBuildVersion
+      type: config.TiltottVerzio[]
+    - name: GDPRLink
+      type: string
+    - name: GDPRUpdateDate
+      type: datetime
+    - name: AndroidMobileStoreUrl
+      type: string
+    - name: IOSMobileStoreUrl
+      type: string
+    - name: AndroidMobileTeacherStoreUrl
+      type: string
+    - name: IOSMobileTeacherStoreUrl
+      type: string
+    - name: MinimumSupportedClientBuildNumber
+      type: string
+  sample:
+    LatestVersion: 0
+    MinimumSupportedVersion: 5
+    BlacklistPlatformByMobileBuildVersion:
+      - MobileBuildVersions: 2.6.2.2018092801
+        Platform: Android
+    GDPRLink: https://example.invalid/gdpr
+    GDPRUpdateDate: 2018-08-20T21:00:00Z
+    AndroidMobileStoreUrl: market://details?id=example
+    IOSMobileStoreUrl: itms-apps://example.invalid
+    AndroidMobileTeacherStoreUrl: market://details?id=example
+    IOSMobileTeacherStoreUrl: itms-apps://example.invalid
+    MinimumSupportedClientBuildNumber: "2020012004"

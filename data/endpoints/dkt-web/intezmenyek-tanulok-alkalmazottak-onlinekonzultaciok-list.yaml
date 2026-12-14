@@ -38,7 +38,7 @@ usage:
   - app: webkreta
     method: POST
     state: called
-    how: "Nyilvános könyvtári metódus: Minden munkatérhez külön kéri le, az eredményt azonosító szerint összevonja (workspaces.ts:25)."
+    how: "Nyilvános könyvtári metódus: minden munkatérhez külön kéri le, az eredményt azonosító szerint összevonja (workspaces.ts:25)."
     evidence:
       - file: src/dkt/endpoints.ts
         line: 21

@@ -3,19 +3,29 @@ group: teacher
 host: school
 path: /naplo/V3/Iskolaor
 address: confirmed
-quirks: []
+quirks:
+  - Csak a kreta.js ismeri; nincs olyan alkalmazás a gyűjteményben, ami meghívja.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    response: teacher.Iskolaor[]
     errors: []
 usage:
   - app: kreta-js
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: src/api.ts
         line: 87
+      - file: src/lib/NaploApiV3.ts
+        line: 185
+    how: "Könyvtár: a `getSchoolGuard` metódus hívja."
 sources: []
+title: Iskolaőrök
+summary: Az intézmény iskolaőreinek nevét, elérhetőségét és feladatellátási helyét adja.
+why:
+  text: A szerzők nem írják le, miért.
+  origin: our-reading

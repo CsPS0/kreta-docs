@@ -626,3 +626,57 @@
     ujUzenetek: []
     utolsoUzenetSzoveg: <p>Köszönöm!</p>
     utolsoModositasIdeje: 2026-03-02T11:00:00
+- name: DktUzenet
+  fields:
+    - name: id
+      type: unknown
+      note: A webkreta szövegként kezeli.
+    - name: alkalmazottNev
+      type: string?
+      note: A feladó neve, ha tanár.
+    - name: tanuloNev
+      type: string?
+      note: A feladó neve, ha tanuló.
+    - name: feladoNev
+      type: string?
+    - name: uzenet
+      type: unknown?
+      note: Lehet objektum (benne szoveg) vagy szöveg; a webkreta mindkettőt elfogadja.
+    - name: szoveg
+      type: string?
+      note: HTML; a webkreta sima szöveggé alakítja.
+    - name: rogzitesIdopontja
+      type: datetime?
+      note: A webkreta ezt olvassa először.
+    - name: letrehozasIdeje
+      type: datetime?
+      note: Tartalék a rogzitesIdopontja helyett.
+    - name: fajlok
+      type: DktUzenetFajl[]?
+  sample:
+    id: 9001
+    alkalmazottNev: Minta Márta
+    tanuloNev: null
+    feladoNev: null
+    uzenet:
+      szoveg: <p>Sziasztok, holnap dolgozat lesz.</p>
+    szoveg: null
+    rogzitesIdopontja: 2026-03-02T10:15:00
+    letrehozasIdeje: null
+    fajlok:
+      - id: 11
+        fajlNev: minta.pdf
+        nev: null
+- name: DktUzenetFajl
+  fields:
+    - name: id
+      type: unknown
+    - name: fajlNev
+      type: string?
+    - name: nev
+      type: string?
+      note: Tartalék a fajlNev helyett.
+  sample:
+    id: 11
+    fajlNev: minta.pdf
+    nev: null

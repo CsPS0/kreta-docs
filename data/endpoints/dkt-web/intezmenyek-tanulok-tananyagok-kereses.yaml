@@ -135,7 +135,7 @@ usage:
   - app: webkreta
     method: POST
     state: called
-    how: "Nyilvános könyvtári metódus: A tananyagok egy oldalának lekérése; a webkreta addig lapoz, amíg a kért darabszám megvan (materials.query.ts:68)."
+    how: "Nyilvános könyvtári metódus: a tananyagok egy oldalának lekérése; a webkreta addig lapoz, amíg a kért darabszám megvan (materials.query.ts:68)."
     evidence:
       - file: src/dkt/endpoints.ts
         line: 32

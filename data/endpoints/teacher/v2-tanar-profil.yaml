@@ -2,20 +2,29 @@ id: teacher/v2-tanar-profil
 group: teacher
 host: school
 path: /Naplo/v2/Tanar/Profil
-address: assumed
-quirks: []
+address: confirmed
+quirks:
+  - A Napló+ a kódjában megírta a hívást (`getTanarProfil`), de egyetlen képernyő sem használja.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
+    response: teacher.TanarProfilV2
+    responseNote: A v2 válasz egy `Adatcsomag` nevű mezőbe csomagolva érkezik, a kliens ezt bontja ki; a lenti mezők a kicsomagolt tartalomra vonatkoznak.
     errors: []
 usage:
   - app: naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
     evidence:
       - file: src/app/_services/kreta.service.ts
         line: 263
+    how: A szolgáltatás tartalmaz hívást, de az alkalmazás egyetlen oldala sem használja.
 sources: []
+title: Tanár profilja (v2)
+summary: A bejelentkezett tanár azonosítóját, nevét és képét adja.
+why:
+  text: A szerzők nem írják le, miért.
+  origin: our-reading

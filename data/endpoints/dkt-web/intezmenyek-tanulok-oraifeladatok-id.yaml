@@ -26,7 +26,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "Nyilvános könyvtári metódus: Egy feladat lekérdezése azonosító alapján (assignments.ts:49)."
+    how: "Nyilvános könyvtári metódus: egy feladat lekérdezése azonosító alapján (assignments.ts:49)."
     evidence:
       - file: src/dkt/assignments.ts
         line: 49

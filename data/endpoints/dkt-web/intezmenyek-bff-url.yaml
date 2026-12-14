@@ -44,7 +44,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "Nyilvános könyvtári metódus: A belépéskor kéri le az alapcímet, majd ehhez fűzi a DKT-kéréseket (sign-in.ts:28 és :85)."
+    how: "A webkreta könyvtár belső belépési lépése: belépéskor kéri le az alapcímet, majd ehhez fűzi a DKT-kéréseket (sign-in.ts:28 és :85)."
     evidence:
       - file: src/dkt/endpoints.ts
         line: 14

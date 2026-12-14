@@ -28,7 +28,7 @@ usage:
   - app: webkreta
     method: POST
     state: called
-    how: "Nyilvános könyvtári metódus: A nyelvi feladatok listája (assignments.ts:62)."
+    how: "Nyilvános könyvtári metódus: a nyelvi feladatok listája (assignments.ts:62)."
     evidence:
       - file: src/dkt/assignments.ts
         line: 62
