@@ -34,7 +34,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "Nyilvános könyvtári metódus: A tananyag letöltése: előbb a linket kéri, aztán azt (files.ts:23)."
+    how: "Nyilvános könyvtári metódus: a tananyag letöltése: előbb a linket kéri, aztán azt (files.ts:23)."
     evidence:
       - file: src/dkt/endpoints.ts
         line: 46

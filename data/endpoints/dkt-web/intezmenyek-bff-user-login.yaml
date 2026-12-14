@@ -28,7 +28,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "Nyilvános könyvtári metódus: BFF módú belépéskor a bff/url kérése előtt hívja (sign-in.ts:25)."
+    how: "A webkreta könyvtár belső belépési lépése: BFF módú belépéskor a bff/url kérése előtt hívja (sign-in.ts:25)."
     evidence:
       - file: src/dkt/endpoints.ts
         line: 13

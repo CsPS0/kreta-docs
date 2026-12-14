@@ -24,7 +24,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "Nyilvános könyvtári metódus: A modulok listája (api.features, profile.ts:12)."
+    how: "Nyilvános könyvtári metódus: a modulok listája (api.features, profile.ts:12)."
     evidence:
       - file: src/dkt/endpoints.ts
         line: 17

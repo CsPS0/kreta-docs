@@ -23,7 +23,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "Nyilvános könyvtári metódus: A tanárok listája (teachers.ts:7)."
+    how: "Nyilvános könyvtári metódus: a tanárok listája (teachers.ts:7)."
     evidence:
       - file: src/dkt/endpoints.ts
         line: 47

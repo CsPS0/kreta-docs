@@ -24,7 +24,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "Nyilvános könyvtári metódus: Az includeCalculated beállításnál az alap munkaterek mellé ezt is lekéri (workspaces.ts:14)."
+    how: "Nyilvános könyvtári metódus: az includeCalculated beállításnál az alap munkaterek mellé ezt is lekéri (workspaces.ts:14)."
     evidence:
       - file: src/dkt/endpoints.ts
         line: 20
