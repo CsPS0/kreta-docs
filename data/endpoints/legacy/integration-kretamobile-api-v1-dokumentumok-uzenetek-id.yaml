@@ -3,40 +3,60 @@ group: legacy
 host: eugyintezes.e-kreta.hu
 path: /integration-kretamobile-api/v1/dokumentumok/uzenetek/{}
 address: confirmed
-quirks: []
+quirks:
+  - Régi e-ügyintézési üzenetcím (`integration-kretamobile-api`). Az Arisztokréta a régi letöltést az e-ügyintézési API miatt elavultnak jelöli (`kreta.service.ts:1095`); az újabb API címe `/api/v1/kommunikacio/…` (`administration.service.ts:49`).
+  - "A válasz a fájl tartalma, nem JSON: az e-kreta-cli bájtként olvassa. Az Arisztokréta kódja fájlként mentené a telefonra, de azt a függvényt semmi nem hívja."
+  - A Tinta Napló az újabb `/api/v1/dokumentumok/uzenetek/{id}` címet próbálja előbb, ezt a másodikat.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
       - name: id
         in: path
         required: true
+        note: A csatolmány azonosítója (az üzenet `csatolmanyok[].azonosito` mezője).
+    responseNote: A fájl nyers tartalma; a típusát a kliensek az üzenet adataiból (fájlnév) tudják.
     errors: []
 usage:
   - app: e-kreta-cli
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: src/messages.js
         line: 78
+    how: A levelek mentésekor (`messages` parancs) a mellékleteket is letölti.
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
     evidence:
+      - file: src/app/_models/user.ts
+        line: 829
       - file: src/app/_services/kreta.service.ts
         line: 1103
+    how: A `getMessageFile` függvény létezik, de egyetlen képernyő, útvonal vagy ütemezett feladat sem hívja. A mellékleteket az alkalmazás az e-ügyintézési API-n át tölti le (`getAttachmentThroughAdministration`).
   - app: neo-naplo
     method: GET
-    state: unchecked
+    state: defined-only
     evidence:
       - file: app/KretaApi.php
         line: 487
+    how: A `getAttachment` függvény létezik, de egyetlen képernyő, útvonal vagy ütemezett feladat sem hívja. A Neo Napló felülete és az értesítője ezt nem használja.
   - app: tinta-naplo
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 113
+      - file: lib/screens/more_screen.dart
+        line: 4670
+      - file: lib/services/kreta_client.dart
+        line: 2305
+    how: A melléklet letöltésénél tartalékként próbálja az újabb cím után.
 sources: []
+title: Üzenet csatolmánya (régi)
+summary: Egy üzenet csatolt fájlját adja az azonosítója alapján.
+why:
+  text: Az e-kreta-cli és a Tinta Napló ezzel tölti le az üzenet mellékletét.
+  origin: our-reading

@@ -3,31 +3,51 @@ group: dkt-web
 host: dkttanulo.e-kreta.hu
 path: /sso
 address: confirmed
-quirks: []
+title: DKT egyszeri belépés
+summary: "A DKT webes felületének belépő címe: az id_token lekérdezési paraméterrel az alkalmazásból belépve nyílik meg a DKT."
+why:
+  text: Az alkalmazások ezzel a címmel nyitják meg a DKT felületét a böngészőben, újabb belépés nélkül.
+  origin: our-reading
+quirks:
+  - Az id_token az URL-ben utazik, ezért böngészőelőzményben és naplóban is megjelenhet.
 reviewed: false
 verified: null
 operations:
   - method: GET
     effect: unknown
-    params: []
+    params:
+      - name: id_token
+        in: query
+        required: unknown
+        note: Az alkalmazás bejelentkezésekor kapott id_token.
+    responseNote: "Az alkalmazás nem olvassa a választ: a címet a böngészőben (Custom Tab) nyitja meg, ezért a válasz oldal, nem JSON."
     errors: []
 usage:
   - app: app-legacy
     method: GET
-    state: unchecked
+    state: called
+    how: A beállítások képernyő DKT-gombja nyitja meg a böngészőben (settings_screen.dart:453); a menüsor másik változata ki van kommentezve.
     evidence:
       - file: refilc_mobile_ui/lib/screens/settings/settings_screen.dart
         line: 261
+      - file: refilc_mobile_ui/lib/screens/settings/settings_screen.dart
+        line: 453
   - app: folio
     method: GET
-    state: unchecked
+    state: called
+    how: A profil képernyő DKT-gombja nyitja meg a böngészőben (profile_screen.dart:589).
     evidence:
       - file: folio_mobile_ui/lib/screens/settings/profile_screen.dart
         line: 268
+      - file: folio_mobile_ui/lib/screens/settings/profile_screen.dart
+        line: 589
   - app: tinta
     method: GET
-    state: unchecked
+    state: called
+    how: A profil képernyő DKT-gombja nyitja meg a böngészőben (profile_screen.dart:624).
     evidence:
       - file: folio_mobile_ui/lib/screens/settings/profile_screen.dart
         line: 270
+      - file: folio_mobile_ui/lib/screens/settings/profile_screen.dart
+        line: 624
 sources: []

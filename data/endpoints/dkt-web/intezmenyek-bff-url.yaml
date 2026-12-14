@@ -1,0 +1,55 @@
+id: dkt-web/intezmenyek-bff-url
+group: dkt-web
+host: kretadktapi-kk.e-kreta.hu
+path: /dktapi/intezmenyek/bff/url
+address: confirmed
+title: Iskola DKT-alapcíme
+summary: "Egyetlen JSON-szöveget ad: az iskola saját DKT-szolgáltatásának alapcímét. A további DKT-kéréseket ehhez kell fűzni."
+why:
+  text: A kliens ebből tudja meg, melyik kiszolgálón kell kérdezni az iskola DKT-adatait; a webkreta és a kreta-tui is ezzel kezd.
+  origin: our-reading
+quirks:
+  - A kreta-tui fix https://kretadktapi-kk.e-kreta.hu/dktapi címen kérdezi (client.rs:16); a webkreta a config.deploy.json apiUrl értékéhez fűzi, ennek értéke a kódban nincs meg. A webkreta engedélyezett DKT-címei között a kretadktapi-kk, a kretadktapi-sz és a kretadktapi előtag is szerepel.
+  - A kreta-tui a diákoknak szóló bejelentkezésből kapott tokennel kérdezi; a webkreta a DKT saját belépésével, vagy BFF módban sütivel.
+reviewed: false
+verified: null
+operations:
+  - method: GET
+    effect: read
+    params:
+      - name: Authorization
+        in: header
+        required: unknown
+        note: A webkreta csak az OAuth-os belépési módban küldi Bearer tokennel; BFF módban sütit használ.
+    responseNote: A válasz egyetlen JSON-szöveg (az alapcím), nem objektum.
+    errors:
+      - "401 vagy 498 (lejárt munkamenet): a webkreta eldobja a DKT-munkamenetet, újra belép, és egyszer megismétli a kérést."
+      - "401: a kreta-tui új tokent kér, és egyszer megismétli a kérést; más hibánál a lekérdezés hibával áll meg."
+usage:
+  - app: kreta-tui
+    method: GET
+    state: called
+    how: "A DKT első lépése: a kapott alapcímet eltárolja, és minden további DKT-kérést ehhez fűz (client.rs:109)."
+    evidence:
+      - file: src/api/client.rs
+        line: 15
+      - file: src/api/client.rs
+        line: 109
+  - app: radir
+    method: GET
+    state: docs-only
+    evidence:
+      - file: web/public/kreta-api/index.html
+        line: 402
+  - app: webkreta
+    method: GET
+    state: called
+    how: "A webkreta könyvtár belső belépési lépése: belépéskor kéri le az alapcímet, majd ehhez fűzi a DKT-kéréseket (sign-in.ts:28 és :85)."
+    evidence:
+      - file: src/dkt/endpoints.ts
+        line: 14
+      - file: src/dkt/sign-in.ts
+        line: 28
+      - file: src/dkt/sign-in.ts
+        line: 85
+sources: []

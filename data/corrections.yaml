@@ -13,7 +13,7 @@
     - dkt-web/intezmenyek-uzenofalak-id-privat-tanulok-uzenetek-regi
   reason: The two code lines are the ends of two longer addresses that differ in their first parts.
 - from: kretadktapi.e-kreta.hu/dktapi/intezmenyek/tanulok/uzenofalak/{}
-  to: [dkt/intezmenyek-munkaterek-tanulok-uzenofalak-id-uzenetek-regi]
+  to: [dkt-web/intezmenyek-munkaterek-tanulok-uzenofalak-id-uzenetek-regi]
   reason: The code address is /intezmenyek/munkaterek/tanulok/uzenofalak/{id}/uzenetek/regi and the import had cut it on both sides.
 - from: "{school}/naplo/v3/tanulok/ertekeles"
   to: [teacher/v3-osztalycsoport-tanulok-ertekeles]
@@ -39,3 +39,6 @@
 - from: "{school}/mapi/api/v1/hazifeladat/tanulohazifeladatlista/hazifeladatid"
   to: [legacy/mapi-api-v1-hazifeladat-tanulohazifeladatlista-id]
   reason: The documentation wrote the placeholder word hazifeladatid into the path; it is the same address as TanuloHaziFeladatLista/{id}.
+- from: "{school}/dktapi/intezmenyek/bff/url"
+  to: [dkt-web/intezmenyek-bff-url]
+  reason: The kreta-tui and the radir write the full address on the DKT entry host (kretadktapi-kk), not on the school's own host.

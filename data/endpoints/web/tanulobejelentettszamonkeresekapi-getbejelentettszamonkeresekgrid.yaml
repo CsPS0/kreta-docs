@@ -2,27 +2,51 @@ id: web/tanulobejelentettszamonkeresekapi-getbejelentettszamonkeresekgrid
 group: web
 host: school
 path: /api/TanuloBejelentettSzamonkeresekApi/GetBejelentettSzamonkeresekGrid
-address: assumed
-quirks: []
+address: confirmed
+title: Bejelentett számonkérések rács
+summary: "A bejelentett számonkéréseket adja rácsban: dátum, óraszám, tantárgy, tanár, értékelési mód és megnevezés."
+why:
+  text: A számonkérés-képernyők és a kezdőlapi kártyák ebből készülnek, és a bővítmények az órarendi eseményhez ebből keresik ki a részleteket.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
+  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és az iOS app; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
+  - Az `ID` mező szöveg, nem szám (az iOS app megjegyzése).
+  - A bővítmények `pageSize=1000` méretet kérnek, az iOS app 100-at.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: WebRacsKerdes
+        in: query
+        required: unknown
+        note: "Közös rácsparaméterek: sort, page, pageSize, group, filter, data és _ (időbélyeg a gyorsítótár ellen); lásd a WebRacsKerdes mezőlistát."
+      - name: sort
+        in: query
+        required: unknown
+        note: SzamonkeresDatuma-asc~Oraszam-asc
+      - name: data
+        in: query
+        required: unknown
+        note: '{"RegiSzamonkeresekElrejtese": true|false}: a lejárt számonkérések elrejtése.'
     errors: []
+    response: WebSzamonkeresRacs
 usage:
   - app: firka-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Az órarendben egy óra számonkérésének részleteit keresi ki belőle.
     evidence:
       - file: timetable/timetable.js
         line: 265
       - file: timetable/timetable.js
         line: 328
   - app: folio-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kezdőlap és az órarend a közelgő számonkérések részleteit olvassa ki belőle.
     evidence:
       - file: dashboard/dashboard.js
         line: 301
@@ -31,8 +55,9 @@ usage:
       - file: timetable/timetable.js
         line: 328
   - app: kreta-student-ios-app
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A számonkérés képernyő tölti be a rácsot.
     evidence:
       - file: KretaStudent/App/Models/HomeworkModels.swift
         line: 67
@@ -40,11 +65,16 @@ usage:
         line: 158
       - file: api-tester/kreta_tester/client.py
         line: 277
+      - file: KretaStudent/App/Networking/KretaDataProvider.swift
+        line: 377
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Könyvtári metódus. Az `assessments` rács a bejelentett számonkéréseket adja vissza.
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 11
+      - file: src/gradebook/student/records.ts
+        line: 45
 sources:
   - kreta-student-ios-docs

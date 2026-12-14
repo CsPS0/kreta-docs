@@ -1,0 +1,44 @@
+id: dkt-web/intezmenyek-munkaterek-tanulok-uzenofalak-id-uzenetek-regi
+group: dkt-web
+host: kretadktapi.e-kreta.hu
+path: /dktapi/intezmenyek/munkaterek/tanulok/uzenofalak/{}/uzenetek/regi
+address: assumed
+addressNote: Az /intezmenyek/ kezdetű rész a kódból biztos; a gazdagép és a /dktapi előtag a bff/url válaszától függ (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). Az e-kreta-hun0r-2-0 a https://kretadktapi.e-kreta.hu/dktapi/ címet írja be fixen.
+title: Munkatér üzenetei
+summary: Egy munkatér üzenőfalának üzenetei, visszafelé lapozva egy időpont előtt.
+why:
+  text: A webkreta ebből olvassa a munkatérben írt üzeneteket (workspaceMessages).
+  origin: our-reading
+quirks:
+  - A kérés törzse egyetlen JSON-szöveg (időpont), nem objektum.
+  - Az első kérés a hívó által megadott időpontot vagy az aktuális időt küldi; a következők az eddig talált legrégebbi üzenet időpontját, amíg a kért darabszám meg nincs, vagy új üzenet már nem jön.
+reviewed: false
+verified: null
+operations:
+  - method: POST
+    effect: read
+    params:
+      - name: uzenofal
+        in: path
+        required: true
+        note: A munkatér üzenőfalának azonosítója (a munkatér uzenoFalId mezője).
+      - name: (törzs)
+        in: body
+        required: unknown
+        note: Egyetlen ISO időpont JSON-szövegként.
+    response: DktUzenet[]
+    errors:
+      - "401 vagy 498 (lejárt munkamenet): a webkreta eldobja a DKT-munkamenetet, újra belép, és egyszer megismétli a kérést."
+usage:
+  - app: webkreta
+    method: POST
+    state: called
+    how: "Nyilvános könyvtári metódus: a munkatér üzeneteinek lapozása (api.workspaceMessages); a kérést a history() küldi (messaging.ts:31 és :57)."
+    evidence:
+      - file: src/dkt/endpoints.ts
+        line: 57
+      - file: src/dkt/messaging.ts
+        line: 31
+      - file: src/dkt/messaging.ts
+        line: 57
+sources: []

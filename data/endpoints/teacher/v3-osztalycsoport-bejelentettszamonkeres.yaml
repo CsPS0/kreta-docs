@@ -3,19 +3,36 @@ group: teacher
 host: school
 path: /naplo/V3/OsztalyCsoport/BejelentettSzamonkeres
 address: confirmed
-quirks: []
+quirks:
+  - Csak a kreta.js ismeri; a weboldal a számonkéréseket az órarendből olvassa ki.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
+    effect: read
+    params:
+      - name: osztalyCsoportId
+        in: query
+        required: unknown
+      - name: datum
+        in: query
+        required: unknown
+        note: Üres szöveg, ha nincs megadva.
+    response: teacher.BejelentettSzamonkeres[]
     errors: []
 usage:
   - app: kreta-js
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: src/api.ts
         line: 80
+      - file: src/lib/NaploApiV3.ts
+        line: 301
+    how: "Könyvtár: a `getAnnouncedTests` metódus hívja."
 sources: []
+title: Osztály számonkérései
+summary: Egy osztály vagy csoport bejelentett számonkéréseit adja, naponként is szűrhetően.
+why:
+  text: "A kreta.js könyvtár ebből kérdezi le egy osztály bejelentett számonkéréseit. A weboldal nem hívja: a számonkéréseket az órarendből olvassa ki."
+  origin: our-reading

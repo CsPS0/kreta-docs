@@ -2,20 +2,39 @@ id: web/tanuloertekelesbytanuloapi-gettanuloertekelesbytanulogrid
 group: web
 host: school
 path: /api/TanuloErtekelesByTanuloApi/GetTanuloErtekelesByTanuloGrid
-address: assumed
-quirks: []
+address: confirmed
+title: Tanuló jegyei (tanári)
+summary: Egy tanuló tantárgyankénti jegyeit adja rácsban a tanári fióknak.
+why:
+  text: A tanári fiók egy kiválasztott tanuló jegyeit olvassa vele.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
+  - Tanári fiókhoz tartozik, a webkreta tanári kliense használja.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: WebRacsKerdes
+        in: query
+        required: unknown
+        note: "Közös rácsparaméterek: sort, page, pageSize, group, filter, data és _ (időbélyeg a gyorsítótár ellen); lásd a WebRacsKerdes mezőlistát."
+      - name: data
+        in: query
+        required: unknown
+        note: '{"tanuloId", "oktatasiNevelesiFeladatId", "isOsztalyAtlagMegjelenik": "True"|"False", "tanuloCsoportId"}; az `oktatasiNevelesiFeladatId` és a `tanuloCsoportId` értékét a webkreta a tanuló csoportjaiból veszi, az `isOsztalyAtlagMegjelenik` egy beállítás (alapértéke False).'
     errors: []
+    responseNote: Kendo-rács. A webkreta nyers sorokat ad vissza. A diák oldali `...GridTanuloView` rácshoz hasonló lehet, de ez nincs bizonyítva.
 usage:
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Könyvtári metódus. A `studentGrades` hívás kéri le; előbb a tanuló csoportjaiból választja ki az azonosítókat.
     evidence:
       - file: src/gradebook/teacher/endpoints.ts
         line: 24
+      - file: src/gradebook/teacher/student-grades.ts
+        line: 42
 sources: []

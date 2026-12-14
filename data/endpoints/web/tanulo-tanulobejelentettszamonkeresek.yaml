@@ -2,25 +2,34 @@ id: web/tanulo-tanulobejelentettszamonkeresek
 group: web
 host: school
 path: /Tanulo/TanuloBejelentettSzamonkeresek
-address: assumed
-quirks: []
+address: confirmed
+title: Bejelentett számonkérések oldal
+summary: A tanuló bejelentett számonkéréseinek oldala az iskolai portálon.
+why:
+  text: A bővítmények kezdőlapi kártyájukról ide hivatkoznak; az iOS app a `Referer` fejlécében adja meg.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
     errors: []
+    responseNote: HTML-oldal, az adatokat a `GetBejelentettSzamonkeresekGrid` adja.
 usage:
   - app: firka-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kezdőlapi számonkérés-kártya "összes" hivatkozása ide visz.
     evidence:
       - file: dashboard/dashboard.js
         line: 474
   - app: folio-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A kezdőlapi számonkérés-kártya hivatkozása ide visz.
     evidence:
       - file: dashboard/dashboard.js
         line: 767

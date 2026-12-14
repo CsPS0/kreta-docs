@@ -2,19 +2,59 @@ id: dkt-mobil/intezmenyek-tanulok-orak-tananyagok
 group: dkt-mobil
 host: school
 path: /dktapi/mobil/intezmenyek/tanulok/orak/tananyagok
-address: assumed
-quirks: []
+address: confirmed
+title: Órai feladat tananyagai
+summary: Az órai feladathoz tartozó tananyagok listája; a kérés törzse megadja az órát, a feladatot, a tantárgyat és a tanárt.
+why:
+  text: A kliens ebből mutatja az óra tananyagait.
+  origin: our-reading
+quirks:
+  - "A kérés POST, de a könyvtár a listát olvassa vissza belőle: a törzs a keresést adja meg."
 reviewed: false
 verified: null
 operations:
   - method: POST
-    effect: unknown
-    params: []
+    effect: read
+    params:
+      - name: apiKey
+        in: header
+        required: unknown
+        note: A kreta-api könyvtár alapértelmezetten küldi; az értéke a DktApi konstruktorának paramétere.
+      - name: Accept-Language
+        in: header
+        required: unknown
+        note: A könyvtár alapértelmezése hu-HU.
+      - name: feladatId
+        in: body
+        required: unknown
+      - name: osztalyId
+        in: body
+        required: unknown
+      - name: csoportId
+        in: body
+        required: unknown
+      - name: alkalmazottId
+        in: body
+        required: unknown
+      - name: tantargyId
+        in: body
+        required: unknown
+      - name: oraszam
+        in: body
+        required: unknown
+      - name: datum
+        in: body
+        required: unknown
+      - name: idopont
+        in: body
+        required: unknown
+    response: DktMobilTananyag[]
     errors: []
 usage:
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: "Nyilvános könyvtári metódus: a kreta-api DktApi.getClassworkTeachingMaterial metódusa küldi (DktApi.cs:68); a hívó adja meg a kérés azonosítóit."
     evidence:
       - file: DktApi.cs
         line: 71

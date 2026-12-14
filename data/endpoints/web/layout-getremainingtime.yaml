@@ -3,24 +3,39 @@ group: web
 host: school
 path: /Layout/GetRemainingTime
 address: confirmed
-quirks: []
+title: Munkamenet hátralévő ideje
+summary: A munkamenet lejáratáig hátralévő időt adja másodpercben, egyszerű szövegként (például `2700`).
+why:
+  text: A kliensek ebből tudják, mikor kell újra bejelentkezniük, és mutatják a hátralévő időt.
+  origin: our-reading
+quirks:
+  - "A válasz szöveg, nem JSON: az iOS app kivételt tesz ennél az útvonalnál abban az ellenőrzésben, amely HTML-választ lejárt munkamenetnek vesz."
+  - Minden hitelesített kérés meghosszabbítja a munkamenetet (az iOS app dokumentációja szerint).
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: POST
+    effect: read
+    params:
+      - name: X-Requested-With
+        in: header
+        required: unknown
+        note: XMLHttpRequest.
+    responseNote: Szöveges egész szám (másodperc), nem JSON.
     errors: []
 usage:
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: defined-only
+    how: A getRemainingLoginTime hívná, de a WebUser példányosítása ki van kommentezve, így nem fut le.
     evidence:
       - file: src/app/_services/web-api.service.ts
         line: 191
   - app: kreta-student-ios-app
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A profil képernyő a hátralévő munkamenet-időt mutatja belőle.
     evidence:
       - file: KretaStudent/App/Networking/KretaAPIClient.swift
         line: 141
@@ -28,9 +43,12 @@ usage:
         line: 78
       - file: api-tester/kreta_tester/client.py
         line: 156
+      - file: KretaStudent/App/Networking/KretaDataProvider.swift
+        line: 303
   - app: naplo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: defined-only
+    how: A KretaWebService hívná, de a szolgáltatást semmi nem használja.
     evidence:
       - file: src/app/_services/kreta-web.service.ts
         line: 102

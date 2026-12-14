@@ -2,27 +2,36 @@ id: web/adminisztracio-profil
 group: web
 host: school
 path: /Adminisztracio/Profil
-address: assumed
-quirks: []
+address: confirmed
+title: Profil oldal
+summary: A felhasználó profiloldala az iskolai portálon. A bővítmények a felső menüből hivatkoznak rá.
+why:
+  text: A bővítmények saját menüjükben a Profil pontot erre az oldalra vezetik.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
     errors: []
+    responseNote: HTML-oldal, a bővítmények csak hivatkoznak rá (és a profile.js átalakítja).
 usage:
   - app: firka-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A felhasználói menü Profil pontja ide visz.
     evidence:
       - file: tools/createTemplate.js
         line: 72
       - file: tools/createTemplate.js
         line: 115
   - app: folio-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A felhasználói menü Profil pontja ide visz; az oldalcím-listában is szerepel.
     evidence:
       - file: global/theme.js
         line: 200
