@@ -8,6 +8,7 @@ quirks:
   - A `showOnlyLive=true` lekérdezési paramétert minden kliens elküldi.
   - "Több kliens a saját oldalán korlátoz: a Pala böngészőbővítménye legalább 2 (`kreta_api.js:831`), a Pala Dart kliense (`client.dart:129`), a Folio és a Tinta legalább 3 karaktert kér, mielőtt hív."
   - Bearer token nélkül megy; az iskola címe a választott kódból épül.
+  - A Tinta Napló (tinta-naplo) ugyanezt a keresőt az `idp.e-kreta.hu` gépen kérdezi (`/instituteSelector/{kód vagy név}`), és a választ JSON-listaként olvassa (`instituteCode` vagy `azonosito` mező), nem HTML-ként.
 reviewed: false
 verified: null
 operations:
@@ -84,6 +85,17 @@ usage:
     evidence:
       - file: folio/lib/api/client.dart
         line: 91
+  - app: tinta-naplo
+    method: GET
+    state: called
+    evidence:
+      - file: lib/core/kreta_auth_config.dart
+        line: 52
+      - file: lib/screens/school_year_schedule_screen.dart
+        line: 476
+      - file: lib/services/school_year_schedule_service.dart
+        line: 1121
+    how: A tanév rendjének letöltésekor (`fetchSchedule`, a tanévi ütemezés képernyőről) az iskola honlapját ezzel keresi meg az intézménykódból. Az `idp.e-kreta.hu` gépet kérdezi, nem az `intezmenykereso.e-kreta.hu` gépet, és JSON-listát vár.
   - app: toll
     method: GET
     state: called
