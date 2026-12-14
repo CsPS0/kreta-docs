@@ -46,6 +46,8 @@ usage:
         line: 12
       - file: tanar/kreta_tanar/providers/kreta.py
         line: 392
+      - file: tanar/kreta_tanar/providers/kreta.py
+        line: 408
     how: A felület számonkérés-bejelentő művelete küldi el.
 sources: []
 title: Számonkérés bejelentése

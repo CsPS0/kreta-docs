@@ -59,6 +59,8 @@ usage:
     evidence:
       - file: tanar/kreta_tanar/providers/kreta.py
         line: 394
+      - file: tanar/kreta_tanar/providers/kreta.py
+        line: 408
     how: A számonkérés törlését küldi (`kreta.py:394`).
 sources: []
 title: Bejelentett számonkérés azonosító szerint

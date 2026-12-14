@@ -43,6 +43,8 @@ usage:
         line: 265
       - file: timetable/timetable.js
         line: 328
+      - file: timetable/timetable.js
+        line: 267
   - app: folio-extension
     method: GET
     state: called
@@ -54,6 +56,8 @@ usage:
         line: 265
       - file: timetable/timetable.js
         line: 328
+      - file: timetable/timetable.js
+        line: 267
   - app: kreta-student-ios-app
     method: GET
     state: called

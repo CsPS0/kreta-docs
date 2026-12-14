@@ -84,6 +84,8 @@ usage:
     evidence:
       - file: tanar/kreta_tanar/providers/kreta.py
         line: 389
+      - file: tanar/kreta_tanar/providers/kreta.py
+        line: 408
     how: A házi törlését küldi (`kreta.py:389`).
 sources: []
 title: Házi feladat azonosító szerint

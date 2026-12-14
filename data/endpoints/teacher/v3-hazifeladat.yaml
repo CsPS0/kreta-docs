@@ -47,6 +47,8 @@ usage:
     evidence:
       - file: tanar/kreta_tanar/providers/kreta.py
         line: 385
+      - file: tanar/kreta_tanar/providers/kreta.py
+        line: 408
     how: A házi kiadása a csoport legutóbbi naplózott órájához megy.
 sources: []
 title: Házi feladat kiadása

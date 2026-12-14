@@ -44,6 +44,8 @@ usage:
     evidence:
       - file: dashboard/dashboard.js
         line: 226
+      - file: dashboard/dashboard.js
+        line: 228
   - app: folio-extension
     method: GET
     state: called
@@ -51,6 +53,8 @@ usage:
     evidence:
       - file: dashboard/dashboard.js
         line: 410
+      - file: dashboard/dashboard.js
+        line: 115
   - app: kreta-student-ios-app
     method: GET
     state: called

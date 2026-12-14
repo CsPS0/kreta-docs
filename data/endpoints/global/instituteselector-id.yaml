@@ -53,6 +53,8 @@ usage:
     evidence:
       - file: crates/kreten-core/src/schools.rs
         line: 41
+      - file: crates/kreten-core/src/schools.rs
+        line: 51
     how: Ha a letöltött lista nem ad találatot, az iskolakereső ezzel keres, és a választ HTML-ként elemzi.
   - app: micr0softstore-kreten
     method: unknown
@@ -104,6 +106,8 @@ usage:
         line: 16
       - file: backend/services/school_service.go
         line: 13
+      - file: backend/kreta/institutes.go
+        line: 31
     how: A `SearchInstitutes` függvény keres vele.
   - app: uzenofuzet
     method: GET
@@ -111,6 +115,8 @@ usage:
     evidence:
       - file: core/src/institutes/search.ts
         line: 3
+      - file: core/src/institutes/search.ts
+        line: 78
     how: Az iskolajavaslatokat adó keresés használja, legfeljebb 20 találatig.
 sources:
   - kreta-student-ios-docs

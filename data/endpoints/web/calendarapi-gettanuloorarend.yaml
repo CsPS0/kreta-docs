@@ -91,6 +91,8 @@ usage:
     evidence:
       - file: timetable/timetable.js
         line: 293
+      - file: timetable/timetable.js
+        line: 295
   - app: folio-extension
     method: GET
     state: called
@@ -100,6 +102,8 @@ usage:
         line: 253
       - file: timetable/timetable.js
         line: 293
+      - file: timetable/timetable.js
+        line: 295
   - app: kreta-student-ios-app
     method: GET
     state: called

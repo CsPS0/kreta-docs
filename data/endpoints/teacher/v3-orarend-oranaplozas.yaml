@@ -45,6 +45,8 @@ usage:
         line: 10
       - file: tanar/kreta_tanar/providers/kreta.py
         line: 359
+      - file: tanar/kreta_tanar/providers/kreta.py
+        line: 408
     how: Az óra naplózása és a téma módosítása ezen megy.
 sources: []
 title: Óra naplózása (v3)

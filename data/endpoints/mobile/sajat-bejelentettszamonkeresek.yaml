@@ -102,6 +102,8 @@ usage:
         line: 54
       - file: src/app/tests/tests.page.ts
         line: 59
+      - file: src/app/_services/kreta-v3.service.ts
+        line: 313
   - app: firka
     method: GET
     state: called
@@ -192,6 +194,8 @@ usage:
         line: 36
       - file: kreta_plusz/blueprints/data.py
         line: 43
+      - file: kreta_plusz/kreta.py
+        line: 309
   - app: kreta-tui
     method: GET
     state: called

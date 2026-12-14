@@ -41,6 +41,8 @@ usage:
         line: 69
       - file: grades/grades.js
         line: 88
+      - file: grades/grades.js
+        line: 71
   - app: folio-extension
     method: GET
     state: called
@@ -52,6 +54,8 @@ usage:
         line: 69
       - file: grades/grades.js
         line: 88
+      - file: grades/grades.js
+        line: 71
   - app: kreta-student-ios-app
     method: GET
     state: called

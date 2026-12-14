@@ -180,6 +180,8 @@ usage:
         line: 31
       - file: kreta_plusz/blueprints/data.py
         line: 43
+      - file: kreta_plusz/kreta.py
+        line: 309
   - app: kreta-tui
     method: GET
     state: called

@@ -72,6 +72,8 @@ usage:
         line: 13
       - file: tanar/kreta_tanar/providers/kreta.py
         line: 369
+      - file: tanar/kreta_tanar/providers/kreta.py
+        line: 408
     how: A jegy szerkesztését a felületről küldi (`kreta.py:369`).
   - app: weboldal
     method: DELETE
@@ -81,6 +83,8 @@ usage:
         line: 13
       - file: tanar/kreta_tanar/providers/kreta.py
         line: 372
+      - file: tanar/kreta_tanar/providers/kreta.py
+        line: 408
     how: A jegy törlését a felületről küldi (`kreta.py:372`).
 sources: []
 title: Jegy módosítása vagy törlése

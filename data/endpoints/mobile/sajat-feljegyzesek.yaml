@@ -91,6 +91,8 @@ usage:
         line: 52
       - file: src/app/notes/notes.page.ts
         line: 66
+      - file: src/app/_services/kreta-v3.service.ts
+        line: 285
   - app: firka
     method: GET
     state: called
@@ -152,6 +154,8 @@ usage:
         line: 37
       - file: kreta_plusz/blueprints/data.py
         line: 43
+      - file: kreta_plusz/kreta.py
+        line: 309
   - app: kreta-tui
     method: GET
     state: called

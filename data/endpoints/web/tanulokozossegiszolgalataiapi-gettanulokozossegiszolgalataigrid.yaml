@@ -47,6 +47,8 @@ usage:
     evidence:
       - file: dashboard/dashboard.js
         line: 439
+      - file: dashboard/dashboard.js
+        line: 115
   - app: kreta-student-ios-app
     method: GET
     state: docs-only

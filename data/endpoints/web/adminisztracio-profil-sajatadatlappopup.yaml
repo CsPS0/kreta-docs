@@ -38,6 +38,8 @@ usage:
     evidence:
       - file: profile/profile.js
         line: 16
+      - file: profile/profile.js
+        line: 199
   - app: folio-extension
     method: GET
     state: called
@@ -45,6 +47,8 @@ usage:
     evidence:
       - file: profile/profile.js
         line: 16
+      - file: profile/profile.js
+        line: 199
   - app: webkreta
     method: POST
     state: called

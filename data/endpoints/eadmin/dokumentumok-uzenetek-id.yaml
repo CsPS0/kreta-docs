@@ -52,6 +52,8 @@ usage:
     evidence:
       - file: src/account.rs
         line: 139
+      - file: src/account.rs
+        line: 146
   - app: ellenorzo
     method: GET
     state: called
@@ -68,6 +70,8 @@ usage:
     evidence:
       - file: tools/background.js
         line: 99
+      - file: tools/background.js
+        line: 101
   - app: folio
     method: GET
     state: called
@@ -84,6 +88,8 @@ usage:
     evidence:
       - file: tools/background.js
         line: 99
+      - file: tools/background.js
+        line: 101
   - app: naplo
     method: GET
     state: called
@@ -133,6 +139,8 @@ usage:
         line: 240
       - file: kreta_playwright.py
         line: 901
+      - file: kreta_api.py
+        line: 733
   - app: tinta
     method: GET
     state: called

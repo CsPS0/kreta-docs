@@ -87,6 +87,8 @@ usage:
     evidence:
       - file: tanar/kreta_tanar/providers/kreta.py
         line: 363
+      - file: tanar/kreta_tanar/providers/kreta.py
+        line: 408
     how: Az új jegyet ide küldi (`kreta.py:363`).
 sources: []
 title: Osztály értékelései
