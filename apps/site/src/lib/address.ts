@@ -1,0 +1,28 @@
+/** Beginnings that many endpoints share. What follows one of them is the endpoint's own part. */
+const SHARED_BASE =
+  /^\/(ellenorzo\/v3(\/sajat)?|naplo\/v[23]|dktapi\/(mobil\/)?intezmenyek|integration-kretamobile-api\/v1|mapi\/api\/v1|idp\/api\/v1|api(\/v\d)?|configuration|connect|account)(?=\/)/i;
+
+/** Splits a path into its shared beginning ("" when there is none) and the endpoint's own part. */
+export function splitPath(path: string): { base: string; own: string } {
+  const base = SHARED_BASE.exec(path)?.[0] ?? "";
+  return { base, own: path.slice(base.length) };
+}
+
+/** The host as shown on the site. Every school has its own, so its name is a blank. */
+export const shownHost = (host: string): string => (host === "school" ? "{iskola}.e-kreta.hu" : host);
+
+export type Run = { text: string; blank: boolean };
+
+const BREAKS = /(?<=[/.])|(?<=[^\p{Lu}/.])(?=\p{Lu})/u;
+
+/**
+ * Cuts an address into pieces. A line may end only between two pieces: after a slash, after a dot
+ * or before a capital letter. Inside a piece, {} and {name} are blanks for the reader to fill in.
+ */
+export function breakable(address: string): Run[][] {
+  return address.split(BREAKS).map((piece) =>
+    piece.split(/(\{[^}]*\})/).filter((text) => text !== "").map((text) => {
+      const name = /^\{(.*)\}$/.exec(text)?.[1];
+      return name === undefined ? { text, blank: false } : { text: name || "{}", blank: true };
+    }));
+}

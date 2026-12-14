@@ -1,0 +1,130 @@
+/*
+ * Blackboard and chalk. The address of an endpoint is the hero of this site: it stands on the board.
+ *
+ * Colour   paper, sheet     page and raised areas
+ *          ink, soft, line  text, secondary text, hairlines
+ *          board, chalk     the green band with the address; board-well for a field on it
+ *          link             ink blue, only for links and focus
+ *          red              red pencil, only for what changes data
+ *          mark             highlighter, only for search hits and for focus on the board
+ * Type     Atkinson Hyperlegible Next for reading, Mono for addresses, field names, methods and code.
+ *          label < small < base < lead < h3 < h2 < h1 < display; "address" is the taken-apart address.
+ * Space    page is the widest content, gutter its side margin, section the air above and below a block.
+ * Labels   see components/Label.tsx: a method is a box in mono, everything else is a small drawn mark
+ *          plus words. The words carry the meaning; mark and colour only repeat it.
+ *
+ * light-dark(light, dark) follows the system; data-theme on <html> overrides it.
+ * Check every new colour with: node apps/site/scripts/check-contrast.mjs
+ */
+@import "tailwindcss";
+
+@theme static {
+  --color-*: initial;
+  --color-paper: light-dark(#ffffff, #143329);
+  --color-sheet: light-dark(#edf3ef, #1a3e32);
+  --color-ink: light-dark(#10241c, #f0f5ef);
+  --color-soft: light-dark(#4a5f55, #adc6ba);
+  --color-line: light-dark(#c5d5cc, #33594a);
+  --color-board: light-dark(#17483a, #0d261e);
+  --color-board-well: light-dark(#0f382c, #081b15);
+  --color-board-line: light-dark(#3f7261, #3a6152);
+  --color-chalk: #f2f7f2;
+  --color-chalk-soft: #b4cfc2;
+  --color-link: light-dark(#1b45b4, #a9caff);
+  --color-red: light-dark(#a8221a, #ffab9d);
+  --color-mark: #ffe45c;
+  --color-mark-ink: #10241c;
+
+  --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono Variable", ui-monospace, monospace;
+
+  --text-*: initial;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.35;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.55;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.55;
+  --text-h3: 1.1875rem;
+  --text-h3--line-height: 1.2;
+  --text-h2: 1.5rem;
+  --text-h2--line-height: 1.2;
+  --text-h1: clamp(1.625rem, 4vw, 2.25rem);
+  --text-h1--line-height: 1.2;
+  --text-display: clamp(1.75rem, 4.6vw, 2.875rem);
+  --text-display--line-height: 1.2;
+  --text-address: clamp(1.125rem, 2.6vw, 1.75rem);
+  --text-address--line-height: 1.35;
+  --text-address-phone: clamp(1rem, 5vw, 1.1875rem);
+  --text-address-phone--line-height: 1.35;
+
+  --breakpoint-*: initial;
+  --breakpoint-sm: 40rem;
+  --breakpoint-lg: 56rem;
+
+  --container-page: 72rem;
+  --spacing-gutter: clamp(1rem, 4vw, 2.5rem);
+  --spacing-section: clamp(2rem, 5vw, 3.5rem);
+  --spacing-touch: 44px;
+
+  --radius-*: initial;
+  --radius-label: 4px;
+  --radius-control: 6px;
+
+  --animate-draw: draw 0.5s ease-out both;
+  @keyframes draw {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
+}
+
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) { @slot; }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) { @slot; }
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+/* A control that needs JavaScript is not shown where it could do nothing. */
+@utility needs-script {
+  @media (scripting: none) { display: none; }
+}
+
+@layer base {
+  :root { color-scheme: light dark; }
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    overflow-wrap: anywhere;
+  }
+
+  h1, h2, h3 { font-weight: 700; text-wrap: balance; }
+  h2 { font-size: var(--text-h2); line-height: var(--text-h2--line-height); }
+  h3 { font-size: var(--text-h3); line-height: var(--text-h3--line-height); }
+
+  a {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+  a:hover { text-decoration-thickness: 2px; }
+
+  :focus-visible { outline: 3px solid var(--color-link); outline-offset: 2px; }
+  .bg-board :focus-visible { outline-color: var(--color-mark); }
+  button { cursor: pointer; }
+}
