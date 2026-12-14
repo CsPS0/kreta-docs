@@ -27,5 +27,5 @@ sources: []
 title: Üzenetek listája (uzenetek)
 summary: A felhasználó üzeneteinek listája az `uzenetek` ág alatt.
 why:
-  text: "Egyetlen alkalmazás sem hívja ma: a Neo Napló `getMessages` függvénye az üzenetlistát kérné le az `uzenetek` ág alatt, de a kódban nincs hívója."
+  text: "A gyűjteményben egyetlen alkalmazás sem hívja: a Neo Napló `getMessages` függvénye az üzenetlistát kérné le az `uzenetek` ág alatt, de a kódban nincs hívója."
   origin: our-reading

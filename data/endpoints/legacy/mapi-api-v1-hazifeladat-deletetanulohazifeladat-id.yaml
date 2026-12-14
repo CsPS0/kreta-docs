@@ -45,5 +45,5 @@ sources:
 title: Tanulói házi feladat törlése
 summary: A tanuló egy saját házi feladatát töröltnek jelöli.
 why:
-  text: "A tanuló ezzel vonná vissza a felvett házi feladatát. Ma egyetlen alkalmazás sem hívja: az Arisztokréta egyetlen hívása kikommentezve áll, a Neo Napló függvénye hívó nélkül marad."
+  text: "A tanuló ezzel vonná vissza a felvett házi feladatát. A gyűjteményben egyetlen alkalmazás sem hívja: az Arisztokréta egyetlen hívása kikommentezve áll, a Neo Napló függvénye hívó nélkül marad."
   origin: our-reading

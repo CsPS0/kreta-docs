@@ -89,5 +89,5 @@ sources: []
 title: Értesítés-regisztráció (v2)
 summary: Feliratkoztatja a telefont a Kréta push értesítéseire (POST), vagy leiratkoztatja (DELETE).
 why:
-  text: Az Arisztokréta kódjában van feliratkozó és leiratkozó függvény, de ma egyik sem fut; a Kréta értesítéseire való feliratkozásra valók voltak.
+  text: Az Arisztokréta kódjában van feliratkozó és leiratkozó függvény, de a gyűjteményben egyik sem fut; a Kréta értesítéseire való feliratkozásra valók voltak.
   origin: our-reading

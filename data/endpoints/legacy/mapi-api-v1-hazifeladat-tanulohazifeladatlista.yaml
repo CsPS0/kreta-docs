@@ -27,5 +27,5 @@ sources: []
 title: Tanulói házi feladatok listája
 summary: A tanuló összes saját házi feladatát listázza azonosító nélkül.
 why:
-  text: "Egyetlen alkalmazás sem hívja ma: a Neo Napló `getHomeworkList` függvénye a tanuló összes felvett házijának listájára való, de hívó nélkül áll."
+  text: "A gyűjteményben egyetlen alkalmazás sem hívja: a Neo Napló `getHomeworkList` függvénye a tanuló összes felvett házijának listájára való, de hívó nélkül áll."
   origin: our-reading

@@ -8,7 +8,7 @@ quirks:
   - A Radír leírása szerint a régi v1/v2 címeket (`/idp/api/v1/Token`, `/mapi/api/v1/…`) az IdP és az `/ellenorzo/V3/Sajat/` címek váltották fel.
   - "A Neo Napló kódjában a `createStudentHomework` GET kérést állít össze (a `send` segédfüggvény csak törzsnél vált POST-ra), de ezt a függvényt semmi nem hívja: a GET alak csak halott kódból ismert. A működő alak a JSON-törzsű POST (Szivacs Napló, az Arisztokréta kódja és az e-kreta-api-docs példája)."
   - Az Arisztokréta kódja a címet záró perjellel hívja.
-  - Az e-kreta-api-docs szerint a felvett házi feladatot a többi diák (és valószínűleg a tanár) is látja; néhány iskolában le lehet tiltva. A válasz `TanarHaziFeladatId` mezője a tanulói házit jelöli, a név ellenére.
+  - Az e-kreta-api-docs szerint a felvett házi feladatot a többi diák (és valószínűleg a tanár) is látja; néhány iskolában le lehet tiltva. Az e-kreta-api-docs szerzője nem érti, miért `TanarHaziFeladatId` a válasz egyik mezőjének neve, pedig a tanuló teszi fel a házit (README, a példa után). A válaszban külön `HozzaadottTanuloHaziFeladatId` mező is van, ezért az új tanulói házi azonosítója nagy valószínűséggel az, és nem a `TanarHaziFeladatId`; a törlő cím a tanulói házi saját `Id` értékét kéri. Az Arisztokréta kódja a `TanarHaziFeladatId` mezőt a `teacherHomeworkId` értékkel tölti (`kreta.service.ts:636`).
 reviewed: false
 verified: null
 operations:
@@ -65,7 +65,7 @@ usage:
         line: 910
       - file: src/app/timetable-homeworks/timetable-homeworks.page.ts
         line: 154
-    how: A `addStudentHomework` függvény létezik, de egyetlen képernyő, útvonal vagy ütemezett feladat sem hívja. Az egyetlen hívása kikommentezve áll a `timetable-homeworks.page.ts` fájlban.
+    how: Az `addStudentHomework` függvény létezik, de egyetlen képernyő, útvonal vagy ütemezett feladat sem hívja. Az egyetlen hívása kikommentezve áll a `timetable-homeworks.page.ts` fájlban.
   - app: neo-naplo
     method: GET
     state: defined-only
@@ -87,5 +87,5 @@ sources:
 title: Tanulói házi feladat rögzítése
 summary: A tanuló egy órához házi feladatot vesz fel; a felvett házit a többi diák is látja.
 why:
-  text: Ezzel veheti fel a diák a saját házi feladatát egy órához. Ma csak a Szivacs Napló hívja.
+  text: Ezzel veheti fel a diák a saját házi feladatát egy órához. A gyűjteményben csak a Szivacs Napló hívja.
   origin: our-reading

@@ -6,7 +6,7 @@ address: confirmed
 quirks:
   - Régi, `mapi` néven ismert cím az iskola saját szerverén (`<intézménykód>.e-kreta.hu`).
   - A Radír leírása szerint a régi v1/v2 címeket (`/idp/api/v1/Token`, `/mapi/api/v1/…`) az IdP és az `/ellenorzo/V3/Sajat/` címek váltották fel.
-  - Az Arisztokréta háttér-értesítőjének kódja `fromDate=null&toDate=null` értéket küld; az értesítő ütemezése ki van kapcsolva (`app.component.ts:46-57`), ezért ez ma nem fut.
+  - Az Arisztokréta háttér-értesítőjének kódja `fromDate=null&toDate=null` értéket küld; az értesítő ütemezése ki van kapcsolva (`app.component.ts:46-57`), ezért ez nem fut.
   - "Az e-kreta-api-docs szerint az `EvaluationId` nem egyedi azonosító: az összetartozó magatartás- és szorgalomjegy ugyanazt kapja."
 reviewed: false
 verified: null

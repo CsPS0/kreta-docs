@@ -4,7 +4,7 @@ host: school
 path: /naplo/V3/HaziFeladat
 address: confirmed
 quirks:
-  - A weboldal szerint a szerver az órát a pontos kezdési időpontjából (`OraDatum`) keresi meg; a nap éjfelére, ami nem óra, 404 jön (`Az óra vagy az órához tartozó tanár nem található`). A weboldal ezért csak a csoport legutóbbi naplózott órájához ad ki házit. Hogy naplózatlan órára is ez a válasz, nem bizonyított.
+  - A weboldal szerint a szerver az órát a pontos kezdési időpontjából (`OraDatum`) keresi meg; a nap éjfelére, ami nem óra, 404 jön (`Az óra vagy az órához tartozó tanár nem található`). A weboldal saját hibaüzenete szerint a Kréta csak naplózott órához enged házi feladatot kiadni, ezért csak a csoport legutóbbi naplózott órájához ad ki házit. Hogy naplózatlan órára is ez a válasz, nem bizonyított.
   - A válasz egész szám, a házi azonosítója.
 reviewed: false
 verified: null

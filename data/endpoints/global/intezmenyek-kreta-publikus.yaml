@@ -5,7 +5,7 @@ path: /intezmenyek/kreta/publikus
 address: confirmed
 quirks:
   - "A kreta.js és a kreta-ical `api-version: v1` fejlécet küld; a kreta-api, a study-nest és a kreten-desktop nem."
-  - "A mezőnevek kliensenként eltérő olvasata: a study-nest és a kreta-ical az `azonosito`, `nev`, `telepules` mezőket olvassa, a kreten-desktop (`crates/kreten-core/src/lib.rs:440-443`) és a micr0softstore-kreten (`institutions.py:32`) viszont csak az `instituteCode`, `name`, `city` alakot (a nagybetűs és `code` változatot is elfogadja): az `azonosito`-s választ nekik üres listaként látnák. Hogy a mai válasz melyik alakot adja, a kódból nem derül ki."
+  - "A mezőnevek kliensenként eltérő olvasata: a study-nest és a kreta-ical az `azonosito`, `nev`, `telepules` mezőket olvassa, a kreten-desktop (`crates/kreten-core/src/lib.rs:440-443`) és a micr0softstore-kreten (`institutions.py:32`) viszont csak az `instituteCode`, `name`, `city` alakot (a nagybetűs és `code` változatot is elfogadja): az `azonosito`-s választ nekik hibának veszik (egyik sem talál használható sort, és hibát jelez). Hogy a mai válasz melyik alakot adja, a kódból nem derül ki."
   - A kreten-desktop a letöltött listát helyben tárolja, és hiba esetén azt használja.
   - Az ekreta-rs ezt a címet elavultnak jelöli azzal a megjegyzéssel, hogy a végpont úgy tűnik, megszűnt (`src/endpoints/schools.rs:23`); a keresése helyette az `instituteSelector` címet használja.
   - Ha a lista letöltése nem sikerül, a micr0softstore-kreten az utolsó jó listát használja, és ha az nincs, az `instituteSelector` keresésre vált (`institutions.py:94-110`).
