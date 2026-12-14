@@ -191,6 +191,12 @@ describe("the comparison", () => {
     expect(textOf(renderToStaticMarkup(<CompareTable data={same} apps={["ora", "kek"]} onlyDifferent />))).toContain("egyezik");
   });
 
+  test("keeps the hidden words inside the box that scrolls, or else they make the page itself wider than a phone", () => {
+    const box = /<div[^>]*role="region"[^>]*class="([^"]*)"/.exec(table(["ora", "kek"]))![1]!.split(" ");
+    expect(box).toContain("overflow-auto");
+    expect(box).toContain("relative");
+  });
+
   test("refuses a seventh app with a message instead of a table", () => {
     const many = { ...data, apps: "abcdefg".split("").map((slug) => ({ slug, name: slug, endpoints: 0 })) };
     const html = renderToStaticMarkup(<CompareTable data={many} apps={"abcdefg".split("")} onlyDifferent={false} />);

@@ -36,7 +36,7 @@ function summaryOf(apps: number, all: number, different: number, narrowed: boole
     : `${all} végpont szerepel legalább az egyiknél, ebből ${different} helyen van eltérés.`;
 }
 
-const CELL = "border-b border-line px-3 py-1.5";
+const CELL = "border-b border-line px-2 py-1.5 sm:px-3";
 
 /** Scrolls inside its own box, so that the names of the apps and of the endpoints stay in sight. */
 function Table({ data, apps, rows }: { data: CompareData; apps: string[]; rows: CompareRow[] }) {
@@ -46,7 +46,7 @@ function Table({ data, apps, rows }: { data: CompareData; apps: string[]; rows: 
       role="region"
       aria-label="Összehasonlítás"
       tabIndex={0}
-      className="mt-4 max-h-[85dvh] scroll-pl-[10rem] scroll-pt-24 overflow-auto rounded-control border border-line sm:scroll-pl-[19rem]"
+      className="relative mt-4 max-h-[85dvh] scroll-pl-[10rem] scroll-pt-24 overflow-auto rounded-control border border-line sm:scroll-pl-[19rem]"
     >
       <table
         style={{ "--apps": apps.length } as CSSProperties}
@@ -64,7 +64,7 @@ function Table({ data, apps, rows }: { data: CompareData; apps: string[]; rows: 
               const app = data.apps.find((a) => a.slug === slug)!;
               return (
                 <th key={slug} scope="col" className={`${CELL} sticky top-0 z-2 bg-paper align-bottom`}>
-                  <Link href={`/alkalmazasok/${slug}`} prefetch={false} className="inline-flex min-h-touch items-end leading-tight">
+                  <Link href={`/alkalmazasok/${slug}`} prefetch={false} className="inline-flex min-h-touch items-end leading-tight max-sm:text-small">
                     {app.name}
                   </Link>
                   <span className="block text-small font-normal tabular-nums text-soft">{app.endpoints} végpont</span>
@@ -79,7 +79,7 @@ function Table({ data, apps, rows }: { data: CompareData; apps: string[]; rows: 
             <tbody key={group}>
               <tr>
                 <th scope="rowgroup" colSpan={apps.length + 1} className={`${CELL} bg-sheet`}>
-                  <span className="sticky left-3 inline-block">{GROUPS[group].name}</span>
+                  <span className="sticky left-2 inline-block sm:left-3">{GROUPS[group].name}</span>
                 </th>
               </tr>
               {ofGroup.map(({ endpoint, states }) => (

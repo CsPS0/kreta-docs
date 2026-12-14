@@ -14,8 +14,8 @@ export default function Apps() {
     <div className="wrap pb-16 pt-8">
       <h1 className="text-h1">Alkalmazások</h1>
       <p className="mt-3 max-w-[68ch]">
-        Nem hivatalos projektek, amelyeknek a kódját elolvastuk. Egyiket sem próbáltuk ki: az állapotuk a kiadásaikból és
-        a leírásukból derül ki, és nem jelenti azt, hogy ma működnek.
+        Nem hivatalos projektek, amelyeknek a kódjából a végpontokat gyűjtöttük. Egyiket sem próbáltuk ki: az állapotuk a
+        kiadásaikból és a leírásukból derül ki, és nem jelenti azt, hogy ma működnek.
       </p>
       <p className="mt-2">
         <Link href="/alkalmazasok/osszehasonlitas" className="inline-flex min-h-touch items-center font-bold">

@@ -8,7 +8,7 @@ import { licenseName } from "@/lib/license";
 import { repoLink } from "@/lib/repo-link";
 import { buildIndex, groupOf, pageOf, type SearchEntry } from "@/lib/search";
 import { EndpointName } from "./EndpointName";
-import { Label } from "./Label";
+import { Label, wordsOf } from "./Label";
 
 type UsedEndpoint = { entry: SearchEntry; usages: Usage[] };
 
@@ -26,9 +26,9 @@ export function AppPage({ ds, app }: { ds: Dataset; app: App }) {
       {app.summary !== undefined && <p className="mt-3 max-w-[60ch] text-lead">{app.summary}</p>}
 
       <dl className="mt-6 border-t border-line">
-        <Fact name="Fajta"><Label kind="app-kind" value={app.kind} /></Fact>
+        <Fact name="Fajta">{wordsOf({ kind: "app-kind", value: app.kind })}</Fact>
         <Fact name="Állapot">
-          <strong><Label kind="status" value={app.status} /></strong>: {app.statusReason}
+          <strong>{wordsOf({ kind: "status", value: app.status })}</strong>: {app.statusReason}
         </Fact>
         <Fact name="Licenc">{licenseName(app.license)}</Fact>
         <Fact name="Olvasott változat">
