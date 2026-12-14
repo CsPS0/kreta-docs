@@ -57,6 +57,12 @@ describe("report", () => {
     expect(r.gone).toEqual([]);
   });
 
+  test("a hand-written entry that still holds counts as found, a commented one does not", () => {
+    const add = { app: "alpha", group: "mobile", host: "school", path: "/ellenorzo/V3/Sajat/Ertekelesek", method: "GET", file: "api.js", line: 2 } as const;
+    expect(report(old, [{ app: "alpha", repo: "o/alpha", hits: [], manual: [add] }]).gone).toEqual([]);
+    expect(report(old, [{ app: "alpha", repo: "o/alpha", hits: [], manual: [{ ...add, commented: true }] }]).gone).toHaveLength(1);
+  });
+
   test("an app that was not read is left alone", () => {
     expect(report(old, [])).toEqual({ added: [], gone: [], changed: [] });
   });
@@ -94,9 +100,16 @@ describe("scanNewest", () => {
     const before = readFileSync(join(work, "alpha", "api.js"), "utf8");
     const data = ds();
     data.excluded = [{ app: "alpha", file: "secret.js", reason: "r" } as never];
-    const [one] = scanNewest(data, [{ slug: "alpha", repo: "o/alpha", url: "u", commit: "a".repeat(40) }], work);
+    writeFileSync(join(work, "alpha", "base.js"), `const b = "/api/Rel";\nget(b + "/ellenorzo/Rel");\n`);
+    const manual = { add: [
+      { app: "alpha", group: "mobile", host: "school", path: "/ellenorzo/Rel", method: "GET", file: "base.js", line: 2 },
+      { app: "alpha", group: "mobile", host: "school", path: "/ellenorzo/Nope", method: "GET", file: "base.js", line: 2 },
+      { app: "alpha", group: "mobile", host: "school", path: "/ellenorzo/Titok", method: "GET", file: "secret.js", line: 1 },
+    ], ignore: [], ignoreFiles: [], docFiles: [], appFiles: [] } as never;
+    const [one] = scanNewest(data, [{ slug: "alpha", repo: "o/alpha", url: "u", commit: "a".repeat(40) }], work, manual);
     expect(one!.hits.map((h) => h.file)).toEqual(["api.js"]);
-    expect(readdirSync(join(work, "alpha")).sort()).toEqual(["api.js", "secret.js"]);
+    expect(one!.manual!.map((a) => a.path)).toEqual(["/ellenorzo/Rel"]);
+    expect(readdirSync(join(work, "alpha")).sort()).toEqual(["api.js", "base.js", "secret.js"]);
     expect(readFileSync(join(work, "alpha", "api.js"), "utf8")).toBe(before);
   });
 });

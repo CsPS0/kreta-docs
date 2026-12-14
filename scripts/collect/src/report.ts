@@ -1,13 +1,17 @@
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { loadDataset, type Dataset } from "@kreta-docs/schema";
 import { canonical } from "./canonical.ts";
-import { extractRepo, type Hit } from "./extract.ts";
+import { extractRepo, repoText, type Hit } from "./extract.ts";
 import { keyOf } from "./import.ts";
-import { appFilesOf, excludedFilesOf, loadManual, type Manual } from "./manual.ts";
+import { appFilesOf, checkAdd, excludedFilesOf, loadManual, type Add, type Manual } from "./manual.ts";
 import { fetchAll, fetchNewest, loadRepos, type RepoEntry } from "./repos.ts";
 
-/** What the newest code of one app holds. `repo` is owner/name, needed to read the addresses. */
-export type Found = { app: string; repo: string; hits: Hit[] };
+/**
+ * What the newest code of one app holds. `repo` is owner/name, needed to read the addresses.
+ * `manual` are the hand-written entries of data/manual.yaml that still hold in this code: the pattern search cannot see them.
+ */
+export type Found = { app: string; repo: string; hits: Hit[]; manual?: Add[] };
 export type Changes = { added: string[]; gone: string[]; changed: string[] };
 
 const CHECKED = new Set(["unchecked", "called", "defined-only"]);
@@ -33,6 +37,13 @@ export function report(old: Dataset, found: Found[]): Changes {
       entry.lines.add(`${h.file}:${h.line}`);
       here.set(key, entry);
     }
+    for (const a of f.manual ?? []) {
+      if (a.commented) continue;
+      const key = `${a.group}\0${keyOf(a)}`;
+      const entry = here.get(key) ?? { group: a.group, label: `${a.group} ${a.host}${a.path}`, lines: new Set() };
+      entry.lines.add(`${a.file}:${a.line}`);
+      here.set(key, entry);
+    }
     for (const [key, entry] of here) if (!known.has(key)) out.added.push(`${f.app}: ${entry.label}`);
     for (const e of old.endpoints) {
       const key = `${e.group}\0${keyOf(e)}`;
@@ -55,11 +66,20 @@ const NO_MANUAL: Manual = { add: [], ignore: [], ignoreFiles: [], docFiles: [], 
 
 /** Reads the checked-out folders of the given repositories: no excluded file, no test file, nothing is run or changed. */
 export function scanNewest(ds: Dataset, repos: RepoEntry[], cacheDir: string, manual: Manual = NO_MANUAL): Found[] {
-  return repos.map((r) => ({
-    app: r.slug,
-    repo: r.repo,
-    hits: extractRepo(join(cacheDir, r.slug), appFilesOf(manual, r.slug), excludedFilesOf(ds.excluded, r.slug)),
-  }));
+  return repos.map((r) => {
+    const dir = join(cacheDir, r.slug);
+    const appFiles = appFilesOf(manual, r.slug);
+    const excluded = excludedFilesOf(ds.excluded, r.slug);
+    const read = (file: string) => (excluded.has(file.toLowerCase()) || !existsSync(join(dir, file)) ? null : readFileSync(join(dir, file), "utf8").split("\n"));
+    let text: string | null = null;
+    const appHas = (word: string) => (text ??= repoText(dir, appFiles, excluded)).includes(word);
+    return {
+      app: r.slug,
+      repo: r.repo,
+      hits: extractRepo(dir, appFiles, excluded),
+      manual: manual.add.filter((a) => a.app === r.slug && checkAdd(a, read, appHas) === null),
+    };
+  });
 }
 
 
