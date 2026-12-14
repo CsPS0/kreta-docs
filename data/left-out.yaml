@@ -18,3 +18,11 @@
   reason: "Csak egy előtag: a kreta-tui (app.rs 1051. sor) felépíti, de a kérést csak a végére fűzött /url-lel küldi el (client.rs 200. sor)."
 - path: "kretadktapi.e-kreta.hu/dktapi/intezmenyek/tanulok/oraifeladatok/{}/fajlok/{}"
   reason: "Csak egy előtag: a kreta-tui (app.rs 1051. sor) felépíti, de a kérést csak a végére fűzött /url-lel küldi el (client.rs 200. sor)."
+- path: "{school}/ellenorzo/v3/sajat/fogadoorak/idopontok/jelentkezesek"
+  reason: "Csak egy előtag: a tinta (folio_kreta_api/lib/client/api.dart 64. sor) mindig hozzáfűzi az időpont azonosítóját, önmagában nem kéri le."
+- path: "{school}/ellenorzo/v3/sajat/hazifeladatok/csatolmanyok"
+  reason: "Csak egy előtag: az ellenorzo (kreta-v3.service.ts 480. sor) mindig hozzáfűzi a csatolmány azonosítóját, önmagában nem kéri le."
+- path: "{school}/ellenorzo/v3/sajat/tanevek"
+  reason: Csak a sulihub megjegyzéseiben szerepel, amelyek szerint tanulói fiókkal 403-as választ ad; a kód nem kéri le.
+- path: "{school}/ellenorzo/v3/sajat/tanulo"
+  reason: Csak a sulihub megjegyzéseiben szerepel, amelyek szerint tanulói fiókkal 403-as választ ad; a kód nem kéri le.
