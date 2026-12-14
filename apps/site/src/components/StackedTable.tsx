@@ -7,6 +7,8 @@ export type Column<Row> = {
   width?: string;
   /** On phones, where there is no head, the value needs its name in front of it. */
   named?: boolean;
+  /** On phones the value has a line of its own. The others stand side by side while there is room. */
+  wide?: boolean;
 };
 
 /**
@@ -25,9 +27,9 @@ export function StackedTable<Row>({ columns, rows }: { columns: readonly Column<
       </thead>
       <tbody role="rowgroup" className="max-sm:block">
         {rows.map((row, i) => (
-          <tr key={i} role="row" className="border-b border-line max-sm:block max-sm:py-2.5">
-            {columns.map(({ head, cell, named }) => (
-              <td key={head} role="cell" className="align-top max-sm:block max-sm:empty:hidden sm:py-2 sm:pr-4">
+          <tr key={i} role="row" className="border-b border-line max-sm:flex max-sm:flex-wrap max-sm:items-baseline max-sm:gap-x-4 max-sm:gap-y-0.5 max-sm:py-2.5">
+            {columns.map(({ head, cell, named, wide }) => (
+              <td key={head} role="cell" className={`align-top max-sm:block max-sm:empty:hidden sm:py-2 sm:pr-4 ${wide ? "max-sm:basis-full" : ""}`}>
                 {named && <span aria-hidden="true" className="text-soft sm:hidden">{head}: </span>}
                 {cell(row)}
               </td>

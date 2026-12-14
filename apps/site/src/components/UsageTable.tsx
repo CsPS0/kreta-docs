@@ -35,17 +35,17 @@ export function UsageTable({ usage, apps }: { usage: readonly Usage[]; apps: rea
       {STATES.map(([state, heading]) => {
         const own = rows.filter((row) => row.usage.state === state);
         if (own.length === 0) return null;
-        const columns = columnsFor(own);
+        const [shown, folded] = [own.slice(0, SHOWN), own.slice(SHOWN)];
         return (
           <section key={state} className="mt-6">
             <h3 className="mb-2">{heading} ({own.length})</h3>
-            <StackedTable columns={columns} rows={own.slice(0, SHOWN)} />
-            {own.length > SHOWN && (
+            <StackedTable columns={columnsFor(shown)} rows={shown} />
+            {folded.length > 0 && (
               <details className="mt-2">
                 <summary className="w-fit cursor-pointer py-2.5 font-bold text-link hover:underline">
-                  További {own.length - SHOWN} projekt
+                  További {folded.length} projekt
                 </summary>
-                <StackedTable columns={columns} rows={own.slice(SHOWN)} />
+                <StackedTable columns={columnsFor(folded)} rows={folded} />
               </details>
             )}
           </section>
@@ -61,9 +61,9 @@ function columnsFor(rows: readonly Row[]): Column<Row>[] {
   const uses = rows.some(({ usage }) => usage.how !== undefined || usage.why !== undefined);
   return [
     { head: "Projekt", width: uses ? "sm:w-[24%]" : "sm:w-[40%]", cell: ({ app }) => <Project app={app} /> },
-    ...(methods ? [{ head: "Módszer", width: "sm:w-[6.5rem]", cell: ({ usage }: Row) => <Label kind="method" value={usage.method} /> }] : []),
-    ...(uses ? [{ head: "Mire használja", cell: ({ usage }: Row) => <Use usage={usage} /> }] : []),
-    { head: "Hol a kódban", width: uses ? "sm:w-[27%]" : "", cell: ({ usage, app }) => <Places usage={usage} app={app} /> },
+    ...(methods ? [{ head: "Módszer", width: "sm:w-[6.5rem]", cell: ({ usage }: Row) => usage.method !== "unknown" && <Label kind="method" value={usage.method} /> }] : []),
+    ...(uses ? [{ head: "Mire használja", wide: true, cell: ({ usage }: Row) => <Use usage={usage} /> }] : []),
+    { head: "Hol a kódban", width: uses ? "sm:w-[27%]" : "", wide: true, cell: ({ usage, app }) => <Places usage={usage} app={app} /> },
   ];
 }
 

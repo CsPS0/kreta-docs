@@ -66,6 +66,20 @@ describe("operations", () => {
     expect(text).toMatch(/X-Key .*fejléc .*nem ismert .*kod .*törzs/);
   });
 
+  test("no parameter means something only where a call was seen", () => {
+    const get = { operations: [operation("GET", "read")] };
+    expect(textOf(x({ ...get, usage: [usage("ora", "called", { method: "GET" })] }))).toContain("Nincs ismert paramétere.");
+    for (const u of [usage("ora", "unchecked", { method: "GET" }), usage("ora", "called", { method: "POST" })])
+      expect(textOf(x({ ...get, usage: [u] }))).toContain("Paraméterek Nem ismert.");
+  });
+
+  test("a parameter named after a field list stands for the fields of that list", () => {
+    const html = htmlOf(x({ operations: [{ ...operation("GET", "read"), params: [{ name: "Sor", in: "query", required: "unknown" }], response: "Lap" }] }));
+    expect(html).toMatch(/<a [^>]*href="#get-param-Sor"/);
+    expect(count(html, 'id="get-param-Sor"')).toBe(1);
+    expect(count(html, "<tbody")).toBe(4);
+  });
+
   test("errors and what is known about the answer are shown", () => {
     const text = textOf(x({ operations: [{ ...operation("GET", "read"), responseNote: "HTML oldal.", errors: ["403: nincs joga."] }] }));
     expect(text).toContain("Válasz HTML oldal.");
@@ -152,6 +166,14 @@ describe("apps", () => {
     expect(count(html, "/alkalmazasok/")).toBe(11);
   });
 
+  test("a method is shown only where it is known", () => {
+    const html = htmlOf(x({ usage: [usage("ora", "called", { method: "PUT" }), usage("kek", "called")] }));
+    const table = html.slice(html.indexOf("Hívják (2)"));
+    expect(table).toContain("PUT");
+    expect(table).not.toContain("módszer nem ismert");
+    expect(htmlOf(x({ usage: [usage("ora", "called")] }))).not.toContain("Módszer");
+  });
+
   test("a missing app or source stops the build", () => {
     expect(() => htmlOf(x({ usage: [usage("nincs-ilyen", "called")] }))).toThrow("nincs-ilyen");
     expect(() => htmlOf(x({ sources: ["nincs-forras"] }))).toThrow("nincs-forras");
@@ -236,22 +258,16 @@ describe("built pages", () => {
     expect(builtRoutes().filter((r) => r.startsWith("/vegpontok/"))).toHaveLength(files.length);
   });
 
-  test("each has its operations, its projects and its sources", () => {
-    for (const e of endpoints) {
-      const html = builtPage(`/vegpontok/${e.id}`);
-      const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
-      const ops = count(main, "Kérés és válasz");
-      const apps = new Set([...main.matchAll(/href="\/alkalmazasok\/([^"]+)"/g)].map((m) => m[1]));
-      expect({ id: e.id, ops, apps: apps.size }).toEqual({ id: e.id, ops: e.operations.length, apps: new Set(e.usage.map((u) => u.app)).size });
-      expect({ id: e.id, undescribed: main.includes("még nem készült leírás") }).toEqual({ id: e.id, undescribed: !e.summary });
-      if (e.address === "assumed") expect(main).toContain("A teljes cím feltételezés");
-    }
-  });
-
-  test("ids on a page are unique", () => {
-    for (const e of endpoints) {
-      const ids = [...builtPage(`/vegpontok/${e.id}`).matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
-      expect({ id: e.id, twice: ids.filter((id, i) => ids.indexOf(id) !== i) }).toEqual({ id: e.id, twice: [] });
-    }
+  // One test each: the first read of hundreds of new files can be slow on Windows.
+  test.each(endpoints.map((e) => [e.id, e] as const))("%s has its operations and projects, and no id twice", (id, e) => {
+    const html = builtPage(`/vegpontok/${id}`);
+    const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
+    const apps = new Set([...main.matchAll(/href="\/alkalmazasok\/([^"]+)"/g)].map((m) => m[1]!));
+    expect(count(main, "Kérés és válasz")).toBe(e.operations.length);
+    expect([...apps].sort()).toEqual([...new Set(e.usage.map((u) => u.app))].sort());
+    expect(main.includes("még nem készült leírás")).toBe(e.summary === undefined);
+    expect(main.includes("A teljes cím feltételezés")).toBe(e.address === "assumed");
+    const ids = [...main.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+    expect(ids).toEqual([...new Set(ids)]);
   });
 });

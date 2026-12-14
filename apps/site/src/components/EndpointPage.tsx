@@ -70,7 +70,13 @@ export function EndpointPage({ endpoint, data }: { endpoint: Endpoint; data: Dat
           </section>
 
           {operations.map((operation) => (
-            <OperationBlock key={operation.method} operation={operation} fields={data.fields} withEffect={operations.length > 1} />
+            <OperationBlock
+              key={operation.method}
+              operation={operation}
+              fields={data.fields}
+              withEffect={operations.length > 1}
+              called={usage.some(({ state, method }) => state === "called" && method === operation.method && method !== "unknown")}
+            />
           ))}
 
           {quirks.length > 0 && (

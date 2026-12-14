@@ -15,8 +15,8 @@ export function FieldTable({ list, idOf }: { list: FieldList; idOf: (name: strin
       rows={list.fields}
       columns={[
         { head: "Mező", width: "sm:w-[36%]", cell: ({ name }) => <CodeName name={name} /> },
-        { head: "Típus", width: "sm:w-[28%]", named: true, cell: ({ type }) => <TypeName type={type} idOf={idOf} /> },
-        { head: "Jelentés", cell: ({ note }) => note && <DataText text={note} /> },
+        { head: "Típus", width: "sm:w-[28%]", cell: ({ type }) => <TypeName type={type} idOf={idOf} /> },
+        { head: "Jelentés", wide: true, cell: ({ note }) => note && <DataText text={note} /> },
       ]}
     />
   );

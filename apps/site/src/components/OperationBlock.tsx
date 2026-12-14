@@ -16,10 +16,12 @@ type Props = {
   fields: readonly FieldList[];
   /** Where an endpoint has several methods, each says by itself what it does to the data. */
   withEffect: boolean;
+  /** Whether somebody is known to call it. Only then does a lack of parameters mean anything. */
+  called: boolean;
 };
 
 /** How to call an endpoint with one method, and what comes back. */
-export function OperationBlock({ operation, fields, withEffect }: Props) {
+export function OperationBlock({ operation, fields, withEffect, called }: Props) {
   const { method, effect, params, response, responseNote, errors } = operation;
   return (
     <section className="rounded-control border-[1.5px] border-line p-4 sm:p-5">
@@ -33,7 +35,7 @@ export function OperationBlock({ operation, fields, withEffect }: Props) {
       {method === "unknown" && <><h3 className={HEADING}>Módszer</h3><NotKnown /></>}
 
       <h3 className={HEADING}>Paraméterek</h3>
-      {params.length > 0 ? <ParamTable params={params} /> : method === "unknown" ? <NotKnown /> : <p>Nincs ismert paramétere.</p>}
+      {params.length > 0 ? <ParamTable params={params} fields={fields} prefix={`${method.toLowerCase()}-param`} /> : called ? <p>Nincs ismert paramétere.</p> : <NotKnown />}
 
       {response === undefined ? (
         <>
@@ -60,17 +62,39 @@ const HEADING = "mb-2 mt-6";
 
 const NotKnown = () => <p className="text-soft">Nem ismert.</p>;
 
-function ParamTable({ params }: { params: readonly Param[] }) {
+/** A parameter named after a field list, such as WebRacsKerdes, stands for all fields of that list. */
+function ParamTable({ params, fields, prefix }: { params: readonly Param[]; fields: readonly FieldList[]; prefix: string }) {
+  const named = params.filter(({ name }) => fields.some((list) => list.name === name));
+  const lists = [...new Set(named.flatMap(({ name }) => listsOf(name, fields)))];
+  const idOf = (name: string) => `${prefix}-${name}`;
   return (
-    <StackedTable
-      rows={params}
-      columns={[
-        { head: "Név", width: "sm:w-[28%]", cell: ({ name }) => <CodeName name={name} /> },
-        { head: "Hol", width: "sm:w-[7.5rem]", named: true, cell: (param) => PLACES[param.in] },
-        { head: "Kötelező", width: "sm:w-[7.5rem]", named: true, cell: ({ required }) => isRequired(required) },
-        { head: "Megjegyzés", cell: ({ note }) => note && <DataText text={note} /> },
-      ]}
-    />
+    <>
+      <StackedTable
+        rows={params}
+        columns={[
+          {
+            head: "Név", width: "sm:w-[28%]",
+            cell: (param) => {
+              const name = <CodeName name={param.name} />;
+              return named.includes(param) ? <a href={`#${idOf(param.name)}`}>{name}</a> : name;
+            },
+          },
+          { head: "Hol", width: "sm:w-[7.5rem]", named: true, cell: (param) => PLACES[param.in] },
+          { head: "Kötelező", width: "sm:w-[7.5rem]", named: true, cell: ({ required }) => isRequired(required) },
+          { head: "Megjegyzés", wide: true, cell: ({ note }) => note && <DataText text={note} /> },
+        ]}
+      />
+      {lists.map((list) => <NamedList key={list.name} list={list} idOf={idOf} />)}
+    </>
+  );
+}
+
+function NamedList({ list, idOf }: { list: FieldList; idOf: (name: string) => string }) {
+  return (
+    <div id={idOf(list.name)}>
+      <h4 className="mb-1 mt-6 font-bold"><CodeName name={list.name} /></h4>
+      <FieldTable list={list} idOf={idOf} />
+    </div>
   );
 }
 
@@ -89,12 +113,7 @@ function Answer({ response, note, fields, prefix }: {
         {note && <p className="mb-2"><DataText text={note} /></p>}
         {list && <p className="mb-2">A válasz lista, egy elemének mezői:</p>}
         <div id={idOf(own.name)}><FieldTable list={own} idOf={idOf} /></div>
-        {nested.map((inner) => (
-          <div key={inner.name} id={idOf(inner.name)}>
-            <h4 className="mb-1 mt-6 font-bold"><CodeName name={inner.name} /></h4>
-            <FieldTable list={inner} idOf={idOf} />
-          </div>
-        ))}
+        {nested.map((inner) => <NamedList key={inner.name} list={inner} idOf={idOf} />)}
       </div>
       <div>
         <h3 className={HEADING}>Minta, kitalált adatokkal</h3>
