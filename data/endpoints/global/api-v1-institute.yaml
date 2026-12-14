@@ -4,21 +4,31 @@ host: kretaglobalmobileapi2.ekreta.hu
 path: /api/v1/Institute
 address: confirmed
 quirks:
-  - "Néhány alkalmazás ugyanezt a szolgáltatást a kretaglobalmobileapi.ekreta.hu címen éri el (a 2-es szám nélkül): e-kreta-cli, efilc, ellenorzo, kreta-api-python."
+  - Az adatban a `kretaglobalmobileapi.ekreta.hu` és a `kretaglobalmobileapi2.ekreta.hu` egy szolgáltatásnak számít; az e-kreta-cli, az efilc, a kreta-api-python és az Arisztokréta (ellenorzo) a `kretaglobalmobileapi.ekreta.hu` címet hívja, a kreta.js a beállításfájl `GlobalMobileApiUrlPROD` mezőjét.
+  - A kliensek egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek ebben a fejlécben; az értékét itt nem közöljük.
+  - Az e-kreta-api-docs szerint a fejléc neve `apiKey` kell legyen; a kisbetűs fejlécet küldő nyelvekből (például Swift, Dart) a lekérdezés nem megy.
+  - "A mezők neve forrásonként eltér: a kreta.js és az Arisztokréta kisbetűvel kezdi (`instituteCode`), az e-kreta-api-docs mintája és a kreta-api-python nagybetűvel (`InstituteCode`)."
+  - Az e-kreta-api-docs szerint a lista hosszú, ezért az e-Szivacs szerzői óránként frissített másolatot tartanak saját szerveren.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
-    params: []
+    effect: read
+    params:
+      - name: apiKey
+        in: header
+        required: unknown
+        note: A kliensek egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek ebben a fejlécben; az értékét itt nem közöljük.
+    response: global.Intezmeny[]
     errors: []
 usage:
   - app: e-kreta-cli
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: src/utils.js
         line: 14
+    how: A beállító parancs ebből kínál iskolát.
   - app: efilc
     method: GET
     state: unchecked
@@ -27,21 +37,29 @@ usage:
         line: 192
   - app: ellenorzo
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: src/app/_services/kreta.service.ts
         line: 747
+    how: Az iskolaválasztó listáját tölti vele, és a kapott listát gyorsítótárba teszi.
   - app: kreta-api-python
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: kreta_api.py
         line: 43
+    how: A `get_schools_json` kéri le az iskolák listáját.
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: src/lib/GlobalApiV1.ts
         line: 32
+    how: A `getInstitutesV1` metódus előbb lekéri a beállításfájlt, abból veszi a szolgáltatás címét.
 sources:
   - e-kreta-api-docs
+title: Intézménylista (v1)
+summary: Az összes intézmény listája névvel, kóddal, várossal és az iskola címével.
+why:
+  text: A kliensek ebből töltik az iskolaválasztót, és az intézmény kódjából építik az iskolai címet.
+  origin: our-reading

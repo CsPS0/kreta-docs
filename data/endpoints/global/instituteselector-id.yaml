@@ -4,16 +4,25 @@ host: intezmenykereso.e-kreta.hu
 path: /instituteSelector/{}
 address: confirmed
 quirks:
-  - "Az idp.e-kreta.hu gépen is elérhető ugyanez az intézménykereső (instituteSelector): tinta-naplo."
+  - 'A válasz HTML: a találatok `<li><a class="dropdown-item" data-val="<kód>">Név (kód - OM)</a></li>` elemek; a kliensek reguláris kifejezéssel vagy HTML-elemzővel szedik ki.'
+  - A `showOnlyLive=true` lekérdezési paramétert minden kliens elküldi.
+  - "Több kliens a saját oldalán korlátoz: a Pala legalább 2, a Folio és a Tinta legalább 3 karaktert kér, mielőtt hív."
+  - Bearer token nélkül megy; a Kréta-iskola cím a választott kódból épül.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
-      - name: id
+      - name: keresés
         in: path
         required: true
+        note: A kereső szöveg (név vagy kód), százalékkal kódolva.
+      - name: showOnlyLive
+        in: query
+        required: unknown
+        note: Minden kliens `true`-t küld.
+    responseNote: "HTML-részlet, nem JSON: a mezőket (kód, név, OM-azonosító) a hivatkozás szövegéből és `data-val` attribútumából olvassák."
     errors: []
 usage:
   - app: ekreta-rs
@@ -30,16 +39,18 @@ usage:
         line: 92
   - app: kreta-student-ios-app
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: KretaStudent/App/Networking/KretaEndpoint.swift
         line: 48
+    how: A bejelentkezés iskolakeresője ezt hívja (`searchInstitutes`).
   - app: kreten-desktop
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: crates/kreten-core/src/schools.rs
         line: 41
+    how: Ha a letöltött lista nem ad találatot, az iskolakereső ezzel keres, és a választ HTML-ként elemzi.
   - app: micr0softstore-kreten
     method: unknown
     state: unchecked
@@ -53,13 +64,14 @@ usage:
       - file: src/lib/kreta/server.ts
         line: 108
   - app: pala
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: extension/shared/kreta_api.js
         line: 833
       - file: lib/api/client.dart
         line: 131
+    how: A Pala iskolakeresője (a böngészőbővítményben és a Dart kliensben is).
   - app: tinta
     method: unknown
     state: unchecked
@@ -73,17 +85,24 @@ usage:
       - file: lib/services/school_year_schedule_service.dart
         line: 1121
   - app: toll
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: backend/kreta/institutes.go
         line: 16
+    how: A `SearchInstitutes` függvény keres vele.
   - app: uzenofuzet
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: core/src/institutes/search.ts
         line: 3
+    how: Az iskolajavaslatokat adó keresés használja, legfeljebb 20 találatig.
 sources:
   - kreta-student-ios-docs
   - kreten-desktop-docs
+title: Intézménykereső
+summary: Név vagy kód szerint keres intézményt; egy HTML-részletet ad, nem JSON-t.
+why:
+  text: A bejelentkező képernyők ebből kínálnak iskolát gépelés közben, a találat kódjából lesz az iskolai cím.
+  origin: our-reading

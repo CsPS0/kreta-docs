@@ -3,21 +3,86 @@ group: global
 host: kretaglobalmobileapi2.ekreta.hu
 path: /api/v2/Registration
 address: confirmed
-quirks: []
+quirks:
+  - Az adatban a `kretaglobalmobileapi.ekreta.hu` és a `kretaglobalmobileapi2.ekreta.hu` egy szolgáltatásnak számít; az Arisztokréta a `kretaglobalmobileapi2.ekreta.hu` címet hívja.
+  - Az `apiKey` fejlécet az Arisztokréta üres szöveggel küldi, a hitelesítés a bearer tokenen megy.
+  - A leiratkoztatás paramétereit a kliens a DELETE kérés mellé adja.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: POST
+    effect: write
+    params:
+      - name: InstituteCode
+        in: body
+        required: unknown
+      - name: InstituteUserId
+        in: body
+        required: unknown
+        note: A tokenben lévő `kreta:institute_user_id` érték.
+      - name: TutelaryId
+        in: body
+        required: unknown
+        note: Az Arisztokréta üresen küldi.
+      - name: Platform
+        in: body
+        required: unknown
+        note: Az Arisztokréta `Gcm`-et küld.
+      - name: NotificationType
+        in: body
+        required: unknown
+        note: "`All`."
+      - name: NotificationRole
+        in: body
+        required: unknown
+        note: "`Student`."
+      - name: NotificationSource
+        in: body
+        required: unknown
+        note: "`Kreta`."
+      - name: NotificationEnvironment
+        in: body
+        required: unknown
+        note: "`Ellenorzo_Xamarin`."
+      - name: SchoolYearId
+        in: body
+        required: unknown
+      - name: Handle
+        in: body
+        required: unknown
+        note: A telefon értesítési (FCM) azonosítója.
+    response: global.Regisztracio
+    errors: []
+  - method: DELETE
+    effect: write
+    params:
+      - name: registrationId
+        in: query
+        required: unknown
+      - name: NotificationSource
+        in: query
+        required: unknown
+      - name: NotificationEnvironment
+        in: query
+        required: unknown
+      - name: SchoolYearId
+        in: query
+        required: unknown
+    responseNote: Az Arisztokréta nem olvassa a választ.
     errors: []
 usage:
   - app: ellenorzo
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
     evidence:
       - file: src/app/_services/kreta.service.ts
         line: 1004
       - file: src/app/_services/kreta.service.ts
         line: 1045
+    how: A beállításokban bekapcsolt értesítésnél feliratkozik, kikapcsolásnál leiratkozik.
 sources: []
+title: Értesítés-regisztráció (v2)
+summary: Feliratkoztatja a telefont a Kréta push értesítéseire (POST), vagy leiratkoztatja (DELETE).
+why:
+  text: Az Arisztokréta ezzel kapja meg az új jegyek és más események értesítését.
+  origin: our-reading

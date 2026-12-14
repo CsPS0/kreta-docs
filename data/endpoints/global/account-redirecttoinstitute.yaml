@@ -3,20 +3,37 @@ group: global
 host: intezmenykereso.e-kreta.hu
 path: /account/redirecttoinstitute
 address: confirmed
-quirks: []
+quirks:
+  - Csak a kreta-student-ios-app dokumentációja írja le, kód nem hívja.
+  - A leírás szerint az űrlapban az intézmény kódján kívül az oldalról származó `__RequestVerificationToken` mező is kell, tehát a böngésző oldalához kötött művelet.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: POST
+    effect: read
+    params:
+      - name: InstituteCode
+        in: body
+        required: unknown
+        note: Az intézmény kódja, űrlap-kódolással.
+      - name: __RequestVerificationToken
+        in: body
+        required: unknown
+        note: Az intézménykereső oldalából származó hamisítás elleni mező.
+    responseNote: "A leírás szerint 302-es átirányítást ad `Location: https://<intézmény>.e-kreta.hu` fejléccel; törzset nem ad."
     errors: []
 usage:
   - app: kreta-student-ios-app
-    method: unknown
+    method: POST
     state: docs-only
     evidence:
       - file: api-docs/authentication.md
         line: 22
+    how: Az `api-docs/authentication.md` írja le; a kód nem hívja.
 sources:
   - kreta-student-ios-docs
+title: Átirányítás az intézményhez
+summary: "Az intézménykereső oldal segédművelete: a kiválasztott intézmény kódjából átirányítja a böngészőt az iskola saját címére."
+why:
+  text: A KRÉTA Student iOS-alkalmazás leírása szerint ez egy nem kötelező lépés a bejelentkezés előtt, az iskola megkeresésére.
+  origin: our-reading

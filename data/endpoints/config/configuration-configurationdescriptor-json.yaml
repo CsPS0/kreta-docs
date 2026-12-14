@@ -3,27 +3,40 @@ group: config
 host: kretamobile.blob.core.windows.net
 path: /configuration/ConfigurationDescriptor.json
 address: confirmed
-quirks: []
+quirks:
+  - "Az éles cím a két dokumentációban különbözik: az e-kreta-api-docs a `kretaglobalmobileapi.ekreta.hu`, az ekreta-docs v3 a `kretaglobalmobileapi2.ekreta.hu` nevet mutatja. Ezért van két host az intézménylistáknál."
+  - Titkosítatlan `http://` címen is hívják (Táblafilc, e-kreta-api-docs); a kreta.js `https://`-t használ.
+  - Nem kell hozzá bejelentkezés és kulcs.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
+    response: config.Beallitasok
     errors: []
 usage:
   - app: kreta-js
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: src/api.ts
         line: 31
+      - file: src/lib/GlobalApiV1.ts
+        line: 21
+    how: A `getGlobalConfigurationDescriptors` metódus hívja; a `getInstitutesV1` is ebből veszi a címet.
   - app: tablafilc
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
     evidence:
       - file: api.js
         line: 101
+    how: Az `init` ebből veszi a globális szolgáltatás címét, amivel az iskolalistát kéri.
 sources:
   - e-kreta-api-docs
   - ekreta-docs-v3
+title: Beállításfájl
+summary: Egy JSON-fájl, amely megadja a globális mobil szolgáltatás címét környezetenként (fejlesztői, teszt, éles).
+why:
+  text: Aki innen veszi a címet, az akkor sem szorul frissítésre, ha a szolgáltatás költözik.
+  origin: our-reading

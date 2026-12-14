@@ -4,22 +4,36 @@ host: kretaglobalmobileapi2.ekreta.hu
 path: /api/v2/Institute/{}
 address: confirmed
 quirks:
-  - "Néhány alkalmazás ugyanezt a szolgáltatást a kretaglobalmobileapi.ekreta.hu címen éri el (a 2-es szám nélkül): atlantisz."
+  - Az adatban a `kretaglobalmobileapi.ekreta.hu` és a `kretaglobalmobileapi2.ekreta.hu` egy szolgáltatásnak számít; az Atlantisz-Proxy a `2` nélküli nevet hívja.
+  - A kliensek egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek ebben a fejlécben; az értékét itt nem közöljük.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
       - name: id
         in: path
         required: true
+        note: Az Atlantisz-Proxy a saját útvonalának `schoolID` részét teszi ide; hogy az intézmény kódja vagy számazonosítója, a kódból nem derül ki.
+      - name: apiKey
+        in: header
+        required: unknown
+        note: A kliensek egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek ebben a fejlécben; az értékét itt nem közöljük.
+    response: global.Intezmeny
+    responseNote: A proxy változtatás nélkül továbbadja a választ, ezért a mezők a v1 és v3 mintákból ismertek.
     errors: []
 usage:
   - app: atlantisz
     method: GET
-    state: unchecked
+    state: called
     evidence:
       - file: index.js
         line: 37
+    how: A `/kreta/getschools/:schoolID` útvonalán továbbítja egy iskola adatait.
 sources: []
+title: Intézmény azonosító szerint (v2)
+summary: Egy intézmény adatait adja az azonosítója alapján.
+why:
+  text: Az Atlantisz-Proxy ezzel továbbítja egyetlen iskola adatait a saját kliensének.
+  origin: our-reading
