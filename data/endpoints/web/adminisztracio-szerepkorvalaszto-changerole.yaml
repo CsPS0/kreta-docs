@@ -3,30 +3,54 @@ group: web
 host: school
 path: /Adminisztracio/SzerepkorValaszto/ChangeRole
 address: confirmed
-quirks: []
+title: Szerepkör kiválasztása
+summary: Beállítja a munkamenet aktív szerepkörét. A diák/gondviselő szerepkör neve `Ellenorzo`.
+why:
+  text: A szerepkör kiválasztása nélkül az ellenőrző adatai nem érhetők el; az iOS app a belépés végén, a bővítmények a szerepválasztó kártyára kattintva küldik.
+  origin: our-reading
+quirks:
+  - A kérés frissíti a `kreta.application` sütit; az iOS app ezért a kérés után menti el a sütiket.
+  - A bővítmény csak akkor irányít tovább, ha a válaszban `Success` igaz, és az `Url` mezőt nyitja meg.
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: POST
+    effect: write
+    params:
+      - name: Role
+        in: body
+        required: unknown
+        note: 'JSON-törzs: {"Role": "Ellenorzo"}. A szerepkör neve.'
+      - name: Content-Type
+        in: header
+        required: unknown
+        note: "application/json (az iOS app: application/json; charset=UTF-8)"
+      - name: Referer
+        in: header
+        required: unknown
+        note: Az iOS app a /Adminisztracio/BelepesKezelo oldalt adja meg.
+    response: WebSzerepValasztoValasz
     errors: []
 usage:
   - app: firka-extension
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A szerepválasztó kártya kattintására küldi, majd a válasz `Url` címére lép.
     evidence:
       - file: roleselect/roleselect.js
         line: 43
   - app: folio-extension
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A szerepválasztó kártya kattintására küldi, majd a válasz `Url` címére lép.
     evidence:
       - file: roleselect/roleselect.js
         line: 43
   - app: kreta-student-ios-app
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A belépés végén és munkamenet-visszaállításkor az `Ellenorzo` szerepkört választja ki.
     evidence:
       - file: KretaStudent/App/Authentication/OIDCAuthenticator.swift
         line: 37
@@ -36,5 +60,7 @@ usage:
         line: 60
       - file: api-tester/kreta_tester/client.py
         line: 136
+      - file: KretaStudent/App/Core/AppState.swift
+        line: 249
 sources:
   - kreta-student-ios-docs

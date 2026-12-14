@@ -2,20 +2,41 @@ id: web/tanarnemtanitotttanulokapi-gettanarnemtanitotttanulokgrid
 group: web
 host: school
 path: /api/TanarNemTanitottTanulokApi/GetTanarNemTanitottTanulokGrid
-address: assumed
-quirks: []
+address: confirmed
+title: Nem tanított tanulók
+summary: Egy osztály vagy csoport névsorát adja rácsban, de csak azokét, amelyeket a tanár nem tanít.
+why:
+  text: A tanári fiók ebből kapja egy osztály tanulóit.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
+  - Tanári fiókhoz tartozik, a webkreta tanári kliense használja.
+  - A webkreta README-je szerint a végpont kihagyja a tanár által tanított osztályokat; teljes névsorhoz össze kell fűzni a `TanarTanitottTanulokApi` rácsával (`taughtStudents()`), és az azonosítók szerint egyesíteni.
+  - A `data` kulcsában az azonosító `OsztalyCsoportID` (nagy ID), a sorokban `OsztalyCsoportId`.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: WebRacsKerdes
+        in: query
+        required: unknown
+        note: "Közös rácsparaméterek: sort, page, pageSize, group, filter, data és _ (időbélyeg a gyorsítótár ellen); lásd a WebRacsKerdes mezőlistát."
+      - name: data
+        in: query
+        required: unknown
+        note: '{"OsztalyCsoportID": "<osztály/csoport azonosítója>"}'
     errors: []
+    response: WebTanuloRacs
 usage:
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Könyvtári metódus. A tanári kliens `students({ classId })` hívása kéri le.
     evidence:
       - file: src/gradebook/teacher/endpoints.ts
         line: 22
+      - file: src/gradebook/teacher/students.ts
+        line: 20
 sources: []

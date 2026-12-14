@@ -3,18 +3,38 @@ group: web
 host: school
 path: /TanuloErtekeles/TanuloErtekelesByTanulo/TanuloErtekelesByTanuloGridDetail
 address: assumed
+addressNote: Csak az iOS app dokumentációjában szerepel (endpoints.md:70), kód nem hívja.
+title: Jegyrács részlet-sablon
+summary: A tantárgyi sor kibontásakor betöltődő HTML-sablon a jegyrácshoz.
+why:
+  text: A portál ezzel tölti be a tantárgy kinyitható részletrészét; az iOS app nem használja.
+  origin: our-reading
 quirks: []
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: POST
+    effect: read
+    params:
+      - name: NamePrefix
+        in: body
+        required: unknown
+        note: A rács előtagja.
+      - name: OktatasiNevelesiFeladatId
+        in: body
+        required: unknown
+        note: Az oktatási-nevelési feladat azonosítója.
+      - name: TanuloCsoportId
+        in: body
+        required: unknown
+        note: A tanuló csoportjának azonosítója.
+    responseNote: HTML-sablon a tantárgyi sor alrácsához; mezői nem ismertek.
     errors: []
 usage:
   - app: kreta-student-ios-app
-    method: unknown
+    method: POST
     state: docs-only
+    how: Csak a dokumentációban szerepel; kód nem hívja.
     evidence:
       - file: api-docs/endpoints.md
         line: 70

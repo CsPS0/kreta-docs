@@ -2,19 +2,41 @@ id: web/feljegyzesekapi-getinformaciokfeljegyzesekgrid
 group: web
 host: school
 path: /api/FeljegyzesekApi/GetInformaciokFeljegyzesekGrid
-address: assumed
-quirks: []
+address: confirmed
+title: Feljegyzések rács
+summary: "A tanárok feljegyzéseit adja rácsban: dátum, típus, tanár, cím és tartalom."
+why:
+  text: A megjegyzések és dicséretek képernyő ebből készül.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
+  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és az iOS app; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
+  - A `Tartalom` sima szöveg, a `TartalomWeb` HTML; a webkreta az utóbbit használja, ha van.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: WebRacsKerdes
+        in: query
+        required: unknown
+        note: "Közös rácsparaméterek: sort, page, pageSize, group, filter, data és _ (időbélyeg a gyorsítótár ellen); lásd a WebRacsKerdes mezőlistát."
+      - name: sort
+        in: query
+        required: unknown
+        note: Datum-desc
+      - name: data
+        in: query
+        required: unknown
+        note: "{} (üres JSON-objektum)"
     errors: []
+    response: WebFeljegyzesRacs
 usage:
   - app: kreta-student-ios-app
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A tanári feljegyzések képernyő tölti be.
     evidence:
       - file: KretaStudent/App/Models/AnnouncementModels.swift
         line: 3
@@ -22,11 +44,16 @@ usage:
         line: 201
       - file: api-tester/kreta_tester/client.py
         line: 317
+      - file: KretaStudent/App/Networking/KretaDataProvider.swift
+        line: 385
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Könyvtári metódus. A `notes` rács a feljegyzéseket adja vissza.
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 17
+      - file: src/gradebook/student/notes.ts
+        line: 8
 sources:
   - kreta-student-ios-docs

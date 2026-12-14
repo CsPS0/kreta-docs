@@ -65,6 +65,7 @@ add:
   - {"app":"firka-extension","group":"web","host":"school","path":"/Intezmeny/Faliujsag/GetMoreEntries","method":"GET","file":"dashboard/dashboard.js","line":226}
   - {"app":"firka-extension","group":"web","host":"school","path":"/Home/Logout","method":"GET","file":"global/navigation.js","line":58}
   - {"app":"firka-extension","group":"idp","host":"idp.e-kreta.hu","path":"/security","method":"GET","file":"profile/profile.js","line":461}
+  - {"app":"firka-extension","group":"web","host":"school","path":"/Adminisztracio/BelepesKezelo","method":"GET","file":"roleselect/roleselect.js","line":204}
   - {"app":"firka-extension","group":"web","host":"school","path":"/Home/LogOut","method":"POST","file":"roleselect/roleselect.js","line":192}
   - {"app":"firka-extension","group":"web","host":"school","path":"/Intezmeny/Faliujsag","method":"GET","file":"tools/createTemplate.js","line":21}
   - {"app":"folio","group":"global","host":"kretaglobalmobileapi2.ekreta.hu","path":"/api/v3/Registration","method":"DELETE","file":"folio/lib/helpers/notification_helper.dart","line":127,"baseFile":"folio_kreta_api/lib/client/api.dart","baseLine":113}

@@ -3,31 +3,53 @@ group: web
 host: school
 path: /api/ProfilApi/GetElerhetosegCimGrid
 address: confirmed
-quirks: []
+title: Elérhetőségek rács
+summary: "A saját elérhetőségeket és címeket adja rácsban: típus, cím vagy telefon, e-mail, alapértelmezett jelzés."
+why:
+  text: A profil képernyők és a profiloldal-átalakítás ebből mutatja a lakcímet és az elérhetőségeket.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
+  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
+  - A tanári fiók a `/api/TanuloApi/GetElerhetosegCimGrid/{id}` címet használja egy kiválasztott tanulóra.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: WebRacsKerdes
+        in: query
+        required: unknown
+        note: "Közös rácsparaméterek: sort, page, pageSize, group, filter, data és _ (időbélyeg a gyorsítótár ellen); lásd a WebRacsKerdes mezőlistát."
+      - name: data
+        in: query
+        required: unknown
+        note: "{} (üres JSON-objektum)"
     errors: []
+    response: WebElerhetosegRacs
 usage:
   - app: firka-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A profiloldalon a címadatokat tölti be.
     evidence:
       - file: profile/profile.js
         line: 17
   - app: folio-extension
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A profiloldalon a címadatokat tölti be.
     evidence:
       - file: profile/profile.js
         line: 17
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Könyvtári metódus. A `contacts` rács a saját elérhetőségeket adja.
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 15
+      - file: src/gradebook/student/profile.ts
+        line: 8
 sources: []

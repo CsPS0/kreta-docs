@@ -2,20 +2,40 @@ id: web/tanuloapi-getosztalycsoportgrid
 group: web
 host: school
 path: /api/TanuloApi/GetOsztalyCsoportGrid
-address: assumed
-quirks: []
+address: confirmed
+title: Tanuló osztályai (tanári)
+summary: Egy tanuló osztály- és csoporttagságait adja rácsban érvényességi időszakkal.
+why:
+  text: A tanári kliens ebből tudja meg egy tanuló csoportjait, és ebből választja ki a jegyek lekéréséhez kellő azonosítókat és az órarend csoportjait.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
+  - Tanári fiókhoz tartozik, a webkreta tanári kliense használja.
+  - A `FeladatKategoriaId` értéke a webkreta kódjában rögzített 7553.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: WebRacsKerdes
+        in: query
+        required: unknown
+        note: "Közös rácsparaméterek: sort, page, pageSize, group, filter, data és _ (időbélyeg a gyorsítótár ellen); lásd a WebRacsKerdes mezőlistát."
+      - name: data
+        in: query
+        required: unknown
+        note: '{"TanuloId": "<tanuló>", "FeladatKategoriaId": "7553", "MegNemAktivOsztalyok": false}'
     errors: []
+    response: WebTanuloCsoportRacs
 usage:
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Könyvtári metódus. A `studentGroups` hívás kéri le; a jegy- és az órarend-lekérdezés is ebből dolgozik.
     evidence:
       - file: src/gradebook/teacher/endpoints.ts
         line: 18
+      - file: src/gradebook/teacher/students.ts
+        line: 48
 sources: []
