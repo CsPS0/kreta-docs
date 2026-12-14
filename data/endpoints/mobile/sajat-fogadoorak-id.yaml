@@ -3,65 +3,87 @@ group: mobile
 host: school
 path: /ellenorzo/v3/sajat/Fogadoorak/{}
 address: confirmed
-quirks: []
+title: Egy fogadóóra
+summary: Egyetlen fogadóóra adatait adja, a foglalható időpontokkal együtt.
+why:
+  text: A kreten-desktop a megnyitott fogadóórához ezzel frissíti az időpontokat.
+  origin: our-reading
+quirks:
+  - A tinta nem kéri le külön, mert a lista is tartalmazza az időpontokat.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
       - name: id
         in: path
         required: true
+        note: A fogadóóra `Uid` mezője.
+    response: MobilFogadoora
     errors: []
 usage:
   - app: e-kreta-hun0r
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `getConsultingHour` függvénye kéri le, azonosító alapján.
     evidence:
       - file: e_kreta/api/kreta_api.py
         line: 127
       - file: e_kreta/api/kreta_api.py
         line: 130
   - app: e-kreta-hun0r-2-0
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `get_consulting_hour` függvénye kéri le, azonosító alapján.
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 123
+      - file: src/kreta/mobile/endpoints.py
+        line: 121
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `GetConsultingHour` függvénye kéri le, azonosító alapján.
     evidence:
       - file: MobileApi.cs
         line: 60
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `getConsultingHour` függvénye kéri le, azonosító alapján.
     evidence:
       - file: src/api.ts
         line: 127
+      - file: src/lib/MobileApiV3.ts
+        line: 194
   - app: kreten-desktop
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Egy fogadóóra megnyitásakor kéri le az időpontokat.
     evidence:
       - file: crates/kreten-core/src/lib.rs
         line: 273
+      - file: src/pages.tsx
+        line: 1494
   - app: micr0softstore-kreten
     method: GET
-    state: unchecked
+    state: defined-only
+    how: A `get_consulting_hour` függvény lekérné, de semmi nem hívja.
     evidence:
       - file: kreta_utils.py
         line: 451
   - app: tinta
     method: GET
-    state: unchecked
+    state: defined-only
+    how: A címet összeállító függvényt csak egy teszt hívja; az alkalmazás a listából dolgozik.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 62
   - app: uzenofuzet
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A `kreta_consulting_hour_detail` eszköz kéri le, azonosító alapján.
     evidence:
       - file: core/src/mcp/kretaTools.ts
         line: 310

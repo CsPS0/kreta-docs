@@ -45,7 +45,7 @@ usage:
   - app: bru02-kreten
     method: GET
     state: called
-    how: Az `ExamProvider` tölti le és tárolja el a számonkéréseket.
+    how: A könyvtár `ExamProvider` osztálya tölti le és tárolja el a számonkéréseket.
     evidence:
       - file: lib/client/api.dart
         line: 61
@@ -65,7 +65,7 @@ usage:
   - app: e-kreta-hun0r
     method: GET
     state: called
-    how: "Két függvénye van rá: a `getAnnouncedTestsByDate` dátumokkal, a `getAnnouncedTestsByUids` azonosítókkal kérdez."
+    how: "A könyvtárban két függvény van rá: a `getAnnouncedTestsByDate` dátumokkal, a `getAnnouncedTestsByUids` azonosítókkal kérdez."
     evidence:
       - file: e_kreta/api/kreta_api.py
         line: 93
@@ -82,10 +82,12 @@ usage:
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 77
+      - file: src/kreta/mobile/endpoints.py
+        line: 75
   - app: ekreta-rs
     method: GET
     state: called
-    how: A `fetch_announced_tests` függvény kéri le, nem kötelező kezdő és záró dátummal.
+    how: A könyvtár `fetch_announced_tests` függvénye kéri le, nem kötelező kezdő és záró dátummal.
     evidence:
       - file: src/endpoints/announced_tests.rs
         line: 24
@@ -139,7 +141,7 @@ usage:
   - app: kreta
     method: GET
     state: called
-    how: A `kreta-combine` eszköz kéri le, legfeljebb egyhónapos részletekben.
+    how: A projekt `kreta-combine` könyvtára kéri le, legfeljebb egyhónapos részletekben.
     evidence:
       - file: kreta-rs/src/client/exam.rs
         line: 20
@@ -173,7 +175,7 @@ usage:
   - app: kreta-js
     method: GET
     state: called
-    how: A `getAnnouncedTests` dátumokkal, a `getAnnouncedTestsByUids` azonosítókkal kéri le.
+    how: A könyvtár `getAnnouncedTests` függvénye dátumokkal, a `getAnnouncedTestsByUids` függvénye azonosítókkal kéri le.
     evidence:
       - file: src/api.ts
         line: 44
@@ -337,8 +339,6 @@ usage:
     evidence:
       - file: core/src/mcp/kretaTools.ts
         line: 263
-      - file: core/src/mcp/kretaTools.ts
-        line: 198
       - file: core/src/mcp/kretaTools.ts
         line: 197
   - app: weboldal

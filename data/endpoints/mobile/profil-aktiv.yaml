@@ -2,19 +2,27 @@ id: mobile/profil-aktiv
 group: mobile
 host: school
 path: /ellenorzo/v3/profil/aktiv
-address: assumed
-quirks: []
+address: confirmed
+title: Alkalmazáshasználat jelzése
+summary: A neve alapján azt jelzi a szervernek, hogy a felhasználó aktív.
+why:
+  text: A vizsgált kliensek közül csak a kreta-api könyvtárban szerepel. Nem ismert, hogy valamelyik alkalmazás használja-e.
+  origin: our-reading
+quirks:
+  - A kreta-api `postAppUsage` néven, törzs nélkül küldi. Hogy a szerver mire használja, nem ismert.
 reviewed: false
 verified: null
 operations:
   - method: POST
-    effect: unknown
+    effect: write
     params: []
+    responseNote: Nem ismert; egyik kliens sem olvas ki belőle adatot.
     errors: []
 usage:
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A könyvtár `postAppUsage` függvénye küldi el, törzs nélkül.
     evidence:
       - file: MobileApi.cs
         line: 200

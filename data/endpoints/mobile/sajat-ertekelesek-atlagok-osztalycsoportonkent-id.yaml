@@ -3,21 +3,31 @@ group: mobile
 host: school
 path: /ellenorzo/v3/sajat/Ertekelesek/Atlagok/OsztalyCsoportonkent/{}
 address: assumed
-quirks: []
+addressNote: Csak a proxy kódjában szerepel, és ott sem hívja semmi. Nem ismert, hogy a cím létezik-e.
+title: Átlagok osztálycsoportonként
+summary: A neve szerint egy feladat-azonosítóhoz tartozó átlagokat adna vissza.
+why:
+  text: A szerzők nem írják le, miért.
+  origin: our-reading
+quirks:
+  - A kód a kapott azonosítót a vesszőnél levágja. Az átlagokhoz a proxy ténylegesen az OsztalyAtlagok címet hívja.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params:
       - name: id
         in: path
         required: true
+        note: A feladat azonosítójának első, szám része.
+    responseNote: Nem ismert; egyik kliens sem hívja.
     errors: []
 usage:
   - app: proxy
-    method: unknown
-    state: unchecked
+    method: GET
+    state: defined-only
+    how: A `getSubjectAverages` függvény lekérné, a vesszőnél levágott azonosítóval, de semmi nem hívja.
     evidence:
       - file: src/services/classgroups.ts
         line: 21

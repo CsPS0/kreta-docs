@@ -2,66 +2,114 @@ id: mobile/sajat-elerhetoseg
 group: mobile
 host: school
 path: /ellenorzo/v3/sajat/Elerhetoseg
-address: assumed
-quirks: []
+address: confirmed
+title: E-mail-cím és telefonszám
+summary: A bejelentkezett tanuló vagy gondviselő elérhetőségét olvassa ki és módosítja.
+why:
+  text: A kliensek a profiloldalon engedik átírni az elérhetőséget.
+  origin: our-reading
+quirks:
+  - Küldéskor kisbetűs a két név (`email`, `telefonszam`), a válaszban nagy kezdőbetűs (`Email`, `Telefonszam`).
+  - A kliensek űrlapként küldik, csak a kreta-js küld JSON-t. Nem ismert, hogy a szerver a JSON-t is elfogadja-e.
+  - Az adatlap `IsElerhetosegSzerkesztheto` beállítása a neve szerint azt mutatja, módosítható-e.
 reviewed: false
 verified: null
 operations:
-  - method: POST
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
+    response: MobilElerhetoseg
+    errors: []
+  - method: POST
+    effect: write
+    params:
+      - name: email
+        in: body
+        required: unknown
+        note: Az új e-mail-cím.
+      - name: telefonszam
+        in: body
+        required: unknown
+        note: Az új telefonszám.
+    responseNote: Nem ismert; egyik kliens sem olvas ki belőle adatot.
     errors: []
 usage:
   - app: e-kreta-hun0r
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A könyvtár `postContact` függvénye küldi el az új e-mail-címet és telefonszámot űrlapként.
     evidence:
       - file: e_kreta/api/kreta_api.py
         line: 268
       - file: e_kreta/api/kreta_api.py
         line: 271
   - app: e-kreta-hun0r-2-0
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A könyvtár `post_contact` függvénye küldi el az e-mail-címet és a telefonszámot űrlapként.
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 406
+      - file: src/kreta/mobile/endpoints.py
+        line: 404
   - app: folio
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A profil képernyőről menti az új e-mail-címet és telefonszámot űrlapként. A mentett adatokat GET kéréssel olvassa vissza.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 139
+      - file: folio_mobile_ui/lib/screens/settings/profile_screen.dart
+        line: 101
+      - file: folio_mobile_ui/lib/screens/settings/profile_screen.dart
+        line: 191
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A könyvtár `postContact` függvénye küldi el az e-mail-címet és a telefonszámot űrlapként.
     evidence:
       - file: MobileApi.cs
         line: 213
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A könyvtár `postContact` függvénye küldi el az e-mail-címet és a telefonszámot JSON-ban.
     evidence:
       - file: src/api.ts
         line: 71
+      - file: src/lib/MobileApiV3.ts
+        line: 565
   - app: kreten-desktop
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A profiloldalról menti az e-mail-címet és a telefonszámot űrlapként.
     evidence:
       - file: crates/kreten-core/src/lib.rs
         line: 292
+      - file: src/pages.tsx
+        line: 1718
   - app: micr0softstore-kreten
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A profiloldalról menti az e-mail-címet és a telefonszámot űrlapként; az üres értéket kihagyja.
     evidence:
       - file: kreta_utils.py
         line: 94
+      - file: kreta_utils.py
+        line: 466
+      - file: app.py
+        line: 339
   - app: tinta
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A profil képernyőről menti az új e-mail-címet és telefonszámot űrlapként. A mentett adatokat GET kéréssel olvassa vissza.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 209
+      - file: folio_mobile_ui/lib/screens/settings/profile_screen.dart
+        line: 104
+      - file: folio_mobile_ui/lib/screens/settings/profile_screen.dart
+        line: 193
 sources:
   - ekreta-api-2023
   - nzx

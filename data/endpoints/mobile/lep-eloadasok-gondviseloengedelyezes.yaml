@@ -3,50 +3,94 @@ group: mobile
 host: school
 path: /ellenorzo/v3/Lep/Eloadasok/GondviseloEngedelyezes
 address: confirmed
-quirks: []
+title: LEP-előadás engedélyezése
+summary: A gondviselő ezzel engedi meg vagy utasítja el, hogy a tanuló részt vegyen egy LEP-előadáson.
+why:
+  text: A döntés így a kliensben is meghozható, nem kell hozzá a webes felület.
+  origin: our-reading
+quirks:
+  - A törzs mezőneveiben a kliensek eltérnek. Az e-kreta-hun0r-2-0, a kreta-api, a kreta-js és a tinta `EloadasId` és `Dontes` nevet küld, a kreten-desktop és a micr0softstore-kreten `eventId` és `isPermitted` nevet, szöveges `true` vagy `false` értékkel. Nem ismert, hogy ez utóbbi működik-e.
+  - Az `EloadasId` a lista `Uid` mezője; a tinta számként küldi.
+  - A kreta-js leírása szerint a döntés függőbe is tehető.
+  - Az e-kreta-hun0r nem JSON-t küld, ezért az ő kérése valószínűleg nem működik.
 reviewed: false
 verified: null
 operations:
   - method: POST
-    effect: unknown
-    params: []
-    errors: []
+    effect: write
+    params:
+      - name: EloadasId
+        in: body
+        required: unknown
+        note: Az előadás azonosítója.
+      - name: Dontes
+        in: body
+        required: unknown
+        note: Igaz, ha a gondviselő engedélyezi.
+    responseNote: Nem ismert; egyik kliens sem olvas ki belőle adatot.
+    errors:
+      - A tinta a hibaválasz `uzenet` vagy `Message` szövegét írja ki.
 usage:
   - app: e-kreta-hun0r
     method: POST
-    state: unchecked
+    state: called
+    how: A könyvtár `updateLepEventPermission` függvénye küldi. A törzs nem JSON, hanem egy Kotlin-objektum szöveges alakja.
     evidence:
       - file: e_kreta/api/kreta_api.py
         line: 289
   - app: e-kreta-hun0r-2-0
     method: POST
-    state: unchecked
+    state: called
+    how: A könyvtár `update_LEP_event_permission` függvénye küldi el JSON-ban az előadás azonosítóját és a döntést.
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 508
+      - file: src/kreta/mobile/endpoints.py
+        line: 506
   - app: kreta-api
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A könyvtár `updateLepEventPermission` függvénye küldi el JSON-ban az előadás azonosítóját és a döntést.
     evidence:
       - file: MobileApi.cs
         line: 252
   - app: kreta-js
     method: POST
-    state: unchecked
+    state: called
+    how: A könyvtár `updateLepEventPermission` függvénye küldi el JSON-ban a döntést.
     evidence:
       - file: src/api.ts
         line: 75
+      - file: src/lib/MobileApiV3.ts
+        line: 624
   - app: kreten-desktop
-    method: unknown
-    state: unchecked
+    method: POST
+    state: called
+    how: A LEP oldalon küldi el a döntést. A törzsben `eventId` és `isPermitted` a két név, nem `EloadasId` és `Dontes`.
     evidence:
       - file: crates/kreten-core/src/lib.rs
         line: 280
+      - file: src/pages.tsx
+        line: 1605
   - app: micr0softstore-kreten
     method: POST
-    state: unchecked
+    state: called
+    how: A LEP oldalon küldi el a döntést. A törzsben `eventId` és `isPermitted` a két név, nem `EloadasId` és `Dontes`.
     evidence:
       - file: kreta_utils.py
         line: 457
+      - file: app.py
+        line: 325
+  - app: tinta
+    method: POST
+    state: called
+    how: A gondviselő döntését küldi el JSON-ban; a címet a lista címéből rakja össze.
+    evidence:
+      - file: folio_kreta_api/lib/providers/program_event_provider.dart
+        line: 94
+      - file: folio_kreta_api/lib/providers/program_event_provider.dart
+        line: 76
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 190
 sources:
   - nzx

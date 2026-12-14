@@ -2,23 +2,34 @@ id: mobile/sajat-ertekelesek-id
 group: mobile
 host: school
 path: /ellenorzo/v3/sajat/Ertekelesek/{}
-address: assumed
-quirks: []
+address: confirmed
+title: Egy értékelés
+summary: Egyetlen értékelés adatait adja az azonosítója alapján.
+why:
+  text: A vizsgált kliensek közül csak a kreta-js könyvtárban szerepel. Nem ismert, hogy valamelyik alkalmazás használja-e.
+  origin: our-reading
+quirks:
+  - A kreta-js ugyanazt a típust adja vissza, mint a lista egy elemére.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params:
       - name: id
         in: path
         required: true
+        note: Az értékelés `Uid` mezője.
+    response: MobilErtekeles
     errors: []
 usage:
   - app: kreta-js
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A könyvtár `getEvaluation` függvénye kéri le, azonosító alapján.
     evidence:
       - file: src/api.ts
         line: 128
+      - file: src/lib/MobileApiV3.ts
+        line: 249
 sources: []

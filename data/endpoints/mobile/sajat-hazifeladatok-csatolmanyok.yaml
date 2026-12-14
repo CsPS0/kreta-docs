@@ -3,6 +3,12 @@ group: mobile
 host: school
 path: /ellenorzo/v3/sajat/HaziFeladatok/Csatolmanyok
 address: assumed
+addressNote: Az ellenorzo csak előtagként tárolja, és mindig hozzáfűzi a csatolmány azonosítóját. Nem ismert, hogy azonosító nélkül a cím létezik-e.
+title: Csatolmányok címének előtagja
+summary: "Önállóan senki nem hívja: a letöltés teljes címe ebből és a csatolmány azonosítójából áll össze."
+why:
+  text: Az ellenorzo ebből rakja össze a csatolmány letöltési címét.
+  origin: our-reading
 quirks: []
 reviewed: false
 verified: null
@@ -10,11 +16,13 @@ operations:
   - method: unknown
     effect: unknown
     params: []
+    responseNote: Nem ismert; azonosító nélkül senki nem hívja.
     errors: []
 usage:
   - app: ellenorzo
     method: unknown
-    state: unchecked
+    state: defined-only
+    how: "Csak előtagként szerepel: a kód mindig hozzáfűzi a csatolmány azonosítóját."
     evidence:
       - file: src/app/_services/kreta-v3.service.ts
         line: 51

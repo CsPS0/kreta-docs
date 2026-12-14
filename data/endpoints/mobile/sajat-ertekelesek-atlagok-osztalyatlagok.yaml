@@ -48,7 +48,7 @@ usage:
   - app: bru02-kreten
     method: GET
     state: called
-    how: A `GradeProvider` kéri le az osztályátlagokat, a teljes azonosítót egyszer küldi.
+    how: A könyvtár `GradeProvider` osztálya kéri le az osztályátlagokat, a teljes azonosítót egyszer küldi.
     evidence:
       - file: lib/client/api.dart
         line: 59
@@ -68,12 +68,16 @@ usage:
   - app: e-kreta-hun0r-2-0
     method: GET
     state: called
-    how: A `get_class_average` és a `get_subject_average` függvény is ezt a címet kéri le, mindkettő egyszer küldi az azonosítót.
+    how: A könyvtár `get_class_average` és a `get_subject_average` függvénye is ezt a címet kéri le, mindkettő egyszer küldi az azonosítót.
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 95
       - file: src/kreta/mobile/endpoints.py
         line: 351
+      - file: src/kreta/mobile/endpoints.py
+        line: 93
+      - file: src/kreta/mobile/endpoints.py
+        line: 349
   - app: firka
     method: GET
     state: defined-only
@@ -111,7 +115,7 @@ usage:
   - app: kreta-js
     method: GET
     state: called
-    how: A `getClassAverage` függvény kéri le; a kapott azonosítót egyszer küldi, mellé mindig ad `tantargyUid` paramétert is.
+    how: A könyvtár `getClassAverage` függvénye kéri le; a kapott azonosítót egyszer küldi, mellé mindig ad `tantargyUid` paramétert is.
     evidence:
       - file: src/api.ts
         line: 46

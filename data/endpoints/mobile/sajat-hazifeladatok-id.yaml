@@ -36,7 +36,7 @@ usage:
   - app: bru02-kreten
     method: GET
     state: called
-    how: A `HomeworkProvider` a lista minden elemét külön is lekéri.
+    how: A könyvtár `HomeworkProvider` osztálya a lista minden elemét külön is lekéri.
     evidence:
       - file: lib/client/api.dart
         line: 62
@@ -58,6 +58,8 @@ usage:
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 199
+      - file: src/kreta/mobile/endpoints.py
+        line: 197
   - app: ellenorzo
     method: GET
     state: called
@@ -86,7 +88,7 @@ usage:
   - app: kreta-js
     method: GET
     state: called
-    how: A `getHomework` függvény kér le vele egy feladatot.
+    how: A könyvtár `getHomework` függvénye kér le vele egy feladatot.
     evidence:
       - file: src/api.ts
         line: 129

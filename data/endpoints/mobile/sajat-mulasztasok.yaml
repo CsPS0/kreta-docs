@@ -43,7 +43,7 @@ usage:
   - app: bru02-kreten
     method: GET
     state: called
-    how: Az `AbsenceProvider` tölti le és tárolja el a mulasztásokat.
+    how: A könyvtár `AbsenceProvider` osztálya tölti le és tárolja el a mulasztásokat.
     evidence:
       - file: lib/client/api.dart
         line: 57
@@ -76,10 +76,12 @@ usage:
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 306
+      - file: src/kreta/mobile/endpoints.py
+        line: 304
   - app: ekreta-rs
     method: GET
     state: called
-    how: A `fetch_absences` függvény kéri le, nem kötelező kezdő és záró dátummal.
+    how: A könyvtár `fetch_absences` függvénye kéri le, nem kötelező kezdő és záró dátummal.
     evidence:
       - file: src/endpoints/absences.rs
         line: 33
@@ -133,7 +135,7 @@ usage:
   - app: kreta
     method: GET
     state: called
-    how: A `kreta-combine` eszköz kéri le, legfeljebb háromhetes részletekben.
+    how: A projekt `kreta-combine` könyvtára kéri le, legfeljebb háromhetes részletekben.
     evidence:
       - file: kreta-rs/src/client/absences.rs
         line: 19
@@ -149,7 +151,7 @@ usage:
   - app: kreta-js
     method: GET
     state: called
-    how: A `getOmissions` függvény kéri le, megadott dátum nélkül üres szűrővel.
+    how: A könyvtár `getOmissions` függvénye kéri le, megadott dátum nélkül üres szűrővel.
     evidence:
       - file: src/api.ts
         line: 63

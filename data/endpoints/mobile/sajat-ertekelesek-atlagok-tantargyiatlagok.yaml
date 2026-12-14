@@ -80,7 +80,7 @@ usage:
   - app: kreta-js
     method: GET
     state: called
-    how: A `getSubjectAverage` függvény kéri le a megadott feladat-azonosítóval.
+    how: A könyvtár `getSubjectAverage` függvénye kéri le a megadott feladat-azonosítóval.
     evidence:
       - file: src/api.ts
         line: 67

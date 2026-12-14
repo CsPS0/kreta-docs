@@ -3,21 +3,30 @@ group: mobile
 host: school
 path: /ellenorzo/v3/sajat/HaziFeladatok/{}/Kommentek
 address: confirmed
-quirks: []
+title: Hozzászólások egy házi feladathoz
+summary: Egy házi feladat alatti hozzászólásokat kérné le.
+why:
+  text: A szerzők nem írják le, miért.
+  origin: our-reading
+quirks:
+  - Az ellenorzo kódjában megvan a lekérdezés, de semmi nem hívja, és a válasz típusa is üres.
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params:
       - name: id
         in: path
         required: true
+        note: A házi feladat azonosítója.
+    responseNote: Nem ismert; az ellenorzo üres típust ad meg hozzá.
     errors: []
 usage:
   - app: ellenorzo
     method: GET
-    state: unchecked
+    state: defined-only
+    how: A `getHomeworkComments` függvény lekérné, de semmi nem hívja.
     evidence:
       - file: src/app/_services/kreta-v3.service.ts
         line: 423

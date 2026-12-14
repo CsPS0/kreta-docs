@@ -79,10 +79,12 @@ usage:
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 336
+      - file: src/kreta/mobile/endpoints.py
+        line: 334
   - app: ekreta-rs
     method: GET
     state: called
-    how: A `fetch_info` függvény kéri le.
+    how: A könyvtár `fetch_info` függvénye kéri le.
     evidence:
       - file: src/endpoints/user_info.rs
         line: 42
@@ -102,7 +104,7 @@ usage:
   - app: firka
     method: GET
     state: called
-    how: Belépéskor és a kezdőlap frissítésekor kéri le.
+    how: Az alkalmazás indulásakor és a kezdőlap frissítésekor kéri le.
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 38
@@ -162,7 +164,7 @@ usage:
   - app: kreta-js
     method: GET
     state: called
-    how: A `getStudent` függvény kéri le.
+    how: A könyvtár `getStudent` függvénye kéri le.
     evidence:
       - file: src/api.ts
         line: 66

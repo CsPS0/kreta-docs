@@ -39,7 +39,7 @@ usage:
   - app: bru02-kreten
     method: GET
     state: called
-    how: Az `EventProvider` tölti le és tárolja el a faliújság elemeit.
+    how: A könyvtár `EventProvider` osztálya tölti le és tárolja el a faliújság elemeit.
     evidence:
       - file: lib/client/api.dart
         line: 54
@@ -68,6 +68,8 @@ usage:
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 289
+      - file: src/kreta/mobile/endpoints.py
+        line: 287
   - app: ellenorzo
     method: GET
     state: defined-only
@@ -121,7 +123,7 @@ usage:
   - app: kreta-js
     method: GET
     state: called
-    how: A `getNoticeBoardItems` függvény kéri le.
+    how: A könyvtár `getNoticeBoardItems` függvénye kéri le.
     evidence:
       - file: src/api.ts
         line: 62

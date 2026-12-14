@@ -53,7 +53,7 @@ usage:
   - app: bru02-kreten
     method: GET
     state: called
-    how: A `TimetableProvider` egy hét óráit kéri le.
+    how: A könyvtár `TimetableProvider` osztálya egy hét óráit kéri le.
     evidence:
       - file: lib/client/api.dart
         line: 60
@@ -78,7 +78,7 @@ usage:
   - app: ekreta-rs
     method: GET
     state: called
-    how: A `fetch_timetable` függvény kéri le, a kezdő nap előtti este 11 órától.
+    how: A könyvtár `fetch_timetable` függvénye kéri le, a kezdő nap előtti este 11 órától.
     evidence:
       - file: src/endpoints/lessons.rs
         line: 105
@@ -134,7 +134,7 @@ usage:
   - app: kreta
     method: GET
     state: called
-    how: A `kreta-combine` eszköz kéri le, legfeljebb egyhónapos részletekben.
+    how: A projekt `kreta-combine` könyvtára kéri le, legfeljebb egyhónapos részletekben.
     evidence:
       - file: kreta-rs/src/client/timetable.rs
         line: 22
@@ -159,7 +159,7 @@ usage:
   - app: kreta-js
     method: GET
     state: called
-    how: A `getLessons` függvény kéri le, alapesetben az utolsó 7 napra.
+    how: A könyvtár `getLessons` függvénye kéri le, alapesetben az utolsó 7 napra.
     evidence:
       - file: src/api.ts
         line: 59
@@ -375,8 +375,6 @@ usage:
     evidence:
       - file: core/src/mcp/kretaTools.ts
         line: 249
-      - file: core/src/mcp/kretaTools.ts
-        line: 198
       - file: core/src/mcp/kretaTools.ts
         line: 197
   - app: weboldal

@@ -49,7 +49,7 @@ usage:
   - app: bru02-kreten
     method: GET
     state: called
-    how: A `GradeProvider` tölti le és tárolja el a jegyeket.
+    how: A könyvtár `GradeProvider` osztálya tölti le és tárolja el a jegyeket.
     evidence:
       - file: lib/client/api.dart
         line: 56
@@ -84,10 +84,12 @@ usage:
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 167
+      - file: src/kreta/mobile/endpoints.py
+        line: 165
   - app: ekreta-rs
     method: GET
     state: called
-    how: A `fetch_evals` függvény kéri le, nem kötelező kezdő és záró dátummal.
+    how: A könyvtár `fetch_evals` függvénye kéri le, nem kötelező kezdő és záró dátummal.
     evidence:
       - file: src/endpoints/evaluations.rs
         line: 48
@@ -161,7 +163,7 @@ usage:
   - app: kreta-js
     method: GET
     state: called
-    how: A `getEvaluations` függvény kéri le, megadott dátum nélkül üres szűrővel.
+    how: A könyvtár `getEvaluations` függvénye kéri le, megadott dátum nélkül üres szűrővel.
     evidence:
       - file: src/api.ts
         line: 51

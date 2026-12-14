@@ -40,7 +40,7 @@ usage:
   - app: bru02-kreten
     method: GET
     state: called
-    how: A `NoteProvider` tölti le és tárolja el a feljegyzéseket.
+    how: A könyvtár `NoteProvider` osztálya tölti le és tárolja el a feljegyzéseket.
     evidence:
       - file: lib/client/api.dart
         line: 53
@@ -73,10 +73,12 @@ usage:
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 278
+      - file: src/kreta/mobile/endpoints.py
+        line: 276
   - app: ekreta-rs
     method: GET
     state: called
-    how: A `fetch_note_msgs` függvény kéri le; a kódban az üzenetek között szerepel.
+    how: A könyvtár `fetch_note_msgs` függvénye kéri le; a kódban az üzenetek között szerepel.
     evidence:
       - file: src/endpoints/messages.rs
         line: 89
@@ -137,7 +139,7 @@ usage:
   - app: kreta-js
     method: GET
     state: called
-    how: A `getNotes` függvény kéri le, megadott dátum nélkül üres szűrővel.
+    how: A könyvtár `getNotes` függvénye kéri le, megadott dátum nélkül üres szűrővel.
     evidence:
       - file: src/api.ts
         line: 61

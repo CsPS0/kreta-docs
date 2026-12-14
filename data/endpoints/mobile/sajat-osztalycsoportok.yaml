@@ -33,7 +33,7 @@ usage:
   - app: bru02-kreten
     method: GET
     state: called
-    how: A `GradeProvider` a lista első eleméből veszi az átlagokhoz kellő azonosítót.
+    how: A könyvtár `GradeProvider` osztálya a lista első eleméből veszi az átlagokhoz kellő azonosítót.
     evidence:
       - file: lib/client/api.dart
         line: 58
@@ -62,10 +62,12 @@ usage:
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 178
+      - file: src/kreta/mobile/endpoints.py
+        line: 176
   - app: ekreta-rs
     method: GET
     state: called
-    how: A `fetch_classes` függvény kéri le.
+    how: A könyvtár `fetch_classes` függvénye kéri le.
     evidence:
       - file: src/endpoints/classes.rs
         line: 24
@@ -83,7 +85,7 @@ usage:
   - app: firka
     method: GET
     state: called
-    how: Belépéskor kéri le és menti el.
+    how: Az alkalmazás indulásakor kéri le és menti el.
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 41
@@ -126,7 +128,7 @@ usage:
   - app: kreta-js
     method: GET
     state: called
-    how: A `getGroups` függvény kéri le.
+    how: A könyvtár `getGroups` függvénye kéri le.
     evidence:
       - file: src/api.ts
         line: 52

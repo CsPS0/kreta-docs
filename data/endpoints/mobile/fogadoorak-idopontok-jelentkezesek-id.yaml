@@ -3,22 +3,33 @@ group: mobile
 host: school
 path: /ellenorzo/v3/Fogadoorak/Idopontok/Jelentkezesek/{}
 address: confirmed
-quirks: []
+title: Időpontfoglalás `sajat` nélkül
+summary: Fogadóóra-időpont foglalását küldi egy olyan címre, amelyből hiányzik a `sajat/` rész.
+why:
+  text: A szerzők nem írják le, miért.
+  origin: our-reading
+quirks:
+  - "Valószínűleg elírás: ugyanaz a könyvtár a lemondást már a `sajat/Fogadoorak/Idopontok/Jelentkezesek/{id}` címre küldi, és minden más kliens a foglalást is. Nem ismert, hogy ez a cím létezik-e."
 reviewed: false
 verified: null
 operations:
   - method: POST
-    effect: unknown
+    effect: write
     params:
       - name: id
         in: path
         required: true
+        note: A kiválasztott időpont azonosítója.
+    responseNote: Nem ismert; egyik kliens sem olvas ki belőle adatot.
     errors: []
 usage:
   - app: e-kreta-hun0r-2-0
     method: POST
-    state: unchecked
+    state: called
+    how: A könyvtár `post_reservation` függvénye küldi a foglalást, a `sajat/` előtag nélkül.
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 423
+      - file: src/kreta/mobile/endpoints.py
+        line: 421
 sources: []

@@ -43,7 +43,7 @@ usage:
   - app: bru02-kreten
     method: GET
     state: called
-    how: A `HomeworkProvider` kéri le a listát, majd elemenként a részleteket is.
+    how: A könyvtár `HomeworkProvider` osztálya kéri le a listát, majd elemenként a részleteket is.
     evidence:
       - file: lib/client/api.dart
         line: 62
@@ -76,6 +76,8 @@ usage:
     evidence:
       - file: src/kreta/mobile/endpoints.py
         line: 216
+      - file: src/kreta/mobile/endpoints.py
+        line: 214
   - app: ellenorzo
     method: GET
     state: defined-only
@@ -131,7 +133,7 @@ usage:
   - app: kreta
     method: GET
     state: called
-    how: A `kreta-combine` eszköz kéri le, legfeljebb háromhetes részletekben.
+    how: A projekt `kreta-combine` könyvtára kéri le, legfeljebb háromhetes részletekben.
     evidence:
       - file: kreta-rs/src/client/homework.rs
         line: 37
@@ -158,7 +160,7 @@ usage:
   - app: kreta-js
     method: GET
     state: called
-    how: A `getHomeworks` függvény kéri le, alapesetben az utolsó 20 napra.
+    how: A könyvtár `getHomeworks` függvénye kéri le, alapesetben az utolsó 20 napra.
     evidence:
       - file: src/api.ts
         line: 55
@@ -331,8 +333,6 @@ usage:
     evidence:
       - file: core/src/mcp/kretaTools.ts
         line: 256
-      - file: core/src/mcp/kretaTools.ts
-        line: 198
       - file: core/src/mcp/kretaTools.ts
         line: 197
   - app: weboldal
