@@ -2,22 +2,46 @@ id: web/comboboxhelperapi-gettanar
 group: web
 host: school
 path: /api/ComboBoxHelperApi/GetTanar
-address: assumed
-quirks: []
+address: confirmed
+title: Tanárok listája
+summary: A tanárokat adja listában; a név zárójeles utótagot is tartalmazhat.
+why:
+  text: A tanári választólisták és a tanári órarend keresése ebből dolgoznak.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
+  - A webkreta `filter[logic]=and` paraméterrel kéri; a lista szűrése további paraméterekkel nem ismert.
+  - A webkreta tanári kliense a név végi zárójeles részt (például azonosítót) levágja, és külön `teacherName` mezőbe teszi.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: filter[logic]
+        in: query
+        required: unknown
+        note: and; a webkreta ezt küldi.
+      - name: X-Requested-With
+        in: header
+        required: unknown
+        note: XMLHttpRequest.
     errors: []
+    response: WebOpcio[]
 usage:
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Könyvtári metódus. A `lookups.get('teachers')` és a tanári kliens `teachers()` hívása kéri le.
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 46
       - file: src/gradebook/teacher/endpoints.ts
         line: 5
+      - file: src/gradebook/lookups.ts
+        line: 10
+      - file: src/gradebook/lookups.ts
+        line: 14
+      - file: src/gradebook/teacher/client.ts
+        line: 25
 sources: []

@@ -2,19 +2,37 @@ id: web/intezmenyapi-getintezmenymukodesihelygrid
 group: web
 host: school
 path: /api/IntezmenyApi/GetIntezmenyMukodesiHelyGrid
-address: assumed
-quirks: []
+address: confirmed
+title: Működési helyek rács
+summary: "Az intézmény működési helyeit adja rácsban: név, cím, telefon, e-mail, székhely jelzés."
+why:
+  text: Az iOS app ebből veszi az iskola városát, e-mail- és telefonszámát a profil képernyőre.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
+  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és az iOS app; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
+  - Az iOS app a székhely jelzésű sort választja, ha nincs, az elsőt.
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
-    params: []
+  - method: GET
+    effect: read
+    params:
+      - name: WebRacsKerdes
+        in: query
+        required: unknown
+        note: "Közös rácsparaméterek: sort, page, pageSize, group, filter, data és _ (időbélyeg a gyorsítótár ellen); lásd a WebRacsKerdes mezőlistát."
+      - name: data
+        in: query
+        required: unknown
+        note: "{} (üres JSON-objektum)"
     errors: []
+    response: WebIntezmenyHelyRacs
 usage:
   - app: kreta-student-ios-app
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: A profil képernyő az iskola elérhetőségét ebből veszi; hiba esetén nélküle is betölt.
     evidence:
       - file: KretaStudent/App/Models/ProfileModels.swift
         line: 47
@@ -22,11 +40,16 @@ usage:
         line: 225
       - file: api-tester/kreta_tester/client.py
         line: 337
+      - file: KretaStudent/App/Networking/KretaDataProvider.swift
+        line: 302
   - app: webkreta
-    method: unknown
-    state: unchecked
+    method: GET
+    state: called
+    how: Könyvtári metódus. Az `institute()` hívás a működési helyeket adja vissza.
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 19
+      - file: src/gradebook/institute.ts
+        line: 9
 sources:
   - kreta-student-ios-docs

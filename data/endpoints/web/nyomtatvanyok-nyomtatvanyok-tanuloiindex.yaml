@@ -3,19 +3,29 @@ group: web
 host: school
 path: /Nyomtatvanyok/Nyomtatvanyok/TanuloiIndex
 address: confirmed
-quirks: []
+title: Nyomtatványok oldal
+summary: A tanulói nyomtatványok oldala; elérhetőségi gombjai mutatják, letölthető-e a félévi és az év végi értesítő.
+why:
+  text: A webkreta ebből dönti el, hogy a félévi és az év végi értesítő letöltése elérhető-e, mielőtt kérné.
+  origin: our-reading
+quirks:
+  - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
 reviewed: false
 verified: null
 operations:
   - method: GET
-    effect: unknown
+    effect: read
     params: []
     errors: []
+    responseNote: HTML-oldal. A webkreta az `#openPanelBar` (félévi) és `#closePanelBar` (év végi) gomb meglétét és letiltott állapotát vizsgálja.
 usage:
   - app: webkreta
     method: GET
-    state: unchecked
+    state: called
+    how: Könyvtári metódus. A `documents.reports()` hívás tölti le, és a két gomb állapotából mondja meg, mi tölthető le.
     evidence:
       - file: src/gradebook/endpoints.ts
         line: 24
+      - file: src/gradebook/student/documents.ts
+        line: 26
 sources: []

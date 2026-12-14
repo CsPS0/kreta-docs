@@ -2,19 +2,28 @@ id: web/home-uzenetek
 group: web
 host: school
 path: /Home/Uzenetek
-address: confirmed
-quirks: []
+address: assumed
+addressNote: Csak az iOS app hitelesítési dokumentációjában szerepel (authentication.md:68), kód nem hívja.
+title: Üzenetek átirányítás
+summary: Az iskolai portál Üzenetek menüpontja; a dokumentáció szerint az eÜgyintézés felületére irányít át.
+why:
+  text: Az iOS app dokumentációja ezzel írja le, hogyan jut el a portál az üzenetek felületéhez; az app maga nem hívja.
+  origin: our-reading
+quirks:
+  - Üzenetek eléréséhez a kliensek közvetlenül az eugyintezes.e-kreta.hu címet használják (eadmin-web csoport).
 reviewed: false
 verified: null
 operations:
-  - method: unknown
-    effect: unknown
+  - method: GET
+    effect: read
     params: []
     errors: []
+    responseNote: A dokumentáció szerint 302 átirányítás az eugyintezes.e-kreta.hu `/kreta/uzenetek` címére.
 usage:
   - app: kreta-student-ios-app
-    method: unknown
+    method: GET
     state: docs-only
+    how: Csak a dokumentációban szerepel; kód nem hívja.
     evidence:
       - file: api-docs/authentication.md
         line: 68
