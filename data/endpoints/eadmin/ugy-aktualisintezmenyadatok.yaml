@@ -39,7 +39,7 @@ usage:
   - app: kreta-student-ios-app
     method: GET
     state: defined-only
-    how: Csak a repó `api-tester` próbakliense hívja a munkamenet-sütivel; az alkalmazás kódja nem.
+    how: Csak a projekt `api-tester` próbakliense hívja a munkamenet-sütivel; az alkalmazás kódja nem.
     evidence:
       - file: api-tester/kreta_tester/client.py
         line: 357

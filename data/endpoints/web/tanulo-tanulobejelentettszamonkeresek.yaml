@@ -6,7 +6,7 @@ address: confirmed
 title: Bejelentett számonkérések oldal
 summary: A tanuló bejelentett számonkéréseinek oldala az iskolai portálon.
 why:
-  text: A bővítmények kezdőlapi kártyájukról ide hivatkoznak; az iOS app a `Referer` fejlécében adja meg.
+  text: A bővítmények kezdőlapi kártyájukról ide hivatkoznak; a KRÉTA Student a `Referer` fejlécében adja meg.
   origin: our-reading
 quirks:
   - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."

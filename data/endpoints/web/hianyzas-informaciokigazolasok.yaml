@@ -3,11 +3,11 @@ group: web
 host: school
 path: /Hianyzas/InformaciokIgazolasok
 address: assumed
-addressNote: Csak az iOS app dokumentációjában szerepel (endpoints.md:89), kód nem hívja.
+addressNote: Csak a KRÉTA Student dokumentációjában szerepel (endpoints.md:89), kód nem hívja.
 title: Igazolások oldal
 summary: A tanuló igazolásainak oldala az iskolai portálon.
 why:
-  text: Az iOS app dokumentációja ebből a lapból vezeti le az igazolás-rács oszlopait; az app nem hívja.
+  text: A KRÉTA Student dokumentációja ebből a lapból vezeti le az igazolás-rács oszlopait; az alkalmazás nem hívja.
   origin: our-reading
 quirks: []
 reviewed: false

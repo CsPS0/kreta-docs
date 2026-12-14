@@ -10,7 +10,7 @@ why:
   origin: our-reading
 quirks:
   - "Nem ugyanaz a lista, mint a `kommunikacio/cimezhetotipusok`: más kódok és más azonosítók vannak benne. Itt például TANAR (9), OSZTALYFONOK (8), IGAZGATOSAG (7), GONDVISELO (1), TANULO (2), OSZTALY_SZULO (3), OSZTALY_TANULO (4), TANORAICSOPORT_SZULO (5), TANORAICSOPORT_TANULO (6), ADMIN (10), SZMK_KEPVISELO (11) (az Arisztokréta és a Napló+ beépített táblázata szerint); a másik listában TANAROK (1), OSZTALYFONOKOK (2), IGAZGATOSAG (3), GONDVISELOK (4), TANULOK (5), ADMINISZTRATOROK (6), SZMK_KEPVISELOK (7)."
-  - "Üzenet küldésekor a címzett `tipus` mezőjébe ennek a listának az elemét kell tenni, nem a címezhető típusok listájáét: az Arisztokréta és a Napló+ a kettőt egy beépített átváltó táblázattal (1->9, 2->8, 3->7, 4->1, 5->2, 6->10, 7->11) kapcsolja össze. Ez a táblázat a két alkalmazás kódjából való, nem rögzített szerverválasz; hogy a szerver mindenkinek ugyanezt a listát adja-e, nem ismert."
+  - "Üzenet küldésekor a címzett `tipus` mezőjébe ennek a listának az elemét kell tenni, nem a címezhető típusok listájáét: az Arisztokréta és a Napló+ a kettőt egy beépített átváltó táblázattal (1→9, 2→8, 3→7, 4→1, 5→2, 6→10, 7→11) kapcsolja össze. Ez a táblázat a két alkalmazás kódjából való, nem rögzített szerverválasz; hogy a szerver mindenkinek ugyanezt a listát adja-e, nem ismert."
   - A Filc-rokon kliensek (Firka - reFilc legacy, Folio, Tinta) és a Radír csak a `TANAR` és az `IGAZGATOSAG` kódú típust használják.
 reviewed: false
 verified: null

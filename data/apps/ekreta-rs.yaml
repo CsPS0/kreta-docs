@@ -5,7 +5,7 @@ commit: "3d2bbfe2dd3cbd2af5a424a96126226c49e65f74"
 name: ekreta-rs
 kind: library
 family: jark
-familyReason: Ugyanaz a készítő (jark); a README szerint a crate-et elsősorban a RozsdásFilc használja.
+familyReason: Ugyanaz a készítő (jark); a README szerint a csomagot elsősorban a RozsdásFilc használja.
 status: unknown
 statusReason: A Codeberg-tárolónak nincs kiadása, és a README sem írja, hogy működik-e.
 license: MIT

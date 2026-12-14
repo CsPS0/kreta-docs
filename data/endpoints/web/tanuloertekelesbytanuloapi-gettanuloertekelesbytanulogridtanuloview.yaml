@@ -10,8 +10,8 @@ why:
   origin: our-reading
 quirks:
   - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
-  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és az iOS app; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
-  - A válasz `Total` értéke 0 lehet akkor is, ha a `Data` tele van (az iOS app megjegyzése).
+  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és a KRÉTA Student; az utóbbi dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
+  - A válasz `Total` értéke 0 lehet akkor is, ha a `Data` tele van (a KRÉTA Student megjegyzése).
   - A jegyek a hónap-oszlopokban HTML-jelvényként vannak (`data-tanuloertekelesid` attribútummal), nem külön mezőkben.
   - "A bővítmények, ha csak egyetlen, `ID: 0` sor jön vissza, másik `oktatasiNevelesiFeladatId`-vel megismétlik a kérést."
   - A webkreta a `tanuloCsoportId` mezőt csak akkor küldi, ha az oldalban megtalálta.

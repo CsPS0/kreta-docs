@@ -3,11 +3,11 @@ group: web
 host: school
 path: /Home/Uzenetek
 address: assumed
-addressNote: Csak az iOS app hitelesítési dokumentációjában szerepel (authentication.md:68), kód nem hívja.
+addressNote: Csak a KRÉTA Student hitelesítési dokumentációjában szerepel (authentication.md:68), kód nem hívja.
 title: Üzenetek átirányítás
 summary: Az iskolai portál Üzenetek menüpontja; a dokumentáció szerint az eÜgyintézés felületére irányít át.
 why:
-  text: Az iOS app dokumentációja ezzel írja le, hogyan jut el a portál az üzenetek felületéhez; az app maga nem hívja.
+  text: A KRÉTA Student dokumentációja ezzel írja le, hogyan jut el a portál az üzenetek felületéhez; az alkalmazás maga nem hívja.
   origin: our-reading
 quirks:
   - Üzenetek eléréséhez a kliensek közvetlenül az eugyintezes.e-kreta.hu címet használják (Ügyintézés (web) csoport).

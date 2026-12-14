@@ -20,7 +20,7 @@ operations:
         in: query
         required: unknown
         note: Az alkalmazás bejelentkezésekor kapott id_token.
-    responseNote: "Az alkalmazás nem olvassa a választ: a címet a böngészőben (Custom Tab) nyitja meg, ezért a válasz oldal, nem JSON."
+    responseNote: "Az alkalmazás nem olvassa a választ: a címet a böngészőben nyitja meg, ezért a válasz oldal, nem JSON."
     errors: []
 usage:
   - app: app-legacy

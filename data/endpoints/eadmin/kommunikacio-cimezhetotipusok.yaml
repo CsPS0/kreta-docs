@@ -9,7 +9,7 @@ why:
   text: A küldő felület ebből tudja, kiknek lehet egyáltalán írni, és milyen címzettlistákat kell lekérni.
   origin: our-reading
 quirks:
-  - "Nem ugyanaz a lista, mint az `adatszotarak/cimzetttipusok`: a kódok többes számúak (TANAROK, OSZTALYFONOKOK, IGAZGATOSAG, GONDVISELOK, TANULOK, ADMINISZTRATOROK, SZMK_KEPVISELOK) és az azonosítók 1-től 7-ig mennek; a címzett `tipus` mezőjébe üzenetküldéskor nem ezt a listát kell tenni, hanem az `adatszotarak/cimzetttipusok` megfelelő elemét. Az Arisztokréta és a Napló+ a kettőt beépített táblázattal köti össze (kódjukban: TANAROK -> TANAR stb.); ez a táblázat a két alkalmazás kódjából való, nem rögzített szerverválasz."
+  - "Nem ugyanaz a lista, mint az `adatszotarak/cimzetttipusok`: a kódok többes számúak (TANAROK, OSZTALYFONOKOK, IGAZGATOSAG, GONDVISELOK, TANULOK, ADMINISZTRATOROK, SZMK_KEPVISELOK) és az azonosítók 1-től 7-ig mennek; a címzett `tipus` mezőjébe üzenetküldéskor nem ezt a listát kell tenni, hanem az `adatszotarak/cimzetttipusok` megfelelő elemét. Az Arisztokréta és a Napló+ a kettőt beépített táblázattal köti össze (kódjukban: TANAROK → TANAR stb.); ez a táblázat a két alkalmazás kódjából való, nem rögzített szerverválasz."
   - "A Tinta szerint sok iskolában a diákoknál a lista üres: ilyenkor új üzenet nem indítható, csak válasz. A Tinta ezt számon tartja, és a címzettlistákat nem is kéri."
   - A Filc-rokon kliensek más, `adatszotarak/cimzetttipusok` címet hívnak; a `cimezhetotipusok` definíciója náluk is megvan, de csak a Tinta hívja.
 reviewed: false

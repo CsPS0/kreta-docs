@@ -4,7 +4,7 @@ host: kretaglobalmobileapi2.ekreta.hu
 path: /api/v2/Institute/{}
 address: confirmed
 quirks:
-  - Az adatban a `kretaglobalmobileapi.ekreta.hu` és a `kretaglobalmobileapi2.ekreta.hu` egy szolgáltatásnak számít; az Atlantisz-Proxy a `2` nélküli nevet hívja.
+  - A `kretaglobalmobileapi.ekreta.hu` és a `kretaglobalmobileapi2.ekreta.hu` nevet itt egy szolgáltatásnak vesszük; az Atlantisz-Proxy a `2` nélküli nevet hívja.
   - A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értékét itt nem közöljük.
 reviewed: false
 verified: null

@@ -3,11 +3,11 @@ group: web
 host: school
 path: /TanuloErtekeles/TanuloErtekelesByTanulo/TanuloErtekelesByTanuloGridDetail
 address: assumed
-addressNote: Csak az iOS app dokumentációjában szerepel (endpoints.md:70), kód nem hívja.
+addressNote: Csak a KRÉTA Student dokumentációjában szerepel (endpoints.md:70), kód nem hívja.
 title: Jegyrács részlet-sablon
 summary: A tantárgyi sor kibontásakor betöltődő HTML-sablon a jegyrácshoz.
 why:
-  text: A portál ezzel tölti be a tantárgy kinyitható részletrészét; az iOS app nem használja.
+  text: A portál ezzel tölti be a tantárgy kinyitható részletrészét; a KRÉTA Student nem használja.
   origin: our-reading
 quirks: []
 reviewed: false

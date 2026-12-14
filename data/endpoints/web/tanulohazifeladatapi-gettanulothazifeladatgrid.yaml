@@ -10,8 +10,8 @@ why:
   origin: our-reading
 quirks:
   - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
-  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és az iOS app; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
-  - Az iOS app dokumentációja a mintát üres válasszal rögzítette; a mezők az oldal rácsából és a webkreta olvasásából származnak.
+  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és a KRÉTA Student; az utóbbi dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
+  - A KRÉTA Student dokumentációja a mintát üres válasszal rögzítette; a mezők az oldal rácsából és a webkreta olvasásából származnak.
   - A webkreta a `data` mezőben a `RegiHaziFeladatokElrejtese` értékét alapból true-ra teszi; a lejárt feladatokhoz false kell.
 reviewed: false
 verified: null

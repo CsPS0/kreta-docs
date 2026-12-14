@@ -6,12 +6,12 @@ address: confirmed
 title: Működési helyek rács
 summary: "Az intézmény működési helyeit adja rácsban: név, cím, telefon, e-mail, székhely jelzés."
 why:
-  text: Az iOS app ebből veszi az iskola városát, e-mail- és telefonszámát a profil képernyőre.
+  text: A KRÉTA Student ebből veszi az iskola városát, e-mail- és telefonszámát a profil képernyőre.
   origin: our-reading
 quirks:
   - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
-  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és az iOS app; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
-  - Az iOS app a székhely jelzésű sort választja, ha nincs, az elsőt.
+  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és a KRÉTA Student; az utóbbi dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
+  - A KRÉTA Student a székhely jelzésű sort választja, ha nincs, az elsőt.
 reviewed: false
 verified: null
 operations:

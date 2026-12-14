@@ -10,7 +10,7 @@ why:
   origin: our-reading
 quirks:
   - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
-  - A `Value` a hét kezdő napja, az iOS app ISO-dátumként olvassa.
+  - A `Value` a hét kezdő napja, a KRÉTA Student ISO-dátumként olvassa.
 reviewed: false
 verified: null
 operations:

@@ -29,7 +29,7 @@ usage:
   - app: kreta-student-ios-app
     method: GET
     state: defined-only
-    how: Csak a repó `api-tester` próbakliense hívja; az alkalmazás kódja nem, a dokumentáció viszont leírja a munkamenet lekérdezéseként.
+    how: Csak a projekt `api-tester` próbakliense hívja; az alkalmazás kódja nem, a dokumentáció viszont leírja a munkamenet lekérdezéseként.
     evidence:
       - file: api-docs/authentication.md
         line: 75

@@ -3,11 +3,11 @@ group: web
 host: school
 path: /Orarend/InformaciokOrarend/GetOraAdatok
 address: assumed
-addressNote: Csak az iOS app dokumentációjában szerepel (endpoints.md:56), kód nem hívja.
+addressNote: Csak a KRÉTA Student dokumentációjában szerepel (endpoints.md:56), kód nem hívja.
 title: Óra adatlapja
 summary: "Egy óra részletes adatlapja HTML-ben: tanár, helyettesítő, terem, téma, számonkérés, hiányzás állapota."
 why:
-  text: Az iOS app dokumentációja szerint az órarendi eseményre kattintva ez a kártya jelenik meg a portálon; az app nem használja.
+  text: A KRÉTA Student dokumentációja szerint az órarendi eseményre kattintva ez a kártya jelenik meg a portálon; az alkalmazás nem használja.
   origin: our-reading
 quirks: []
 reviewed: false

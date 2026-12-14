@@ -11,7 +11,7 @@ why:
 quirks:
   - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
   - A webkreta `filter[logic]=and` paraméterrel kéri; a lista szűrése további paraméterekkel nem ismert.
-  - Az iOS app dokumentációja szerint a mintában üres lista volt.
+  - A KRÉTA Student dokumentációja szerint a mintában üres lista volt.
 reviewed: false
 verified: null
 operations:

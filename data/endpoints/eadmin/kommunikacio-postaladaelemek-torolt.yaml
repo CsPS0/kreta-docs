@@ -33,7 +33,7 @@ usage:
   - app: bru02-kreten
     method: GET
     state: called
-    how: "Az adattár könyvtár, képernyője nincs: a `MessageProvider` mappánként lekéri a listát, de a repón belül semmi nem használja."
+    how: "Az adattár könyvtár, képernyője nincs: a `MessageProvider` mappánként lekéri a listát, de a projektben semmi nem használja."
     evidence:
       - file: lib/providers/message_provider.dart
         line: 43

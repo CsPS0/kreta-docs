@@ -19,7 +19,7 @@ operations:
     effect: read
     params: []
     errors: []
-    responseNote: 'HTML-oldal. A webkreta a `TanuloId` űrlapmezőből vagy a `tanuloId: "..."` szövegből, az `oktatasiNevelesiFeladatId` és a `tanuloCsoportId` értéket reguláris kifejezéssel olvassa ki. Az iOS app ugyanezeket veszi ki, és az `isOsztalyAtlagMegjelenik` jelzőt is.'
+    responseNote: "HTML-oldal. A webkreta a `TanuloId` űrlapmezőből vagy a `tanuloId: \"...\"` szövegből, az `oktatasiNevelesiFeladatId` és a `tanuloCsoportId` értéket reguláris kifejezéssel olvassa ki. A KRÉTA Student ugyanezeket veszi ki, és az `isOsztalyAtlagMegjelenik` jelzőt is."
 usage:
   - app: firka-extension
     method: GET

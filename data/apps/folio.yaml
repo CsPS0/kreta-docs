@@ -5,7 +5,7 @@ commit: "c4b2242288567b79a0f16d5134c03bf2956241eb"
 name: Folio
 kind: app
 family: filc-firka
-familyReason: "Fork: a Firka - reFilc legacy kódjából készült (GitHub fork adat)."
+familyReason: "Fork: a Firka - reFilc legacy kódjából készült (a GitHub adata szerint)."
 status: working
 statusReason: Az 1.2.1 kiadás 2026-10-20-án jelent meg.
 license: AGPL-3.0

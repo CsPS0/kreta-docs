@@ -3,11 +3,11 @@ group: web
 host: school
 path: /Layout/UpdateConstDashboardPopupClose
 address: assumed
-addressNote: Csak az iOS app dokumentációjában szerepel (endpoints.md:45); kód nem hívja.
+addressNote: Csak a KRÉTA Student dokumentációjában szerepel (endpoints.md:45); kód nem hívja.
 title: Felugró bezárása
 summary: Rögzíti, hogy a kezdőlapi közlemény felugróját a felhasználó bezárta.
 why:
-  text: A dokumentáció szerint a felugró bezárását rögzíti ("dismisses popup"); az iOS app nem használja.
+  text: A dokumentáció szerint a felugró bezárását rögzíti; a KRÉTA Student nem használja.
   origin: our-reading
 quirks: []
 reviewed: false
