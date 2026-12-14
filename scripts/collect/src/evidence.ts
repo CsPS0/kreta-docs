@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { excludedKey, loadDataset, loadRepos, type Dataset, type Group, type Problem } from "@kreta-docs/schema";
 import { CODE_REFS, type CodeRef } from "../../../apps/site/src/lib/code-refs.ts";
+import { checkCalls, loadChecked } from "./calls.ts";
 import { canonical } from "./canonical.ts";
 import { extract, repoText, type Hit } from "./extract.ts";
 import { keyOf, loadCorrections, type Correction } from "./addresses.ts";
@@ -197,7 +198,14 @@ export function runEvidence(args: { data: string; cache: string; group?: Group }
   const manual = loadManual(args.data);
   const g = args.group;
   const scoped = g ? { ...ds, endpoints: ds.endpoints.filter((e) => e.group === g) } : ds;
+  const excluded = new Set(ds.excluded.map((x) => excludedKey(x.app, x.file)));
+  const linesOf = (app: string, file: string) => {
+    const full = join(args.cache, app, file);
+    return excluded.has(excludedKey(app, file)) || !existsSync(full) ? null : readFileSync(full, "utf8").split("\n");
+  };
+  const calls = checkCalls(scoped, loadChecked(args.data), linesOf);
   const problems = [
+    ...(g ? [] : calls.problems), // of one group only a part of the list can be judged
     ...checkExcludedFiles(ds, args.cache),
     ...checkEvidence(scoped, args.cache, pins, manual),
     ...checkCodeRefs(CODE_REFS, ds, args.cache),
@@ -207,6 +215,11 @@ export function runEvidence(args: { data: string; cache: string; group?: Group }
   console.log(`Végpont: ${scoped.endpoints.length}, kihagyott: ${ds.leftOut.length}, kutatási cím: ${keys.length}`);
   const unchecked = manual.add.filter((a) => a.wordsNotChecked !== undefined).length;
   if (unchecked > 0) console.log(`Kézi bejegyzés a szavak ellenőrzése nélkül: ${unchecked}`);
+  if (calls.notices.length > 0) {
+    console.log(`Figyelem: ${calls.notices.length} "called" állapotú használat sorai közül egyik sem látszik kérés küldésének.`);
+    console.log(calls.notices.map((p) => `  ${p.file}: ${p.message}`).join("\n"));
+    console.log("Vedd fel a kérést küldő sort is, vagy ha a hívás így is látszik, írd be indoklással a data/checked-calls.yaml fájlba.");
+  }
   if (problems.length > 0) {
     console.error(problems.join("\n"));
     console.error(`${problems.length} hiba a bizonyítékokban.`);
