@@ -1,5 +1,5 @@
 import { checkHistory, HISTORY_FILE } from "./check-history.ts";
-import type { Dataset, Endpoint, FieldList, Group, Why } from "./types.ts";
+import { excludedKey, type Dataset, type Endpoint, type FieldList, type Group, type Why } from "./types.ts";
 
 export type Problem = { file: string; message: string };
 
@@ -106,6 +106,45 @@ function checkWhy(why: Why | undefined, hasEvidence: boolean, at: string, file: 
   return [{ file, message: `${at}: why.origin is "author" but there is no link${at === "why" ? "" : " or evidence"}` }];
 }
 
+const decoded = (text: string): string => {
+  try {
+    return decodeURIComponent(text).toLowerCase();
+  } catch {
+    return text.toLowerCase();
+  }
+};
+
+/** Evidence and manual entries in an excluded file, and every text that links to one (the repository and the path in it). */
+function checkExcluded(ds: Dataset, apps: Set<string>, targets: [string, unknown][]): Problem[] {
+  const problems: Problem[] = [];
+  const excluded = new Set(ds.excluded.map((x) => excludedKey(x.app, x.file)));
+  ds.excluded.forEach((x, i) => {
+    if (!apps.has(x.app)) problems.push({ file: "excluded-sources.yaml", message: `excluded[${i}]: unknown app "${x.app}"` });
+  });
+  for (const e of ds.endpoints)
+    e.usage.forEach((u, i) =>
+      u.evidence.forEach((ev, j) => {
+        if ("file" in ev && excluded.has(excludedKey(u.app, ev.file)))
+          problems.push({ file: fileOf(e), message: `usage[${i}] (${u.app}): evidence[${j}] points to an excluded source` });
+      }));
+  for (const m of ds.manualFiles)
+    if (excluded.has(excludedKey(m.app, m.file)))
+      problems.push({ file: "manual.yaml", message: `${m.where} (${m.app}): points to an excluded source` });
+
+  const needles = ds.excluded.map((x) => {
+    const repo = ds.apps.find((a) => a.slug === x.app)?.repo.toLowerCase();
+    const file = x.file.toLowerCase();
+    // the ekreta crate's source is shown by docs.rs, without the repository's name
+    return { app: x.app, test: (t: string) => (repo !== undefined && t.includes(repo) && t.includes(file)) || (x.app === "ekreta-rs" && t.includes("docs.rs/") && t.includes(file.replace(/^src\//, ""))) };
+  });
+  for (const [file, value] of targets)
+    forEachText(value, "", (text, path) => {
+      const t = decoded(text);
+      for (const n of needles) if (n.test(t)) problems.push({ file, message: `${path}: links to an excluded source of ${n.app}` });
+    });
+  return problems;
+}
+
 /** The day here, not in UTC, or an entry written just after midnight would be in the future. */
 function localToday(): string {
   const now = new Date();
@@ -158,16 +197,19 @@ export function checkDataset(ds: Dataset, today = localToday()): Problem[] {
   problems.push(...checkFieldLists(ds));
   problems.push(...checkHistory(ds, today));
 
-  const emoji = (file: string, value: unknown) =>
+  const targets: [string, unknown][] = [
+    ...ds.endpoints.map((e): [string, unknown] => [fileOf(e), e]),
+    ...ds.apps.map((a): [string, unknown] => [`apps/${a.slug}.yaml`, a]),
+    ["sources.yaml", ds.sources],
+    ...ds.fields.map((l): [string, unknown] => [ds.fieldFiles?.[l.name] ?? "fields", l]),
+    ["left-out.yaml", ds.leftOut],
+    [HISTORY_FILE, ds.history ?? []],
+  ];
+  for (const [file, value] of targets)
     forEachText(value, "", (text, path) => {
       if (hasEmoji(text)) problems.push({ file, message: `${path || "(value)"}: contains an emoji` });
     });
-  for (const e of ds.endpoints) emoji(fileOf(e), e);
-  for (const a of ds.apps) emoji(`apps/${a.slug}.yaml`, a);
-  emoji("sources.yaml", ds.sources);
-  for (const list of ds.fields) emoji(ds.fieldFiles?.[list.name] ?? "fields", list);
-  emoji("left-out.yaml", ds.leftOut);
-  emoji(HISTORY_FILE, ds.history ?? []);
+  problems.push(...checkExcluded(ds, apps, targets));
 
   return problems;
 }

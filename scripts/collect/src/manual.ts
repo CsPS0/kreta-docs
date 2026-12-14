@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { DataError, GroupSchema, MethodSchema } from "@kreta-docs/schema";
+import { DataError, GroupSchema, MethodSchema, excludedKey, FilePathSchema, readExcludedSources, readManualFiles } from "@kreta-docs/schema";
 import { parse } from "yaml";
 import { z } from "zod";
 
@@ -11,19 +11,21 @@ export const AddSchema = z.strictObject({
   host: z.string(), // "school" or a host name
   path: z.string().startsWith("/"),
   method: MethodSchema,
-  file: z.string(),
+  file: FilePathSchema,
   line: z.number().int().positive(),
-  baseFile: z.string().optional(),
+  baseFile: FilePathSchema.optional(),
   baseLine: z.number().int().positive().optional(),
   commented: z.boolean().optional(),
   /** A Hungarian sentence for the endpoint's quirks. */
   quirk: z.string().optional(),
+  /** Why the search for the path's words is skipped: the address is written only where the check cannot look. */
+  wordsNotChecked: z.string().min(10).optional(),
 });
 
 /** A line the extractor finds that is no request: a comment, a check on an address, a Referer value. */
 export const IgnoreSchema = z.strictObject({
   app: z.string(),
-  file: z.string(),
+  file: FilePathSchema,
   line: z.number().int().positive(),
   reason: z.string(),
 });
@@ -31,7 +33,7 @@ export const IgnoreSchema = z.strictObject({
 /** A whole file of an app that the general rules would read wrongly; the list it stands in says how. */
 export const FileRuleSchema = z.strictObject({
   app: z.string(),
-  file: z.string(),
+  file: FilePathSchema,
   reason: z.string(),
 });
 
@@ -57,8 +59,22 @@ export function loadManual(dataDir: string): Manual {
   if (!existsSync(file)) return { add: [], ignore: [], ignoreFiles: [], docFiles: [], appFiles: [] };
   const result = ManualSchema.safeParse(parse(readFileSync(file, "utf8")) ?? {});
   if (!result.success) throw new DataError(result.error.issues.map((i) => `manual.yaml: ${i.path.join(".")}: ${i.message}`));
+  refuseExcluded(dataDir);
   return result.data;
 }
+
+/** An entry of any kind that names an excluded file, also as a base file, is an error: such a file is never read. */
+function refuseExcluded(dataDir: string) {
+  const excluded = new Set(readExcludedSources(dataDir).map((x) => excludedKey(x.app, x.file)));
+  const problems = readManualFiles(dataDir)
+    .filter((m) => excluded.has(excludedKey(m.app, m.file)))
+    .map((m) => `manual.yaml: ${m.where} (${m.app}): points to an excluded source`);
+  if (problems.length) throw new DataError(problems);
+}
+
+/** The excluded files of one app, in lower case: see excludedKey. */
+export const excludedFilesOf = (excluded: { app: string; file: string }[], app: string): Set<string> =>
+  new Set(excluded.filter((x) => x.app === app).map((x) => x.file.toLowerCase()));
 
 /** The files of one app that are read although they look like tests. */
 export const appFilesOf = (manual: Manual, app: string): Set<string> =>
@@ -69,7 +85,8 @@ const lower = (s: string) => s.toLowerCase();
 /**
  * Checks one added address against the checkout: the file and the line exist, and the line (with the base line)
  * holds the path's fixed parts. Parts the code only fills in with a fixed word for a variable may stand anywhere
- * in the app's code. Returns a message, or null when the entry holds.
+ * in the app's code. An entry with wordsNotChecked skips the word search (the file and a non-empty line are still
+ * needed), and is an error when the words would be found anyway. Returns a message, or null when the entry holds.
  */
 export function checkAdd(
   add: Add,
@@ -79,6 +96,15 @@ export function checkAdd(
   const lines = read(add.file);
   if (!lines) return `${add.file} does not exist in ${add.app}`;
   if (add.line > lines.length) return `${add.file}:${add.line} is past the end of the file (${lines.length} lines)`;
+  if (add.wordsNotChecked !== undefined) {
+    if (lines[add.line - 1]!.trim() === "") return `${add.file}:${add.line} is an empty line`;
+    return wordsMessage(add, read, appHas) === null ? `${add.file}:${add.line}: wordsNotChecked is not needed, the path words are found` : null;
+  }
+  return wordsMessage(add, read, appHas);
+}
+
+function wordsMessage(add: Add, read: (file: string) => string[] | null, appHas: (word: string) => boolean): string | null {
+  const lines = read(add.file)!;
   let text = lines[add.line - 1]!;
   if (add.baseFile !== undefined && add.baseLine !== undefined) {
     const base = read(add.baseFile);

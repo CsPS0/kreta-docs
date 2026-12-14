@@ -33,5 +33,5 @@ export const fixture: Dataset = {
     endpoint("teacher/b-api-v1-lista", "/api/v1/Lista", [], { host: "b.ekreta.hu" }),
   ],
   apps: [app("ora", "Kréta Óra"), app("kek", "Kék <b>Napló</b>"), app("szurke-ora", "Szürke"), app("never-used", "Senkié")],
-  sources: [], fields: [], leftOut: [],
+  sources: [], fields: [], leftOut: [], excluded: [], manualFiles: [],
 };

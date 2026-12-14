@@ -1,11 +1,11 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import { memo, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { currentQuery, replaceQuery, subscribeToQuery, tellListeners } from "@/lib/address-bar";
+import { memo, useCallback, useDeferredValue, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { currentQuery, replaceQuery, subscribeToQuery } from "@/lib/address-bar";
 import { applyFilters, choicesOf, keepFilters, readFilters, writeFilters, type Choices, type Filters } from "@/lib/filters";
 import { GROUPS, GROUP_ORDER } from "@/lib/groups";
 import { groupOf, LONGEST_INPUT, type SearchEntry, type SearchIndex } from "@/lib/search";
+import { AddressWatch } from "./AddressWatch";
 import { EndpointRow } from "./EndpointRow";
 import { wordsOf } from "./Label";
 
@@ -37,7 +37,7 @@ export function EndpointList({ index }: { index: SearchIndex }) {
   const total = index.endpoints.length;
   return (
     <div className="wrap grid grid-cols-[minmax(0,1fr)] pb-16 pt-8 lg:grid-cols-[auto_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:items-start">
-      <Suspense><Navigations /></Suspense>
+      <AddressWatch />
       <h1 className="text-h1 lg:col-start-2">Végpontok</h1>
       <form
         aria-label="Szűrés"
@@ -87,13 +87,6 @@ export function EndpointList({ index }: { index: SearchIndex }) {
       </div>
     </div>
   );
-}
-
-/** A link of the menu changes only the address when this page is already open. The router tells about that here. */
-function Navigations() {
-  const params = useSearchParams();
-  useEffect(tellListeners, [params]);
-  return null;
 }
 
 const CONTROL = "min-h-touch w-full rounded-control border-[1.5px] border-soft bg-paper px-3";

@@ -16,7 +16,7 @@ export function currentQuery(): string {
 }
 
 /** Keeps `query` for this page and puts `shareable`, which must hold nothing private, into the address. */
-export function replaceQuery(query: string, shareable: string): void {
+export function replaceQuery(query: string, shareable = query): void {
   kept = query;
   try {
     history.replaceState(null, "", location.pathname + shareable);
