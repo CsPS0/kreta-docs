@@ -9,7 +9,7 @@ why:
   text: A lista csak a bizonyítvány adatait adja, a megnyitáshoz maga a fájl kell.
   origin: our-reading
 quirks:
-  - A tinta `.pdf` kiterjesztéssel menti és nyitja meg a választ. A folio letölti, de nem kezd vele semmit.
+  - A Tinta `.pdf` kiterjesztéssel menti és nyitja meg a választ. A Folio letölti, de nem kezd vele semmit.
 reviewed: false
 verified: null
 operations:
@@ -20,7 +20,7 @@ operations:
         in: path
         required: true
         note: A bizonyítvány `Id` mezője a listából.
-    responseNote: Fájl, nem JSON. A tinta PDF-ként kezeli.
+    responseNote: Fájl, nem JSON. A Tinta PDF-ként kezeli.
     errors: []
 usage:
   - app: folio

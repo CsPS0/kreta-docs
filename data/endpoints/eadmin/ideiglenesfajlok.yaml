@@ -9,9 +9,9 @@ why:
   text: A kliensek így csatolnak fájlt üzenethez és mulasztásigazoláshoz.
   origin: our-reading
 quirks:
-  - "Feltöltés: POST, a fájl multipart űrlapmezőben megy. A mező neve `fajl` (ellenorzo, naplo, tinta, kreta-api); a kreta-js `file` néven küldi."
-  - A DELETE `fajlAzonosito` és `utvonal` lekérdezési paramétert küld (ellenorzo, naplo); a kliens ezt a feltöltött, de még el nem küldött csatolmány törlésére használja.
-  - Az app-legacy, a bru02-kreten, a folio, a novynaplo és a tinta `/api/v1` nélküli `/ideiglenesfajlok` címet is definiálnak, de nem hívják; lásd a `root-ideiglenesfajlok` végpontot.
+  - "Feltöltés: POST, a fájl multipart űrlapmezőben megy. A mező neve `fajl` (Arisztokréta, Napló+, Tinta, Kréta API); a kreta.js `file` néven küldi."
+  - A DELETE `fajlAzonosito` és `utvonal` lekérdezési paramétert küld (Arisztokréta, Napló+); a kliens ezt a feltöltött, de még el nem küldött csatolmány törlésére használja.
+  - A Firka - reFilc legacy, a kreten, a Folio, a Novy Napló és a Tinta `/api/v1` nélküli `/ideiglenesfajlok` címet is definiálnak, de nem hívják; lásd a `root-ideiglenesfajlok` végpontot.
 reviewed: false
 verified: null
 operations:
@@ -33,36 +33,43 @@ operations:
       - name: utvonal
         in: query
         required: unknown
-        note: Az ellenorzo és a naplo üres szöveget küld.
+        note: Az Arisztokréta és a Napló+ üres szöveget küld.
     responseNote: A kliensek a válasz törzsét nem használják.
     errors: []
 usage:
   - app: ellenorzo
     method: POST
     state: called
-    how: Csatolmány feltöltése üzenetíráskor (`addAttachment`), és a feltöltött fájl visszavonása DELETE-tel (`removeAttachment`).
+    how: Csatolmány feltöltése üzenetíráskor (`addAttachment`).
+    evidence:
+      - file: src/app/_services/administration.service.ts
+        line: 77
+      - file: src/app/_services/administration.service.ts
+        line: 600
+      - file: src/app/_services/administration.service.ts
+        line: 689
+  - app: ellenorzo
+    method: DELETE
+    state: called
+    how: A feltöltött fájl visszavonása (`removeAttachment`).
     evidence:
       - file: src/app/_services/administration.service.ts
         line: 77
       - file: src/app/_services/administration.service.ts
         line: 755
       - file: src/app/_services/administration.service.ts
-        line: 600
-      - file: src/app/_services/administration.service.ts
-        line: 689
-      - file: src/app/_services/administration.service.ts
         line: 756
   - app: kreta-api
     method: POST
     state: called
-    how: "A könyvtár `EAdminApi.createAttachment` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `EAdminApi.createAttachment` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: EAdminApi.cs
         line: 23
   - app: kreta-js
     method: POST
     state: called
-    how: "A könyvtár `EAdminApiV1.createAttachment` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `EAdminApiV1.createAttachment` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: src/api.ts
         line: 2
@@ -71,14 +78,21 @@ usage:
   - app: naplo
     method: POST
     state: called
-    how: Csatolmány feltöltése üzenetíráskor, és a feltöltött fájl visszavonása DELETE-tel (`removeAttachment`).
+    how: Csatolmány feltöltése üzenetíráskor.
+    evidence:
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 70
+      - file: src/app/_services/kreta-eugy.service.ts
+        line: 504
+  - app: naplo
+    method: DELETE
+    state: called
+    how: A feltöltött fájl visszavonása (`removeAttachment`).
     evidence:
       - file: src/app/_services/kreta-eugy.service.ts
         line: 70
       - file: src/app/_services/kreta-eugy.service.ts
         line: 554
-      - file: src/app/_services/kreta-eugy.service.ts
-        line: 504
   - app: tinta
     method: POST
     state: called

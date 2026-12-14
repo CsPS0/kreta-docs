@@ -81,7 +81,7 @@
       type: string
     - name: SulySzazalekErteke
       type: integer?
-      note: A súly százalékban. A kreta-api és az e-kreta-hun0r-2-0 szövegként olvassa.
+      note: A súly százalékban. A Kréta API könyvtár és az e-kreta-hun0r-2.0 szövegként olvassa.
     - name: SzovegesErtekelesRovidNev
       type: string?
     - name: OsztalyCsoport
@@ -703,7 +703,7 @@
       type: string
     - name: TanevUid
       type: string
-      note: Évente változik. A kreta-api, a kreta-js és az e-kreta-hun0r-2-0 számként írja le.
+      note: Évente változik. A Kréta API könyvtár, a kreta.js és az e-kreta-hun0r-2.0 számként írja le.
     - name: IntezmenyNev
       type: string
     - name: IntezmenyAzonosito
@@ -893,7 +893,7 @@
       type: string?
     - name: Jogviszonyok
       type: MobilJogviszony[]
-      note: A kreta-homeassistant a legkésőbb kezdődőt veszi érvényesnek.
+      note: A Kreta Home Assistant a legkésőbb kezdődőt veszi érvényesnek.
     - name: BTMN
       type: MobilSzakvelemeny?
       note: Beilleszkedési, tanulási vagy magatartási nehézség szakvéleménye.
@@ -1168,7 +1168,7 @@
       type: string
     - name: Datum
       type: datetime
-      note: A kreta-api a létrehozás idejének nevezi.
+      note: A Kréta API könyvtár a létrehozás idejének nevezi.
     - name: Megjelent
       type: boolean
     - name: GondviseloElfogadas
@@ -1199,7 +1199,7 @@
       type: string
     - name: Datum
       type: datetime
-      note: A kreta-api a létrehozás idejének nevezi.
+      note: A Kréta API könyvtár a létrehozás idejének nevezi.
     - name: Megjelent
       type: boolean
     - name: GondviseloElfogadas
@@ -1222,7 +1222,7 @@
       type: string
     - name: Tipus
       type: string
-      note: A tinta szerint `Grade` esetén 1 és 5 közötti szám, `Text` esetén szöveg a válasz.
+      note: A Tinta szerint `Grade` esetén 1 és 5 közötti szám, `Text` esetén szöveg a válasz.
   sample:
     Id: 1
     Text: Mennyire érthetőek az órák?
@@ -1325,7 +1325,7 @@
       note: A tanév hányadik hete.
     - name: Tipus
       type: MobilLeiro?
-      note: A `Leiras` a kiírható név. A pala szerint `Minden héten`, ha nincs váltakozó hét.
+      note: A `Leiras` a kiírható név. A Pala szerint `Minden héten`, ha nincs váltakozó hét.
   sample:
     Uid: "980001"
     KezdoNapDatuma: 2026-10-04T22:00:00Z
@@ -1380,7 +1380,7 @@
       type: boolean
     - name: RgykList
       type: MobilRgyk[]
-      note: Rendszeres gyermekvédelmi kedvezményről szóló határozatok (a kreta-api elnevezése szerint).
+      note: Rendszeres gyermekvédelmi kedvezményről szóló határozatok (a Kréta API könyvtár elnevezése szerint).
   sample:
     OsztasKezdete: 2026-08-24T22:00:00Z
     OsztasVege: 2026-08-30T22:00:00Z
@@ -1394,7 +1394,7 @@
   fields:
     - name: Id
       type: unknown
-      note: A sulihub szöveggé alakítja; az eredeti típusa nem ismert.
+      note: A SuliHub szöveggé alakítja; az eredeti típusa nem ismert.
     - name: Kezdete
       type: datetime
     - name: Vege

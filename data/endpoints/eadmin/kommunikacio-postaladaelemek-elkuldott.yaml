@@ -9,10 +9,10 @@ why:
   text: A kliensek az elküldött mappát ebből jelenítik meg.
   origin: our-reading
 quirks:
-  - "A mobilkliensek (app-legacy, bru02-kreten, ekreta-rs, ellenorzo, folio, kreten-desktop, micr0softstore-kreten, naplo, radir, tinta és tinta-naplo) Bearer-tokennel hívják ezt a címet; webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
-  - "kreten-desktop és micr0softstore-kreten `X-Uzenet-Lokalizacio: hu-HU` fejlécet is küld; hogy a szerver megköveteli-e, nem ismert."
+  - "A mobilkliensek (Firka - reFilc legacy, kreten, ekreta-rs, Arisztokréta, Folio, KRETÉN Desktop, KRETÉN, Napló+, Radír, Tinta és Tinta Napló) Bearer-tokennel hívják ezt a címet; a webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
+  - "A KRETÉN Desktop és a KRETÉN `X-Uzenet-Lokalizacio: hu-HU` fejlécet is küld; hogy a szerver megköveteli-e, nem ismert."
   - Az elem `azonosito` mezője a postaládaelem azonosítója, az `uzenetAzonosito` az üzeneté.
-  - Ugyanennek a szolgáltatásnak van régi mobil változata is, `/integration-kretamobile-api/v1/...` előtaggal (legacy csoport). A tinta-naplo ezt az `/api/v1` címet és a régi mobil előtagút is kéri.
+  - Ugyanennek a szolgáltatásnak van régi mobil változata is, `/integration-kretamobile-api/v1/...` előtaggal (Régi API csoport). A Tinta Napló ezt az `/api/v1` címet és a régi mobil előtagút is kéri.
 reviewed: false
 verified: null
 operations:
@@ -34,7 +34,7 @@ usage:
   - app: bru02-kreten
     method: GET
     state: called
-    how: "Az adattár könyvtár, képernyője nincs: a `MessageProvider` mappánként lekéri a listát, de a repón belül semmi nem használja."
+    how: "Az adattár könyvtár, képernyője nincs: a `MessageProvider` mappánként lekéri a listát, de a projektben semmi nem használja."
     evidence:
       - file: lib/providers/message_provider.dart
         line: 43
@@ -43,7 +43,7 @@ usage:
   - app: ekreta-rs
     method: GET
     state: called
-    how: "A könyvtár `fetch_msg_oview_of_kind` függvénye kéri le mappánként (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `fetch_msg_oview_of_kind` függvénye kéri le mappánként (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: src/account.rs
         line: 124
@@ -118,7 +118,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "A könyvtár `messages` függvénye (`sent` mappa) (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `messages` függvénye (`sent` mappa) (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 13

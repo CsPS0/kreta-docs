@@ -9,8 +9,8 @@ why:
   text: Innen tudja a gondviselő, melyik előadásról kell döntenie, és itt látszik a korábbi döntés is.
   origin: our-reading
 quirks:
-  - A tinta csak akkor kérdez, ha az adatlap `Rendszermodulok` listájában a `LEP` modul be van kapcsolva.
-  - Ha a `GondviseloElfogadas` hiányzik vagy üres, még nincs döntés (tinta).
+  - A Tinta csak akkor kérdez, ha az adatlap `Rendszermodulok` listájában a `LEP` modul be van kapcsolva.
+  - Ha a `GondviseloElfogadas` hiányzik vagy üres, még nincs döntés (Tinta).
 reviewed: false
 verified: null
 operations:

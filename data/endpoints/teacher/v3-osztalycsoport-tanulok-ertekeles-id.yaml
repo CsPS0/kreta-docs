@@ -4,8 +4,8 @@ host: school
 path: /naplo/V3/OsztalyCsoport/Tanulok/Ertekeles/{}
 address: confirmed
 quirks:
-  - A weboldal módosításkor a dátumot, az osztályzat azonosítóját (`1500 + érték`), a módot és a témát küldi; a mód azonosítóját a jegyből veszi, ha nem változott.
-  - A weboldal a módosítást és a törlést egyaránt úgy ellenőrzi, hogy a tanuló jegyeit újra lekéri.
+  - A Fecnify módosításkor a dátumot, az osztályzat azonosítóját (`1500 + érték`), a módot és a témát küldi; a mód azonosítóját a jegyből veszi, ha nem változott.
+  - A Fecnify a módosítást és a törlést egyaránt úgy ellenőrzi, hogy a tanuló jegyeit újra lekéri.
 reviewed: false
 verified: null
 operations:
@@ -51,14 +51,19 @@ usage:
     state: called
     evidence:
       - file: src/api.ts
-        line: 137
-      - file: src/api.ts
         line: 145
       - file: src/lib/NaploApiV3.ts
         line: 470
+    how: A könyvtár `updateEvaluation` metódusa hívja.
+  - app: kreta-js
+    method: DELETE
+    state: called
+    evidence:
+      - file: src/api.ts
+        line: 137
       - file: src/lib/NaploApiV3.ts
         line: 482
-    how: "Könyvtár: az `updateEvaluation` (PUT) és a `deleteEvaluation` (DELETE) metódus hívja."
+    how: A könyvtár `deleteEvaluation` metódusa hívja.
   - app: weboldal
     method: PUT
     state: called
@@ -68,8 +73,19 @@ usage:
       - file: tanar/kreta_tanar/providers/kreta.py
         line: 369
       - file: tanar/kreta_tanar/providers/kreta.py
+        line: 408
+    how: A jegy szerkesztését a felületről küldi (`kreta.py:369`).
+  - app: weboldal
+    method: DELETE
+    state: called
+    evidence:
+      - file: tanar/kreta_tanar/providers/kreta.py
+        line: 13
+      - file: tanar/kreta_tanar/providers/kreta.py
         line: 372
-    how: A jegy szerkesztését (PUT) és törlését (DELETE) a felületről küldi (`kreta.py:369`, `:372`).
+      - file: tanar/kreta_tanar/providers/kreta.py
+        line: 408
+    how: A jegy törlését a felületről küldi (`kreta.py:372`).
 sources: []
 title: Jegy módosítása vagy törlése
 summary: Egy tanuló egy jegyét módosítja vagy törli az értékelés azonosítója alapján.

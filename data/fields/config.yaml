@@ -19,40 +19,19 @@
     - name: Platform
       type: string
   sample:
-    MobileBuildVersions: 2.6.2.2018092801
+    MobileBuildVersions: 1.0.0.2020010101
     Platform: Android
 - name: config.VerzioInfo
   fields:
     - name: LatestVersion
-      type: integer
+      type: string
     - name: MinimumSupportedVersion
-      type: integer
+      type: string
     - name: BlacklistPlatformByMobileBuildVersion
       type: config.TiltottVerzio[]
-    - name: GDPRLink
-      type: string
-    - name: GDPRUpdateDate
-      type: datetime
-    - name: AndroidMobileStoreUrl
-      type: string
-    - name: IOSMobileStoreUrl
-      type: string
-    - name: AndroidMobileTeacherStoreUrl
-      type: string
-    - name: IOSMobileTeacherStoreUrl
-      type: string
-    - name: MinimumSupportedClientBuildNumber
-      type: string
   sample:
-    LatestVersion: 0
-    MinimumSupportedVersion: 5
+    LatestVersion: "2"
+    MinimumSupportedVersion: "1"
     BlacklistPlatformByMobileBuildVersion:
-      - MobileBuildVersions: 2.6.2.2018092801
+      - MobileBuildVersions: 1.0.0.2020010101
         Platform: Android
-    GDPRLink: https://example.invalid/gdpr
-    GDPRUpdateDate: 2018-08-20T21:00:00Z
-    AndroidMobileStoreUrl: market://details?id=example
-    IOSMobileStoreUrl: itms-apps://example.invalid
-    AndroidMobileTeacherStoreUrl: market://details?id=example
-    IOSMobileTeacherStoreUrl: itms-apps://example.invalid
-    MinimumSupportedClientBuildNumber: "2020012004"

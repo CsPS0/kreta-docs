@@ -7,8 +7,9 @@ kind: app
 family: study-nest
 familyReason: Nem találtunk közös eredetre utaló jelet.
 status: unknown
-statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik; az utolsó változtatás dátuma önmagában nem bizonyíték.
+statusReason: Nem találtunk 2026-os kiadást vagy változásnaplót, és a README sem írja, hogy működik-e.
 license: null
 lastActive: "2025-12-04"
 login: Webnézetben nyitja meg a Kréta belépő oldalát, és PKCE értékkel váltja tokenre a kapott kódot. A frissítő tokent elteszi, de megújítást nem kér.
+loginWays: [page]
 summary: Flutter alkalmazás, amely a Kréta jegyeit és átlagait kéri le; leírás nincs hozzá.

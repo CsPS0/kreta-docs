@@ -1,0 +1,4 @@
+- slug: demo-app
+  repo: example/demo-app
+  url: https://example.invalid/demo-app
+  commit: "1111111111111111111111111111111111111111"

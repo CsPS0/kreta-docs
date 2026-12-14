@@ -295,7 +295,7 @@
   fields:
     - name: Uid
       type: unknown
-      note: Az e-kreta-api-docs mintájában szöveg (`"0000"`), és azt írja, hogy az azonosító csak szövegként értendő (2 -> "2"); más kliens számként kezeli.
+      note: Az e-kreta-api-docs mintájában szöveg (`"0000"`), és azt írja, hogy az azonosító csak szövegként értendő (2 helyett "2"); más kliens számként kezeli.
     - name: Id
       type: integer
     - name: Datum

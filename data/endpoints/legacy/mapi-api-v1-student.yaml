@@ -7,7 +7,7 @@ quirks:
   - Régi, `mapi` néven ismert cím az iskola saját szerverén (`<intézménykód>.e-kreta.hu`).
   - A Radír leírása szerint a régi v1/v2 címeket (`/idp/api/v1/Token`, `/mapi/api/v1/…`) az IdP és az `/ellenorzo/V3/Sajat/` címek váltották fel.
   - "A Neo Napló az osztályátlagot is innen veszi: `fromDate=1970-01-01&toDate=1970-01-01` paraméterrel, és csak a `SubjectAverages` mezőt olvassa."
-  - A Szivacs Napló és az e-kreta-cli paraméter nélkül hívja.
+  - A Szivacs Napló és az e-Kréta CLI paraméter nélkül hívja.
   - "Az e-kreta-api-docs szerint az `EvaluationId` nem egyedi azonosító: az összetartozó magatartás- és szorgalomjegy ugyanazt kapja."
 reviewed: false
 verified: null
@@ -67,5 +67,5 @@ sources:
 title: Tanuló adatai (mapi)
 summary: A tanuló jegyeit, átlagait, mulasztásait, feljegyzéseit, osztályfőnökét és gondviselőit adja egyben.
 why:
-  text: A kliensek a jegyek, hiányzások és átlagok képernyőit ebből építik. A mai megfelelői a mobil csoport `TanuloAdatlap`, `Ertekelesek`, `Mulasztasok` és `Feljegyzesek` címei.
+  text: A kliensek a jegyek, hiányzások és átlagok képernyőit ebből építik. A mai megfelelői a Mobil API csoport `TanuloAdatlap`, `Ertekelesek`, `Mulasztasok` és `Feljegyzesek` címei.
   origin: our-reading

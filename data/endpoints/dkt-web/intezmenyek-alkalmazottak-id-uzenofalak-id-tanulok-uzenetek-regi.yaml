@@ -3,7 +3,7 @@ group: dkt-web
 host: kretadktapi.e-kreta.hu
 path: /dktapi/intezmenyek/alkalmazottak/{}/uzenofalak/{}/tanulok/uzenetek/regi
 address: assumed
-addressNote: Az /intezmenyek/ kezdetű rész a kódból biztos; a gazdagép és a /dktapi előtag a bff/url válaszától függ (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). Az e-kreta-hun0r-2-0 a https://kretadktapi.e-kreta.hu/dktapi/ címet írja be fixen.
+addressNote: Az /intezmenyek/ kezdetű rész a kódból biztos; a gépnév és a /dktapi előtag a bff/url válaszától függ (kretadktapi, kretadktapi-kk vagy kretadktapi-sz előtag). Az e-kreta-hun0r-2.0 a https://kretadktapi.e-kreta.hu/dktapi/ címet rögzítve tartalmazza.
 title: Tanár üzenőfalának üzenetei
 summary: Egy tanár üzenőfalán a tanulóknak szánt üzenetek, visszafelé lapozva egy időpont előtt.
 why:

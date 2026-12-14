@@ -237,14 +237,14 @@ describe("excluded sources", () => {
   const withUsage = (evidence: Endpoint["usage"][number]["evidence"], appSlug = "a") =>
     endpoint({ usage: [usage(appSlug, { evidence })] });
   const base = (over: Partial<Dataset>) =>
-    dataset({ apps: [app("a", "f"), app("ekreta-rs", "f")], excluded: [{ app: "a", file: "x/secret.js", reason: "r" }], ...over });
+    dataset({ apps: [app("a", "f"), app("ekreta-rs", "f")], excluded: [{ app: "a", file: "x/skipped.js", reason: "r" }], ...over });
 
   test("evidence of the same app in an excluded file is a problem that names endpoint and app", () => {
-    const ds = base({ endpoints: [withUsage([{ file: "x/secret.js", line: 4 }])] });
+    const ds = base({ endpoints: [withUsage([{ file: "x/skipped.js", line: 4 }])] });
     expect(checkDataset(ds)).toEqual([{ file: "endpoints/mobile/a.yaml", message: "usage[0] (a): evidence[0] points to an excluded source" }]);
   });
   test("the same file of another app, and other files, are fine", () => {
-    const ds = base({ endpoints: [endpoint({ usage: [usage("ekreta-rs", { evidence: [{ file: "x/secret.js", line: 1 }] }), usage("a", { evidence: [{ file: "x/other.js", line: 1 }] })] })] });
+    const ds = base({ endpoints: [endpoint({ usage: [usage("ekreta-rs", { evidence: [{ file: "x/skipped.js", line: 1 }] }), usage("a", { evidence: [{ file: "x/other.js", line: 1 }] })] })] });
     expect(checkDataset(ds)).toEqual([]);
   });
   test("a docs.rs link to an excluded file of the ekreta crate is found", () => {
@@ -255,11 +255,11 @@ describe("excluded sources", () => {
     expect(checkDataset(ds).map((p) => p.message)).toEqual(["usage[0].evidence[0].url: links to an excluded source of ekreta-rs"]);
   });
   test("the file name is compared without regard to case", () => {
-    const ds = base({ endpoints: [withUsage([{ file: "X/Secret.JS", line: 4 }])] });
+    const ds = base({ endpoints: [withUsage([{ file: "X/Skipped.JS", line: 4 }])] });
     expect(checkDataset(ds).map((p) => p.message)).toEqual(["usage[0] (a): evidence[0] points to an excluded source"]);
   });
   test("any text with the repository and the excluded path is a link, also percent-encoded and in another case", () => {
-    const link = "https://github.com/X/A/blob/main/x%2FSECRET.js#L3";
+    const link = "https://github.com/X/A/blob/main/x%2FSKIPPED.js#L3";
     const ds = base({
       apps: [{ ...app("a", "f"), repo: "x/a" }, app("ekreta-rs", "f")],
       endpoints: [endpoint({ quirks: [`see ${link}`], why: { text: "t", origin: "our-reading", link } })],
@@ -271,7 +271,7 @@ describe("excluded sources", () => {
   test("the same path of another repository, or the repository alone, is no link", () => {
     const ds = base({
       apps: [{ ...app("a", "f"), repo: "x/a" }, app("ekreta-rs", "f")],
-      endpoints: [endpoint({ quirks: ["https://github.com/y/b/blob/main/x/secret.js", "https://github.com/x/a"] })],
+      endpoints: [endpoint({ quirks: ["https://github.com/y/b/blob/main/x/skipped.js", "https://github.com/x/a"] })],
     });
     expect(checkDataset(ds)).toEqual([]);
   });
@@ -280,7 +280,54 @@ describe("excluded sources", () => {
     expect(checkDataset(ds)).toEqual([{ file: "excluded-sources.yaml", message: 'excluded[0]: unknown app "ghost"' }]);
   });
   test("manual entries of an excluded file are problems", () => {
-    const ds = base({ manualFiles: [{ app: "a", file: "x/secret.js", where: "ignoreFiles[2]" }, { app: "a", file: "x/ok.js", where: "add[0]" }] });
+    const ds = base({ manualFiles: [{ app: "a", file: "x/skipped.js", where: "ignoreFiles[2]" }, { app: "a", file: "x/ok.js", where: "add[0]" }] });
     expect(checkDataset(ds)).toEqual([{ file: "manual.yaml", message: "ignoreFiles[2] (a): points to an excluded source" }]);
+  });
+});
+
+describe("usages and methods", () => {
+  const withUsages = (usages: ReturnType<typeof usage>[], methods: ("GET" | "POST" | "PUT")[] = ["GET", "POST"]) =>
+    checkDataset(dataset({
+      apps: [app("a", "f")],
+      endpoints: [endpoint({ usage: usages, operations: methods.map((method) => ({ method, effect: "read", params: [], errors: [] })) })],
+    })).map((p) => `${p.file}: ${p.message}`);
+
+  test("one app may have a usage for each method of an endpoint", () => {
+    expect(withUsages([usage("a", { method: "GET" }), usage("a", { method: "POST" })])).toEqual([]);
+  });
+
+  test("one app may not have two usages with the same method", () => {
+    expect(withUsages([usage("a", { method: "GET" }), usage("a", { method: "POST" }), usage("a", { method: "GET" })]))
+      .toEqual(["endpoints/mobile/a.yaml: usage[2] (a): method GET is already in usage[0]"]);
+  });
+
+  test("two apps may use the same method", () => {
+    expect(withUsages([usage("a", { method: "GET" }), usage("b", { method: "GET" })])).toEqual(["endpoints/mobile/a.yaml: usage[1]: unknown app \"b\""]);
+  });
+
+  test("a usage method must be one of the operations, unless it is unknown", () => {
+    expect(withUsages([usage("a", { method: "PUT" })])).toEqual(["endpoints/mobile/a.yaml: usage[0] (a): method PUT is not an operation of this endpoint"]);
+    expect(withUsages([usage("a", { method: "unknown" })])).toEqual([]);
+  });
+
+  test("an endpoint without operations has nothing to compare with", () => {
+    expect(withUsages([usage("a", { method: "GET" })], [])).toEqual([]);
+  });
+});
+
+describe("the ways an app signs in", () => {
+  const withLogin = (over: object) =>
+    checkDataset(dataset({ apps: [{ ...app("a", "f"), ...over }] })).map((p) => `${p.file}: ${p.message}`);
+
+  test("stand next to the sentence about its login", () => {
+    expect(withLogin({})).toEqual([]);
+    expect(withLogin({ login: "Így lép be.", loginWays: ["page", "form"] })).toEqual([]);
+  });
+
+  test("are an error without the sentence, when missing, empty or said twice", () => {
+    expect(withLogin({ login: "Így lép be." })).toEqual(["apps/a.yaml: login: loginWays must name at least one way"]);
+    expect(withLogin({ login: "Így lép be.", loginWays: [] })).toEqual(["apps/a.yaml: login: loginWays must name at least one way"]);
+    expect(withLogin({ loginWays: ["page"] })).toEqual(["apps/a.yaml: loginWays: the login text is missing"]);
+    expect(withLogin({ login: "Így lép be.", loginWays: ["page", "page"] })).toEqual(["apps/a.yaml: loginWays: a way is named twice"]);
   });
 });

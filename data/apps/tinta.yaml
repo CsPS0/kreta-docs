@@ -5,10 +5,11 @@ commit: "c55c08891885da90f1925bc7db5c0effce30e478"
 name: Tinta
 kind: app
 family: filc-firka
-familyReason: "Fork: az app-legacy-ból készült (GitHub fork adat)."
+familyReason: "Fork: a Firka - reFilc legacy kódjából készült (a GitHub adata szerint)."
 status: working
 statusReason: Az 1.8.2 kiadás 2026-12-12-én jelent meg.
 license: AGPL-3.0
 lastActive: "2026-12-12"
 login: Webnézetben nyitja meg a Kréta belépő oldalát, és PKCE értékkel váltja tokenre a kapott kódot. Szülőként más kliensnévvel lép be; a tokent a frissítő tokennel újítja meg.
+loginWays: [page]
 summary: Nem hivatalos Kréta-kliens Androidra és iPhone-ra, a Folio továbbfejlesztése.

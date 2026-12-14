@@ -9,7 +9,7 @@ why:
   text: Az igazolás részletein a határozatot aláíró nevét ebből jelenítik meg.
   origin: our-reading
 quirks:
-  - A tinta első azonosítóként az ügy azonosítóját, másodikként a határozat `alairoKretaAzonosito` értékét adja; a kreta-api és a kreta-js az első paramétert `kerelemAzonosito`-nak hívja.
+  - A Tinta első azonosítóként az ügy azonosítóját, másodikként a határozat `alairoKretaAzonosito` értékét adja; a Kréta API könyvtár és a kreta.js az első paramétert `kerelemAzonosito`-nak hívja.
 reviewed: false
 verified: null
 operations:
@@ -30,14 +30,14 @@ usage:
   - app: kreta-api
     method: GET
     state: called
-    how: "A könyvtár `EAdminApi.getSigner` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `EAdminApi.getSigner` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: EAdminApi.cs
         line: 164
   - app: kreta-js
     method: GET
     state: called
-    how: "A könyvtár `EAdminApiV1.getSigner` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `EAdminApiV1.getSigner` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: src/api.ts
         line: 118

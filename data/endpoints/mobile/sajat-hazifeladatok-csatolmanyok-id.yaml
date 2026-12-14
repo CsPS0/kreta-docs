@@ -9,8 +9,8 @@ why:
   text: A házi feladat válasza csak a csatolmány nevét és azonosítóját adja, a megnyitáshoz maga a fájl kell.
   origin: our-reading
 quirks:
-  - "Az azonosító után vessző és a típus áll: az ellenorzo mindig `{id},Csatolmany` alakot küld, a novynaplo a csatolmány `Tipus` mezőjét."
-  - A folio, a tinta és az app-legacy ugyanerre a `sajat/Csatolmany/{id}` címet használja. Nem ismert, hogy ez a régebbi cím működik-e még.
+  - "Az azonosító után vessző és a típus áll: az Arisztokréta mindig `{id},Csatolmany` alakot küld, a Novy Napló a csatolmány `Tipus` mezőjét."
+  - A Folio, a Tinta és a Firka - reFilc legacy ugyanerre a `sajat/Csatolmany/{id}` címet használja. Nem ismert, hogy ez a régebbi cím működik-e még.
 reviewed: false
 verified: null
 operations:

@@ -10,15 +10,15 @@ why:
   origin: our-reading
 quirks:
   - "Küldés: POST, az üzenet kimegy a címzetteknek."
-  - Az ellenorzo és a naplo választ úgy küld, hogy `elozoUzenetAzonosito` az előző üzenet azonosítója és a `cimzettLista` üres; új üzenetnél az előbbi null.
-  - Az app-legacy, a folio, a tinta és a radir a törzsbe még `azonosito` (véletlen szám), `feladoNev`, `feladoTitulus` és `kuldesDatum` mezőt is tesz.
-  - 'A csatolmány elemében az ellenorzo, a naplo és a tinta `fajl.fileHandler: "Local"` értéket küld; a tinta még `azonosito: "0"` és (ha a feltöltés válaszában volt) `utvonal` mezőt, az ellenorzo és a naplo `fajl.utvonal: ""` és `azonosito: null` mezőt is.'
-  - "Az `X-Uzenet-Lokalizacio: hu-HU` fejlécet az app-legacy, a folio, a tinta, a radir, a kreta-api és a kreta-js küldi; az ellenorzo, a naplo és a pala nem."
-  - "Ha az iskola nem engedi a küldést, az app-legacy, a folio, a tinta és a radir szerint a válaszban `hibakod: UzenetKuldesEngedelyRule` áll."
-  - "A tinta jegyzete szerint sok iskolában a diák csak válaszolhat: ilyenkor a címezhető típusok listája üres, a tanárok és az igazgatóság listája pedig 403-at ad („Címzett konfiguráció nem engedélyezett”)."
-  - "A pala csak tanár címzettet küld (`tipus.kod: TANAR`)."
-  - A kreta-js a `kommunikacio/uzenetek` címen kívül `kommunikacio/uzenetek/kuldhetok/korlat` lekérdezést is kínál a napi korlát megtekintésére.
-  - Ugyanennek a szolgáltatásnak van régi mobil változata is, `/integration-kretamobile-api/v1/...` előtaggal (legacy csoport).
+  - Az Arisztokréta és a Napló+ választ úgy küld, hogy `elozoUzenetAzonosito` az előző üzenet azonosítója és a `cimzettLista` üres; új üzenetnél az előbbi null.
+  - A Firka - reFilc legacy, a Folio, a Tinta és a Radír a törzsbe még `azonosito` (véletlen szám), `feladoNev`, `feladoTitulus` és `kuldesDatum` mezőt is tesz.
+  - "A csatolmány elemében az Arisztokréta, a Napló+ és a Tinta `fajl.fileHandler: \"Local\"` értéket küld; a Tinta még `azonosito: \"0\"` és (ha a feltöltés válaszában volt) `utvonal` mezőt, az Arisztokréta és a Napló+ `fajl.utvonal: \"\"` és `azonosito: null` mezőt is."
+  - "Az `X-Uzenet-Lokalizacio: hu-HU` fejlécet a Firka - reFilc legacy, a Folio, a Tinta, a Radír, a Kréta API könyvtár és a kreta.js küldi; az Arisztokréta, a Napló+ és a Pala nem."
+  - "Ha az iskola nem engedi a küldést, a Firka - reFilc legacy, a Folio, a Tinta és a Radír szerint a válaszban `hibakod: UzenetKuldesEngedelyRule` áll."
+  - "A Tinta jegyzete szerint sok iskolában a diák csak válaszolhat: ilyenkor a címezhető típusok listája üres, a tanárok és az igazgatóság listája pedig 403-at ad („Címzett konfiguráció nem engedélyezett”)."
+  - "A Pala csak tanár címzettet küld (`tipus.kod: TANAR`)."
+  - A kreta.js a `kommunikacio/uzenetek` címen kívül `kommunikacio/uzenetek/kuldhetok/korlat` lekérdezést is kínál a napi korlát megtekintésére.
+  - Ugyanennek a szolgáltatásnak van régi mobil változata is, `/integration-kretamobile-api/v1/...` előtaggal (Régi API csoport).
 reviewed: false
 verified: null
 operations:
@@ -51,10 +51,10 @@ operations:
       - name: X-Uzenet-Lokalizacio
         in: header
         required: unknown
-        note: hu-HU; több kliens küldi, az ellenorzo, a naplo és a pala nem.
-    responseNote: A sikeres küldés törzse üres is lehet (tinta); hibánál a törzs `hibakod` mezője jelzi az okot. Más alakja nem ismert.
+        note: hu-HU; több kliens küldi, az Arisztokréta, a Napló+ és a Pala nem.
+    responseNote: A sikeres küldés törzse üres is lehet (Tinta); hibánál a törzs `hibakod` mezője jelzi az okot. Más alakja nem ismert.
     errors:
-      - "UzenetKuldesEngedelyRule: az iskola nem engedi a diáknak az üzenetküldést (app-legacy, radir, tinta)."
+      - "UzenetKuldesEngedelyRule: az iskola nem engedi a diáknak az üzenetküldést (Firka - reFilc legacy, Radír, Tinta)."
 usage:
   - app: app-legacy
     method: POST
@@ -95,14 +95,14 @@ usage:
   - app: kreta-api
     method: POST
     state: called
-    how: "A könyvtár `EAdminApi.sendMessage` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `EAdminApi.sendMessage` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: EAdminApi.cs
         line: 207
   - app: kreta-js
     method: POST
     state: called
-    how: "A könyvtár `EAdminApiV1.sendMessage` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `EAdminApiV1.sendMessage` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: src/api.ts
         line: 26

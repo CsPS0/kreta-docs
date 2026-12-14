@@ -5,7 +5,7 @@ path: /integration-kretamobile-api/v1/dokumentumok/uzenetek/{}
 address: confirmed
 quirks:
   - Régi e-ügyintézési üzenetcím (`integration-kretamobile-api`). Az Arisztokréta a régi letöltést az e-ügyintézési API miatt elavultnak jelöli (`kreta.service.ts:1095`); az újabb API címe `/api/v1/kommunikacio/…` (`administration.service.ts:49`).
-  - "A válasz a fájl tartalma, nem JSON: az e-kreta-cli bájtként olvassa. Az Arisztokréta kódja fájlként mentené a telefonra, de azt a függvényt semmi nem hívja."
+  - "A válasz a fájl tartalma, nem JSON: az e-Kréta CLI bájtként olvassa. Az Arisztokréta kódja fájlként mentené a telefonra, de azt a függvényt semmi nem hívja."
   - A Tinta Napló az újabb `/api/v1/dokumentumok/uzenetek/{id}` címet próbálja előbb, ezt a másodikat.
 reviewed: false
 verified: null
@@ -58,5 +58,5 @@ sources: []
 title: Üzenet csatolmánya (régi)
 summary: Egy üzenet csatolt fájlját adja az azonosítója alapján.
 why:
-  text: Az e-kreta-cli és a Tinta Napló ezzel tölti le az üzenet mellékletét.
+  text: Az e-Kréta CLI és a Tinta Napló ezzel tölti le az üzenet mellékletét.
   origin: our-reading

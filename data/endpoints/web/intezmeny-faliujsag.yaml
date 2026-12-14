@@ -10,7 +10,7 @@ why:
   origin: our-reading
 quirks:
   - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
-  - Az iOS app az oldalt `Referer` fejlécnek és a `GetLayoutInformation` kérés `url` mezőjének használja.
+  - A KRÉTA Student az oldalt `Referer` fejlécnek és a `GetLayoutInformation` kérés `url` mezőjének használja.
 reviewed: false
 verified: null
 operations:

@@ -91,7 +91,7 @@
       note: Az óra sorszámának felirata, például `1. óra`.
     - name: oraType
       type: integer?
-      note: 1 tervezett, 2 megtartott, 6 elmaradt (iOS app); az 5-öt a bővítmények külön napként kezelik.
+      note: 1 tervezett, 2 megtartott, 6 elmaradt (KRÉTA Student); az 5-öt a bővítmények külön napként kezelik.
     - name: Tantargy
       type: string?
     - name: TantargyKategoria
@@ -363,7 +363,7 @@
       note: A mulasztás típusának neve.
     - name: Perc
       type: integer?
-      note: Késés percben (az iOS app ezt olvassa).
+      note: Késés percben (a KRÉTA Student ezt olvassa).
     - name: KesesPercben
       type: integer?
       note: Késés percben (a bővítmények ezt olvassák).
@@ -453,7 +453,7 @@
       type: number?
     - name: AtlagSzazalek
       type: number?
-      note: "Tört: 0.62 jelent 62%-ot (az iOS app dokumentációja szerint)."
+      note: "Tört: 0.62 jelent 62%-ot (a KRÉTA Student dokumentációja szerint)."
     - name: OsztalyAtlag
       type: number?
     - name: IsJegyekAtlagaMegjelenik
@@ -471,7 +471,7 @@
       note: Az `Augusztus` utáni oszlop (HTML-jelvények).
     - name: Szeptember_HaviAtlag
       type: string?
-      note: Havi súlyozott átlag JSON-szövegként; minden hónaphoz van `<hónap>_HaviAtlag` és `<hónap>_HaviSzazalekAtlag` oszlop (az iOS app dokumentációja szerint).
+      note: Havi súlyozott átlag JSON-szövegként; minden hónaphoz van `<hónap>_HaviAtlag` és `<hónap>_HaviSzazalekAtlag` oszlop (a KRÉTA Student dokumentációja szerint).
     - name: Szeptember_HaviSzazalekAtlag
       type: string?
   sample: &a6
@@ -1024,7 +1024,7 @@
       type: string?
     - name: MessageCount
       type: string?
-      note: Szövegként érkezik; az iOS app számmá alakítja.
+      note: Szövegként érkezik; a KRÉTA Student számmá alakítja.
     - name: EventCount
       type: string?
     - name: ProfilImgSrc

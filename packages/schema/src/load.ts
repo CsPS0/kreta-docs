@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { parse } from "yaml";
 import { z } from "zod";
 import {
-  AppSchema, EndpointSchema, ExcludedSourceSchema, excludedKey, isCanonicalFile, FieldListSchema, type FieldList, LeftOutSchema, SourceSchema,
+  AppSchema, EndpointSchema, ExcludedSourceSchema, excludedKey, isCanonicalFile, FieldListSchema, type FieldList, HistoryEventSchema, LeftOutSchema, SourceSchema,
   type Dataset, type ExcludedSource, type ManualFile,
 } from "./types.ts";
 
@@ -173,6 +173,8 @@ export function loadDataset(root: string): Dataset {
   }
   fields.sort((a, b) => byCode(a.name, b.name));
   const leftOut = readList("left-out.yaml", LeftOutSchema).sort((a, b) => byCode(a.path, b.path));
+  // Not sorted here: the check wants the file itself to be in order.
+  const history = readList("history.yaml", HistoryEventSchema);
 
   let excluded: ExcludedSource[] = [];
   try {
@@ -193,5 +195,5 @@ export function loadDataset(root: string): Dataset {
 
   endpoints.sort((a, b) => byCode(a.id, b.id));
   apps.sort((a, b) => byCode(a.slug, b.slug));
-  return { endpoints, apps, sources, fields, fieldFiles, leftOut, excluded, manualFiles };
+  return { endpoints, apps, sources, fields, fieldFiles, leftOut, history, excluded, manualFiles };
 }

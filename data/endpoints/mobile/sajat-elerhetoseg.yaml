@@ -10,7 +10,7 @@ why:
   origin: our-reading
 quirks:
   - Küldéskor kisbetűs a két név (`email`, `telefonszam`), a válaszban nagy kezdőbetűs (`Email`, `Telefonszam`).
-  - A kliensek űrlapként küldik, csak a kreta-js küld JSON-t. Nem ismert, hogy a szerver a JSON-t is elfogadja-e.
+  - A kliensek űrlapként küldik, csak a kreta.js küld JSON-t. Nem ismert, hogy a szerver a JSON-t is elfogadja-e.
   - Az adatlap `IsElerhetosegSzerkesztheto` beállítása a neve szerint azt mutatja, módosítható-e.
 reviewed: false
 verified: null
@@ -53,14 +53,21 @@ usage:
       - file: src/kreta/mobile/endpoints.py
         line: 404
   - app: folio
-    method: POST
+    method: GET
     state: called
-    how: A profil képernyőről menti az új e-mail-címet és telefonszámot űrlapként. A mentett adatokat GET kéréssel olvassa vissza.
+    how: A profil képernyő a mentett e-mail-címet és telefonszámot olvassa be.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 139
       - file: folio_mobile_ui/lib/screens/settings/profile_screen.dart
         line: 101
+  - app: folio
+    method: POST
+    state: called
+    how: A profil képernyőről menti az új e-mail-címet és telefonszámot űrlapként.
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 139
       - file: folio_mobile_ui/lib/screens/settings/profile_screen.dart
         line: 191
   - app: kreta-api
@@ -100,14 +107,21 @@ usage:
       - file: app.py
         line: 339
   - app: tinta
-    method: POST
+    method: GET
     state: called
-    how: A profil képernyőről menti az új e-mail-címet és telefonszámot űrlapként. A mentett adatokat GET kéréssel olvassa vissza.
+    how: A profil képernyő a mentett e-mail-címet és telefonszámot olvassa be.
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 209
       - file: folio_mobile_ui/lib/screens/settings/profile_screen.dart
         line: 104
+  - app: tinta
+    method: POST
+    state: called
+    how: A profil képernyőről menti az új e-mail-címet és telefonszámot űrlapként.
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 209
       - file: folio_mobile_ui/lib/screens/settings/profile_screen.dart
         line: 193
 sources:

@@ -3,11 +3,11 @@ group: web
 host: school
 path: /api/InformaciokOrarendApi/GetHFCsatolmanyokGridForHazi
 address: assumed
-addressNote: Csak az iOS app dokumentációjában szerepel (endpoints.md:80, feature-coverage.md:13); a dokumentáció üres válasznál rögzítette.
+addressNote: Csak a KRÉTA Student dokumentációjában szerepel (endpoints.md:80, feature-coverage.md:13); a dokumentáció üres válasznál rögzítette.
 title: Házi feladat csatolmányai
 summary: "Egy házi feladat csatolt fájljainak rácsa: fájlnév, méret, feltöltés dátuma."
 why:
-  text: A dokumentáció szerint a portál ezzel mutatja a házi feladat mellékleteit; az iOS app nem használja.
+  text: A dokumentáció szerint a portál ezzel mutatja a házi feladat mellékleteit; a KRÉTA Student nem használja.
   origin: our-reading
 quirks: []
 reviewed: false

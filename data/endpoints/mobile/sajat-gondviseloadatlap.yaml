@@ -6,12 +6,12 @@ address: confirmed
 title: Gondviselő adatlapja
 summary: A bejelentkezett gondviselő nevét, születési adatait és anyja nevét adja vagy módosítja.
 why:
-  text: A könyvtárak a tárgyi eszköz igénylésénél ugyanezeket az adatokat küldik, ezért valószínűleg ahhoz kell. Az uzenofuzet a gondviselő adatait mutatja meg belőle.
+  text: A könyvtárak a tárgyi eszköz igénylésénél ugyanezeket az adatokat küldik, ezért valószínűleg ahhoz kell. Az Üzenőfüzet a gondviselő adatait mutatja meg belőle.
   origin: our-reading
 quirks:
-  - Tanulói fiókkal a kreten-desktop 403-as választ vár.
+  - Tanulói fiókkal a KRETÉN Desktop 403-as választ vár.
   - Módosításkor a törzsben az `IsElfogadottAszf` mező is szerepel, ez a lekérdezés válaszában nincs.
-  - A módosítást a kreta-api és a kreta-js JSON-ban, az e-kreta-hun0r-2-0 űrlapként küldi.
+  - A módosítást a Kréta API könyvtár és a kreta.js JSON-ban, az e-kreta-hun0r-2.0 űrlapként küldi.
   - A válasz személyes adat; naplóba ne kerüljön.
 reviewed: false
 verified: null
@@ -21,7 +21,7 @@ operations:
     params: []
     response: MobilGondviseloAdatlap
     errors:
-      - "403: a kreten-desktop tanulói fióknál üres adatnak veszi."
+      - "403: a KRETÉN Desktop tanulói fióknál üres adatnak veszi."
   - method: PUT
     effect: write
     params:
@@ -71,36 +71,51 @@ usage:
   - app: e-kreta-hun0r-2-0
     method: GET
     state: called
-    how: A könyvtár `get_guardian4t` függvénye kéri le az adatlapot, a `update_guardian4T` pedig PUT kéréssel, űrlapként küldi a módosítást.
+    how: A könyvtár `get_guardian4t` függvénye kéri le az adatlapot.
     evidence:
-      - file: src/kreta/mobile/endpoints.py
-        line: 188
-      - file: src/kreta/mobile/endpoints.py
-        line: 490
       - file: src/kreta/mobile/endpoints.py
         line: 186
       - file: src/kreta/mobile/endpoints.py
+        line: 188
+  - app: e-kreta-hun0r-2-0
+    method: PUT
+    state: called
+    how: A könyvtár `update_guardian4T` függvénye küldi a módosítást űrlapként.
+    evidence:
+      - file: src/kreta/mobile/endpoints.py
         line: 488
+      - file: src/kreta/mobile/endpoints.py
+        line: 490
   - app: kreta-api
     method: GET
     state: called
-    how: A könyvtár `GetGuardian4T` függvénye kéri le az adatlapot, a `updateGuardian4T` pedig PUT kéréssel, JSON-ban küldi a módosítást.
+    how: A könyvtár `GetGuardian4T` függvénye kéri le az adatlapot.
     evidence:
       - file: MobileApi.cs
         line: 95
+  - app: kreta-api
+    method: PUT
+    state: called
+    how: A könyvtár `updateGuardian4T` függvénye küldi a módosítást JSON-ban.
+    evidence:
       - file: MobileApi.cs
         line: 246
   - app: kreta-js
     method: GET
     state: called
-    how: A könyvtár `getGuardian4T` függvénye kéri le az adatlapot, a `updateGuardian4T` pedig PUT kéréssel, JSON-ban küldi a módosítást.
+    how: A könyvtár `getGuardian4T` függvénye kéri le az adatlapot.
     evidence:
       - file: src/api.ts
         line: 53
-      - file: src/api.ts
-        line: 74
       - file: src/lib/MobileApiV3.ts
         line: 293
+  - app: kreta-js
+    method: PUT
+    state: called
+    how: A könyvtár `updateGuardian4T` függvénye küldi a módosítást JSON-ban.
+    evidence:
+      - file: src/api.ts
+        line: 74
       - file: src/lib/MobileApiV3.ts
         line: 613
   - app: kreten-desktop

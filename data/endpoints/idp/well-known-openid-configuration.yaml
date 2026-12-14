@@ -9,7 +9,7 @@ why:
   text: Aki innen olvassa ki a címeket, annak nem kell őket a kódba írnia.
   origin: our-reading
 quirks:
-  - Belépés nélkül is elérhető, ezért a kreta-recap ezzel ellenőrzi a kapcsolatot.
+  - Belépés nélkül is elérhető, ezért a Jegyem ezzel ellenőrzi a kapcsolatot.
 reviewed: false
 verified: null
 operations:

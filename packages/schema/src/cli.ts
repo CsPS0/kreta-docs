@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import { checkCompleteByEndpoint, checkDataset, type Problem } from "./check.ts";
 import { DataError, loadDataset } from "./load.ts";
+import { checkApps, loadRepos } from "./repos.ts";
 import { GroupSchema } from "./types.ts";
 
 const USAGE = "Használat: bun run check [--data <mappa>] [--complete [--group <csoport>]]";
@@ -42,7 +43,7 @@ try {
     found = results.flatMap((r) => r.problems);
     const done = results.filter((r) => r.problems.length === 0).length;
     summary = `Végpont: ${done} / ${results.length} kész.`;
-  } else found = checkDataset(ds);
+  } else found = [...checkDataset(ds), ...checkApps(ds, loadRepos(args.data))];
   problems = found.map((p) => `${p.file}: ${p.message}`);
 } catch (e) {
   if (!(e instanceof DataError)) throw e;

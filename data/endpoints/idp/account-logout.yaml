@@ -6,7 +6,7 @@ address: confirmed
 title: Kijelentkezés a belépési oldalról
 summary: A belépési szolgáltatás kijelentkező oldala, amelyet az iskola webes felületéről való kilépés után nyitnak meg.
 why:
-  text: A szerzők nem írják le, miért. A kód sorrendjéből az látszik, hogy az iskola felületén való kilépést önmagában nem tartják elégnek.
+  text: A kód sorrendjéből az látszik, hogy az iskola felületén való kilépést önmagában nem tartják elégnek.
   origin: our-reading
 quirks:
   - A két bővítmény a Kréta kijelentkező oldalát a sajátjára cseréli, amely rövid visszaszámlálás után az iskola oldalára visz.

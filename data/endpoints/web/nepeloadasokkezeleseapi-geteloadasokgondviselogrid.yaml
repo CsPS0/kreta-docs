@@ -10,7 +10,7 @@ why:
   origin: our-reading
 quirks:
   - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
-  - A `EloadasokKezeleseApi` ugyanilyen nevű végpontja a `programs.lep` forrása.
+  - Az `EloadasokKezeleseApi` ugyanilyen nevű végpontja a `programs.lep` forrása.
 reviewed: false
 verified: null
 operations:

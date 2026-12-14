@@ -33,3 +33,9 @@ test("every usage counts, whatever its state", () =>
 test("a usage of an app missing from the dataset does not count", () =>
   expect(confidenceOf(usedBy("folio", "nobody"), ds)).toBe("single"));
 test("nothing counted is single", () => expect(confidenceOf(endpoint(), ds)).toBe("single"));
+
+test("one app with a usage per method counts once", () => {
+  const split = endpoint({ usage: [usage("folio", { method: "GET" }), usage("folio", { method: "POST" }), usage("folio", { method: "DELETE" })] });
+  expect(confidenceOf(split, ds)).toBe("single");
+  expect(confidenceOf({ ...split, usage: [...split.usage, usage("radir")] }, ds)).toBe("multiple");
+});

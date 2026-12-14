@@ -11,4 +11,5 @@ statusReason: A 4.0.0 kiadás 2026-12-06-án jelent meg.
 license: CC-BY-NC-SA-4.0
 lastActive: "2026-12-10"
 login: Webnézetben nyitja meg a Kréta belépő oldalát, és PKCE értékkel váltja tokenre a kapott kódot. A tokent a frissítő tokennel újítja meg.
-summary: Natív Android Kréta-kliens Kotlinban, személyre szabható Material 3 felülettel.
+loginWays: [page]
+summary: Androidos Kréta-kliens, Kotlinban írva; a kinézetét a felhasználó átállíthatja.

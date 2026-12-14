@@ -11,4 +11,5 @@ statusReason: A README maga figyelmeztet, hogy éles fiókos és Windows-futtat�
 license: null
 lastActive: "2026-11-13"
 login: Külön ablakban nyitja meg a Kréta belépő oldalát, és PKCE értékkel váltja tokenre a kapott kódot. A tokent a frissítő tokennel újítja meg.
-summary: Linuxon, Windowson és macOS-en futó, helyi adattárolású Kréta-kliens (Rust és Tauri).
+loginWays: [page]
+summary: Linuxon, Windowson és macOS-en futó, helyi adattárolású Kréta-kliens (Rust és Tauri). A licenc nincs megadva (a kreten-core csomag leírója, a crates/kreten-core/Cargo.toml CC-BY-NC-SA-4.0-t ír, de a projekt nem ad meg gyökérszintű licencet, lásd THIRD_PARTY_NOTICES.md).

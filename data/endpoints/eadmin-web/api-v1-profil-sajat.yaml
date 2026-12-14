@@ -27,7 +27,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "A könyvtár `settings` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `settings` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 9

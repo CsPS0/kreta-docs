@@ -6,12 +6,12 @@ address: confirmed
 title: Beérkezett üzenetek (lapozva)
 summary: A beérkezett üzenetek lapozott listája a böngészős felület címén; a lapozást és a rendezést a törzs adja meg.
 why:
-  text: Az iOS-alkalmazás ebből építi fel a beérkezett üzenetek nézetét.
+  text: A KRÉTA Student ebből építi fel a beérkezett üzenetek nézetét.
   origin: our-reading
 quirks:
-  - "A böngészős e-ügyintézés címe: a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet várja (forrás: kreta-student-ios-app); hogy Bearer-tokennel is elérhető-e, nem ismert."
+  - "A böngészős e-ügyintézés címe: a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet várja (forrás: KRÉTA Student); hogy Bearer-tokennel is elérhető-e, nem ismert."
   - "Más cím, mint a mobil `/api/v1/kommunikacio/postaladaelemek/beerkezett`: ez `uzenet` útvonalú, POST, és lapozást vár; a másik GET, és az egész listát adja."
-  - A kreta-student-ios-app dokumentációja szerint a válasz `items`, `pageNumber`, `pageSize`, `totalPages`, `totalCount`, `sortBy`, `sortOrder` mezőket ad.
+  - A KRÉTA Student dokumentációja szerint a válasz `items`, `pageNumber`, `pageSize`, `totalPages`, `totalCount`, `sortBy`, `sortOrder` mezőket ad.
   - "Úgy néz ki, mint egy írás, de olvas: POST, és semmit nem változtat."
 reviewed: false
 verified: null
@@ -22,7 +22,7 @@ operations:
       - name: X-CSRF
         in: header
         required: unknown
-        note: Értéke 1 (kreta-student-ios-app).
+        note: Értéke 1 (KRÉTA Student).
       - name: pageNumber
         in: body
         required: unknown

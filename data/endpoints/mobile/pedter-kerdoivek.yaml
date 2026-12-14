@@ -6,10 +6,10 @@ address: confirmed
 title: Tanárokról szóló kérdőívek
 summary: A kitölthető kérdőíveket adja tanáronként, a kérdésekkel és a beküldés határidejével.
 why:
-  text: A tinta ebből állítja össze a kérdőívek oldalát.
+  text: A Tinta ebből állítja össze a kérdőívek oldalát.
   origin: our-reading
 quirks:
-  - A kérdés `Tipus` értéke a tinta szerint `Grade` (pontszám) vagy `Text` (szöveg).
+  - A kérdés `Tipus` értéke a Tinta szerint `Grade` (pontszám) vagy `Text` (szöveg).
 reviewed: false
 verified: null
 operations:

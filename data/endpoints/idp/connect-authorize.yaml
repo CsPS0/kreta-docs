@@ -14,7 +14,7 @@ quirks:
   - Az iskola webes felülete ugyanitt kreta-web, az e-ügyintézésé kreta-eugyintezes-js-web néven lép be. A kreta-web a választ űrlapként (response_mode=form_post) kéri, az e-ügyintézés viszont átirányításban, a cím paramétereként kapja a kódot.
   - Több alkalmazás kihagyja ezt a lépést, és rögtön a belépő oldalt nyitja meg, benne a visszatérő útvonallal.
   - Több alkalmazás minden belépésnél ugyanazt a beépített nonce és code_challenge értéket küldi, mások belépésenként újat képeznek.
-  - A kreta-api kódja szerint az elutasított kérés a belépő oldal helyett a /home/error címre irányít.
+  - A Kréta API könyvtár kódja szerint az elutasított kérés a belépő oldal helyett a /home/error címre irányít.
   - A webkreta a DKT-belépéshez a szolgáltatás leírásából (/.well-known/openid-configuration) olvassa ki ezt a címet, ezért az a kódjában nem szerepel.
 reviewed: false
 verified: null
@@ -65,16 +65,16 @@ operations:
       - name: institute_code
         in: query
         required: unknown
-        note: A pala küldi, ha az iskolát már megadták; a kreta-web kérésében is szerepel.
+        note: A Pala küldi, ha az iskolát már megadták; a kreta-web kérésében is szerepel.
       - name: acr_values
         in: query
         required: unknown
-        note: A pala küldi institute_code:<iskolakód> alakban.
+        note: A Pala küldi institute_code:<iskolakód> alakban.
       - name: response_mode
         in: query
         required: unknown
         note: A kreta-web kliensnévnél form_post.
-    responseNote: Átirányítás a belépő oldalra. Ha a kérés hibás, a kreta-api kódja szerint egy hibaoldalra.
+    responseNote: Átirányítás a belépő oldalra. Ha a kérés hibás, a Kréta API könyvtár kódja szerint egy hibaoldalra.
     errors: []
 usage:
   - app: app-legacy
@@ -89,14 +89,14 @@ usage:
   - app: folio
     method: GET
     state: called
-    how: Webnézetben nyitja meg ezt a címet, ahonnan a Kréta belépő oldala jelenik meg.
+    how: Rejtett webnézetben nyitja meg ezt a címet, és a megjelenő belépő oldalt a saját űrlapján megadott adatokkal tölti ki.
     evidence:
       - file: folio_mobile_ui/lib/screens/login/kreten_login.dart
-        line: 57
-      - file: folio_mobile_ui/lib/screens/login/kreten_login.dart
-        line: 178
-      - file: folio_mobile_ui/lib/screens/login/kreten_login.dart
         line: 390
+      - file: folio_mobile_ui/lib/screens/login/kreten_login.dart
+        line: 562
+      - file: folio_mobile_ui/lib/screens/login/login_screen.dart
+        line: 792
   - app: kreta
     method: GET
     state: called

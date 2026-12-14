@@ -3,14 +3,14 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kommunikacio/uzenetek/kuldhetok/korlat
 address: assumed
-addressNote: Csak a két könyvtár (kreta-api, kreta-js) írja le; a címet más forrás nem erősíti meg.
+addressNote: Csak a két könyvtár (Kréta API, kreta.js) írja le; a címet más forrás nem erősíti meg.
 title: Küldési korlát
 summary: Megadja, hogy a felhasználó csak egy címzettnek írhat-e, van-e napi korlátja, és még hány üzenetet küldhet aznap.
 why:
   text: A küldő felület ebből tudhatja, mennyit és kinek engedhet írni.
   origin: our-reading
 quirks:
-  - "kreta-api és kreta-js `X-Uzenet-Lokalizacio: hu-HU` fejlécet is küld; hogy a szerver megköveteli-e, nem ismert."
+  - "A Kréta API könyvtár és a kreta.js `X-Uzenet-Lokalizacio: hu-HU` fejlécet is küld; hogy a szerver megköveteli-e, nem ismert."
 reviewed: false
 verified: null
 operations:
@@ -23,14 +23,14 @@ usage:
   - app: kreta-api
     method: GET
     state: called
-    how: "A könyvtár `EAdminApi.getMessageLimitations` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `EAdminApi.getMessageLimitations` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: EAdminApi.cs
         line: 152
   - app: kreta-js
     method: GET
     state: called
-    how: "A könyvtár `EAdminApiV1.getMessageLimitations` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `EAdminApiV1.getMessageLimitations` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: src/api.ts
         line: 18

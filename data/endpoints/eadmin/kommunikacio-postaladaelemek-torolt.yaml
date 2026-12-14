@@ -9,8 +9,8 @@ why:
   text: A kliensek a kuka mappát ebből jelenítik meg, és innen állítható vissza vagy törölhető végleg egy üzenet.
   origin: our-reading
 quirks:
-  - "A mobilkliensek (app-legacy, bru02-kreten, ekreta-rs, ellenorzo, folio, kreten-desktop, micr0softstore-kreten, naplo, radir és tinta) Bearer-tokennel hívják ezt a címet; firka-extension, folio-extension és webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
-  - "kreten-desktop és micr0softstore-kreten `X-Uzenet-Lokalizacio: hu-HU` fejlécet is küld; hogy a szerver megköveteli-e, nem ismert."
+  - "A mobilkliensek (Firka - reFilc legacy, kreten, ekreta-rs, Arisztokréta, Folio, KRETÉN Desktop, KRETÉN, Napló+, Radír és Tinta) Bearer-tokennel hívják ezt a címet; a firka-extension, a folio-extension és a webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
+  - "A KRETÉN Desktop és a KRETÉN `X-Uzenet-Lokalizacio: hu-HU` fejlécet is küld; hogy a szerver megköveteli-e, nem ismert."
   - A mappa neve a címben `torolt`, a kukába tevő hívásé `kuka`; a két név ugyanazt a kukát jelenti.
 reviewed: false
 verified: null
@@ -33,7 +33,7 @@ usage:
   - app: bru02-kreten
     method: GET
     state: called
-    how: "Az adattár könyvtár, képernyője nincs: a `MessageProvider` mappánként lekéri a listát, de a repón belül semmi nem használja."
+    how: "Az adattár könyvtár, képernyője nincs: a `MessageProvider` mappánként lekéri a listát, de a projektben semmi nem használja."
     evidence:
       - file: lib/providers/message_provider.dart
         line: 43
@@ -42,7 +42,7 @@ usage:
   - app: ekreta-rs
     method: GET
     state: called
-    how: "A könyvtár `fetch_msg_oview_of_kind` függvénye kéri le mappánként (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `fetch_msg_oview_of_kind` függvénye kéri le mappánként (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: src/account.rs
         line: 124
@@ -122,7 +122,7 @@ usage:
   - app: webkreta
     method: GET
     state: called
-    how: "A könyvtár `messages` függvénye (`trash` mappa) (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `messages` függvénye (`trash` mappa) (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 14

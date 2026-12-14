@@ -1,0 +1,211 @@
+import type { Metadata } from "next";
+import { type Confidence, confidenceOf } from "@kreta-docs/schema";
+import Link from "next/link";
+import { AppLinkList, AppLinks } from "@/components/AppLinks";
+import { Label } from "@/components/Label";
+import { type Section, TextPage } from "@/components/TextPage";
+import { getData } from "@/lib/data";
+import { huDate } from "@/lib/dates";
+import { licenseName } from "@/lib/license";
+import { repoLink } from "@/lib/repo-link";
+
+export const metadata: Metadata = {
+  title: "Források",
+  description: "Milyen projektekből és leírásokból készült az oldal, mennyire megbízható egy adat, és mit nem olvastunk el.",
+};
+
+const LABELS: readonly { value: Confidence; meaning: string }[] = [
+  { value: "verified", meaning: "Valaki a saját fiókjával kipróbálta, és a végpont úgy válaszolt, ahogy le van írva." },
+  { value: "multiple", meaning: "Legalább két egymástól független forrásban szerepel. Jó jel, de nem próba." },
+  {
+    value: "single",
+    meaning: "Egyetlen független forrásban találtuk meg. Lehet pontos, de nincs mivel összevetni, ezért ha erre építesz, előbb próbáld ki.",
+  },
+  { value: "old", meaning: "Csak már nem működő alkalmazásokban vagy a régi mobil API leírásában szerepel. Új klienshez ne ezt válaszd." },
+];
+
+const isOnCodeberg = ({ url }: { url: string }) => new URL(url).hostname === "codeberg.org";
+const CELL = "py-2.5 pr-4 align-top last:pr-0";
+
+function sections(): Section[] {
+  const { apps, sources, endpoints } = getData();
+  const labels = endpoints.map((e) => confidenceOf(e, getData()));
+  const byName = [...apps].sort((a, b) => a.name.localeCompare(b.name, "hu"));
+  const families = [...new Set([...apps, ...sources].map((s) => s.family))]
+    .map((family) => ({
+      family,
+      apps: byName.filter((a) => a.family === family),
+      sources: sources.filter((s) => s.family === family),
+    }))
+    .filter((f) => f.apps.length + f.sources.length > 1)
+    .sort((a, b) => b.apps.length - a.apps.length);
+
+  return [
+    {
+      id: "cimkek",
+      title: "Mennyire megbízható egy végpont",
+      body: (
+        <>
+          <p>
+            Minden végpont mellett egy címke áll. Azt mutatja, hány egymástól független helyen találtuk meg a címet.
+            Azt, hogy ma is működik-e, csak az ellenőrzött címke jelenti.
+          </p>
+          <dl className="mt-4 border-t border-line">
+            {LABELS.map(({ value, meaning }) => (
+              <div key={value} className="grid gap-x-6 border-b border-line py-3 sm:grid-cols-[9rem_minmax(0,1fr)]">
+                <dt className="font-bold"><Label kind="confidence" value={value} /></dt>
+                <dd className="max-w-[62ch]">
+                  {meaning} <span className="text-soft">Most {labels.filter((l) => l === value).length} végpont ilyen.</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </>
+      ),
+    },
+    {
+      id: "csalad",
+      title: "Mitől független két forrás",
+      body: (
+        <>
+          <p>
+            Sok kliens egy korábbi kliens kódjából indult, vagy egy másik projekt leírása alapján készült. Ha egy cím
+            az eredetiben hibás, a másolatokban is az lesz. Ezért az ilyen projekteket egy családnak vesszük, és egy
+            család mindig egyetlen forrásnak számít, akárhány tagja ismeri a címet. A „több forrás” címkéhez
+            legalább két család kell.
+          </p>
+          <p>
+            Hogy miért soroltunk egy projektet a családjába, az az alkalmazás oldalán olvasható. Ezek a családok
+            állnak több tagból:
+          </p>
+          <ul className="list-none! pl-0!">
+            {families.map((f) => (
+              <li key={f.family} className="border-b border-line pb-2">
+                <AppLinkList apps={f.apps} />
+                {f.sources.length > 0 && <span className="text-soft">Leírás: {f.sources.map((s) => s.name).join(", ")}</span>}
+              </li>
+            ))}
+          </ul>
+          <p>A többi projekt és leírás önálló család.</p>
+        </>
+      ),
+    },
+    {
+      id: "leirasok",
+      title: `Leírások (${sources.length})`,
+      body: (
+        <>
+          <p>Ezeket mások írták. Hivatalos csak a KRÉTA Tudásbázis.</p>
+          <dl className="mt-4 border-t border-line">
+            {sources.map((s) => (
+              <div key={s.slug} className="border-b border-line py-3">
+                <dt className="font-bold">
+                  <a href={s.url} rel="noreferrer" className="inline-flex min-h-touch items-center sm:min-h-0">{s.name}</a>
+                </dt>
+                <dd className="max-w-[68ch]">{s.covers}</dd>
+                <dd className="text-small text-soft">Licenc: {licenseName(s.license)}. Olvasva: {huDate(s.readOn)}</dd>
+              </div>
+            ))}
+          </dl>
+        </>
+      ),
+    },
+    {
+      id: "projektek",
+      title: `Projektek (${apps.length})`,
+      body: (
+        <>
+          <p>
+            Minden projektet 2026. december 13-án és 14-én olvastunk. A kód azóta változhatott, ezért minden hivatkozás pontosan arra a változatra
+            visz, amelyet láttunk. A projekt neve az itteni leírására visz, a változat a kódjára.
+          </p>
+          <table className="mt-4 w-full max-w-[46rem] table-fixed text-left">
+            <thead>
+              <tr className="border-b border-line">
+                <th scope="col" className="w-[42%] py-2 pr-4">Projekt</th>
+                <th scope="col" className="w-[30%] py-2 pr-4">Licenc</th>
+                <th scope="col" className="py-2">Változat</th>
+              </tr>
+            </thead>
+            <tbody>
+              {byName.map((app) => (
+                <tr key={app.slug} className="border-b border-line">
+                  <td className={CELL}>
+                    <Link href={`/alkalmazasok/${app.slug}`} prefetch={false} className="flex min-h-touch items-center sm:min-h-0">{app.name}</Link>
+                  </td>
+                  <td className={CELL}><span className="flex min-h-touch items-center sm:min-h-0">{licenseName(app.license)}</span></td>
+                  <td className={CELL}>
+                    <a href={repoLink(app)} rel="noreferrer" aria-label={`${app.name}, az olvasott változat: ${app.commit.slice(0, 7)}`}
+                      className="flex min-h-touch items-center whitespace-nowrap font-mono text-small sm:min-h-0">
+                      {app.commit.slice(0, 7)}
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <h3>Mit vettünk át</h3>
+          <p>
+            Tényeket: címeket, paramétereket, mezőneveket és azt, hogy melyik projekt mit hív. A szövegek a mieink, a
+            mintaválaszok értékei kitaláltak. Ahol nincs licenc megadva, ott nem találtunk engedélyt a kód
+            felhasználására. Ha onnan vennél át kódot, előbb kérdezd meg a szerzőt.
+          </p>
+        </>
+      ),
+    },
+    {
+      id: "nem-olvastuk",
+      title: "Amit nem olvastunk el",
+      body: (
+        <>
+          <p>Ezekről tudunk, de semmi sem származik belőlük ezen az oldalon:</p>
+          <ul>
+            <li>
+              gokreta és kreta-cli: a gokreta két változatára az e-kreta-api-docs és a Radír leírása hivatkozik, a
+              kreta-clire az ekreta-docs v3. A GitHubon 2026. december 14-én egyik sem volt elérhető.
+            </li>
+            <li>
+              Postman-gyűjtemények: az Atlantisz-Proxy és a Radír leírása hivatkozik egyre-egyre. Mindkettő réginek
+              jelzi a sajátját, ezért nem dolgoztuk fel őket.
+            </li>
+            <li>
+              Codeberg: innen csak ezeket olvastuk: <AppLinks apps={byName.filter(isOnCodeberg)} />. Más projektet ott nem
+              kerestünk.
+            </li>
+          </ul>
+          <p>
+            Biztosan van olyan projekt is, amelyről nem tudunk. Amit megnéztünk, de nem bizonyult végpontnak, azt
+            a <Link href="/kimaradt">Kimaradt címek</Link> oldal sorolja fel.
+          </p>
+        </>
+      ),
+    },
+    {
+      id: "openapi",
+      title: "Az adatok géppel olvasható alakban",
+      body: (
+        <p>
+          A végpontok <a href="/openapi.json">OpenAPI 3.1 fájlként</a> is letölthetők. Ebben minden művelet mellett ott
+          van a megbízhatósága (<code>x-confidence</code>) és az, hogy módosít-e adatot (<code>x-effect</code>). Azok a
+          műveletek, amelyeknek nem ismerjük a módszerét, kimaradtak belőle; a fájl leírása megmondja, hány ilyen van. A csak feltételezett címeket
+          az <code>x-address: assumed</code> jelöli.
+        </p>
+      ),
+    },
+  ];
+}
+
+export default function Sources() {
+  return (
+    <TextPage
+      title="Források"
+      lead={
+        <p>
+          Ez az oldal nyilvános projektek kódjából és mások leírásaiból készült. Hivatalos leírást ezekről a
+          végpontokról nem találtunk, ezért minden végpontnál ott van, honnan tudunk róla.
+        </p>
+      }
+      sections={sections()}
+    />
+  );
+}

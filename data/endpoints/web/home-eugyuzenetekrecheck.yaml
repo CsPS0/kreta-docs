@@ -6,11 +6,11 @@ address: confirmed
 title: Olvasatlan üzenetek száma
 summary: Az olvasatlan eÜgyintézési üzenetek számát adja, és azt, milyen gyakran érdemes újra kérdezni (180000 ms).
 why:
-  text: Az iOS app a profil képernyőn mutatott olvasatlan üzenetszámot ebből veszi, a dokumentáció szerint a portál hárompercenként kérdezi.
+  text: A KRÉTA Student a profil képernyőn mutatott olvasatlan üzenetszámot ebből veszi, a dokumentáció szerint a portál hárompercenként kérdezi.
   origin: our-reading
 quirks:
   - POST, bár csak olvas. Üres törzzsel küldik.
-  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld az iOS app; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
+  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a KRÉTA Student; a dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
   - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
 reviewed: false
 verified: null

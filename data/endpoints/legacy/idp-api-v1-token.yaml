@@ -6,11 +6,11 @@ address: confirmed
 quirks:
   - A Radír leírása szerint a régi v1/v2 címeket (`/idp/api/v1/Token`, `/mapi/api/v1/…`) az IdP és az `/ellenorzo/V3/Sajat/` címek váltották fel.
   - A kérés űrlap-kódolású (`application/x-www-form-urlencoded`), a cím az iskola szerverén van (`<intézménykód>.e-kreta.hu/idp/api/v1/Token`), nem az `idp.e-kreta.hu` hoston.
-  - Az Arisztokréta, az e-kreta-cli, a kreta-api-python és a Neo Napló ugyanazt a rögzített `client_id` értéket küldi.
+  - Az Arisztokréta, az e-Kréta CLI, a kreta-api-python és a Neo Napló ugyanazt a rögzített `client_id` értéket küldi.
   - Az Atlantisz-Proxy a kódja szerint GET kéréssel hívja (`axios.get`), a többi kliens POST-tal.
   - Az Asztal ezt a címet már csak kikommentezve tartalmazza, helyette az `idp.e-kreta.hu/connect/token` címet hívja.
   - Az e-kreta-api-docs szerint a Kréta egyes szerverei blokkolják a `szivacs_naplo` User-Agent fejlécű kéréseket.
-  - Hibás jelszónál `invalid_grant` hibakód jön; az Arisztokréta 401-es állapotból, a Szivacs Napló és a Neo Napló a válasz `error` mezőjéből ismeri fel. Az e-kreta-cli csak azt nézi, hogy kapott-e tokent.
+  - Hibás jelszónál `invalid_grant` hibakód jön; az Arisztokréta 401-es állapotból, a Szivacs Napló és a Neo Napló a válasz `error` mezőjéből ismeri fel. Az e-Kréta CLI csak azt nézi, hogy kapott-e tokent.
   - Az Arisztokréta háttér-értesítője (`BackgroundFetchHeadlessTask.java`) is tudna ezzel újítani, de az ütemezése ki van kapcsolva (`app.component.ts:46-57`, `enableBgFetch` kikommentezve).
 reviewed: false
 verified: null
@@ -43,7 +43,7 @@ operations:
         note: Rögzített érték.
     response: legacy.Token
     errors:
-      - "`invalid_grant`: hibás név vagy jelszó. Az Arisztokréta, a Szivacs Napló és a Neo Napló külön kezeli; az e-kreta-cli csak a hiányzó tokent észleli."
+      - "`invalid_grant`: hibás név vagy jelszó. Az Arisztokréta, a Szivacs Napló és a Neo Napló külön kezeli; az e-Kréta CLI csak a hiányzó tokent észleli."
 usage:
   - app: asztal
     method: POST
@@ -53,14 +53,14 @@ usage:
         line: 55
     how: A hívás kikommentezve szerepel a kódban; a program az újabb `connect/token` címet használja.
   - app: atlantisz
-    method: GET
+    method: unknown
     state: called
     evidence:
       - file: index.js
         line: 74
       - file: index.js
         line: 99
-    how: A `/kreta/getbearer` és a `/kreta/refreshtoken` útvonalon továbbítja a bejelentkezést és a frissítést.
+    how: A `/kreta/getbearer` és a `/kreta/refreshtoken` útvonalon továbbítja a bejelentkezést és a frissítést; a kódban `axios.get` hívás áll, a többi kliens POST-ot küld, ezért a módszert nem rögzítjük.
   - app: e-kreta-cli
     method: POST
     state: called

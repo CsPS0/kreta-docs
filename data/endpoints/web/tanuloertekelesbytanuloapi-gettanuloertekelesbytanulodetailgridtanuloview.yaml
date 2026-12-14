@@ -10,9 +10,9 @@ why:
   origin: our-reading
 quirks:
   - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
-  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és az iOS app; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
+  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta és a KRÉTA Student; az utóbbi dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
   - A `Suly` a súly százalékban (például 100 vagy 200). Az `ErtekelesSzazalek` szám vagy üres.
-  - "Az iOS app és a webkreta eltérő paraméterekkel hívja: az iOS app a `TanuloCsoportId`-t is küldi."
+  - "A KRÉTA Student és a webkreta eltérő paraméterekkel hívja: az előbbi a `TanuloCsoportId`-t is küldi."
 reviewed: false
 verified: null
 operations:
@@ -34,7 +34,7 @@ operations:
       - name: TanuloCsoportId
         in: query
         required: unknown
-        note: Az iOS app küldi (a jegyek oldalból); a webkreta nem.
+        note: A KRÉTA Student küldi (a jegyek oldalból); a webkreta nem.
       - name: data
         in: query
         required: unknown

@@ -29,16 +29,21 @@ usage:
     evidence:
       - file: src/api.ts
         line: 89
+      - file: src/lib/NaploApiV3.ts
+        line: 504
+    how: A könyvtár `getSettings` metódusa hívja.
+  - app: kreta-js
+    method: POST
+    state: called
+    evidence:
       - file: src/api.ts
         line: 103
       - file: src/lib/NaploApiV3.ts
-        line: 504
-      - file: src/lib/NaploApiV3.ts
         line: 516
-    how: "Könyvtár: a `getSettings` (GET) és a `postSettings` (POST) metódus hívja."
+    how: A könyvtár `postSettings` metódusa hívja.
 sources: []
 title: Tanári beállítások
 summary: A tanár naplózási beállításait adja (az előző órán hiányzók jelölésének javaslata, napi számonkérési korlát), és az előző órán hiányzók javaslatának beállítását módosítja.
 why:
-  text: A szerzők nem írják le, miért.
+  text: Nem ismert, mire használják.
   origin: our-reading

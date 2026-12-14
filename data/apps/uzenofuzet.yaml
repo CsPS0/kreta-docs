@@ -11,4 +11,5 @@ statusReason: A v0.4.0 kiadás 2026-09-02-án jelent meg.
 license: Apache-2.0
 lastActive: "2026-11-19"
 login: A megadott névvel és jelszóval megy végig a Kréta belépő oldalán, PKCE értékkel. A tokent a frissítő tokennel újítja meg, a kapcsolat bontásakor pedig visszavonja.
+loginWays: [form]
 summary: Csak olvasható Kréta-integráció Claude-hoz, hosztolt szolgáltatásként vagy asztali bővítményként.

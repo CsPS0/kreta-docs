@@ -6,7 +6,7 @@ address: confirmed
 title: Digitális bizonyítványok listája
 summary: A tanuló elérhető digitális bizonyítványait sorolja fel a tanév, a típus és a kiállítás napjával.
 why:
-  text: A folio és a tinta a profil képernyőn ebből kínálja fel a letölthető bizonyítványokat.
+  text: A Folio és a Tinta a profil képernyőn ebből kínálja fel a letölthető bizonyítványokat.
   origin: our-reading
 quirks:
   - Az `Id` itt szám, nem szöveges `Uid`, mint a legtöbb listában.

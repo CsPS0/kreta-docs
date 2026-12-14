@@ -3,11 +3,11 @@ group: web
 host: school
 path: /Layout/DashboardUzenetPopup
 address: assumed
-addressNote: Csak az iOS app dokumentációjában szerepel (endpoints.md:44); kód nem hívja.
+addressNote: Csak a KRÉTA Student dokumentációjában szerepel (endpoints.md:44); kód nem hívja.
 title: Kezdőlap üzenet-felugró
 summary: A kezdőlapon megjelenő közlemény-felugró HTML-részlete.
 why:
-  text: A dokumentáció szerint a portál ezzel tölti be a kezdőlapi közleményt; az iOS app nem használja.
+  text: A dokumentáció szerint a portál ezzel tölti be a kezdőlapi közleményt; a KRÉTA Student nem használja.
   origin: our-reading
 quirks: []
 reviewed: false

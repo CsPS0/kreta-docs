@@ -1,0 +1,14 @@
+- date: "2022"
+  kind: rumour
+  title: Cím
+  text: Szöveg.
+  sources: []
+- date: "2022"
+  kind: api
+  title: Cím
+  text: Szöveg.
+  sources:
+    - title: Forrás
+      url: https://example.invalid/a
+      readOn: 2026-01-01
+  surprise: 1

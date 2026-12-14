@@ -6,11 +6,11 @@ address: confirmed
 title: Egy óra részletei
 summary: Az órarend egyetlen elemét adja vissza az azonosítója alapján.
 why:
-  text: Az uzenofuzet külön eszközként adja, hogy egy óra részleteit a teljes hét nélkül is le lehessen kérni.
+  text: Az Üzenőfüzet külön eszközként adja, hogy egy óra részleteit a teljes hét nélkül is le lehessen kérni.
   origin: our-reading
 quirks:
   - Az azonosító nem a cím része, hanem az `orarendElemUid` paraméter.
-  - Az e-kreta-hun0r-2-0 elírva, `ororendElemUid` néven küldi az azonosítót. Ugyanez a könyvtár a heti órarendet is innen kéri, `datumTol` és `datumIg` paraméterrel; a többi kliens ehhez az OrarendElemek címet hívja.
+  - Az e-kreta-hun0r-2.0 elírva, `ororendElemUid` néven küldi az azonosítót. Ugyanez a könyvtár a heti órarendet is innen kéri, `datumTol` és `datumIg` paraméterrel; a többi kliens ehhez az OrarendElemek címet hívja.
 reviewed: false
 verified: null
 operations:

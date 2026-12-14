@@ -9,10 +9,10 @@ why:
   text: A kliensek az igazolások állapotát ebből mutatják, és ezen keresztül küldik be az új igazolást.
   origin: our-reading
 quirks:
-  - "A mobilkliensek (kreta-api, kreta-js és tinta) Bearer-tokennel hívják ezt a címet; webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
-  - A GET `isLezartakIs=true` paramétere a lezárt ügyeket is hozza (tinta, kreta-js, webkreta); nélküle csak a nyitottak jönnek.
+  - "A mobilkliensek (Kréta API, kreta.js és Tinta) Bearer-tokennel hívják ezt a címet; a webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
+  - A GET `isLezartakIs=true` paramétere a lezárt ügyeket is hozza (Tinta, kreta.js, webkreta); nélküle csak a nyitottak jönnek.
   - "Beküldés: POST; ez hivatalos ügyintézési lépés, a kérelem az iskolához kerül."
-  - A tinta jegyzete szerint a mulasztásigazolás (TMGI-ügy) a gondviselői fiók funkciója.
+  - A Tinta jegyzete szerint a mulasztásigazolás (TMGI-ügy) a gondviselői fiók funkciója.
 reviewed: false
 verified: null
 operations:
@@ -24,7 +24,7 @@ operations:
         required: unknown
         note: "true: a lezárt ügyek is."
     response: EadminUgy[]
-    responseNote: "A tinta külön modellt használ a listához és a részletekhez: a lezárt ügyek a listában a hiányzási dátumok nélkül jönnek, azokat csak az egy ügyet adó cím adja (tinta, justification.dart 88-89. sor). Hogy a lista más mezőket is kihagy-e, nem ismert."
+    responseNote: "A Tinta külön modellt használ a listához és a részletekhez: a lezárt ügyek a listában a hiányzási dátumok nélkül jönnek, azokat csak az egy ügyet adó cím adja (Tinta, justification.dart 88-89. sor). Hogy a lista más mezőket is kihagy-e, nem ismert."
     errors: []
   - method: POST
     effect: write
@@ -65,53 +65,70 @@ operations:
       - name: csatolmanyok
         in: body
         required: unknown
-    responseNote: A tinta csak a válasz állapotát és az `uzenet` vagy `hibakod` mezőt nézi; sikeres válasz törzse nem ismert.
+    responseNote: A Tinta csak a válasz állapotát és az `uzenet` vagy `hibakod` mezőt nézi; sikeres válasz törzse nem ismert.
     errors:
-      - A tinta a válasz `uzenet` vagy `hibakod` mezőjét mutatja a felhasználónak; nem JSON-os 2xx válasznál nem biztos a sikerben, és nem ajánlja az újraküldést.
+      - A Tinta a válasz `uzenet` vagy `hibakod` mezőjét mutatja a felhasználónak; nem JSON-os 2xx válasznál nem biztos a sikerben, és nem ajánlja az újraküldést.
 usage:
   - app: kreta-api
     method: GET
     state: called
-    how: "A könyvtár `EAdminApi.getCases` (GET) és `createTmgiCase` (POST) függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `EAdminApi.getCases` függvénye kéri le az ügyek listáját (a könyvtár nyilvános függvénye küldi a kérést).
+    evidence:
+      - file: EAdminApi.cs
+        line: 110
+  - app: kreta-api
+    method: POST
+    state: called
+    how: A könyvtár `EAdminApi.createTmgiCase` függvénye új ügyet küld be (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: EAdminApi.cs
         line: 36
-      - file: EAdminApi.cs
-        line: 110
   - app: kreta-js
     method: GET
     state: called
-    how: "A könyvtár `EAdminApiV1.getCases` (GET, `isLezartakIs`) és `EAdminApiV1.createTmgiCase` (POST) függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `EAdminApiV1.getCases` függvénye kéri le az ügyek listáját, az `isLezartakIs` paraméterrel.
     evidence:
-      - file: src/api.ts
-        line: 3
       - file: src/api.ts
         line: 12
       - file: src/lib/EAdminApiV1.ts
         line: 222
+  - app: kreta-js
+    method: POST
+    state: called
+    how: A könyvtár `EAdminApiV1.createTmgiCase` függvénye új ügyet küld be (a könyvtár nyilvános függvénye küldi a kérést).
+    evidence:
+      - file: src/api.ts
+        line: 3
       - file: src/lib/EAdminApiV1.ts
         line: 86
   - app: tinta
     method: GET
     state: called
-    how: Az igazolások listáját tölti be, és ide küldi be az új igazolást POST-tal (`CaseProvider.load`, `submit`).
+    how: Az igazolások listáját tölti be (`CaseProvider.load`).
+    evidence:
+      - file: folio_kreta_api/lib/client/api.dart
+        line: 233
+      - file: folio_kreta_api/lib/models/justification.dart
+        line: 49
+      - file: folio_kreta_api/lib/providers/case_provider.dart
+        line: 139
+  - app: tinta
+    method: POST
+    state: called
+    how: Az új igazolást küldi be (`CaseProvider.submit`).
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 233
       - file: folio_kreta_api/lib/models/justification.dart
         line: 2
       - file: folio_kreta_api/lib/models/justification.dart
-        line: 49
-      - file: folio_kreta_api/lib/models/justification.dart
         line: 126
-      - file: folio_kreta_api/lib/providers/case_provider.dart
-        line: 139
       - file: folio_kreta_api/lib/providers/case_provider.dart
         line: 174
   - app: webkreta
     method: GET
     state: called
-    how: "A könyvtár `requests` függvénye (`includeClosed`) (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `requests` függvénye (`includeClosed`) (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: src/eugyintezes/endpoints.ts
         line: 23

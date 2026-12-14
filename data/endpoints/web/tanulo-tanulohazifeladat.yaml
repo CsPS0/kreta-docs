@@ -6,7 +6,7 @@ address: confirmed
 title: Házi feladatok oldal
 summary: A tanuló házi feladatait felsoroló oldal az iskolai portálon.
 why:
-  text: A bővítmények az órarendben a feladatról ide hivatkoznak; az iOS app a `Referer` fejlécében adja meg.
+  text: A bővítmények az órarendben a feladatról ide hivatkoznak; a KRÉTA Student a `Referer` fejlécében adja meg.
   origin: our-reading
 quirks:
   - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."

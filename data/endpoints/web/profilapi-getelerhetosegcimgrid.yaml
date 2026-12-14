@@ -10,7 +10,7 @@ why:
   origin: our-reading
 quirks:
   - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
-  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta; az iOS app dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
+  - "A JSON-válaszhoz `X-Requested-With: XMLHttpRequest` fejlécet küld a webkreta; a KRÉTA Student dokumentációja szerint e nélkül a szerver átirányítást ad JSON helyett."
   - A tanári fiók a `/api/TanuloApi/GetElerhetosegCimGrid/{id}` címet használja egy kiválasztott tanulóra.
 reviewed: false
 verified: null
@@ -36,6 +36,8 @@ usage:
     evidence:
       - file: profile/profile.js
         line: 17
+      - file: profile/profile.js
+        line: 218
   - app: folio-extension
     method: GET
     state: called
@@ -43,6 +45,8 @@ usage:
     evidence:
       - file: profile/profile.js
         line: 17
+      - file: profile/profile.js
+        line: 218
   - app: webkreta
     method: GET
     state: called

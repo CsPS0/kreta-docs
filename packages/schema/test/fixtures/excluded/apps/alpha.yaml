@@ -1,7 +1,7 @@
 slug: alpha
 repo: x/alpha
 url: https://example.invalid
-commit: "0"
+commit: "0000000000000000000000000000000000000000"
 name: alpha
 kind: app
 family: alpha

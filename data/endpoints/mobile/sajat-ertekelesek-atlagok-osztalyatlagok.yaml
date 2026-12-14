@@ -10,12 +10,12 @@ why:
   origin: our-reading
 quirks:
   - Az `oktatasiNevelesiFeladatUid` értéke az OsztalyCsoportok válaszából jön, `OktatasNevelesiFeladat.Uid` néven, `szám,Név` alakban. A kliensek háromféleképpen küldik, és nem ismert, melyiket várja a szerver.
-  - "Első alak, a teljes azonosító egyszer (`?oktatasiNevelesiFeladatUid=7,Gimnazium`): app-legacy, bru02-kreten, folio, novynaplo, pala, proxy, radir, tinta. A könyvtárak közül az e-kreta-hun0r, az e-kreta-hun0r-2-0, a kreta-api és a kreta-js is egyszer küldi, amit kap."
-  - "Második alak, a vesszőnél levágott azonosító egyszer (`?oktatasiNevelesiFeladatUid=7`): csak a kreten-desktop próbálja, elsőként."
-  - "Harmadik alak, a levágott azonosító kétszer, ugyanazzal a névvel (`?oktatasiNevelesiFeladatUid=7&oktatasiNevelesiFeladatUid=7`): uzenofuzet. A firka és a grafit kódja is így állítja össze, a tinta-naplo pedig vágás nélkül írja bele kétszer a kapott azonosítót, de ezeket egyik alkalmazásban sem hívja semmi. Az uzenofuzet megjegyzése szerint a szerver kétszer várja a paramétert."
-  - A kreten-desktop mindhárom alakot végigpróbálja. A megjegyzése szerint a szerver HTTP 500 választ ad arra, amelyiket nem fogadja el.
-  - Egy tanulónak több csoportja lehet. A pala az `Osztaly` típusút keresi, az uzenofuzet és a kreten-desktop minden különböző feladat-azonosítóra kérdez, és összefésüli a válaszokat, a proxy azt, amelyikhez a jegy tartozik, a többi alkalmazás a lista első elemét.
-  - Az iskola letilthatja az osztályátlagot. A novynaplo és a kreten-desktop előbb a tanulói adatlap `IsOsztalyAtlagMegjeleniteseEllenorzoben` beállítását nézi meg.
+  - "Első alak, a teljes azonosító egyszer (`?oktatasiNevelesiFeladatUid=7,Gimnazium`): Firka - reFilc legacy, kreten, Folio, Novy Napló, Pala, webkreten proxy, Radír, Tinta. A könyvtárak közül az e-kreta-hun0r, az e-kreta-hun0r-2.0, a Kréta API könyvtár és a kreta.js is egyszer küldi, amit kap."
+  - "Második alak, a vesszőnél levágott azonosító egyszer (`?oktatasiNevelesiFeladatUid=7`): csak a KRETÉN Desktop próbálja, elsőként."
+  - "Harmadik alak, a levágott azonosító kétszer, ugyanazzal a névvel (`?oktatasiNevelesiFeladatUid=7&oktatasiNevelesiFeladatUid=7`): Üzenőfüzet. A Firka és a Grafit kódja is így állítja össze, a Tinta Napló pedig vágás nélkül írja bele kétszer a kapott azonosítót, de ezeket egyik alkalmazásban sem hívja semmi. Az Üzenőfüzet megjegyzése szerint a szerver kétszer várja a paramétert."
+  - A KRETÉN Desktop mindhárom alakot végigpróbálja. A megjegyzése szerint a szerver HTTP 500 választ ad arra, amelyiket nem fogadja el.
+  - Egy tanulónak több csoportja lehet. A Pala az `Osztaly` típusút keresi, az Üzenőfüzet és a KRETÉN Desktop minden különböző feladat-azonosítóra kérdez, és összefésüli a válaszokat, a webkreten proxy azt, amelyikhez a jegy tartozik, a többi alkalmazás a lista első elemét.
+  - Az iskola letilthatja az osztályátlagot. A Novy Napló és a KRETÉN Desktop előbb a tanulói adatlap `IsOsztalyAtlagMegjeleniteseEllenorzoben` beállítását nézi meg.
 reviewed: false
 verified: null
 operations:
@@ -29,10 +29,10 @@ operations:
       - name: tantargyUid
         in: query
         required: false
-        note: Egy tantárgyra szűkít. A proxy és a kreta-js mindig küldi (a kreta-js üresen is), az e-kreta-hun0r, az e-kreta-hun0r-2-0 és a kreta-api csak akkor, ha megkapja.
+        note: Egy tantárgyra szűkít. A webkreten proxy és a kreta.js mindig küldi (a kreta.js üresen is), az e-kreta-hun0r, az e-kreta-hun0r-2.0 és a Kréta API könyvtár csak akkor, ha megkapja.
     response: MobilOsztalyAtlag[]
     errors:
-      - "500: a kreten-desktop a paraméter következő alakjával próbálja újra."
+      - "500: a KRETÉN Desktop a paraméter következő alakjával próbálja újra."
 usage:
   - app: app-legacy
     method: GET

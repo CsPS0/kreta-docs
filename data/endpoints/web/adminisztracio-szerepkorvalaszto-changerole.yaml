@@ -6,10 +6,10 @@ address: confirmed
 title: Szerepkör kiválasztása
 summary: Beállítja a munkamenet aktív szerepkörét. A diák/gondviselő szerepkör neve `Ellenorzo`.
 why:
-  text: A szerepkör kiválasztása nélkül az ellenőrző adatai nem érhetők el; az iOS app a belépés végén, a bővítmények a szerepválasztó kártyára kattintva küldik.
+  text: A szerepkör kiválasztása nélkül az ellenőrző adatai nem érhetők el; a KRÉTA Student a belépés végén, a bővítmények a szerepválasztó kártyára kattintva küldik.
   origin: our-reading
 quirks:
-  - A kérés frissíti a `kreta.application` sütit; az iOS app ezért a kérés után menti el a sütiket.
+  - A kérés frissíti a `kreta.application` sütit; a KRÉTA Student ezért a kérés után menti el a sütiket.
   - A bővítmény csak akkor irányít tovább, ha a válaszban `Success` igaz, és az `Url` mezőt nyitja meg.
   - "Böngészői munkamenetet kér: `kreta.application` süti nélkül a szerver az idp bejelentkező oldalára irányít."
 reviewed: false
@@ -25,11 +25,11 @@ operations:
       - name: Content-Type
         in: header
         required: unknown
-        note: "application/json (az iOS app: application/json; charset=UTF-8)"
+        note: "application/json (a KRÉTA Student: application/json; charset=UTF-8)"
       - name: Referer
         in: header
         required: unknown
-        note: Az iOS app a /Adminisztracio/BelepesKezelo oldalt adja meg.
+        note: A KRÉTA Student a /Adminisztracio/BelepesKezelo oldalt adja meg.
     response: WebSzerepValasztoValasz
     errors: []
 usage:

@@ -9,8 +9,8 @@ why:
   text: A kuka ürítésénél használják a kliensek.
   origin: our-reading
 quirks:
-  - "Az azonosítókat a kliensek különbözőképp adják át: az ellenorzo, a naplo és a tinta a `postaladaElemAzonositok` paramétert ismétli elemenként; a kreta-api vesszővel elválasztott értéket készít, de a ciklusa a tömböt fűzi hozzá az elem helyett; a kreta-js tömbként adja át az HTTP-könyvtárnak."
-  - A tinta, a kreta-api és a kreta-js `isKuka` paramétert is küldhet, az ellenorzo és a naplo nem.
+  - "Az azonosítókat a kliensek különbözőképp adják át: az Arisztokréta, a Napló+ és a Tinta a `postaladaElemAzonositok` paramétert ismétli elemenként; a Kréta API könyvtár vesszővel elválasztott értéket készít, de a ciklusa a tömböt fűzi hozzá az elem helyett; a kreta.js tömbként adja át az HTTP-könyvtárnak."
+  - A Tinta, a Kréta API könyvtár és a kreta.js `isKuka` paramétert is küldhet, az Arisztokréta és a Napló+ nem.
 reviewed: false
 verified: null
 operations:
@@ -24,7 +24,7 @@ operations:
       - name: isKuka
         in: query
         required: unknown
-        note: A tinta true-val küldi; az ellenorzo nem.
+        note: A Tinta true-val küldi; az Arisztokréta nem.
     responseNote: A kliensek csak az állapotkódot nézik; a válasz törzsének alakja nem ismert.
     errors: []
 usage:
@@ -61,14 +61,14 @@ usage:
   - app: kreta-api
     method: DELETE
     state: called
-    how: "A könyvtár `EAdminApi.deleteMessagePermanently` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `EAdminApi.deleteMessagePermanently` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: EAdminApi.cs
         line: 46
   - app: kreta-js
     method: DELETE
     state: called
-    how: "A könyvtár `EAdminApiV1.deleteMessagePermanently` függvénye (könyvtár: a nyilvános függvény elküldi a kérést)."
+    how: A könyvtár `EAdminApiV1.deleteMessagePermanently` függvénye (a könyvtár nyilvános függvénye küldi a kérést).
     evidence:
       - file: src/api.ts
         line: 4

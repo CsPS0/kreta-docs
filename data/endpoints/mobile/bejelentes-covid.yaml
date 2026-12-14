@@ -10,7 +10,7 @@ why:
   origin: our-reading
 quirks:
   - Nincs a kérésnek törzse, így egyetlen hívás is bejelentésnek számíthat. Próbának se hívd valódi fiókkal.
-  - A micr0softstore-kreten kódjában megvan a küldés, de semmi nem hívja.
+  - A KRETÉN kódjában megvan a küldés, de semmi nem hívja.
 reviewed: false
 verified: null
 operations:

@@ -4,7 +4,7 @@ host: intezmenykereso.e-kreta.hu
 path: /account/redirecttoinstitute
 address: confirmed
 quirks:
-  - Csak a kreta-student-ios-app dokumentációja írja le, kód nem hívja.
+  - Csak a KRÉTA Student dokumentációja írja le, kód nem hívja.
   - A leírás szerint az űrlapban az intézmény kódján kívül az oldalról származó `__RequestVerificationToken` mező is kell, tehát a böngésző oldalához kötött művelet.
 reviewed: false
 verified: null
@@ -35,5 +35,5 @@ sources:
 title: Átirányítás az intézményhez
 summary: "Az intézménykereső oldal segédművelete: a kiválasztott intézmény kódjából átirányítja a böngészőt az iskola saját címére."
 why:
-  text: A KRÉTA Student iOS-alkalmazás leírása szerint ez egy nem kötelező lépés a bejelentkezés előtt, az iskola megkeresésére.
+  text: A KRÉTA Student leírása szerint ez egy nem kötelező lépés a bejelentkezés előtt, az iskola megkeresésére.
   origin: our-reading

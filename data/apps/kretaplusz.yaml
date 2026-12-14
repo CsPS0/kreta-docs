@@ -5,10 +5,11 @@ commit: "4b06661f5e9636d973207604b0ffe5c12301757b"
 name: kretaplusz
 kind: app
 family: kreta-js-plusz
-familyReason: Közös kód a kreta-plusz és a weboldal tárolóval (azonos hosszú sorok a Kréta-kliens modulban).
+familyReason: Közös kód a KRÉTA Plusz és a Fecnify tárolóval (azonos hosszú sorok a Kréta-kliens modulban).
 status: unknown
-statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem állítja, hogy működik; az utolsó változtatás dátuma önmagában nem bizonyíték.
+statusReason: Nem találtunk 2026-os kiadást vagy változásnaplót, és a README sem írja, hogy működik-e.
 license: null
 lastActive: "2026-10-18"
-login: Saját űrlapján kéri a nevet és a jelszót, majd ezekkel végigmegy a Kréta belépő oldalán, és PKCE értékkel kap tokent. Kézzel is be lehet lépni a Kréta oldalán, a végén kapott címet kell bemásolni; a tokent megújítja.
+login: Saját űrlapján kéri a nevet és a jelszót, majd ezekkel végigmegy a Kréta belépő oldalán, és PKCE értékkel kap tokent. Ha az űrlapos belépés nem sikerül, a nevet és a jelszót közvetlenül a /connect/token címre is elküldi. Kézzel is be lehet lépni a Kréta oldalán, a végén kapott címet kell bemásolni; a tokent megújítja.
+loginWays: [page, form, password]
 summary: Egyfájlos Flask webalkalmazás, amely OAuth2 és PKCE belépéssel mutatja a Kréta adatait.

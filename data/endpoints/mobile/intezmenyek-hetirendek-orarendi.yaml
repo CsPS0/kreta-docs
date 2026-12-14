@@ -3,13 +3,13 @@ group: mobile
 host: school
 path: /ellenorzo/v3/Intezmenyek/Hetirendek/Orarendi
 address: confirmed
-title: Hetirendek `sajat` nélkül
+title: Hetirendek sajat nélkül
 summary: A tanév heteinek A vagy B beosztását kéri egy olyan címen, amelyből hiányzik a `sajat/` rész.
 why:
-  text: A szerzők nem írják le, miért.
+  text: Nem ismert, mire használják.
   origin: our-reading
 quirks:
-  - Csak az e-kreta-hun0r-2-0 hívja így, a többi kliens a `sajat/Intezmenyek/Hetirendek/Orarendi` címet használja. Nem ismert, hogy ez a cím létezik-e.
+  - Csak az e-kreta-hun0r-2.0 hívja így, a többi kliens a `sajat/Intezmenyek/Hetirendek/Orarendi` címet használja. Nem ismert, hogy ez a cím létezik-e.
 reviewed: false
 verified: null
 operations:

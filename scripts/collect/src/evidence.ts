@@ -1,12 +1,13 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { excludedKey, loadDataset, type Dataset, type Group, type Problem } from "@kreta-docs/schema";
+import { excludedKey, loadDataset, loadRepos, type Dataset, type Group, type Problem } from "@kreta-docs/schema";
+import { CODE_REFS, type CodeRef } from "../../../apps/site/src/lib/code-refs.ts";
+import { checkCalls, loadChecked } from "./calls.ts";
 import { canonical } from "./canonical.ts";
 import { extract, repoText, type Hit } from "./extract.ts";
-import { keyOf, loadCorrections, type Correction } from "./import.ts";
+import { keyOf, loadCorrections, type Correction } from "./addresses.ts";
 import { appFilesOf, checkAdd, excludedFilesOf, loadManual, type Manual } from "./manual.ts";
-import { loadRepos, type RepoEntry } from "./repos.ts";
 
 type Pin = { slug: string; repo: string; commit: string };
 
@@ -20,7 +21,7 @@ const head = (dir: string): string => {
 
 /**
  * Checks every evidence line of the endpoints against the checked-out repositories:
- * the file and the line exist, and at least one line of each usage holds the endpoint (the others may show the call). Web pages are only checked for form.
+ * the file and the line exist, and at least one line of each usage holds the endpoint (the others may show the call). Web pages are not opened.
  * Without `pins` the apps of the dataset are used. No network use.
  */
 export function checkEvidence(ds: Dataset, repoDir: string, pins: Pin[] = ds.apps, manual: Manual = { add: [], ignore: [], ignoreFiles: [], docFiles: [], appFiles: [] }): Problem[] {
@@ -66,15 +67,7 @@ export function checkEvidence(ds: Dataset, repoDir: string, pins: Pin[] = ds.app
       u.evidence.forEach((ev, j) => {
         const at = `usage[${i}] (${u.app}).evidence[${j}]`;
         const bad = (message: string) => problems.push({ file: where, message: `${at}: ${message}` });
-        if ("url" in ev) {
-          let ok = false;
-          try {
-            ok = new URL(ev.url).protocol === "https:";
-          } catch {}
-          if (!ok) bad(`url "${ev.url}" is not an https address`);
-          if (!/^\d{4}-\d{2}-\d{2}$/.test(ev.readOn)) bad(`readOn "${ev.readOn}" is not a date`);
-          return;
-        }
+        if ("url" in ev) return;
         const pin = pinOf.get(u.app);
         if (!pin) return void bad(`app "${u.app}" is not in the repository list`);
         if (!state.has(u.app)) {
@@ -121,24 +114,6 @@ export function checkEvidence(ds: Dataset, repoDir: string, pins: Pin[] = ds.app
   return problems;
 }
 
-/** The repo, url and commit of every app must be those of data/repos.yaml. */
-export function checkApps(ds: Dataset, repos: RepoEntry[]): Problem[] {
-  const problems: Problem[] = [];
-  const pinOf = new Map(repos.map((r) => [r.slug, r]));
-  for (const a of ds.apps) {
-    const file = `apps/${a.slug}.yaml`;
-    const pin = pinOf.get(a.slug);
-    if (!pin) {
-      problems.push({ file, message: `"${a.slug}" is not in repos.yaml` });
-      continue;
-    }
-    for (const key of ["repo", "url", "commit"] as const) {
-      if (a[key] !== pin[key]) problems.push({ file, message: `${key} is "${a[key]}", repos.yaml has "${pin[key]}"` });
-    }
-  }
-  return problems;
-}
-
 /** Every research address must be an endpoint, a left-out entry or a correction; every correction must point at endpoints. */
 export function checkAccounted(ds: Dataset, researchKeys: string[], corrections: Correction[]): Problem[] {
   const problems: Problem[] = [];
@@ -177,8 +152,7 @@ export function checkManual(ds: Dataset, manual: Manual, repoDir: string): Probl
       problems.push({ file: "manual.yaml", message: `${at}: there is no such endpoint` });
       continue;
     }
-    const u = e.usage.find((x) => x.app === a.app);
-    if (!u?.evidence.some((ev) => "file" in ev && ev.file === a.file && ev.line === a.line)) {
+    if (!e.usage.some((u) => u.app === a.app && u.evidence.some((ev) => "file" in ev && ev.file === a.file && ev.line === a.line))) {
       problems.push({ file: "manual.yaml", message: `${at}: the line is not evidence of ${e.id}` });
     }
   }
@@ -199,6 +173,24 @@ export function checkExcludedFiles(ds: Dataset, repoDir: string): Problem[] {
       ? [{ file: "excluded-sources.yaml", message: `excluded[${i}] (${x.app}): the file does not exist in the checkout` }] : []);
 }
 
+/** Every line the text pages name as a source must hold the text that is expected there. */
+export function checkCodeRefs(refs: Record<string, readonly CodeRef[]>, ds: Dataset, repoDir: string): Problem[] {
+  const excluded = new Set(ds.excluded.map((x) => excludedKey(x.app, x.file)));
+  const messageOf = ([app, file, line, text]: CodeRef): string | null => {
+    if (!ds.apps.some((a) => a.slug === app)) return `: unknown app "${app}"`;
+    if (excluded.has(excludedKey(app, file))) return ` (${app}): points to an excluded source`;
+    if (text.trim() === "") return `: ${app} ${file}:${line} has no expected text`;
+    const full = join(repoDir, app, file);
+    if (!existsSync(full)) return `: ${app} ${file}: the file does not exist`;
+    const found = readFileSync(full, "utf8").split("\n")[line - 1];
+    return found?.includes(text) ? null : `: ${app} ${file}:${line} does not hold "${text}"`;
+  };
+  return Object.entries(refs).flatMap(([name, list]) => list.flatMap((ref, i) => {
+    const message = messageOf(ref);
+    return message === null ? [] : [{ file: "apps/site/src/lib/code-refs.ts", message: `${name}[${i}]${message}` }];
+  }));
+}
+
 export function runEvidence(args: { data: string; cache: string; group?: Group }) {
   const ds = loadDataset(args.data);
   const pins = loadRepos(args.data);
@@ -206,16 +198,28 @@ export function runEvidence(args: { data: string; cache: string; group?: Group }
   const manual = loadManual(args.data);
   const g = args.group;
   const scoped = g ? { ...ds, endpoints: ds.endpoints.filter((e) => e.group === g) } : ds;
+  const excluded = new Set(ds.excluded.map((x) => excludedKey(x.app, x.file)));
+  const linesOf = (app: string, file: string) => {
+    const full = join(args.cache, app, file);
+    return excluded.has(excludedKey(app, file)) || !existsSync(full) ? null : readFileSync(full, "utf8").split("\n");
+  };
+  const calls = checkCalls(scoped, loadChecked(args.data), linesOf);
   const problems = [
-    ...checkApps(ds, pins),
+    ...(g ? [] : calls.problems), // of one group only a part of the list can be judged
     ...checkExcludedFiles(ds, args.cache),
     ...checkEvidence(scoped, args.cache, pins, manual),
+    ...checkCodeRefs(CODE_REFS, ds, args.cache),
     ...checkManual(ds, g ? { ...manual, add: manual.add.filter((a) => a.group === g) } : manual, args.cache),
     ...(g ? [] : checkAccounted(ds, keys, loadCorrections(args.data))),
   ].map((p) => `${p.file}: ${p.message}`);
   console.log(`Végpont: ${scoped.endpoints.length}, kihagyott: ${ds.leftOut.length}, kutatási cím: ${keys.length}`);
   const unchecked = manual.add.filter((a) => a.wordsNotChecked !== undefined).length;
   if (unchecked > 0) console.log(`Kézi bejegyzés a szavak ellenőrzése nélkül: ${unchecked}`);
+  if (calls.notices.length > 0) {
+    console.log(`Figyelem: ${calls.notices.length} "called" állapotú használat sorai közül egyik sem látszik kérés küldésének.`);
+    console.log(calls.notices.map((p) => `  ${p.file}: ${p.message}`).join("\n"));
+    console.log("Vedd fel a kérést küldő sort is, vagy ha a hívás így is látszik, írd be indoklással a data/checked-calls.yaml fájlba.");
+  }
   if (problems.length > 0) {
     console.error(problems.join("\n"));
     console.error(`${problems.length} hiba a bizonyítékokban.`);

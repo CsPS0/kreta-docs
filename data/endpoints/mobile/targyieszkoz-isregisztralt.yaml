@@ -6,7 +6,7 @@ address: confirmed
 title: Van-e eszközigénylés
 summary: A neve szerint azt mondja meg, hogy a gondviselő regisztrált-e már tárgyi eszközre.
 why:
-  text: Az uzenofuzet az eszköz kiosztásával együtt adja vissza, hogy az igénylés állapota is látszódjon.
+  text: Az Üzenőfüzet az eszköz kiosztásával együtt adja vissza, hogy az igénylés állapota is látszódjon.
   origin: our-reading
 quirks:
   - A könyvtárak típus nélkül adják tovább a választ, míg az `IsEszkozKiosztva` válaszát igaz vagy hamis értékként kezelik. Nem ismert, hogy itt is csak egy érték jön-e.

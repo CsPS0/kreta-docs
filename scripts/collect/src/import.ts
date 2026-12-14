@@ -1,15 +1,17 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import {
-  AppSchema, DataError, GroupSchema, isCanonicalFile, LeftOutSchema, MethodSchema, readExcludedSources,
-  type Evidence, type Group, type Method, type Usage,
+  AppSchema, DataError, GroupSchema, isCanonicalFile, LeftOutSchema, loadRepos, MethodSchema, readExcludedSources,
+  type Evidence, type Group, type Method, type RepoEntry, type Usage,
 } from "@kreta-docs/schema";
 import { Document, parse, parseDocument, visit } from "yaml";
 import { z } from "zod";
-import { canonical, type Candidate } from "./canonical.ts";
+import { addHit, keyOf, loadCorrections, readLeftOut, skipRules, type Index, type Located, type Skip } from "./addresses.ts";
+import { type Candidate } from "./canonical.ts";
 import { extract, extractRepo, isTestPath, type Hit } from "./extract.ts";
 import { appFilesOf, excludedFilesOf, loadManual } from "./manual.ts";
-import { fetchAll, loadRepos, type RepoEntry } from "./repos.ts";
+import { isInside } from "./own-folder.ts";
+import { fetchAll, MIN_FREE_BYTES } from "./repos.ts";
 
 const ResearchEndpointSchema = z.object({
   group: GroupSchema,
@@ -72,31 +74,11 @@ export function toYaml(data: unknown): string {
   return doc.toString({ lineWidth: 0 });
 }
 
-/** The research's key for an address: host (or {school}) and path, lowercase. */
-export const keyOf = (c: Pick<Candidate, "host" | "path">): string =>
-  `${c.host === "school" ? "{school}" : c.host}${c.path}`.toLowerCase();
-
 const splitKey = (key: string): { host: string; path: string } => {
   const school = key.startsWith("{school}");
   const at = school ? "{school}".length : key.indexOf("/");
   return { host: school ? "school" : key.slice(0, at), path: key.slice(at) };
 };
-
-export const CorrectionSchema = z.strictObject({
-  from: z.string(),
-  to: z.array(z.string()).min(1),
-  reason: z.string(),
-});
-export type Correction = z.infer<typeof CorrectionSchema>;
-
-/** Research addresses that were misread: where each one went. Missing file means none. */
-export function loadCorrections(dataDir: string): Correction[] {
-  const file = join(dataDir, "corrections.yaml");
-  if (!existsSync(file)) return [];
-  const result = z.array(CorrectionSchema).safeParse(parse(readFileSync(file, "utf8")));
-  if (!result.success) throw new DataError(result.error.issues.map((i) => `corrections.yaml: ${i.path.join(".")}: ${i.message}`));
-  return result.data;
-}
 
 const RSFILC_NAME = "jarjk_rsfilc";
 const ECKRETA_PREFIX = "ekreta-0.4.5/";
@@ -107,27 +89,7 @@ const DOCS_SOURCES: Record<string, string> = {
 const READ_ON = "2026-12-13";
 const isMarkdown = (file: string) => /\.md$/i.test(file);
 
-type Located = {
-  file: string; line: number; commented: boolean; doc: boolean; address: Candidate["address"]; path: string;
-  /** Set for an address a person added (data/manual.yaml). */
-  manual?: boolean; method?: Method;
-};
-type Index = Map<string, Located[]>;
-
 const byCode = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
-
-type Skip = (file: string, line: number) => boolean;
-
-function addHit(index: Index, repo: string, hit: Hit, skip: Skip) {
-  if (skip(hit.file, hit.line)) return;
-  const c = canonical(hit.raw, repo);
-  if (!c) return;
-  const id = `${c.group} ${keyOf(c)}`;
-  const list = index.get(id) ?? [];
-  if (list.some((x) => x.file === hit.file && x.line === hit.line)) return;
-  list.push({ file: hit.file, line: hit.line, commented: hit.commented, doc: hit.doc, address: c.address, path: c.path });
-  index.set(id, list);
-}
 
 function buildIndex(dir: string, repo: string, skip: Skip, appFiles: Set<string>, excluded: Set<string>): Index {
   const index: Index = new Map();
@@ -147,14 +109,6 @@ const parseLine = (text: string): [string, number] => {
   const at = text.lastIndexOf(":");
   return [text.slice(0, at), Number(text.slice(at + 1))];
 };
-
-function readLeftOut(dataDir: string): Set<string> {
-  const file = join(dataDir, "left-out.yaml");
-  if (!existsSync(file)) return new Set();
-  const result = z.array(LeftOutSchema).safeParse(parse(readFileSync(file, "utf8")));
-  if (!result.success) throw new DataError(result.error.issues.map((i) => `left-out.yaml: ${i.path.join(".")}: ${i.message}`));
-  return new Set(result.data.map((l) => l.path.toLowerCase()));
-}
 
 /** The slugs of the apps whose file says status "retired"; no apps folder means none. A broken file is an error. */
 function readRetired(dataDir: string): Set<string> {
@@ -231,12 +185,9 @@ export function importEndpoints(
   const excludedOf = (slug: string) => excludedFilesOf(excluded, slug);
   for (const x of excluded) if (!bySlug.has(x.app)) throw new DataError([`excluded-sources.yaml: unknown app "${x.app}"`]);
   const retired = readRetired(dataDir);
-  const ignored = new Set(manual.ignore.map((i) => `${i.app}\0${i.file}\0${i.line}`));
-  const mocks = new Set(manual.ignoreFiles.map((f) => `${f.app}\0${f.file}`));
   const docs = new Set(manual.docFiles.map((f) => `${f.app}\0${f.file}`));
   const isText = (slug: string, file: string) => isMarkdown(file) || docs.has(`${slug}\0${file}`);
-  const skipFor = (slug: string): Skip => (file, line) =>
-    ignored.has(`${slug}\0${file}\0${line}`) || mocks.has(`${slug}\0${file}`) || excludedOf(slug).has(file.toLowerCase());
+  const skipFor = skipRules(manual, excludedOf);
   for (const a of manual.add) if (!bySlug.has(a.app)) throw new DataError([`manual.yaml: unknown app "${a.app}"`]);
   for (const f of [...manual.ignoreFiles, ...manual.docFiles, ...manual.appFiles]) if (!bySlug.has(f.app)) throw new DataError([`manual.yaml: unknown app "${f.app}"`]);
   for (const i of manual.ignore) if (!bySlug.has(i.app)) throw new DataError([`manual.yaml: unknown app "${i.app}"`]);
@@ -517,12 +468,11 @@ function writeEndpoint(file: string, endpoint: { usage: Usage[] }, summary: Impo
 // ---- command line
 
 const ROOT = join(import.meta.dir, "..", "..", "..");
-const USAGE = "Használat: bun run collect <fetch [--only <tároló>] | import [--research <fájl>] [--out <mappa>] [--force] | evidence [--group <csoport>]> [--data <mappa>] [--cache <mappa>]";
+const USAGE = "Használat: bun run collect <fetch [--only <tároló>] | import [--research <fájl>] [--out <mappa>] [--force] | evidence [--group <csoport>] | report [--only <tároló>]> [--data <mappa>] [--cache <mappa>]";
 
 /** The folder that holds repos/ (and research.json): KRETA_DOCS_CACHE, or .cache in the repository. */
 export const cacheRoot = (env: Record<string, string | undefined> = process.env): string =>
   env.KRETA_DOCS_CACHE?.trim() ? env.KRETA_DOCS_CACHE : join(ROOT, ".cache");
-const MIN_FREE_BYTES = 2e9;
 
 function fail(lines: string[]): never {
   console.error(lines.join("\n"));
@@ -531,20 +481,21 @@ function fail(lines: string[]): never {
 
 export class UsageError extends Error {}
 
-const ONLY_FOR: Record<string, string[]> = { only: ["fetch"], research: ["import"], out: ["import"], force: ["import"], group: ["evidence"] };
+const ONLY_FOR: Record<string, string[]> = { only: ["fetch", "report"], newest: ["report"], research: ["import"], out: ["import"], force: ["import"], group: ["evidence"] };
 
 export function parseArgs(argv: string[]) {
   const [command, ...rest] = argv;
   const options = {
     data: join(ROOT, "data"),
     cache: join(cacheRoot(), "repos"),
+    newest: join(cacheRoot(), "newest"),
     research: join(cacheRoot(), "research.json"),
     only: undefined as string | undefined,
     out: undefined as string | undefined,
     group: undefined as string | undefined,
   };
   let force = false;
-  if (!["fetch", "import", "evidence"].includes(command ?? "")) throw new UsageError(USAGE);
+  if (!["fetch", "import", "evidence", "report"].includes(command ?? "")) throw new UsageError(USAGE);
   for (let i = 0; i < rest.length; i++) {
     const arg = rest[i]!;
     const name = arg.slice(2);
@@ -558,9 +509,12 @@ export function parseArgs(argv: string[]) {
     if (value === undefined) throw new UsageError(`Hiányzik az érték: ${arg}\n${USAGE}`);
     options[name as keyof typeof options] = value;
   }
+  for (const pinned of [options.cache, join(ROOT, ".cache", "repos")])
+    if (command === "report" && isInside(options.newest, pinned))
+      throw new UsageError(`A --newest mappa nem lehet a letöltött tárolók mappája (${pinned}) vagy annak belseje.\n${USAGE}`);
   if (options.group !== undefined && !GroupSchema.safeParse(options.group).success)
     throw new UsageError(`Ismeretlen csoport: ${options.group}\nCsoportok: ${GroupSchema.options.join(", ")}\n${USAGE}`);
-  return { command: command as "fetch" | "import" | "evidence", ...options, force };
+  return { command: command as "fetch" | "import" | "evidence" | "report", ...options, force };
 }
 
 type Args = ReturnType<typeof parseArgs>;
@@ -598,7 +552,10 @@ if (import.meta.main) {
   try {
     if (args.command === "fetch") await runFetch(args);
     else if (args.command === "import") runImport(args);
-    else {
+    else if (args.command === "report") {
+      const { runReport } = await import("./report.ts");
+      process.exitCode = await runReport(args);
+    } else {
       const { runEvidence } = await import("./evidence.ts");
       runEvidence({ ...args, group: args.group as Group | undefined });
     }

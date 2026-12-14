@@ -9,9 +9,9 @@ why:
   text: A döntés így a kliensben is meghozható, nem kell hozzá a webes felület.
   origin: our-reading
 quirks:
-  - A törzs mezőneveiben a kliensek eltérnek. Az e-kreta-hun0r-2-0, a kreta-api, a kreta-js és a tinta `EloadasId` és `Dontes` nevet küld, a kreten-desktop és a micr0softstore-kreten `eventId` és `isPermitted` nevet, szöveges `true` vagy `false` értékkel. Nem ismert, hogy ez utóbbi működik-e.
-  - Az `EloadasId` a lista `Uid` mezője; a tinta számként küldi.
-  - A kreta-js leírása szerint a döntés függőbe is tehető.
+  - A törzs mezőneveiben a kliensek eltérnek. Az e-kreta-hun0r-2.0, a Kréta API könyvtár, a kreta.js és a Tinta `EloadasId` és `Dontes` nevet küld, a KRETÉN Desktop és a KRETÉN `eventId` és `isPermitted` nevet, szöveges `true` vagy `false` értékkel. Nem ismert, hogy ez utóbbi működik-e.
+  - Az `EloadasId` a lista `Uid` mezője; a Tinta számként küldi.
+  - A kreta.js leírása szerint a döntés függőbe is tehető.
   - Az e-kreta-hun0r nem JSON-t küld, ezért az ő kérése valószínűleg nem működik.
 reviewed: false
 verified: null
@@ -29,7 +29,7 @@ operations:
         note: Igaz, ha a gondviselő engedélyezi.
     responseNote: Nem ismert; egyik kliens sem olvas ki belőle adatot.
     errors:
-      - A tinta a hibaválasz `uzenet` vagy `Message` szövegét írja ki.
+      - A Tinta a hibaválasz `uzenet` vagy `Message` szövegét írja ki.
 usage:
   - app: e-kreta-hun0r
     method: POST

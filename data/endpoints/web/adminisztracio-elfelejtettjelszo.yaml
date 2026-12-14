@@ -9,7 +9,7 @@ why:
   text: A bővítmények saját bejelentkezési oldalukra tesznek egy hivatkozást, hogy a felhasználó elérje a jelszó-visszaállítást.
   origin: our-reading
 quirks:
-  - A hivatkozásban az iskola KRÉTA-azonosítója adja az aldomaint (`<azonosító>.e-kreta.hu`); a bővítmény a bejelentkezési oldal "KRÉTA azonosító" feliratú sorából veszi.
+  - A hivatkozásban az iskola Kréta-azonosítója adja az aldomaint (`<azonosító>.e-kreta.hu`); a bővítmény a bejelentkezési oldal "KRÉTA azonosító" feliratú sorából veszi.
 reviewed: false
 verified: null
 operations:

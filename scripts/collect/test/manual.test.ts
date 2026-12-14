@@ -27,23 +27,31 @@ describe("loadManual", () => {
   });
 
   test("every kind of entry that names an excluded file is refused", () => {
-    writeFileSync(join(work, "excluded-sources.yaml"), "- {app: a, file: src/secret.js, reason: r}\n");
+    writeFileSync(join(work, "excluded-sources.yaml"), "- {app: a, file: src/skipped.js, reason: r}\n");
     const entry = (kind: string, body: string) => writeFileSync(join(work, "manual.yaml"), `${kind}:\n  - ${body}\n`);
     const cases: [string, string][] = [
-      ["add", "{app: a, group: mobile, host: school, path: /x, method: GET, file: src/secret.js, line: 1}"],
-      ["add", "{app: a, group: mobile, host: school, path: /x, method: GET, file: f.ts, line: 1, baseFile: src/secret.js, baseLine: 2}"],
-      ["ignore", "{app: a, file: src/secret.js, line: 9, reason: r}"],
-      ["ignoreFiles", "{app: a, file: src/secret.js, reason: r}"],
-      ["docFiles", "{app: a, file: src/secret.js, reason: r}"],
-      ["appFiles", "{app: a, file: src/secret.js, reason: r}"],
+      ["add", "{app: a, group: mobile, host: school, path: /x, method: GET, file: src/skipped.js, line: 1}"],
+      ["add", "{app: a, group: mobile, host: school, path: /x, method: GET, file: f.ts, line: 1, baseFile: src/skipped.js, baseLine: 2}"],
+      ["ignore", "{app: a, file: src/skipped.js, line: 9, reason: r}"],
+      ["ignoreFiles", "{app: a, file: src/skipped.js, reason: r}"],
+      ["docFiles", "{app: a, file: src/skipped.js, reason: r}"],
+      ["appFiles", "{app: a, file: src/skipped.js, reason: r}"],
     ];
     for (const [kind, body] of cases) {
       entry(kind, body);
       expect(() => loadManual(work)).toThrow(/points to an excluded source/);
     }
-    entry("add", "{app: b, group: mobile, host: school, path: /x, method: GET, file: src/secret.js, line: 1}");
+    entry("add", "{app: b, group: mobile, host: school, path: /x, method: GET, file: src/skipped.js, line: 1}");
     expect(loadManual(work).add).toHaveLength(1);
     rmSync(join(work, "excluded-sources.yaml"));
+  });
+
+  test("an app name that would lead out of the checkouts is refused", () => {
+    for (const body of ["ignore:\n  - {app: ../.., file: f.ts, line: 9, reason: r}", "appFiles:\n  - {app: .., file: f.ts, reason: r}",
+      "add:\n  - {app: a/b, group: mobile, host: school, path: /x, method: GET, file: f, line: 1}"]) {
+      writeFileSync(join(work, "manual.yaml"), `${body}\n`);
+      expect(() => loadManual(work)).toThrow(/manual\.yaml: \w+\.0\.app/);
+    }
   });
 
   test("an unknown key is refused", () => {
@@ -69,7 +77,7 @@ describe("checkAdd", () => {
   });
 
   describe("wordsNotChecked", () => {
-    const why = "the address is only written in a file we do not use";
+    const why = "the address is not written in the files that the search reads";
     test("skips the word search but still needs the file and a non-empty line", () => {
       const entry = add({ wordsNotChecked: why });
       expect(checkAdd(entry, read({ "x.ts": ["a", "nothing here"] }), never)).toBeNull();

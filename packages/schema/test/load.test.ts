@@ -32,7 +32,23 @@ test("unknown keys are errors and name the key", () => {
 
 test("a missing folder is an empty dataset", () => {
   const ds = loadDataset(fixture("does-not-exist"));
-  expect(ds).toEqual({ endpoints: [], apps: [], sources: [], fields: [], fieldFiles: {}, leftOut: [], excluded: [], manualFiles: [] });
+  expect(ds).toEqual({ endpoints: [], apps: [], sources: [], fields: [], fieldFiles: {}, leftOut: [], history: [], excluded: [], manualFiles: [] });
+});
+
+test("history.yaml is read in the order of the file", () => {
+  expect(loadDataset(fixture("order")).history).toEqual([
+    { date: "2022-11", kind: "api", title: "Második", text: "Szöveg.", apps: ["demo-app"], note: "Megjegyzés.",
+      sources: [{ title: "Forrás", url: "https://example.invalid/b", readOn: "2026-01-01" }] },
+    { date: "2022", kind: "kreta", title: "Első", text: "Szöveg.",
+      sources: [{ title: "Forrás", url: "https://example.invalid/a", readOn: "2026-01-01" }] },
+  ]);
+});
+
+test("a history entry needs a known kind, a source and no extra key", () => {
+  const load = () => loadDataset(fixture("bad-history"));
+  expect(load).toThrow(/history\.yaml: 0\.kind/);
+  expect(load).toThrow(/history\.yaml: 0\.sources/);
+  expect(load).toThrow(/history\.yaml: 1.*surprise/);
 });
 
 test("the group must match the folder", () => {
@@ -58,7 +74,7 @@ test("a malformed YAML file is reported with its path", () => {
 });
 
 test("repos.yaml is not part of the dataset and is ignored", () => {
-  expect(() => loadDataset(fixture("valid"))).not.toThrow();
+  expect(() => loadDataset(fixture("bad-repos"))).not.toThrow();
 });
 
 test("a file that does not end in .yaml is reported, not skipped", () => {
@@ -85,11 +101,11 @@ test("an excluded source with a wildcard is refused", () => {
 
 test("excluded sources and the files manual.yaml names are loaded", () => {
   const ds = loadDataset(join(import.meta.dir, "fixtures", "excluded"));
-  expect(ds.excluded).toEqual([{ app: "alpha", file: "src/secret.js", reason: "A fájl valakinek a belépési adatait tartalmazza." }]);
+  expect(ds.excluded).toEqual([{ app: "alpha", file: "src/skipped.js", reason: "Nem alkalmas forrásnak, ezért nem hivatkozunk rá." }]);
   expect(ds.manualFiles).toEqual([
-    { app: "alpha", file: "src/secret.js", where: "add[0]" },
+    { app: "alpha", file: "src/skipped.js", where: "add[0]" },
     { app: "alpha", file: "src/other.js", where: "ignore[0]" },
-    { app: "alpha", file: "src/secret.js", where: "appFiles[0]" },
+    { app: "alpha", file: "src/skipped.js", where: "appFiles[0]" },
   ]);
 });
 

@@ -5,10 +5,11 @@ commit: "ae316675d9a7e7639331aac8d09ef548081a9c7f"
 name: firka-extension
 kind: app
 family: filc-firka
-familyReason: Ugyanaz a szervezet (QwIT-Development) készítette, mint az app-legacy és a Firkát; a folio-extension ennek a forkja.
+familyReason: Ugyanaz a szervezet (QwIT-Development) készítette, mint a Firka - reFilc legacy és a Firka alkalmazást; a folio-extension ennek a forkja.
 status: unknown
 statusReason: A README szerint a fejlesztés átkerült a folio-extensionbe, és a tároló archivált; a 2026-03-28-i utolsó kiadás nem mutatja, hogy ma is működik.
 license: AGPL-3.0
 lastActive: "2026-10-20"
-login: A felhasználó a böngészőben lép be; a bővítmény csak a belépő és a kétfaktoros oldal kinézetét cseréli le. Tokent nem kezel.
+login: A belépő és a kétfaktoros oldal űrlapját a sajátjára cseréli. A felhasználó a jelszót a bővítmény űrlapjába írja be, és az onnan egyenesen a Krétához megy. Tokent nem kezel.
+loginWays: [other]
 summary: Böngészőbővítmény, amely modernebb, testre szabható felületet ad az e-Kréta webes felületének.

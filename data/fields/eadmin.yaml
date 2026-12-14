@@ -2,10 +2,9 @@
   fields:
     - name: azonosito
       type: integer
-      note: A kreta-js szövegnek írja a típusát, az ellenorzo és az ekreta-rs számnak.
+      note: Az Arisztokréta és az ekreta-rs számnak írja a típusát, a kreta.js csak a címzett típusok szótáránál, máshol szövegnek.
     - name: kod
       type: string
-      note: Két külön lista adja a címzett típusokat, eltérő kóddal és azonosítóval; lásd a `kommunikacio/cimezhetotipusok` és az `adatszotarak/cimzetttipusok` végpontot. A minta az utóbbi (TANAR, 9); a postaládaelem `tipus` mezőjében a sulihub a BEERKEZETT kódot ismeri.
     - name: rovidNev
       type: string
     - name: nev
@@ -18,6 +17,65 @@
     rovidNev: Tanár
     nev: Tanár
     leiras: Tanár
+- name: EadminCimezhetoTipus
+  fields:
+    - name: azonosito
+      type: integer
+    - name: kod
+      type: string
+      note: A címezhető csoport kódja, többes számban.
+    - name: rovidNev
+      type: string
+    - name: nev
+      type: string
+    - name: leiras
+      type: string
+  sample:
+    azonosito: 1
+    kod: TANAROK
+    rovidNev: Tanárok
+    nev: Tanárok
+    leiras: Tanárok
+- name: EadminKerelemTipus
+  fields:
+    - name: azonosito
+      type: integer
+      note: A kreta.js szövegnek írja a típusát.
+    - name: kod
+      type: string
+      note: A kérelem típusának kódja, például TMGI.
+    - name: rovidNev
+      type: string
+    - name: nev
+      type: string
+    - name: leiras
+      type: string
+  sample:
+    azonosito: 1
+    kod: TMGI
+    rovidNev: Tanulói mulasztás igazolása
+    nev: Tanulói mulasztás igazolása
+    leiras: Tanulói mulasztás igazolása
+- name: EadminIgazolasTipus
+  fields:
+    - name: azonosito
+      type: integer
+      note: A kreta.js szövegnek írja a típusát.
+    - name: kod
+      type: string
+      note: "Az igazolás típusának kódja. A Tinta négyet ismer: ORVOSI, HIVATALOS_TAVOLLET, SZOLGALTATOI és KIKERO."
+    - name: rovidNev
+      type: string
+    - name: nev
+      type: string
+    - name: leiras
+      type: string
+  sample:
+    azonosito: 1
+    kod: ORVOSI
+    rovidNev: Orvosi igazolás
+    nev: Orvosi igazolás
+    leiras: Orvosi igazolás
 - name: EadminCimzett
   fields:
     - name: azonosito
@@ -74,7 +132,7 @@
       note: Csak a webkreta olvassa.
     - name: hibaCorrellationId
       type: string?
-      note: Az ellenorzo és a naplo modelljében is szerepel, így írva.
+      note: Az Arisztokréta és a Napló+ modelljében is szerepel, így írva.
   sample:
     azonosito: 7001
     kuldesDatum: "2026-09-14T08:15:00"
@@ -112,6 +170,7 @@
       type: boolean
     - name: tipus
       type: EadminTipus
+      note: A SuliHub a BEERKEZETT kódot ismeri.
     - name: uzenet
       type: EadminUzenet
   sample:
@@ -160,10 +219,10 @@
       type: boolean
     - name: uzenetCimzettLista
       type: EadminCimzett[]?
-      note: Az ellenorzo és a naplo modelljében is szerepel.
+      note: Az Arisztokréta és a Napló+ modelljében is szerepel.
     - name: uzenetStatusz
       type: EadminTipus?
-      note: Az ellenorzo szerint a 2-es azonosító jelzi a sikeres elküldést.
+      note: Az Arisztokréta szerint a 2-es azonosító jelzi a sikeres elküldést.
   sample:
     azonosito: 8001
     uzenetAzonosito: 7001
@@ -222,7 +281,7 @@
       type: integer?
     - name: osztalyKretaAzonosito
       type: integer?
-      note: Az ellenorzo szerint csak a tanórai csoportok kérése adja, az osztályoké nem.
+      note: Az Arisztokréta szerint csak a tanórai csoportok kérése adja, az osztályoké nem.
   sample:
     kretaAzonosito: 2001
     nev: 9.A
@@ -334,7 +393,7 @@
       type: string?
     - name: fileHandlers
       type: unknown?
-      note: Az ellenorzo modellje szerint FileService és Local kulcs, bennük apiUrl és features.
+      note: Az Arisztokréta modellje szerint FileService és Local kulcs, bennük apiUrl és features.
     - name: idps
       type: unknown[]?
     - name: environment
@@ -376,7 +435,7 @@
       type: string
     - name: oktatasiAzonosito
       type: unknown
-      note: A kreta-js számnak, a többi kliens szövegnek kezeli.
+      note: A kreta.js számnak, a többi kliens szövegnek kezeli.
     - name: osztaly
       type: string?
   sample:
@@ -420,7 +479,7 @@
   fields:
     - name: azonosito
       type: unknown
-      note: A kreta-js szövegnek írja; a tinta ugyanezt az értéket az ügy címébe fűzi.
+      note: A kreta.js szövegnek írja; a Tinta ugyanezt az értéket az ügy címébe fűzi.
     - name: tipus
       type: EadminTipus
     - name: tipusKod

@@ -48,16 +48,21 @@ usage:
     evidence:
       - file: src/api.ts
         line: 84
+      - file: src/lib/NaploApiV3.ts
+        line: 146
+    how: A könyvtár `getJustification` metódusa hívja.
+  - app: kreta-js
+    method: POST
+    state: called
+    evidence:
       - file: src/api.ts
         line: 101
       - file: src/lib/NaploApiV3.ts
-        line: 146
-      - file: src/lib/NaploApiV3.ts
         line: 162
-    how: "Könyvtár: a `getJustification` (GET) és a `postJustification` (POST) metódus hívja."
+    how: A könyvtár `postJustification` metódusa hívja.
 sources: []
 title: Igazolások
 summary: Egy tanuló igazolásait listázza, vagy új igazolást rögzít.
 why:
-  text: A szerzők nem írják le, miért.
+  text: Nem ismert, mire használják.
   origin: our-reading

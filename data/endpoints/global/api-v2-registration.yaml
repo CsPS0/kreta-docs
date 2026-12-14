@@ -4,7 +4,7 @@ host: kretaglobalmobileapi2.ekreta.hu
 path: /api/v2/Registration
 address: confirmed
 quirks:
-  - Az adatban a `kretaglobalmobileapi.ekreta.hu` és a `kretaglobalmobileapi2.ekreta.hu` egy szolgáltatásnak számít; az Arisztokréta a `kretaglobalmobileapi2.ekreta.hu` címet hívja.
+  - A `kretaglobalmobileapi.ekreta.hu` és a `kretaglobalmobileapi2.ekreta.hu` nevet itt egy szolgáltatásnak vesszük; az Arisztokréta a `kretaglobalmobileapi2.ekreta.hu` címet hívja.
   - Az `apiKey` fejlécet az Arisztokréta üres szöveggel küldi, a hitelesítés a bearer tokenen megy.
   - A leiratkoztatás paramétereit a kliens a DELETE kérés mellé adja.
   - Az Arisztokréta kódja ezt a részt elavultnak jelöli (`kreta.service.ts:963`, `Push-notifications (deprecated)`).
@@ -80,11 +80,16 @@ usage:
         line: 969
       - file: src/app/_services/kreta.service.ts
         line: 1004
+    how: A `subscribeToNotifications` létezik, de a kód egyetlen helyen sem hívja; az elavultnak jelölt részben áll.
+  - app: ellenorzo
+    method: DELETE
+    state: defined-only
+    evidence:
       - file: src/app/_services/kreta.service.ts
         line: 1016
       - file: src/app/_services/kreta.service.ts
         line: 1045
-    how: A `subscribeToNotifications` (POST) és az `unsubscribeFromNotifications` (DELETE) létezik, de a kód egyetlen helyen sem hívja őket; mindkettő az elavultnak jelölt részben áll.
+    how: Az `unsubscribeFromNotifications` létezik, de a kód egyetlen helyen sem hívja; az elavultnak jelölt részben áll.
 sources: []
 title: Értesítés-regisztráció (v2)
 summary: Feliratkoztatja a telefont a Kréta push értesítéseire (POST), vagy leiratkoztatja (DELETE).

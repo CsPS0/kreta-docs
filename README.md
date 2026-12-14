@@ -1,4 +1,67 @@
 # kreta-docs
 
-Magyar nyelvű, statikus oldal a KRÉTA iskolai rendszer ismert végpontjairól.
-Nem hivatalos oldal, nincs kapcsolatban a KRÉTA üzemeltetőivel.
+Magyar nyelvű, statikus referenciaoldal a KRÉTA iskolai rendszer nem hivatalos, ismert végpontjairól: melyik cím mire való, milyen paramétert vár, mit ad vissza, és melyik nyílt forrású program hívja meg.
+
+Nem hivatalos oldal. Nincs kapcsolatban a KRÉTA üzemeltetőivel. Az oldal nem tárol és nem közvetít KRÉTA-adatot: nem kér bejelentkezést, nem hív KRÉTA-szervert, nincs benne követés, fiók vagy süti. A téma választását a böngésző helyben tárolja.
+
+## Honnan származnak az adatok
+
+A hívásoknál odaírjuk, melyik nyílt forrású program melyik fájljának melyik sorában látszik a cím (rögzített commit mellett), a leírásoknál pedig azt a dokumentációt, amelyik írja. Az összefoglalókat és a magyarázatokat mi írtuk, nem idézetek. Ahol a módszer, a paraméterek vagy a válasz nem ismert, ott az oldal ezt `Nem ismert` felirattal jelzi, és nem találgat. A megbízhatóság a függetlenül dolgozó forráscsaládok számából jön, nem becslésből.
+
+## Futtatás
+
+Kell hozzá a [bun](https://bun.sh) 1.4.5 (lásd `.bun-version`) és a Node.
+
+```
+bun install
+bun run dev          # fejlesztői szerver
+bun run build        # statikus oldal az apps/site/out mappába
+bun test             # tesztek (előtte futtasd a bun run build parancsot)
+bun run typecheck    # típusellenőrzés
+bun run lint         # kódellenőrzés
+bun run check        # az adatfájlok ellenőrzése
+bun run check --complete   # a teljesség ellenőrzése is
+```
+
+A letöltött tárolók a `.cache` mappába kerülnek (nincs a gitben), és csak olvassuk őket: semmit nem telepítünk, építünk vagy futtatunk belőlük.
+
+```
+bun run collect fetch --only <tároló>    # egy tároló letöltése a rögzített commitra
+bun run collect evidence                 # a bizonyíték-sorok ellenőrzése
+bun run collect report --only <tároló>   # mi változott a tárolók legújabb kódjában
+```
+
+A `fetch` és a `report` csak olyan mappát ír felül, amelyet ez az eszköz hozott létre (a `.git` mappájában ott a jelölője). Más, nem üres mappához nem nyúl, ezt ki is írja. Ha régebbi, jelölő nélküli letöltésed van, futtasd le egyszer a `bun run collect fetch` parancsot a fő mappából: ott az alapértelmezett `.cache/repos` mappában felismeri és megjelöli őket.
+
+A `report` parancs csak kiír: új címeket, már nem található címeket és elmozdult sorokat. A `data/` mappához nem nyúl, és a rögzített letöltésekhez sem (a legújabb kód a `.cache/newest` mappába kerül). A kézzel felvett címek (`data/manual.yaml`) változását csak részben látja.
+
+A Windowson épített oldal működik, de a böngésző konzoljában 404-es hibák jelennek meg: a Next.js ott más néven menti az előre betöltött fájlokat. Linuxon ez nem fordul elő.
+
+## Hol vannak az adatok
+
+A `data/` mappában, YAML fájlokban:
+
+- `data/endpoints/<csoport>/<név>.yaml`: egy fájl egy végpont
+- `data/apps/<név>.yaml`: a vizsgált programok
+- `data/repos.yaml`: a tárolók és a rögzített commitok
+- `data/sources.yaml`: dokumentációs források
+- `data/history.yaml`: a Történet oldal eseményei; mindegyikhez kell legalább egy forrás és olvasási dátum
+- `data/fields/`: a válaszok mezőlistái, kitalált mintával
+- `data/manual.yaml`, `data/corrections.yaml`: kézzel javított vagy kihagyott címek az importhoz
+- `data/left-out.yaml`: ami nem végpont, indoklással
+- `data/checked-calls.yaml`: kézzel ellenőrzött hívások, amelyeket a `collect evidence` nem ismer fel
+- `data/excluded-sources.yaml`: fájlok, amelyekre nem hivatkozunk
+
+Az oldal ebből épül, az `apps/site` mappában.
+
+## Hiba jelentése
+
+Ha valami téves vagy hiányzik, nyiss hibajegyet a tároló hibajegykezelőjében, vagy javítsd közvetlenül a megfelelő YAML fájlt, és küldj módosítási kérést. A teendőket a [CONTRIBUTING.md](CONTRIBUTING.md) írja le. Valódi személyes adatot ne írj sehová: se hibajegybe, se fájlba.
+
+## Licenc
+
+Az oldal kódja és szövege MIT licenc alatt áll (`LICENSE`). A vizsgált tárolók saját licencükkel rendelkeznek: belőlük csak tényeket (cím, módszer, fájl és sor) veszünk át, kódot és szöveget nem másolunk. A forrásoknak a licencét az `apps` és a `sources` adatfájlok tartalmazzák.
+
+## Kapcsolódó
+
+A [Pala](https://github.com/CsPS0/pala) ugyanattól a szerzőtől van.

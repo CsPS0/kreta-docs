@@ -26,7 +26,7 @@ operations:
         note: Igaz, ha a gondviselő engedélyezi.
     responseNote: Nem ismert; egyik kliens sem olvas ki belőle adatot.
     errors:
-      - A tinta a hibaválasz `uzenet` vagy `Message` szövegét írja ki.
+      - A Tinta a hibaválasz `uzenet` vagy `Message` szövegét írja ki.
 usage:
   - app: kreta-api
     method: POST

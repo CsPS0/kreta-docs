@@ -9,7 +9,7 @@ why:
   text: A házi feladat válasza csak a csatolmány nevét és azonosítóját adja, a megnyitáshoz maga a fájl kell.
   origin: our-reading
 quirks:
-  - A folio, a tinta és az app-legacy ezt a címet hívja; az ellenorzo és a novynaplo még a `HaziFeladatok/Csatolmanyok/{id}` címet, az azonosító után vesszővel a típussal.
+  - A Folio, a Tinta és a Firka - reFilc legacy ezt a címet hívja; az Arisztokréta és a Novy Napló még a `HaziFeladatok/Csatolmanyok/{id}` címet, az azonosító után vesszővel a típussal.
   - A fájl nevét és típusát a kliensek a házi feladat `Csatolmanyok` listájából veszik.
 reviewed: false
 verified: null

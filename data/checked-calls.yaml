@@ -1,0 +1,120 @@
+# Usages with the state "called" whose lines show the call in a way that "collect evidence" does not recognise.
+# A person has read each of them. Where the line that sends the request can simply be added to the evidence, do that instead.
+- app: webkreta
+  reason: A könyvtár nyilvános függvényei az idézett állandóból állítják össze a lekérdezést (createGridResource, events, workspaces), és a közös HTTP-réteg küldi el.
+  calls:
+    - GET dkt-web/intezmenyek-munkaterek-kalkulaltak-tanulok
+    - GET dkt-web/intezmenyek-munkaterek-toroltek-tanulok
+    - GET web/beirasokapi-getbeirasokreszletekgrid
+    - GET web/calendarapi-getorarendkereso
+    - GET web/calendarapi-gettanariorarendorarendiorakestanorak
+    - GET web/eloadasokkezeleseapi-geteloadasokgondviselogrid
+    - GET web/feljegyzesekapi-getinformaciokfeljegyzesekgrid
+    - GET web/hianyzasokapi-gethianyzasgrid
+    - GET web/informaciokigazolasokapi-getigazolasgrid
+    - GET web/informacioktanorakapi-gettanitasioragrid
+    - GET web/intezmenyapi-getintezmenyfeladatellatasihelygrid-id
+    - GET web/intezmenyapi-getintezmenymukodesihelygrid
+    - GET web/kozossegiszolgalatokapi-getkozossegiszolgalatokreszletekgrid
+    - GET web/nepeloadasokkezeleseapi-geteloadasokgondviselogrid
+    - GET web/profilapi-getelerhetosegcimgrid
+    - GET web/tanmenetapi-gettanmenetgrid
+    - GET web/tanuloapi-getelerhetosegcimgrid-id
+    - GET web/tanuloapi-getfelmentesekgrid-id
+    - GET web/tanuloapi-getgondviselokgrid-id
+    - GET web/tanuloapi-getigazolasokgrid-id
+    - GET web/tanuloapi-getmulasztasokgrid-id
+    - GET web/tanuloapi-getosztalycsoportgrid
+    - GET web/tanulobejelentettszamonkeresekapi-getbejelentettszamonkeresekgrid
+    - GET web/tanulodigitalisdokumentumapi-getosszesdigitalisbizonyitvany
+    - GET web/tanuloertekelesbytanuloapi-gettanuloertekelesbytanulogrid
+    - GET web/tanulohazifeladatapi-gettanulothazifeladatgrid
+    - GET web/tanulokozossegiszolgalataiapi-gettanulokozossegiszolgalataigrid
+- app: ekreta-rs
+  reason: A könyvtár nyilvános fetch_ függvényei küldik a kérést. Az idézett sor ezek fejléce vagy a hozzájuk tartozó cím.
+  calls:
+    - GET eadmin/kommunikacio-postaladaelemek-beerkezett
+    - GET eadmin/kommunikacio-postaladaelemek-elkuldott
+    - GET eadmin/kommunikacio-postaladaelemek-id
+    - GET eadmin/kommunikacio-postaladaelemek-torolt
+    - GET mobile/sajat-bejelentettszamonkeresek
+    - GET mobile/sajat-ertekelesek
+    - GET mobile/sajat-feljegyzesek
+    - GET mobile/sajat-mulasztasok
+    - GET mobile/sajat-orarendelemek
+    - GET mobile/sajat-osztalycsoportok
+    - GET mobile/sajat-tanuloadatlap
+- app: grafit
+  reason: A szinkronizálás lépései (replace, messages, collection) a közös request függvénnyel kérik le az idézett nevű listát.
+  calls:
+    - GET mobile/sajat-bejelentettszamonkeresek
+    - GET mobile/sajat-ertekelesek
+    - GET mobile/sajat-faliujsagelemek
+    - GET mobile/sajat-feljegyzesek
+    - GET mobile/sajat-hazifeladatok
+    - GET mobile/sajat-mulasztasok
+    - GET mobile/sajat-orarendelemek
+    - GET mobile/sajat-osztalycsoportok
+    - GET mobile/sajat-tanuloadatlap
+- app: kreten-desktop
+  reason: A bejelentkezés gombja a program által összeállított címet külön ablakban nyitja meg.
+  calls:
+    - GET idp/account-login
+- app: kreten-desktop
+  reason: A cím a szinkronizálás listájába kerül, és a közös ciklus kéri le.
+  calls:
+    - GET dkt/intezmenyek-munkaterek-tanulok
+    - GET eadmin/kommunikacio-postaladaelemek-beerkezett
+    - GET eadmin/kommunikacio-postaladaelemek-elkuldott
+    - GET eadmin/kommunikacio-postaladaelemek-torolt
+    - GET mobile/sajat-ertekelesek-atlagok-osztalyatlagok
+- app: micr0softstore-kreten
+  reason: A _change és a _get függvény küldi a kérést, a cím rövid neve alapján.
+  calls:
+    - GET eadmin/kommunikacio-postaladaelemek-id
+    - POST mobile/lep-eloadasok-gondviseloengedelyezes
+    - POST mobile/sajat-bankszamla
+    - DELETE mobile/sajat-bankszamla
+- app: pala
+  reason: Az idézett sor a cím változója, a következő sorok ezzel hívják a http.get vagy a _getAPI függvényt.
+  calls:
+    - GET eadmin/dokumentumok-uzenetek-id
+    - GET eadmin/kreta-alkalmazottak-tanar
+    - GET mobile/sajat-ertekelesek-atlagok-tantargyiatlagok
+- app: firka-extension
+  reason: A bővítmény rejtett űrlapot készít ezzel a címmel, és el is küldi (form.submit).
+  calls:
+    - POST web/hazifeladatcsatolmanyokapi-downloadcsatolmanyfile
+- app: folio-extension
+  reason: A bővítmény rejtett űrlapot készít ezzel a címmel, és el is küldi (form.submit).
+  calls:
+    - POST web/hazifeladatcsatolmanyokapi-downloadcsatolmanyfile
+- app: firka-extension
+  reason: "A kezdőlap kártyájának hivatkozása: a createCard függvény teszi a linkbe a címet."
+  calls:
+    - GET web/tanulo-tanulobejelentettszamonkeresek
+    - GET web/tanuloertekeles-informaciokfeljegyzesek
+- app: folio
+  reason: A program beírja a kódot a rejtett böngészőablak űrlapjába, és rákattint a küldés gombjára.
+  calls:
+    - POST idp/account-loginwithtwofactor
+- app: kreta-ical
+  reason: Az idézett sor a cím változója, a következő sor kéri le (session.request).
+  calls:
+    - GET idp/account-login
+- app: kreta-recap
+  reason: Az idézett sor a cím változója, a következő sor kéri le (request).
+  calls:
+    - GET idp/account-login
+- app: kreta-student-ios-app
+  reason: Az idézett sor a cím változója, a következő sor kéri le (followRedirects).
+  calls:
+    - GET web/adminisztracio-belepeskezelo
+- app: novynaplo
+  reason: Az idézett sor a client.get hívás címének része, a hívás néhány sorral feljebb kezdődik.
+  calls:
+    - GET mobile/sajat-ertekelesek-atlagok-osztalyatlagok
+- app: tablafilc
+  reason: A set függvény küldi a kérést, fetch hívással.
+  calls:
+    - POST idp/connect-token

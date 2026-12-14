@@ -3,15 +3,15 @@ group: eadmin-web
 host: eugyintezes.e-kreta.hu
 path: /api/v1/uzenet/postaladaelemek/{}
 address: assumed
-addressNote: A kreta-student-ios-app dokumentációja (`endpoints.md`, 10. szakasz) csak következtetett, nem rögzített címként említi; a próbaprogramja (`runner.py`) szerint sem rögzítették a kérést.
+addressNote: A KRÉTA Student dokumentációja (`endpoints.md`, 10. szakasz) csak következtetett, nem rögzített címként említi; a próbaprogramja (`runner.py`) szerint sem rögzítették a kérést.
 title: Üzenet részletei (feltételezett)
 summary: Egy üzenet teljes szövege a böngészős felület `uzenet` útvonalán. Rögzített minta nincs; a dokumentáció a mintából következtetett címként említi.
 why:
-  text: A szerzők nem írják le, miért.
+  text: Nem ismert, mire használják.
   origin: our-reading
 quirks:
-  - "A böngészős e-ügyintézés címe: a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet várja (forrás: kreta-student-ios-app); hogy Bearer-tokennel is elérhető-e, nem ismert."
-  - A kreta-student-ios-app dokumentációja ezt a címet „nem rögzített, csak következtetett” címként tartja számon; a hívás nem szerepel a mintában.
+  - "A böngészős e-ügyintézés címe: a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet várja (forrás: KRÉTA Student); hogy Bearer-tokennel is elérhető-e, nem ismert."
+  - A KRÉTA Student dokumentációja ezt a címet „nem rögzített, csak következtetett” címként tartja számon; a hívás nem szerepel a mintában.
   - A tényleges, kliensek által hívott részletcím a `/api/v1/kommunikacio/postaladaelemek/{id}`.
 reviewed: false
 verified: null
@@ -29,7 +29,7 @@ usage:
   - app: kreta-student-ios-app
     method: GET
     state: docs-only
-    how: A repó csak a „nem elérhető” címek között sorolja fel (`UNVERIFIABLE_ENDPOINTS`); hívás nincs.
+    how: A projekt csak a „nem elérhető” címek között sorolja fel (`UNVERIFIABLE_ENDPOINTS`); hívás nincs.
     evidence:
       - file: api-tester/kreta_tester/runner.py
         line: 15

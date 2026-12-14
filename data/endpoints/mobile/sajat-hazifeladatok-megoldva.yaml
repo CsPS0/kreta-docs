@@ -7,11 +7,11 @@ addressNote: Több kliens kódjában szerepel, de egyik sem hívja. Négy projek
 title: Házi feladat késznek jelölése
 summary: Egy házi feladatot jelöl késznek, vagy visszavonja a jelölést.
 why:
-  text: Több kliens kódjában ott a cím, de ma egyik sem hívja; az ellenorzo a hozzá tartozó jelölőnégyzetet megjegyzésbe tette.
+  text: Több kliens kódjában ott a cím, de ma egyik sem hívja; az Arisztokréta a hozzá tartozó jelölőnégyzetet megjegyzésbe tette.
   origin: our-reading
 quirks:
-  - Az app-legacy, a bru02-kreten, a folio és a tinta kódjában a cím megjegyzésbe van téve, azzal, hogy kikerült az API-ból.
-  - Egyedül az ellenorzo kódja mutatja a kérés tartalmát, a többi kliensben csak a cím van meg.
+  - A Firka - reFilc legacy, a kreten, a Folio és a Tinta kódjában a cím megjegyzésbe van téve, azzal, hogy kikerült az API-ból.
+  - Egyedül az Arisztokréta kódja mutatja a kérés tartalmát, a többi kliensben csak a cím van meg.
 reviewed: false
 verified: null
 operations:

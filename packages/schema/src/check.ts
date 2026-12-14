@@ -1,4 +1,6 @@
+import { checkHistory, HISTORY_FILE } from "./check-history.ts";
 import { excludedKey, type Dataset, type Endpoint, type FieldList, type Group, type Why } from "./types.ts";
+import { dayInHungary } from "./values.ts";
 
 export type Problem = { file: string; message: string };
 
@@ -144,7 +146,7 @@ function checkExcluded(ds: Dataset, apps: Set<string>, targets: [string, unknown
   return problems;
 }
 
-export function checkDataset(ds: Dataset): Problem[] {
+export function checkDataset(ds: Dataset, today = dayInHungary()): Problem[] {
   const problems: Problem[] = [];
   const apps = new Set(ds.apps.map((a) => a.slug));
   const sources = new Set(ds.sources.map((s) => s.slug));
@@ -154,8 +156,15 @@ export function checkDataset(ds: Dataset): Problem[] {
     const file = fileOf(e);
     const add = (message: string) => problems.push({ file, message });
 
+    const methodOf = new Map<string, number>();
     e.usage.forEach((u, i) => {
       if (!apps.has(u.app)) add(`usage[${i}]: unknown app "${u.app}"`);
+      const key = `${u.app}\0${u.method}`;
+      const first = methodOf.get(key);
+      if (first !== undefined) add(`usage[${i}] (${u.app}): method ${u.method} is already in usage[${first}]`);
+      else methodOf.set(key, i);
+      if (u.method !== "unknown" && e.operations.length > 0 && !e.operations.some((o) => o.method === u.method))
+        add(`usage[${i}] (${u.app}): method ${u.method} is not an operation of this endpoint`);
       problems.push(...checkWhy(u.why, u.evidence.length > 0, `usage[${i}]`, file));
     });
     for (const s of e.sources) if (!sources.has(s)) add(`sources: unknown source "${s}"`);
@@ -170,6 +179,13 @@ export function checkDataset(ds: Dataset): Problem[] {
       if (seen.has(op.method)) add(`operations[${i}]: method ${op.method} appears more than once`);
       seen.add(op.method);
     });
+  }
+
+  for (const { slug, login, loginWays } of ds.apps) {
+    const add = (message: string) => problems.push({ file: `apps/${slug}.yaml`, message });
+    if (login !== undefined && !loginWays?.length) add("login: loginWays must name at least one way");
+    if (login === undefined && loginWays !== undefined) add("loginWays: the login text is missing");
+    if (new Set(loginWays).size < (loginWays?.length ?? 0)) add("loginWays: a way is named twice");
   }
 
   const byPath = new Map<string, Endpoint[]>();
@@ -188,6 +204,7 @@ export function checkDataset(ds: Dataset): Problem[] {
   }
 
   problems.push(...checkFieldLists(ds));
+  problems.push(...checkHistory(ds, today));
 
   const targets: [string, unknown][] = [
     ...ds.endpoints.map((e): [string, unknown] => [fileOf(e), e]),
@@ -195,6 +212,7 @@ export function checkDataset(ds: Dataset): Problem[] {
     ["sources.yaml", ds.sources],
     ...ds.fields.map((l): [string, unknown] => [ds.fieldFiles?.[l.name] ?? "fields", l]),
     ["left-out.yaml", ds.leftOut],
+    [HISTORY_FILE, ds.history ?? []],
   ];
   for (const [file, value] of targets)
     forEachText(value, "", (text, path) => {

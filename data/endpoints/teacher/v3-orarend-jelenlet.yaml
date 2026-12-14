@@ -4,8 +4,8 @@ host: school
 path: /naplo/V3/Orarend/Jelenlet
 address: confirmed
 quirks:
-  - A weboldal naplózás után ezzel ellenőrzi, hogy minden tanuló jelenléte és késése úgy áll-e a szerveren, ahogy elküldte.
-  - A mulasztás típusa azonosító; a weboldal 1498-at jelenlétnek, 1500-at hiányzásnak vesz, az 1499-et (késés) a kettő közötti következtetésnek.
+  - A Fecnify naplózás után ezzel ellenőrzi, hogy minden tanuló jelenléte és késése úgy áll-e a szerveren, ahogy elküldte.
+  - A mulasztás típusa azonosító; a Fecnify 1498-at jelenlétnek, 1500-at hiányzásnak vesz, az 1499-et (késés) a kettő közötti következtetésnek.
 reviewed: false
 verified: null
 operations:
