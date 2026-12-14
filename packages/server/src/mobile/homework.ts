@@ -71,6 +71,21 @@ export function registerHomeworkAnswerers(
     }
     const range = parseDateRange(call.query, call.clock);
     if ("error" in range) return range.error;
+    const rawTo = getQuery(call.query, "datumIg");
+    if (
+      call.situation === "hosszu-hazi" &&
+      rawTo !== undefined &&
+      rawTo !== "" &&
+      range.from &&
+      range.to.getTime() - range.from.getTime() > 21 * 86_400_000
+    ) {
+      return practiceError(
+        400,
+        "hosszu-hazi",
+        "A házi feladatok időszaka legfeljebb 21 nap lehet.",
+        peopleHeader(call, dataset),
+      );
+    }
     const person = personOf(call, practice);
     const items = buildHomework(person, practice, call.changes);
     const filtered = inRange(items, range.from, range.to, (item) => new Date(item.FeladasDatuma));

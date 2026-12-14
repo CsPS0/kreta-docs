@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { practiceError } from "../answer.ts";
 import type { Answerer, Call } from "../handler.ts";
 import type { Account, Practice } from "../practice.ts";
-import { renderLoginPage, renderLogoutPage } from "./page.ts";
+import { renderLogin200Page, renderLoginPage, renderLogoutPage, renderTwoFactorPage } from "./page.ts";
 
 export const FIXED_KRETA_REDIRECTS = new Set([
   "https://mobil.e-kreta.hu/ellenorzo-student/prod/oauthredirect",
@@ -29,10 +29,16 @@ export type RefreshEntry = {
   scope: string;
 };
 
+export type SessionEntry = {
+  account: Account;
+  pending2fa?: boolean;
+};
+
 export type LoginState = {
-  sessions: Map<string, Account>;
+  sessions: Map<string, SessionEntry>;
   authCodes: Map<string, AuthCodeEntry>;
   refreshTokens: Map<string, RefreshEntry>;
+  refreshedTokens: Set<string>;
 };
 
 export function createLoginState(): LoginState {
@@ -40,6 +46,7 @@ export function createLoginState(): LoginState {
     sessions: new Map(),
     authCodes: new Map(),
     refreshTokens: new Map(),
+    refreshedTokens: new Set(),
   };
 }
 
@@ -166,11 +173,29 @@ export function registerAuthorizeAnswerers(
     }
 
     const sessionId = randomBytes(24).toString("base64url");
-    state.sessions.set(sessionId, account);
-
     let target = safeRelativePath(rawReturnUrl) ?? `${call.base}/`;
     if (call.base && !target.startsWith(`${call.base}/`) && target.startsWith("/connect/authorize/callback")) {
       target = `${call.base}${target}`;
+    }
+
+    if (call.situation === "ketfaktor") {
+      state.sessions.set(sessionId, { account, pending2fa: true });
+      const twoFaUrl = `${call.base}/account/loginwithtwofactor?ReturnUrl=${encodeURIComponent(target)}`;
+      return new Response(null, {
+        status: 302,
+        headers: {
+          Location: twoFaUrl,
+          "Set-Cookie": `gyakorlo_session=${sessionId}; Path=/; HttpOnly; SameSite=Lax`,
+        },
+      });
+    }
+
+    state.sessions.set(sessionId, { account });
+
+    if (call.situation === "belepes-200") {
+      return htmlResponse(renderLogin200Page(target), 200, {
+        "Set-Cookie": `gyakorlo_session=${sessionId}; Path=/; HttpOnly; SameSite=Lax`,
+      });
     }
 
     return new Response(null, {
@@ -182,13 +207,64 @@ export function registerAuthorizeAnswerers(
     });
   });
 
+  map.set("GET idp/account-loginwithtwofactor", (call: Call) => {
+    if (call.situation !== "ketfaktor") {
+      return practiceError(501, "nem-ismert", "A kétfaktoros belépés csak a megfelelő helyzetben érhető el.");
+    }
+    const returnUrl = call.query.get("ReturnUrl") ?? call.query.get("returnUrl") ?? "";
+    const csrf = randomBytes(16).toString("base64url");
+    const html = renderTwoFactorPage({
+      returnUrl,
+      clientId: clientIdFromReturnUrl(returnUrl),
+      csrfToken: csrf,
+      action: `${call.base}/account/loginwithtwofactor`,
+    });
+    return htmlResponse(html, 200, {
+      "Set-Cookie": `__RequestVerificationToken=${csrf}; Path=/; HttpOnly; SameSite=Lax`,
+    });
+  });
+
+  map.set("POST idp/account-loginwithtwofactor", async (call: Call) => {
+    if (call.situation !== "ketfaktor") {
+      return practiceError(501, "nem-ismert", "A kétfaktoros belépés csak a megfelelő helyzetben érhető el.");
+    }
+    const cookies = readCookies(call.request.headers.get("Cookie"));
+    const sessionId = cookies.get("gyakorlo_session");
+    const session = sessionId ? state.sessions.get(sessionId) : undefined;
+    const form = new URLSearchParams(await call.request.text());
+    const rawReturnUrl = form.get("ReturnUrl") ?? call.query.get("ReturnUrl") ?? "";
+    const clientId = form.get("ClientId") ?? clientIdFromReturnUrl(rawReturnUrl);
+    const digits = form.getAll("VerificationValue").join("");
+    const code = digits || (form.get("VerificationCode") ?? "");
+
+    if (!session || code !== "123456") {
+      const csrf = randomBytes(16).toString("base64url");
+      const html = renderTwoFactorPage({
+        returnUrl: rawReturnUrl,
+        clientId,
+        csrfToken: csrf,
+        action: `${call.base}/account/loginwithtwofactor`,
+        error: "Hibás kétfaktoros kód. A gyakorló tesztkód: 123456.",
+      });
+      return htmlResponse(html, 200);
+    }
+
+    session.pending2fa = false;
+    let target = safeRelativePath(rawReturnUrl) ?? `${call.base}/`;
+    if (call.base && !target.startsWith(`${call.base}/`) && target.startsWith("/connect/authorize/callback")) {
+      target = `${call.base}${target}`;
+    }
+    return new Response(null, { status: 302, headers: { Location: target } });
+  });
+
   map.set("GET idp/connect-authorize-callback", (call: Call) => {
     const cookies = readCookies(call.request.headers.get("Cookie"));
     const sessionId = cookies.get("gyakorlo_session");
-    const account = sessionId ? state.sessions.get(sessionId) : undefined;
-    if (!account) {
+    const session = sessionId ? state.sessions.get(sessionId) : undefined;
+    if (!session || session.pending2fa) {
       return practiceError(401, "nincs-munkamenet", "A belépési munkamenet hiányzik vagy lejárt.");
     }
+    const account = session.account;
 
     const redirectUri = call.query.get("redirect_uri");
     if (!redirectUri || !isAllowedRedirectUri(redirectUri)) {
@@ -210,9 +286,10 @@ export function registerAuthorizeAnswerers(
 
     const parsedRedirect = new URL(redirectUri);
     const isFixedKreta = FIXED_KRETA_REDIRECTS.has(`${parsedRedirect.origin}${parsedRedirect.pathname}`);
-    const baseRedirect = isFixedKreta
-      ? `${call.origin}${call.base}${parsedRedirect.pathname}`
-      : redirectUri;
+    const baseRedirect =
+      isFixedKreta && call.situation !== "kozvetlen-atiranyitas"
+        ? `${call.origin}${call.base}${parsedRedirect.pathname}`
+        : redirectUri;
     const location = appendQueryParams(baseRedirect, code, call.query.get("state"));
 
     return new Response(null, { status: 302, headers: { Location: location } });

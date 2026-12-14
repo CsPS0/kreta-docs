@@ -22,12 +22,15 @@ function issueTokenResponse(
   scope: string,
   realNow: Date,
   nonce?: string,
+  isRefresh = false,
 ): Response {
   const refreshToken = randomBytes(24).toString("base64url");
   state.refreshTokens.set(refreshToken, { account, clientId, scope });
+  const accessToken = signToken(account, realNow);
+  if (isRefresh) state.refreshedTokens.add(accessToken);
 
   return jsonAnswer({
-    access_token: signToken(account, realNow),
+    access_token: accessToken,
     refresh_token: refreshToken,
     expires_in: 1800,
     token_type: "Bearer",
@@ -74,6 +77,9 @@ export function registerTokenAnswerers(
     }
 
     if (grantType === "refresh_token") {
+      if (call.situation === "frissites-elutasitva") {
+        return invalidGrant();
+      }
       const token = form.get("refresh_token") ?? "";
       // Synchronously read and delete before any work so concurrent refreshes stay single-use.
       const entry = state.refreshTokens.get(token);
@@ -84,7 +90,7 @@ export function registerTokenAnswerers(
       if (instituteCode !== "" && instituteCode.toLowerCase() !== "gyakorloiskola") {
         return invalidGrant();
       }
-      return issueTokenResponse(state, entry.account, clientId || entry.clientId, entry.scope, now);
+      return issueTokenResponse(state, entry.account, clientId || entry.clientId, entry.scope, now, undefined, true);
     }
 
     if (grantType === "password") {

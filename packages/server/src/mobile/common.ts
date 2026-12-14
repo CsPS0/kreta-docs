@@ -68,11 +68,27 @@ export function parseDateRange(
   return { ...(from ? { from } : {}), to };
 }
 
-/** Looks up the fictional person belonging to the authenticated account. */
+/** Looks up the fictional person belonging to the authenticated account; clears all lists under the ures situation. */
 export function personOf(call: Call, practice: Practice): Person {
   const id = call.account?.person;
   const person = practice.people.find((p) => p.id === id) ?? practice.people[0];
   if (!person) throw new Error("No practice people loaded.");
+  if (call.situation === "ures") {
+    return {
+      ...person,
+      timetable: [],
+      topics: [],
+      grades: [],
+      classAverages: [],
+      absences: [],
+      homework: [],
+      tests: [],
+      notes: [],
+      notices: [],
+      receptions: [],
+      messages: [],
+    };
+  }
   return person;
 }
 

@@ -179,7 +179,7 @@ export function registerStudentAnswerers(
 
   map.set("GET mobile/sajat-osztalycsoportok", (call: Call) => {
     const person = personOf(call, practice);
-    if (person.id === "ede") return jsonAnswer([], 200, peopleHeader(call, dataset));
+    if (person.id === "ede" || call.situation === "ures") return jsonAnswer([], 200, peopleHeader(call, dataset));
     const teacher = practice.calendar.teachers.find((t) => t.name === person.classTeacher);
     return jsonAnswer(
       [
@@ -221,7 +221,7 @@ export function registerStudentAnswerers(
 
   map.set("GET mobile/felhasznalok-alkalmazottak-tanarok-osztalyfonokok", (call: Call) => {
     const person = personOf(call, practice);
-    if (person.id === "ede") return jsonAnswer([], 200, peopleHeader(call, dataset));
+    if (person.id === "ede" || call.situation === "ures") return jsonAnswer([], 200, peopleHeader(call, dataset));
     const teacher = practice.calendar.teachers.find((t) => t.name === person.classTeacher) ?? practice.calendar.teachers[0]!;
     const tUid = String(teacher.id);
     return jsonAnswer(
@@ -270,7 +270,7 @@ export function registerStudentAnswerers(
 
   map.set("GET mobile/documents-digitalisbizonyitvanyok", (call: Call) => {
     const person = personOf(call, practice);
-    if (person.id === "ede") return jsonAnswer([], 200, peopleHeader(call, dataset));
+    if (person.id === "ede" || call.situation === "ures") return jsonAnswer([], 200, peopleHeader(call, dataset));
     return jsonAnswer(
       [
         {

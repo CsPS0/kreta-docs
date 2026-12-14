@@ -15,7 +15,7 @@ export function registerRecipientAnswerers(
 ): void {
   map.set("GET eadmin/kommunikacio-cimezhetotipusok", (call: Call) => {
     const person = personOf(call, practice);
-    if (person.id === "ede") return jsonAnswer([], 200, peopleHeader(call, dataset));
+    if (person.id === "ede" || call.situation === "ures") return jsonAnswer([], 200, peopleHeader(call, dataset));
     return jsonAnswer(
       [
         tipusRow(1, "TANAROK", "Tanárok"),
@@ -61,7 +61,7 @@ export function registerRecipientAnswerers(
 
   const employeesFor = (filterFn: (t: Practice["calendar"]["teachers"][number]) => boolean) => (call: Call) => {
     const person = personOf(call, practice);
-    if (person.id === "ede") return jsonAnswer([], 200, peopleHeader(call, dataset));
+    if (person.id === "ede" || call.situation === "ures") return jsonAnswer([], 200, peopleHeader(call, dataset));
     const list = practice.calendar.teachers.filter(filterFn).map((t) => ({
       kretaAzonosito: t.id,
       nev: t.name,
@@ -83,7 +83,7 @@ export function registerRecipientAnswerers(
 
   const groupsFor = (call: Call) => {
     const person = personOf(call, practice);
-    if (person.id === "ede") return jsonAnswer([], 200, peopleHeader(call, dataset));
+    if (person.id === "ede" || call.situation === "ures") return jsonAnswer([], 200, peopleHeader(call, dataset));
     return jsonAnswer(
       [{ kretaAzonosito: Number(classGroupUid(person, practice)), nev: person.className }],
       200,

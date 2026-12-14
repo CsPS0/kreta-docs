@@ -58,7 +58,7 @@ export function registerSchoolYearAnswerers(
 ): void {
   const answerElements = (call: Call) => {
     const person = personOf(call, practice);
-    if (person.id === "ede") return jsonAnswer([], 200, peopleHeader(call, dataset));
+    if (person.id === "ede" || call.situation === "ures") return jsonAnswer([], 200, peopleHeader(call, dataset));
     return jsonAnswer(schoolYearElements(practice, classGroupUid(person, practice)), 200, peopleHeader(call, dataset));
   };
 
@@ -68,7 +68,7 @@ export function registerSchoolYearAnswerers(
 
   map.set("GET mobile/sajat-intezmenyek-tanevrendje", (call: Call) => {
     const person = personOf(call, practice);
-    if (person.id === "ede") return jsonAnswer([], 200, peopleHeader(call, dataset));
+    if (person.id === "ede" || call.situation === "ures") return jsonAnswer([], 200, peopleHeader(call, dataset));
     const days = schoolYearElements(practice, classGroupUid(person, practice)).map((el) => ({
       Datum: el.Datum,
       Naptipus: el.Naptipus,
@@ -78,7 +78,7 @@ export function registerSchoolYearAnswerers(
 
   const answerWeeks = (call: Call) => {
     const person = personOf(call, practice);
-    if (person.id === "ede") return jsonAnswer([], 200, peopleHeader(call, dataset));
+    if (person.id === "ede" || call.situation === "ures") return jsonAnswer([], 200, peopleHeader(call, dataset));
     return jsonAnswer(weeklySchedules(practice), 200, peopleHeader(call, dataset));
   };
 

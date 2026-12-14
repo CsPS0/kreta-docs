@@ -3,12 +3,13 @@ import { confidenceOf, type Dataset, type Endpoint, type Group, type Operation }
 import { gyakorloHeader, jsonAnswer, practiceError } from "./answer.ts";
 import { createChangesStore, createEmptyChanges, type Changes } from "./changes.ts";
 import { ClockError, clockFor, type Clock } from "./clock.ts";
-import { createLoginAnswerers, readToken, renderOauthRedirectPage } from "./login/index.ts";
+import { createLoginModule, readToken, renderOauthRedirectPage } from "./login/index.ts";
 import { createMessageAnswerers } from "./messages/index.ts";
 import { createMobileAnswerers } from "./mobile/index.ts";
 import { loadPractice, type Account, type Practice } from "./practice.ts";
 import { PrefixError, readPrefixes } from "./prefix.ts";
 import { findOperation } from "./route.ts";
+import { loadSituations, type Situation } from "./situations.ts";
 
 const COVERED_GROUPS = new Set<Group>(["idp", "mobile", "eadmin", "global", "config"]);
 const DEFAULT_ROOM = "alapertelmezett";
@@ -25,6 +26,14 @@ function defaultPractice(): Practice {
   return cachedDefaultPractice;
 }
 
+let cachedDefaultSituations: Situation[] | undefined;
+function defaultSituations(): Situation[] {
+  if (!cachedDefaultSituations) {
+    cachedDefaultSituations = loadSituations(join(import.meta.dir, "..", "..", "..", "data", "practice", "situations.yaml"));
+  }
+  return cachedDefaultSituations;
+}
+
 export type Call = {
   request: Request;
   params: Record<string, string>;
@@ -32,6 +41,7 @@ export type Call = {
   base: string;
   origin: string;
   room: string;
+  situation?: string;
   clock: Clock;
   account?: Account;
   changes: Changes;
@@ -45,9 +55,11 @@ export type Answerer = (call: Call) => Response | Promise<Response>;
 export type PracticeServerOptions = {
   dataset: Dataset;
   practice?: Practice;
+  situations?: Situation[];
   mode: "local" | "hosted";
   log?: (line: string) => void;
   realNow?: () => Date;
+  sleep?: (ms: number) => Promise<void>;
   answerers?: Map<string, Answerer>;
 };
 
@@ -125,10 +137,12 @@ function defaultSampleAnswer(
 
 /** Creates the HTTP request handler for the Kréta practice server. */
 export function createPracticeServer(options: PracticeServerOptions): (request: Request) => Promise<Response> {
-  const { dataset, mode, log, realNow = () => new Date() } = options;
+  const { dataset, mode, log, realNow = () => new Date(), sleep = (ms) => Bun.sleep(ms) } = options;
   const practice = options.practice ?? defaultPractice();
+  const situations = options.situations ?? defaultSituations();
+  const situationIds = new Set(situations.map((s) => s.id));
   const store = createChangesStore();
-  const answerers = createLoginAnswerers(practice, realNow);
+  const { answerers, state: loginState } = createLoginModule(practice, realNow);
   for (const [key, fn] of createMobileAnswerers(practice, dataset)) answerers.set(key, fn);
   for (const [key, fn] of createMessageAnswerers(practice, dataset)) answerers.set(key, fn);
   if (options.answerers) {
@@ -160,6 +174,20 @@ export function createPracticeServer(options: PracticeServerOptions): (request: 
         return finish(practiceError(400, "ervenytelen-ido", err.message));
       }
       throw err;
+    }
+
+    if (prefixes.situation !== undefined && !situationIds.has(prefixes.situation)) {
+      return finish(
+        practiceError(
+          404,
+          "ismeretlen-helyzet",
+          `Ismeretlen helyzet: "${prefixes.situation}". Elérhető helyzetek: ${[...situationIds].join(", ")}`,
+        ),
+      );
+    }
+
+    if (prefixes.situation === "lassu") {
+      await sleep(mode === "hosted" ? 2000 : 5000);
     }
 
     const cleanPath = prefixes.path.replace(/\/+$/, "").toLowerCase() || "/";
@@ -202,9 +230,22 @@ export function createPracticeServer(options: PracticeServerOptions): (request: 
 
     let account: Account | undefined;
     if (endpoint.group === "mobile" || endpoint.group === "eadmin") {
-      const auth = readToken(request.headers.get("Authorization"), realNow(), practice);
+      const authHeader = request.headers.get("Authorization");
+      const auth = readToken(authHeader, realNow(), practice);
       if (typeof auth === "string") {
         return finish(new Response(null, { status: 401 }));
+      }
+      if (prefixes.situation === "lejart-token") {
+        const rawTok = /^Bearer\s+(\S+)$/i.exec(authHeader?.trim() ?? "")?.[1] ?? "";
+        if (!loginState.refreshedTokens.has(rawTok)) {
+          return finish(new Response(null, { status: 401 }));
+        }
+      }
+      if (prefixes.situation === "szerverhiba") {
+        return finish(practiceError(500, "szerverhiba", "Szimulált szerverhiba."));
+      }
+      if (prefixes.situation === "tul-sok-keres") {
+        return finish(practiceError(429, "tul-sok-keres", "Túl sok kérés.", { "Retry-After": "5" }));
       }
       account = auth;
     }
@@ -222,6 +263,7 @@ export function createPracticeServer(options: PracticeServerOptions): (request: 
         base: prefixes.base,
         origin: url.origin,
         room,
+        ...(prefixes.situation ? { situation: prefixes.situation } : {}),
         clock,
         ...(account ? { account } : {}),
         changes,

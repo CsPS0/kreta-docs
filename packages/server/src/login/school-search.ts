@@ -56,8 +56,6 @@ export function registerDiscoveryAndSearchAnswerers(map: Map<string, Answerer>, 
   });
 
   for (const key of [
-    "GET idp/account-loginwithtwofactor",
-    "POST idp/account-loginwithtwofactor",
     "POST idp/account-loginwithrecoverycode",
     "POST idp/account-loginwithtwofactorrecoverycode",
   ]) {

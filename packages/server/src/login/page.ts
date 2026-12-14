@@ -92,3 +92,44 @@ export function renderLogoutPage(): string {
 <p>Kijelentkeztél a gyakorlószerverből.</p>`;
   return pageShell("Gyakorlószerver - Kijelentkezés", body);
 }
+
+/** Renders the two-factor verification page for the ketfaktor situation. */
+export function renderTwoFactorPage(opts: {
+  returnUrl: string;
+  clientId: string;
+  csrfToken: string;
+  action: string;
+  error?: string;
+}): string {
+  const errorBlock = opts.error
+    ? `<div class="validation-summary-errors"><ul><li>${escapeHtml(opts.error)}</li></ul></div>`
+    : "";
+  const body = `<h1>Kétfaktoros hitelesítés</h1>
+<p class="notice">Gyakorlószerver. A kétfaktoros helyzet tesztkódja: <strong>123456</strong>.</p>
+${errorBlock}
+<form method="post" action="${escapeHtml(opts.action)}">
+  <input type="hidden" name="__RequestVerificationToken" value="${escapeHtml(opts.csrfToken)}">
+  <input type="hidden" name="ReturnUrl" value="${escapeHtml(opts.returnUrl)}">
+  <input type="hidden" name="ClientId" value="${escapeHtml(opts.clientId)}">
+  <input type="hidden" name="VerificationType" value="Totp">
+  <input type="hidden" name="IsRecoveryCode" value="False">
+  <input type="hidden" name="PredefinedVerificationValue" value="">
+  <input type="hidden" name="VerificationValue" value="1">
+  <input type="hidden" name="VerificationValue" value="2">
+  <input type="hidden" name="VerificationValue" value="3">
+  <input type="hidden" name="VerificationValue" value="4">
+  <input type="hidden" name="VerificationValue" value="5">
+  <input type="hidden" name="VerificationValue" value="6">
+  <button type="submit">Folytatás a 123456 kóddal</button>
+</form>`;
+  return pageShell("Gyakorlószerver - Kétfaktoros belépés", body);
+}
+
+/** Renders a 200 HTML page with a link to the authorize callback for the belepes-200 situation. */
+export function renderLogin200Page(callbackUrl: string): string {
+  const escaped = escapeHtml(callbackUrl);
+  const body = `<h1>Belépés megerősítése</h1>
+<p>A belépés sikeres. Folytasd az alábbi hivatkozáson:</p>
+<p><a class="btn" href="${escaped}">Tovább a visszahíváshoz</a></p>`;
+  return pageShell("Gyakorlószerver - Folytatás", body);
+}
