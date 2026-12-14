@@ -148,17 +148,17 @@ describe("hand-added entries", () => {
     checkEvidence(d, repoDir, pins, manual).map((p) => p.message).filter((m) => !m.includes("commit"));
 
   test("a line the extractor cannot read is fine when the entry holds", () =>
-    expect(run({ add: [added()], ignore: [] })).toEqual([]));
+    expect(run({ add: [added()], ignore: [], ignoreFiles: [], docFiles: [] })).toEqual([]));
 
   test("without the entry the same line is not evidence", () =>
-    expect(run({ add: [], ignore: [] })).toEqual([expect.stringContaining("does not hold this endpoint")]));
+    expect(run({ add: [], ignore: [], ignoreFiles: [], docFiles: [] })).toEqual([expect.stringContaining("does not hold this endpoint")]));
 
   test("an entry whose line does not hold the path is reported", () =>
-    expect(run({ add: [added({ path: "/ellenorzo/v3/Sajat/Hazifeladatok", line: 1 })], ignore: [] })).toEqual([expect.stringContaining("does not hold this endpoint")]));
+    expect(run({ add: [added({ path: "/ellenorzo/v3/Sajat/Hazifeladatok", line: 1 })], ignore: [], ignoreFiles: [], docFiles: [] })).toEqual([expect.stringContaining("does not hold this endpoint")]));
 
   test("a commented entry with a defined-only state is fine, and a live one is not", () => {
-    expect(run({ add: [added({ commented: true })], ignore: [] }, dataset("defined-only"))).toEqual([]);
-    expect(run({ add: [added()], ignore: [] }, dataset("defined-only"))).toEqual([expect.stringContaining("defined-only but an evidence line is live code")]);
+    expect(run({ add: [added({ commented: true })], ignore: [], ignoreFiles: [], docFiles: [] }, dataset("defined-only"))).toEqual([]);
+    expect(run({ add: [added()], ignore: [], ignoreFiles: [], docFiles: [] }, dataset("defined-only"))).toEqual([expect.stringContaining("defined-only but an evidence line is live code")]);
   });
 
   test("checkManual: an entry with no endpoint or no evidence, and an ignored line that is gone", () => {
@@ -166,6 +166,7 @@ describe("hand-added entries", () => {
     const manual: Manual = {
       add: [added(), added({ line: 1 }), added({ path: "/ellenorzo/v3/Sajat/Other" })],
       ignore: [{ app: "gamma", file: "api.js", line: 1, reason: "r" }, { app: "gamma", file: "api.js", line: 9, reason: "r" }],
+      ignoreFiles: [], docFiles: [],
     };
     const messages = checkManual(d, manual, repoDir).map((p) => p.message);
     expect(messages).toHaveLength(3);

@@ -146,8 +146,6 @@ usage:
     evidence:
       - file: RadirKit/Sources/RadirKit/School/SchoolData.swift
         line: 238
-      - file: web/public/kreta-api/index.html
-        line: 338
   - app: sulihub
     method: unknown
     state: unchecked

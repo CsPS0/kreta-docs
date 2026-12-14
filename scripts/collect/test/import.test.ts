@@ -497,6 +497,24 @@ describe("the hand-kept file", () => {
     expect(again).toMatchObject({ created: 0, extended: 0, unchanged: 1 });
   });
 
+  test("a mock server file is no evidence, and an endpoint only it shows is not created", () => {
+    setup({ repos: [{ slug: "alpha", files: { "mock/server.py": js(`get("${url("/ellenorzo/v3/Sajat/Mock")}")`), "api.js": js(`get("${url("/ellenorzo/v3/Sajat/Real")}")`) } }] });
+    manual("ignoreFiles:\n  - {app: alpha, file: mock/server.py, reason: a fake server}\n");
+    call(research({}));
+    expect(existsSync(join(dataDir, "endpoints", "mobile", "sajat-mock.yaml"))).toBe(false);
+    expect(read("mobile/sajat-real").usage).toHaveLength(1);
+  });
+
+  test("a documentation file gives docs-only evidence when the app has no other line", () => {
+    setup({ repos: [{ slug: "alpha", files: { "web/index.html": js(`<code>${url("/ellenorzo/v3/Sajat/Doc")}</code>`), "api.js": js(`get("${url("/ellenorzo/v3/Sajat/Doc")}")`) } },
+      { slug: "beta", files: { "web/index.html": js(`<code>${url("/ellenorzo/v3/Sajat/Doc")}</code>`) } }] });
+    manual("docFiles:\n  - {app: beta, file: web/index.html, reason: the page describes the API}\n");
+    call(research({}));
+    const usage = read("mobile/sajat-doc").usage;
+    expect(usage.find((u: { app: string }) => u.app === "alpha").state).toBe("unchecked");
+    expect(usage.find((u: { app: string }) => u.app === "beta").state).toBe("docs-only");
+  });
+
   test("an unknown app in the file is refused", () => {
     setup({ repos: [{ slug: "alpha", files: { "api.js": base } }] });
     manual("add:\n  - {app: nope, group: mobile, host: school, path: /x, method: GET, file: api.js, line: 2}\n");

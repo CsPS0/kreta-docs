@@ -24,16 +24,6 @@ usage:
     method: unknown
     state: unchecked
     evidence:
-      - file: manifest.json
-        line: 60
-      - file: manifest.json
-        line: 172
-      - file: manifest_fox.json
-        line: 60
-      - file: manifest_fox.json
-        line: 172
-      - file: settings/index.js
-        line: 61
       - file: tools/createTemplate.js
         line: 23
   - app: folio-extension
@@ -48,24 +38,6 @@ usage:
         line: 803
       - file: global/theme.js
         line: 198
-      - file: manifest.json
-        line: 60
-      - file: manifest.json
-        line: 172
-      - file: manifest_fox.json
-        line: 60
-      - file: manifest_fox.json
-        line: 172
-      - file: settings/index.js
-        line: 61
       - file: tools/createTemplate.js
         line: 23
-  - app: kreta-student-ios-app
-    method: unknown
-    state: unchecked
-    evidence:
-      - file: KretaStudent/App/Networking/KretaEndpoint.swift
-        line: 91
-      - file: KretaStudent/App/Networking/KretaEndpoint.swift
-        line: 113
 sources: []

@@ -2,10 +2,10 @@
   to: [dkt-web/intezmenyek-uzenofalak-privat-tanulok-alkalmazottak]
   reason: The code address is /intezmenyek/uzenofalak/privat/tanulok/alkalmazottak and the import had cut off its first part.
 - from: kretadktapi.e-kreta.hu/dktapi/intezmenyek/tanulok/osztalyok
-  to: [eadmin/kreta-tanulok-osztalyok]
+  to: [eadmin/kreta-tanulok-osztalyok-id]
   reason: The code address is kreta/tanulok/osztalyok on the e-administration API, not a DKT path.
 - from: kretadktapi.e-kreta.hu/dktapi/intezmenyek/tanulok/tanoraicsoportok
-  to: [eadmin/kreta-tanulok-tanoraicsoportok]
+  to: [eadmin/kreta-tanulok-tanoraicsoportok-id]
   reason: The code address is kreta/tanulok/tanoraicsoportok on the e-administration API, not a DKT path.
 - from: kretadktapi.e-kreta.hu/dktapi/intezmenyek/tanulok/uzenetek/regi
   to:

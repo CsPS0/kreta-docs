@@ -20,7 +20,5 @@ usage:
         line: 82
       - file: api-tester/kreta_tester/client.py
         line: 165
-      - file: api-tester/kreta_tester/mock_server.py
-        line: 200
 sources:
   - kreta-student-ios-docs

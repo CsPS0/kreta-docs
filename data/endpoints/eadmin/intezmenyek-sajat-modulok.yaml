@@ -26,10 +26,10 @@ usage:
         line: 16
   - app: kreta-student-ios-app
     method: unknown
-    state: unchecked
+    state: docs-only
     evidence:
-      - file: api-tester/kreta_tester/mock_server.py
-        line: 120
+      - file: api-docs/endpoints.md
+        line: 119
   - app: webkreta
     method: unknown
     state: unchecked

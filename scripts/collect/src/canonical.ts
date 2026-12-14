@@ -136,14 +136,14 @@ export function canonical(raw: string, repo: string): Candidate | null {
   if (/^\/tanulok\//i.test(l)) {
     l = l.replace(/%+$/, "");
     return tanulokGroup(repo) === "teacher"
-      ? done("teacher", "school", `/naplo/v3${l}`, true)
+      ? done("teacher", "school", `/naplo/V3${l}`, true)
       : done("dkt-web", "kretadktapi.e-kreta.hu", `/dktapi/intezmenyek${l}`, true);
   }
 
   if (/^\/naplo\/v\d(\/\{\})?$/i.test(l)) return null;
   if (/^\/naplo\/v/i.test(l)) return done("teacher", "school", l);
   if (/^\/orarend\/(bejelentett|hetirend|jelenlet|oranaplozas|orarendelem)/i.test(l)) {
-    return done("teacher", "school", `/naplo/v3${l}`, true);
+    return done("teacher", "school", `/naplo/V3${l}`, true);
   }
 
   if (!written && /^\/intezmenyek\/(hetirendek|tanevrendje)/i.test(l)) {
@@ -157,7 +157,7 @@ export function canonical(raw: string, repo: string): Candidate | null {
   }
 
   if (/^\/osztalycsoport\//i.test(l) && tanulokGroup(repo) === "teacher") {
-    return done("teacher", "school", `/naplo/v3${l.replace(/%+$/, "")}`, true);
+    return done("teacher", "school", `/naplo/V3${l.replace(/%+$/, "")}`, true);
   }
 
   const apiPrefix = /^\/api\/v1/i.exec(l);
@@ -165,6 +165,10 @@ export function canonical(raw: string, repo: string): Candidate | null {
   if (/^\/(kommunikacio|adatszotarak|dokumentumok|ideiglenesfajlok|kreta\/[a-z]+|ugy|belepteto|uzenet|rendszeruzenetek|status|intezmenyek)(\/|$)/i.test(l2)) {
     const lower = l2.toLowerCase();
     if (["/uzenet", "/kommunikacio", "/dokumentumok", "/dokumentumok/uzenetek", "/intezmenyek"].includes(lower)) return null;
+    // written on the bare host (a slash in front, no /api/v1) it is the root address; relative to an /api/v1 base it is not
+    if (lower === "/ideiglenesfajlok" && !apiPrefix && (/^\//.test(s) || written !== "")) {
+      return done("eadmin", "eugyintezes.e-kreta.hu", "/ideiglenesfajlok");
+    }
     const web = ["/uzenet/", "/rendszeruz", "/intezmenyek/funk"].some((p) => lower.startsWith(p));
     return done(web ? "eadmin-web" : "eadmin", "eugyintezes.e-kreta.hu", `${apiPrefix ? apiPrefix[0] : "/api/v1"}${l2}`, !apiPrefix);
   }

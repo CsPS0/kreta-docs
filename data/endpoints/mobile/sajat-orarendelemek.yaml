@@ -1,7 +1,7 @@
 id: mobile/sajat-orarendelemek
 group: mobile
 host: school
-path: /ellenorzo/V3/Sajat/OrarendElemek
+path: /ellenorzo/v3/sajat/OrarendElemek
 address: confirmed
 quirks: []
 reviewed: false
@@ -112,8 +112,6 @@ usage:
         line: 52
       - file: apple/KretaKit/Sources/KretaKit/Net/KretaAPI.swift
         line: 51
-      - file: apple/KretaKit/Tests/KretaKitTests/SyncEngineTests.swift
-        line: 51
   - app: kreta-plusz
     method: unknown
     state: unchecked
@@ -198,12 +196,8 @@ usage:
     evidence:
       - file: RadirKit/Sources/RadirKit/Timetable/TimetableService.swift
         line: 8
-      - file: RadirKit/Tests/RadirKitTests/TimetableServiceTests.swift
-        line: 15
       - file: marketing/og/og-api.html
         line: 37
-      - file: web/public/kreta-api/index.html
-        line: 287
   - app: rm2-vellum-packages
     method: unknown
     state: unchecked
@@ -212,8 +206,6 @@ usage:
         line: 121
       - file: tinta/backend/app.go
         line: 122
-      - file: tinta/dev/mini-kamu/server.py
-        line: 153
   - app: sulihub
     method: unknown
     state: unchecked

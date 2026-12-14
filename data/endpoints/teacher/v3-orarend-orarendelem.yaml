@@ -1,7 +1,7 @@
 id: teacher/v3-orarend-orarendelem
 group: teacher
 host: school
-path: /naplo/v3/Orarend/OrarendElem
+path: /naplo/V3/Orarend/OrarendElem
 address: assumed
 quirks: []
 reviewed: false

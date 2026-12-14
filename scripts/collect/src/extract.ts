@@ -31,10 +31,34 @@ const EXTENSIONS = [
 ];
 
 const SKIP_DIRS = new Set([
-  ".git", "node_modules", "build", "dist", ".next", "target", "Pods", ".dart_tool", "vendor", "ios-build",
+  ".git", "node_modules", "build", "dist", ".next", "target", "pods", ".dart_tool", "vendor", "ios-build",
   "test", "tests", "__tests__", "spec", "specs", "fixtures",
 ]);
-const TEST_FILE = /(_test\.|\.test\.|\.spec\.)|^test_.*\.py$/;
+/** Test files: test_x.py, tests_x.py, x_test.go, x.test.ts, x.spec.ts (any case), and LoginAttemptTests.swift, FooTest.java. */
+const TEST_FILE = /(_test\.|\.test\.|\.spec\.|^tests?[_.-])/i;
+const TEST_CLASS_FILE = /[a-z0-9]Tests?\.[a-z0-9]+$/;
+
+const CHECK_BEFORE = /(\.(includes|contains|startsWith|endsWith|hasPrefix|hasSuffix|indexOf|test|match|matches|find)\(\s*|\b(contains|hasPrefix|startswith|endswith)\(\s*|refererPath\s*:\s*|referer["'\]\s]*(=>|:|=|,|\()\s*)$/i;
+const REGEX_BEFORE = /\b(RegExp|Regex)\b[^]*$|\bre\.(compile|match|search|findall|sub)\(/;
+const HEADER_AFTER = /^["'`)]*\s*,\s*forHTTPHeaderField:\s*["']Referer["']/i;
+
+/**
+ * An address that is only checked or described, never requested: the argument of includes()/contains(),
+ * a regular expression, a Referer header value, a refererPath value.
+ */
+function isCheck(line: string, start: number, end: number): boolean {
+  const before = line.slice(0, start).replace(/[rRfF$]?["'`]+$/, "");
+  return CHECK_BEFORE.test(before) || REGEX_BEFORE.test(before) || HEADER_AFTER.test(line.slice(end));
+}
+
+const TEST_DIRS = new Set(["test", "tests", "__tests__", "fixtures"]);
+
+/** A path that holds a test: a test folder or a test file, also integration_tests.rs (which the walk keeps, as announced_tests.rs is a real module). */
+export function isTestPath(file: string): boolean {
+  const parts = file.split("/");
+  const name = parts[parts.length - 1]!;
+  return parts.slice(0, -1).some((d) => TEST_DIRS.has(d.toLowerCase())) || TEST_FILE.test(name) || TEST_CLASS_FILE.test(name) || /_tests?\.[a-z0-9]+$/i.test(name);
+}
 
 /** What starts a comment in a file type. */
 type Syntax = {
@@ -261,6 +285,7 @@ export function withoutBase(token: string): string {
 
 /** Finds every Kréta address in a source text. Pure: the file name only sets the comment rules. */
 export function extract(text: string, file: string): Hit[] {
+  if (/(^|\/)manifest[^/]*\.json$/i.test(file)) return []; // URL patterns of a browser extension: permissions, not requests
   const syn = syntaxOf(file);
   const state: State = { block: null, triple: null, backtick: false, doc: false };
   const hits: Hit[] = [];
@@ -275,6 +300,7 @@ export function extract(text: string, file: string): Hit[] {
       const start = tokenStart(line, at);
       const end = tokenEnd(line, start, at + m[0].length);
       covered = end;
+      if (isCheck(line, start, end)) continue;
       const joined = line.slice(start, end).endsWith("/") && /^["'`]\s*\+/.test(line.slice(end)); // "/path/" + id
       hits.push({
         raw: withoutBase(collapseBraces(line.slice(start, end))) + (joined ? "{}" : ""),
@@ -293,8 +319,8 @@ function listFiles(dir: string, rel = ""): string[] {
   for (const entry of readdirSync(join(dir, rel), { withFileTypes: true })) {
     const path = rel === "" ? entry.name : `${rel}/${entry.name}`;
     if (entry.isDirectory()) {
-      if (!SKIP_DIRS.has(entry.name)) found.push(...listFiles(dir, path));
-    } else if (entry.isFile() && EXTENSIONS.some((e) => entry.name.endsWith(e)) && !TEST_FILE.test(entry.name)) {
+      if (!SKIP_DIRS.has(entry.name.toLowerCase())) found.push(...listFiles(dir, path));
+    } else if (entry.isFile() && EXTENSIONS.some((e) => entry.name.endsWith(e)) && !TEST_FILE.test(entry.name) && !TEST_CLASS_FILE.test(entry.name)) {
       found.push(path);
     }
   }

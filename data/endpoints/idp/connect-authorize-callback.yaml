@@ -30,30 +30,16 @@ usage:
     evidence:
       - file: src/account.rs
         line: 249
-      - file: src/endpoints/token.rs
-        line: 39
-  - app: grafit
-    method: unknown
-    state: unchecked
-    evidence:
-      - file: app/src/main/java/hu/grafit/data/KretaApi.kt
-        line: 18
   - app: kreta-api
     method: GET
     state: unchecked
     evidence:
       - file: IDP.cs
         line: 88
-      - file: IDP.cs
-        line: 143
-      - file: IDP.cs
-        line: 155
   - app: kreta-homeassistant
     method: GET
     state: unchecked
     evidence:
-      - file: custom_components/kreta/api/client.py
-        line: 76
       - file: custom_components/kreta/api/client.py
         line: 87
   - app: kreta-ical
@@ -61,41 +47,27 @@ usage:
     state: unchecked
     evidence:
       - file: tests_ical.py
-        line: 40
-      - file: tests_ical.py
         line: 64
-  - app: kreta-ora
-    method: unknown
-    state: unchecked
-    evidence:
-      - file: apple/KretaKit/Tests/KretaKitTests/LoginAttemptTests.swift
-        line: 13
   - app: kreta-recap
     method: GET
     state: unchecked
     evidence:
       - file: src/lib/kreta/api.ts
-        line: 56
-      - file: src/lib/kreta/api.ts
         line: 113
   - app: kreta-student-ios-app
     method: unknown
-    state: unchecked
+    state: docs-only
     evidence:
-      - file: KretaStudent/App/Authentication/OIDCAuthenticator.swift
-        line: 180
-      - file: KretaStudent/Tests/AutoLoginTests.swift
-        line: 71
-      - file: KretaStudent/Tests/AutoLoginTests.swift
-        line: 125
-      - file: KretaStudent/Tests/AutoLoginTests.swift
-        line: 133
+      - file: api-docs/authentication.md
+        line: 48
+      - file: api-docs/authentication.md
+        line: 50
+      - file: api-docs/endpoints.md
+        line: 29
   - app: kreta-tui
     method: GET
     state: unchecked
     evidence:
-      - file: src/api/auth.rs
-        line: 269
       - file: src/api/auth.rs
         line: 272
   - app: kretasync
@@ -118,12 +90,6 @@ usage:
     evidence:
       - file: kreta_utils.py
         line: 136
-  - app: nexus-chat
-    method: unknown
-    state: unchecked
-    evidence:
-      - file: src/lib/kreta/login.ts
-        line: 7
   - app: okos-kreta
     method: GET
     state: unchecked
@@ -135,55 +101,25 @@ usage:
     state: unchecked
     evidence:
       - file: lib/api/client.dart
-        line: 239
-      - file: lib/api/client.dart
         line: 254
-      - file: lib/api/client.dart
-        line: 268
   - app: proxy
     method: GET
     state: unchecked
     evidence:
       - file: src/services/token.ts
-        line: 45
-      - file: src/services/token.ts
         line: 88
   - app: radir
     method: unknown
-    state: unchecked
+    state: docs-only
     evidence:
       - file: web/public/kreta-api/index.html
         line: 151
-  - app: rm2-vellum-packages
-    method: unknown
-    state: unchecked
-    evidence:
-      - file: tinta/dev/mini-kamu/server.py
-        line: 219
-      - file: tinta/dev/mini-kamu/server.py
-        line: 222
-  - app: study-nest
-    method: unknown
-    state: unchecked
-    evidence:
-      - file: lib/services/login.dart
-        line: 72
   - app: sulihub
     method: GET
     state: unchecked
     evidence:
       - file: kreta_api.py
-        line: 43
-      - file: kreta_api.py
         line: 72
-  - app: tinta-naplo
-    method: unknown
-    state: unchecked
-    evidence:
-      - file: lib/core/kreta_auth_config.dart
-        line: 81
-      - file: lib/core/kreta_auth_config.dart
-        line: 115
   - app: uzenofuzet
     method: GET
     state: unchecked

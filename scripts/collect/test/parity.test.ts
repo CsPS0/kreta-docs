@@ -27,13 +27,13 @@ const sizes = (pairs: Iterable<[string, string]>) => {
 
 /** Where the audit round changed the rules: the file upload is on the e-administration host, the login callback is its own endpoint. */
 const MOVED_OUT = ["files files.e-kreta.hu/ideiglenesfajlok"];
-const MOVED_IN = ["eadmin eugyintezes.e-kreta.hu/api/v1/ideiglenesfajlok", "idp idp.e-kreta.hu/connect/authorize/callback"];
+const MOVED_IN = ["eadmin eugyintezes.e-kreta.hu/api/v1/ideiglenesfajlok", "eadmin eugyintezes.e-kreta.hu/ideiglenesfajlok", "idp idp.e-kreta.hu/connect/authorize/callback"];
 /** Addresses the research dropped that the audit round made endpoints (pages an app opens on purpose). */
 const NOW_ENDPOINTS = /faliujsag|home\/logout/i;
 
 test("the group sizes of the research", () =>
   expect(sizes(found.values())).toEqual({
-    idp: 11, mobile: 58, eadmin: 44, "eadmin-web": 7, dkt: 2, "dkt-mobil": 26,
+    idp: 11, mobile: 58, eadmin: 45, "eadmin-web": 7, dkt: 2, "dkt-mobil": 26,
     "dkt-web": 21, teacher: 21, web: 87, global: 9, config: 3, legacy: 24,
   }));
 

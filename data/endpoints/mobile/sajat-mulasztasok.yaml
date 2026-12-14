@@ -160,16 +160,12 @@ usage:
         line: 230
       - file: marketing/og/og-api.html
         line: 38
-      - file: web/public/kreta-api/index.html
-        line: 308
   - app: rm2-vellum-packages
     method: unknown
     state: unchecked
     evidence:
       - file: tinta/backend/app.go
         line: 127
-      - file: tinta/dev/mini-kamu/server.py
-        line: 158
   - app: sulihub
     method: unknown
     state: unchecked

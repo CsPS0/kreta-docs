@@ -132,10 +132,6 @@ usage:
     evidence:
       - file: RadirKit/Sources/RadirKit/Grades/GradesService.swift
         line: 35
-      - file: RadirKit/Tests/RadirKitTests/GradesServiceTests.swift
-        line: 30
-      - file: web/public/kreta-api/index.html
-        line: 277
   - app: tinta
     method: unknown
     state: unchecked

@@ -50,6 +50,8 @@ add:
   - {"app":"ellenorzo","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kreta/alkalmazottak/adminisztrator","method":"GET","file":"src/app/_services/administration.service.ts","line":63,"baseFile":"src/app/_services/administration.service.ts","baseLine":49}
   - {"app":"ellenorzo","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kreta/gondviselok/tanoraicsoport/{}","method":"GET","file":"src/app/_services/administration.service.ts","line":68,"baseFile":"src/app/_services/administration.service.ts","baseLine":49}
   - {"app":"ellenorzo","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kreta/gondviselok/osztaly/{}","method":"GET","file":"src/app/_services/administration.service.ts","line":69,"baseFile":"src/app/_services/administration.service.ts","baseLine":49}
+  - {"app":"ellenorzo","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kreta/tanulok/tanoraicsoportok/{}","method":"GET","file":"src/app/_services/administration.service.ts","line":72,"baseFile":"src/app/_services/administration.service.ts","baseLine":565}
+  - {"app":"ellenorzo","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kreta/tanulok/osztalyok/{}","method":"GET","file":"src/app/_services/administration.service.ts","line":73,"baseFile":"src/app/_services/administration.service.ts","baseLine":565}
   - {"app":"ellenorzo","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/ideiglenesfajlok","method":"POST","file":"src/app/_services/administration.service.ts","line":77,"baseFile":"src/app/_services/administration.service.ts","baseLine":49}
   - {"app":"ellenorzo","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kommunikacio/postaladaelemek/{}","method":"GET","file":"src/app/_services/administration.service.ts","line":247,"baseFile":"src/app/_services/administration.service.ts","baseLine":49}
   - {"app":"ellenorzo","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/ideiglenesfajlok","method":"DELETE","file":"src/app/_services/administration.service.ts","line":755,"baseFile":"src/app/_services/administration.service.ts","baseLine":49}
@@ -250,6 +252,8 @@ add:
   - {"app":"naplo","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kreta/alkalmazottak/adminisztrator","method":"GET","file":"src/app/_services/kreta-eugy.service.ts","line":56,"baseFile":"src/app/_services/kreta-eugy.service.ts","baseLine":41}
   - {"app":"naplo","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kreta/gondviselok/tanoraicsoport/{}","method":"GET","file":"src/app/_services/kreta-eugy.service.ts","line":61,"baseFile":"src/app/_services/kreta-eugy.service.ts","baseLine":41}
   - {"app":"naplo","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kreta/gondviselok/osztaly/{}","method":"GET","file":"src/app/_services/kreta-eugy.service.ts","line":62,"baseFile":"src/app/_services/kreta-eugy.service.ts","baseLine":41}
+  - {"app":"naplo","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kreta/tanulok/tanoraicsoportok/{}","method":"GET","file":"src/app/_services/kreta-eugy.service.ts","line":65,"baseFile":"src/app/_services/kreta-eugy.service.ts","baseLine":470}
+  - {"app":"naplo","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kreta/tanulok/osztalyok/{}","method":"GET","file":"src/app/_services/kreta-eugy.service.ts","line":66,"baseFile":"src/app/_services/kreta-eugy.service.ts","baseLine":470}
   - {"app":"naplo","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/ideiglenesfajlok","method":"POST","file":"src/app/_services/kreta-eugy.service.ts","line":70,"baseFile":"src/app/_services/kreta-eugy.service.ts","baseLine":41}
   - {"app":"naplo","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/dokumentumok/uzenetek/{}","method":"GET","file":"src/app/_services/kreta-eugy.service.ts","line":71,"baseFile":"src/app/_services/kreta-eugy.service.ts","baseLine":41}
   - {"app":"naplo","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/ideiglenesfajlok","method":"DELETE","file":"src/app/_services/kreta-eugy.service.ts","line":554,"baseFile":"src/app/_services/kreta-eugy.service.ts","baseLine":41}
@@ -375,9 +379,16 @@ ignore:
   - {"app":"e-kreta-hun0r-2-0","file":"src/kreta/mobile/endpoints.py","line":326,"reason":"the line is evidence of /ellenorzo/v3/Intezmenyek/TanevRendjeElemek, not of sajat-intezmenyek-tanevrendjeelemek"}
   - {"app":"e-kreta-hun0r-2-0","file":"src/kreta/mobile/endpoints.py","line":370,"reason":"the line is evidence of /ellenorzo/v3/Intezmenyek/Hetirendek/Orarendi, not of sajat-intezmenyek-hetirendek-orarendi"}
   - {"app":"ekreta-rs","file":"src/endpoints/messages.rs","line":63,"reason":"the line is evidence of /api/v1/kommunikacio/postaladaelemek/torolt, not of kommunikacio-postaladaelemek-id"}
+  - {"app":"ekreta-rs","file":"src/endpoints/token.rs","line":39,"reason":"The callback path is only the ReturnUrl value of the login page here; the line is evidence of /Account/Login."}
+  - {"app":"ellenorzo","file":"src/app/_services/administration.service.ts","line":72,"reason":"The code requests the form with the id appended; the extractor reads the map entry without it."}
+  - {"app":"ellenorzo","file":"src/app/_services/administration.service.ts","line":73,"reason":"The code requests the form with the id appended; the extractor reads the map entry without it."}
+  - {"app":"grafit","file":"app/src/main/java/hu/grafit/data/KretaApi.kt","line":18,"reason":"The callback path is only the ReturnUrl value of the login page here; the line is evidence of /Account/Login."}
   - {"app":"kr-ta-api-try","file":"server.js","line":76,"reason":"The callback path is only the ReturnUrl value of the login page here; the line is evidence of /Account/Login."}
+  - {"app":"kreta-homeassistant","file":"custom_components/kreta/api/client.py","line":76,"reason":"The callback path is only the ReturnUrl value of the login page here; the line is evidence of /Account/Login."}
   - {"app":"kreta-ora","file":"android/core/src/main/kotlin/hu/kretaora/core/auth/LoginAttempt.kt","line":96,"reason":"The callback path is only the ReturnUrl value of the login page here; the line is evidence of /Account/Login."}
   - {"app":"kreta-ora","file":"apple/KretaKit/Sources/KretaKit/Auth/LoginAttempt.swift","line":64,"reason":"The callback path is only the ReturnUrl value of the login page here; the line is evidence of /Account/Login."}
+  - {"app":"kreta-recap","file":"src/lib/kreta/api.ts","line":56,"reason":"The callback path is only the ReturnUrl value of the login page here; the line is evidence of /Account/Login."}
+  - {"app":"kreta-student-ios-app","file":"KretaStudent/App/Authentication/OIDCAuthenticator.swift","line":180,"reason":"A comment, not a request."}
   - {"app":"kreta-tui","file":"src/api/client.rs","line":141,"reason":"the line is evidence of /dktapi/intezmenyek/tanulok/oraifeladatok/id/beadas, not of intezmenyek-tanulok-id-id-beadas"}
   - {"app":"kreta-tui","file":"src/api/client.rs","line":145,"reason":"the line is evidence of /dktapi/intezmenyek/tanulok/oraifeladatok/id/fajlok, not of intezmenyek-tanulok-id-id-fajlok"}
   - {"app":"kreta-tui","file":"src/api/client.rs","line":149,"reason":"the line is evidence of /dktapi/intezmenyek/tanulok/oraifeladatok/beadasok/id/fajlok, not of intezmenyek-tanulok-id-beadasok-id-fajlok"}
@@ -390,10 +401,16 @@ ignore:
   - {"app":"kreta-tui","file":"src/app.rs","line":1051,"reason":"the line is evidence of /dktapi/intezmenyek/tanulok/oraifeladatok/id/fajlok/id, not of intezmenyek-tanulok-id-id-fajlok-id"}
   - {"app":"kreta-tui","file":"src/app.rs","line":1052,"reason":"the line is evidence of /dktapi/intezmenyek/tanulok/oraifeladatok/beadasok/id/fajlok/id, not of intezmenyek-tanulok-id-beadasok-id-fajlok-id"}
   - {"app":"kreten-desktop","file":"crates/kreten-core/src/auth.rs","line":66,"reason":"The callback path is only inside the ReturnUrl parameter of the login page here; the line is evidence of /Account/Login."}
+  - {"app":"micr0softstore-kreten","file":"kreta_utils.py","line":136,"reason":"The callback path is only the ReturnUrl value of the login page here; the line is evidence of /Account/Login."}
+  - {"app":"naplo","file":"src/app/_services/kreta-eugy.service.ts","line":65,"reason":"The code requests the form with the id appended; the extractor reads the map entry without it."}
+  - {"app":"naplo","file":"src/app/_services/kreta-eugy.service.ts","line":66,"reason":"The code requests the form with the id appended; the extractor reads the map entry without it."}
   - {"app":"neo-naplo","file":"app/KretaApi.php","line":463,"reason":"the line is evidence of /integration-kretamobile-api/v1/kommunikacio/uzenetek/sajat, not of kommunikacio-uzenetek-sajat"}
   - {"app":"neo-naplo","file":"app/KretaApi.php","line":475,"reason":"the line is evidence of /integration-kretamobile-api/v1/kommunikacio/uzenetek/id, not of kommunikacio-uzenetek-id"}
   - {"app":"neo-naplo","file":"app/KretaApi.php","line":487,"reason":"the line is evidence of /integration-kretamobile-api/v1/dokumentumok/uzenetek/id, not of dokumentumok-uzenetek-id"}
   - {"app":"neo-naplo","file":"app/KretaApi.php","line":499,"reason":"the line is evidence of /integration-kretamobile-api/v1/kommunikacio/uzenetek/olvasott, not of kommunikacio-uzenetek-olvasott"}
+  - {"app":"nexus-chat","file":"src/lib/kreta/login.ts","line":7,"reason":"The callback path is only the ReturnUrl value of the login page here; the line is evidence of /Account/Login."}
+  - {"app":"okos-kreta","file":"custom_components/okos_kreta/api.py","line":208,"reason":"The callback path is only the ReturnUrl value of the login page here; the line is evidence of /Account/Login."}
+  - {"app":"proxy","file":"src/services/token.ts","line":45,"reason":"The callback path is only the ReturnUrl value of the login page here; the line is evidence of /Account/Login."}
   - {"app":"radir","file":"web/public/kreta-api/index.html","line":414,"reason":"The page documents a path with a variable word (homework or classwork); the two real paths are not read from it."}
   - {"app":"radir","file":"web/public/kreta-api/index.html","line":415,"reason":"The page documents a path with a variable word (homework or classwork); the two real paths are not read from it."}
   - {"app":"radir","file":"web/public/kreta-api/index.html","line":416,"reason":"The page documents a path with a variable word (homework or classwork); the two real paths are not read from it."}
@@ -402,3 +419,14 @@ ignore:
   - {"app":"radir","file":"web/public/kreta-api/index.html","line":419,"reason":"The page documents a path with a variable word (homework or classwork); the two real paths are not read from it."}
   - {"app":"radir","file":"web/public/kreta-api/index.html","line":420,"reason":"The page documents a path with a variable word (homework or classwork); the two real paths are not read from it."}
   - {"app":"radir","file":"web/public/kreta-api/index.html","line":427,"reason":"The page documents a path with a variable word (homework or classwork); the two real paths are not read from it."}
+  - {"app":"study-nest","file":"lib/services/login.dart","line":72,"reason":"The callback path is only the ReturnUrl value of the login page here; the line is evidence of /Account/Login."}
+  - {"app":"sulihub","file":"kreta_api.py","line":43,"reason":"The callback path is only the ReturnUrl value of the login page here; the line is evidence of /Account/Login."}
+  - {"app":"tinta","file":"folio_kreta_api/lib/models/justification.dart","line":180,"reason":"A documentation comment, not a request."}
+  - {"app":"tinta","file":"folio_kreta_api/lib/models/justification.dart","line":205,"reason":"A documentation comment, not a request."}
+  - {"app":"tinta-naplo","file":"lib/core/kreta_auth_config.dart","line":81,"reason":"A documentation comment, not a request."}
+  - {"app":"tinta-naplo","file":"lib/core/kreta_auth_config.dart","line":115,"reason":"The callback path is only the ReturnUrl value of the login page here; the line is evidence of /Account/Login."}
+ignoreFiles:
+  - {"app":"kreta-student-ios-app","file":"api-tester/kreta_tester/mock_server.py","reason":"A mock Kreta server for the tester: it shows what the tester fakes, not what the app requests."}
+  - {"app":"rm2-vellum-packages","file":"tinta/dev/mini-kamu/server.py","reason":"A mock Kreta server for development, not a request to the real one."}
+docFiles:
+  - {"app":"radir","file":"web/public/kreta-api/index.html","reason":"A page that documents the API; it describes addresses and does not request them."}

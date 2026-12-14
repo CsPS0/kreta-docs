@@ -1,7 +1,7 @@
 id: idp/account-loginwithtwofactor
 group: idp
 host: idp.e-kreta.hu
-path: /Account/LoginWithTwoFactor
+path: /account/loginwithtwofactor
 address: confirmed
 quirks: []
 reviewed: false
@@ -16,30 +16,6 @@ operations:
     params: []
     errors: []
 usage:
-  - app: firka-extension
-    method: unknown
-    state: unchecked
-    evidence:
-      - file: manifest.json
-        line: 55
-      - file: manifest.json
-        line: 99
-      - file: manifest_fox.json
-        line: 55
-      - file: manifest_fox.json
-        line: 99
-  - app: folio-extension
-    method: unknown
-    state: unchecked
-    evidence:
-      - file: manifest.json
-        line: 55
-      - file: manifest.json
-        line: 99
-      - file: manifest_fox.json
-        line: 55
-      - file: manifest_fox.json
-        line: 99
   - app: kreta-api
     method: unknown
     state: unchecked

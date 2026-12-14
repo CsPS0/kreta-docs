@@ -7,7 +7,7 @@ import {
 import { Document, parse, parseDocument, visit } from "yaml";
 import { z } from "zod";
 import { canonical, type Candidate } from "./canonical.ts";
-import { extract, extractRepo, type Hit } from "./extract.ts";
+import { extract, extractRepo, isTestPath, type Hit } from "./extract.ts";
 import { loadManual } from "./manual.ts";
 import { fetchAll, loadRepos, type RepoEntry } from "./repos.ts";
 
@@ -105,7 +105,7 @@ const DOCS_SOURCES: Record<string, string> = {
   "kreta-student-ios-app": "kreta-student-ios-docs",
 };
 const READ_ON = "2026-12-13";
-const isText = (file: string) => /\.md$/i.test(file);
+const isMarkdown = (file: string) => /\.md$/i.test(file);
 
 type Located = {
   file: string; line: number; commented: boolean; doc: boolean; address: Candidate["address"]; path: string;
@@ -138,7 +138,7 @@ function buildIndex(dir: string, repo: string, skip: Skip): Index {
 /** The walk skips some folders (specs, test); a line the research names there is read from its file. */
 function addNamedLine(index: Index, dir: string, repo: string, file: string, line: number, skip: Skip) {
   const full = join(dir, file);
-  if (!existsSync(full)) return;
+  if (!existsSync(full) || isTestPath(file)) return;
   for (const hit of extract(readFileSync(full, "utf8"), file)) if (hit.line === line) addHit(index, repo, hit, skip);
 }
 
@@ -176,8 +176,12 @@ export function importEndpoints(research: Research, repoDir: string, dataDir: st
   const corrections = loadCorrections(dataDir);
   const manual = loadManual(dataDir);
   const ignored = new Set(manual.ignore.map((i) => `${i.app}\0${i.file}\0${i.line}`));
-  const skipFor = (slug: string): Skip => (file, line) => ignored.has(`${slug}\0${file}\0${line}`);
+  const mocks = new Set(manual.ignoreFiles.map((f) => `${f.app}\0${f.file}`));
+  const docs = new Set(manual.docFiles.map((f) => `${f.app}\0${f.file}`));
+  const isText = (slug: string, file: string) => isMarkdown(file) || docs.has(`${slug}\0${file}`);
+  const skipFor = (slug: string): Skip => (file, line) => ignored.has(`${slug}\0${file}\0${line}`) || mocks.has(`${slug}\0${file}`);
   for (const a of manual.add) if (!bySlug.has(a.app)) throw new DataError([`manual.yaml: unknown app "${a.app}"`]);
+  for (const f of [...manual.ignoreFiles, ...manual.docFiles]) if (!bySlug.has(f.app)) throw new DataError([`manual.yaml: unknown app "${f.app}"`]);
   for (const i of manual.ignore) if (!bySlug.has(i.app)) throw new DataError([`manual.yaml: unknown app "${i.app}"`]);
 
   const summary: ImportSummary = {
@@ -313,10 +317,10 @@ export function importEndpoints(research: Research, repoDir: string, dataDir: st
         sources.add(repo.source);
         continue;
       }
-      if (DOCS_SOURCES[slug] && hits.some((h) => isText(h.file))) sources.add(DOCS_SOURCES[slug]!);
+      if (DOCS_SOURCES[slug] && hits.some((h) => isText(slug, h.file))) sources.add(DOCS_SOURCES[slug]!);
       for (const hit of hits) counted.push({ app: slug, hit });
-      const code = hits.filter((h) => !isText(h.file));
-      const text = hits.filter((h) => isText(h.file));
+      const code = hits.filter((h) => !isText(slug, h.file));
+      const text = hits.filter((h) => isText(slug, h.file));
       const live = code.some((h) => !h.commented);
       let state: Usage["state"];
       let lines: Located[];
@@ -362,7 +366,7 @@ export function importEndpoints(research: Research, repoDir: string, dataDir: st
     usages.sort((a, b) => byCode(a.app, b.app));
 
     const found = counted.filter((x) => !x.hit.manual);
-    const forSpelling = found.some((x) => !isText(x.hit.file)) ? found.filter((x) => !isText(x.hit.file)) : found.length > 0 ? found : counted;
+    const forSpelling = found.some((x) => !isText(x.app, x.hit.file)) ? found.filter((x) => !isText(x.app, x.hit.file)) : found.length > 0 ? found : counted;
     const chosen = spelling(forSpelling);
     const path = chosen?.path ?? splitKey(c.key).path;
     if (chosen?.tie) summary.ties.push({ id: c.id, spellings: chosen.tied });

@@ -23,7 +23,7 @@ const head = (dir: string): string => {
  * the file and the line exist, and that line holds the endpoint. Web pages are only checked for form.
  * Without `pins` the apps of the dataset are used. No network use.
  */
-export function checkEvidence(ds: Dataset, repoDir: string, pins: Pin[] = ds.apps, manual: Manual = { add: [], ignore: [] }): Problem[] {
+export function checkEvidence(ds: Dataset, repoDir: string, pins: Pin[] = ds.apps, manual: Manual = { add: [], ignore: [], ignoreFiles: [], docFiles: [] }): Problem[] {
   const problems: Problem[] = [];
   const pinOf = new Map(pins.map((p) => [p.slug, p]));
   const state = new Map<string, "ok" | "reported">();
@@ -162,6 +162,9 @@ export function checkManual(ds: Dataset, manual: Manual, repoDir: string): Probl
     if (!u?.evidence.some((ev) => "file" in ev && ev.file === a.file && ev.line === a.line)) {
       problems.push({ file: "manual.yaml", message: `${at}: the line is not evidence of ${e.id}` });
     }
+  }
+  for (const f of [...manual.ignoreFiles, ...manual.docFiles]) {
+    if (lineCount(f.app, f.file) === null) problems.push({ file: "manual.yaml", message: `${f.app} ${f.file}: the file does not exist` });
   }
   for (const i of manual.ignore) {
     const n = lineCount(i.app, i.file);

@@ -24,12 +24,6 @@ usage:
     evidence:
       - file: GlobalApi.cs
         line: 17
-  - app: kreta-ical
-    method: unknown
-    state: unchecked
-    evidence:
-      - file: tests_ical.py
-        line: 153
   - app: kreta-js
     method: unknown
     state: unchecked

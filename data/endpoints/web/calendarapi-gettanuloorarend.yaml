@@ -36,8 +36,6 @@ usage:
         line: 97
       - file: api-tester/kreta_tester/client.py
         line: 193
-      - file: api-tester/kreta_tester/mock_server.py
-        line: 136
   - app: neo-naplo
     method: unknown
     state: unchecked

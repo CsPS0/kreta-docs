@@ -73,7 +73,7 @@ test("bare /intezmenyek addresses that belong elsewhere", () => {
 });
 
 test("OsztalyCsoport paths belong to the teacher API in teacher clients only", () => {
-  expect(canonical("OsztalyCsoport/Tanulok/Ertekeles", "blazsmaster/kreta.js")).toMatchObject({ group: "teacher", path: "/naplo/v3/OsztalyCsoport/Tanulok/Ertekeles" });
+  expect(canonical("OsztalyCsoport/Tanulok/Ertekeles", "blazsmaster/kreta.js")).toMatchObject({ group: "teacher", path: "/naplo/V3/OsztalyCsoport/Tanulok/Ertekeles" });
   expect(canonical("OsztalyCsoport/Tanulok/Ertekeles", "x/y")).toBeNull();
 });
 
@@ -99,7 +99,11 @@ test("the login callback is an endpoint of its own", () => {
 test("temporary file uploads belong to the e-administration host", () => {
   expect(canonical("https://eugyintezes.e-kreta.hu/api/v1/ideiglenesfajlok", "x/y"))
     .toMatchObject({ group: "eadmin", host: "eugyintezes.e-kreta.hu", path: "/api/v1/ideiglenesfajlok" });
-  expect(canonical("/ideiglenesfajlok", "x/y")?.group).toBe("eadmin");
+  expect(canonical("/ideiglenesfajlok", "x/y")).toMatchObject({ group: "eadmin", path: "/ideiglenesfajlok" });
+  expect(canonical("https://eugyintezes.e-kreta.hu/ideiglenesfajlok", "x/y")).toMatchObject({ path: "/ideiglenesfajlok", address: "confirmed" });
+  // no slash in front: the word is joined to an /api/v1 base (kreta-js, ellenorzo, naplo)
+  expect(canonical("ideiglenesfajlok", "x/y")).toMatchObject({ path: "/api/v1/ideiglenesfajlok", address: "assumed" });
+  expect(canonical("/api/v1/ideiglenesfajlok", "x/y")).toMatchObject({ path: "/api/v1/ideiglenesfajlok" });
 });
 
 test("school web pages: the notice board, logout and the printout downloads", () => {

@@ -22,8 +22,6 @@ usage:
         line: 173
       - file: api-tester/kreta_tester/client.py
         line: 292
-      - file: api-tester/kreta_tester/mock_server.py
-        line: 141
   - app: webkreta
     method: unknown
     state: unchecked

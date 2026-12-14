@@ -1,7 +1,7 @@
 id: teacher/v3-orarend-bejelentettszamonkeres-id
 group: teacher
 host: school
-path: /naplo/v3/Orarend/BejelentettSzamonkeres/{}
+path: /naplo/V3/Orarend/BejelentettSzamonkeres/{}
 address: assumed
 quirks: []
 reviewed: false

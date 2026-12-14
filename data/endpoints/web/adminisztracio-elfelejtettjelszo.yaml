@@ -18,10 +18,6 @@ usage:
     evidence:
       - file: login/login.js
         line: 98
-      - file: manifest.json
-        line: 63
-      - file: manifest_fox.json
-        line: 63
   - app: folio-extension
     method: unknown
     state: unchecked
@@ -30,8 +26,4 @@ usage:
         line: 202
       - file: login/login.js
         line: 98
-      - file: manifest.json
-        line: 63
-      - file: manifest_fox.json
-        line: 63
 sources: []

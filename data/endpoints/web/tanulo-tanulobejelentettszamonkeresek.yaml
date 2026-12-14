@@ -24,10 +24,4 @@ usage:
     evidence:
       - file: dashboard/dashboard.js
         line: 767
-  - app: kreta-student-ios-app
-    method: unknown
-    state: unchecked
-    evidence:
-      - file: KretaStudent/App/Networking/KretaEndpoint.swift
-        line: 165
 sources: []

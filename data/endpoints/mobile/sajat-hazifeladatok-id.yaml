@@ -65,10 +65,6 @@ usage:
     evidence:
       - file: RadirKit/Sources/RadirKit/School/SchoolData.swift
         line: 247
-      - file: RadirKit/Tests/RadirKitTests/SchoolDataTests.swift
-        line: 60
-      - file: web/public/kreta-api/index.html
-        line: 332
   - app: tinta-naplo
     method: unknown
     state: docs-only

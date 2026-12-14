@@ -1,7 +1,7 @@
 id: teacher/v3-osztalycsoport-tanulok-ertekeles
 group: teacher
 host: school
-path: /naplo/v3/OsztalyCsoport/Tanulok/Ertekeles
+path: /naplo/V3/OsztalyCsoport/Tanulok/Ertekeles
 address: assumed
 quirks: []
 reviewed: false

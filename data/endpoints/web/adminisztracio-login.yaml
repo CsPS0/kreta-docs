@@ -17,8 +17,6 @@ usage:
     state: unchecked
     evidence:
       - file: resources/views/skeleton.blade.php
-        line: 7
-      - file: resources/views/skeleton.blade.php
         line: 15
   - app: novynaplo
     method: unknown

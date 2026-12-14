@@ -2,7 +2,7 @@ id: eadmin/kommunikacio-uzenetek
 group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/kommunikacio/uzenetek
-address: confirmed
+address: assumed
 quirks: []
 reviewed: false
 verified: null
@@ -18,10 +18,6 @@ usage:
     evidence:
       - file: refilc_kreta_api/lib/client/api.dart
         line: 129
-      - file: refilc_kreta_api/lib/client/client.dart
-        line: 156
-      - file: refilc_kreta_api/lib/client/client.dart
-        line: 221
   - app: bru02-kreten
     method: unknown
     state: unchecked
@@ -40,10 +36,6 @@ usage:
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 149
-      - file: folio_kreta_api/lib/client/client.dart
-        line: 172
-      - file: folio_kreta_api/lib/client/client.dart
-        line: 353
   - app: kreta-api
     method: unknown
     state: unchecked
@@ -82,18 +74,12 @@ usage:
     evidence:
       - file: RadirKit/Sources/RadirKit/Messaging/Messaging.swift
         line: 171
-      - file: RadirKit/Tests/RadirKitTests/MessagingTests.swift
-        line: 55
-      - file: web/public/kreta-api/index.html
-        line: 377
   - app: tinta
     method: unknown
     state: unchecked
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 219
-      - file: folio_kreta_api/lib/client/client.dart
-        line: 244
 sources:
   - ekreta-docs-v3
   - nzx

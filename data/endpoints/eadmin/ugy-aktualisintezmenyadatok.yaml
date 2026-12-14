@@ -30,8 +30,6 @@ usage:
     evidence:
       - file: api-tester/kreta_tester/client.py
         line: 357
-      - file: api-tester/kreta_tester/mock_server.py
-        line: 108
   - app: naplo
     method: GET
     state: unchecked

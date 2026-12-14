@@ -48,30 +48,6 @@ usage:
     evidence:
       - file: firka_common/lib/core/consts.dart
         line: 61
-  - app: firka-extension
-    method: unknown
-    state: unchecked
-    evidence:
-      - file: manifest.json
-        line: 53
-      - file: manifest.json
-        line: 87
-      - file: manifest_fox.json
-        line: 53
-      - file: manifest_fox.json
-        line: 87
-  - app: folio-extension
-    method: unknown
-    state: unchecked
-    evidence:
-      - file: manifest.json
-        line: 53
-      - file: manifest.json
-        line: 87
-      - file: manifest_fox.json
-        line: 53
-      - file: manifest_fox.json
-        line: 87
   - app: grafit
     method: unknown
     state: unchecked
@@ -116,14 +92,6 @@ usage:
         line: 54
       - file: custom_components/kreta/api/client.py
         line: 88
-  - app: kreta-ical
-    method: unknown
-    state: unchecked
-    evidence:
-      - file: tests_ical.py
-        line: 33
-      - file: tests_ical.py
-        line: 54
   - app: kreta-ora
     method: GET
     state: unchecked
@@ -132,8 +100,6 @@ usage:
         line: 103
       - file: apple/KretaKit/Sources/KretaKit/Auth/LoginAttempt.swift
         line: 67
-      - file: apple/KretaKit/Tests/KretaKitTests/LoginAttemptTests.swift
-        line: 107
   - app: kreta-recap
     method: unknown
     state: unchecked
@@ -150,8 +116,6 @@ usage:
         line: 83
       - file: KretaStudent/App/Authentication/OIDCAuthenticator.swift
         line: 151
-      - file: KretaStudent/Tests/AutoLoginTests.swift
-        line: 52
   - app: kreta-tui
     method: POST
     state: unchecked
@@ -220,7 +184,7 @@ usage:
         line: 62
   - app: radir
     method: unknown
-    state: unchecked
+    state: docs-only
     evidence:
       - file: web/public/kreta-api/index.html
         line: 150

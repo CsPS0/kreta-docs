@@ -102,12 +102,6 @@ usage:
     evidence:
       - file: custom_components/kreta/api/client.py
         line: 276
-  - app: kreta-ical
-    method: unknown
-    state: unchecked
-    evidence:
-      - file: tests_ical.py
-        line: 136
   - app: kreta-js
     method: unknown
     state: unchecked
@@ -174,16 +168,12 @@ usage:
     evidence:
       - file: RadirKit/Sources/RadirKit/School/SchoolData.swift
         line: 234
-      - file: web/public/kreta-api/index.html
-        line: 325
   - app: rm2-vellum-packages
     method: unknown
     state: unchecked
     evidence:
       - file: tinta/backend/app.go
         line: 125
-      - file: tinta/dev/mini-kamu/server.py
-        line: 156
   - app: sulihub
     method: unknown
     state: unchecked

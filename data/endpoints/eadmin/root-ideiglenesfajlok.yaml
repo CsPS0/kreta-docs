@@ -30,10 +30,17 @@ usage:
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 158
+  - app: novynaplo
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: lib/API/apiEndpoints.dart
+        line: 66
   - app: tinta
     method: POST
     state: unchecked
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 228
-sources: []
+sources:
+  - ekreta-docs-v3

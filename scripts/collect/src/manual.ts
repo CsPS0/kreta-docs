@@ -28,19 +28,31 @@ export const IgnoreSchema = z.strictObject({
   reason: z.string(),
 });
 
+/** A whole file of an app: a mock or fake server (ignoreFiles) or a page that documents addresses (docFiles). */
+export const FileRuleSchema = z.strictObject({
+  app: z.string(),
+  file: z.string(),
+  reason: z.string(),
+});
+
 export const ManualSchema = z.strictObject({
   add: z.array(AddSchema).default([]),
   ignore: z.array(IgnoreSchema).default([]),
+  /** Mock or fake servers: no evidence that the app requests anything. */
+  ignoreFiles: z.array(FileRuleSchema).default([]),
+  /** Files that only describe addresses: their lines count as documentation, like a .md file. */
+  docFiles: z.array(FileRuleSchema).default([]),
 });
 
 export type Add = z.infer<typeof AddSchema>;
 export type Ignore = z.infer<typeof IgnoreSchema>;
+export type FileRule = z.infer<typeof FileRuleSchema>;
 export type Manual = z.infer<typeof ManualSchema>;
 
 /** data/manual.yaml; a missing file means nothing. The loader of the dataset ignores it. */
 export function loadManual(dataDir: string): Manual {
   const file = join(dataDir, "manual.yaml");
-  if (!existsSync(file)) return { add: [], ignore: [] };
+  if (!existsSync(file)) return { add: [], ignore: [], ignoreFiles: [], docFiles: [] };
   const result = ManualSchema.safeParse(parse(readFileSync(file, "utf8")) ?? {});
   if (!result.success) throw new DataError(result.error.issues.map((i) => `manual.yaml: ${i.path.join(".")}: ${i.message}`));
   return result.data;

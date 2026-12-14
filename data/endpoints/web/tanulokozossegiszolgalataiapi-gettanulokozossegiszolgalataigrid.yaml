@@ -26,10 +26,12 @@ usage:
         line: 439
   - app: kreta-student-ios-app
     method: unknown
-    state: unchecked
+    state: docs-only
     evidence:
-      - file: api-tester/kreta_tester/mock_server.py
-        line: 152
+      - file: api-docs/endpoints.md
+        line: 102
+      - file: api-docs/feature-coverage.md
+        line: 18
   - app: naplo
     method: unknown
     state: unchecked

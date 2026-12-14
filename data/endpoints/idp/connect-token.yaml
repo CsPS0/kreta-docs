@@ -140,14 +140,6 @@ usage:
     evidence:
       - file: custom_components/kreta/api/client.py
         line: 85
-  - app: kreta-ical
-    method: unknown
-    state: unchecked
-    evidence:
-      - file: tests_ical.py
-        line: 75
-      - file: tests_ical.py
-        line: 92
   - app: kreta-js
     method: unknown
     state: unchecked
@@ -168,10 +160,6 @@ usage:
         line: 3
       - file: apple/KretaKit/Sources/KretaKit/Net/KretaAPI.swift
         line: 70
-      - file: apple/KretaKit/Tests/KretaKitTests/AuthServiceTests.swift
-        line: 47
-      - file: apple/KretaKit/Tests/KretaKitTests/Support.swift
-        line: 50
   - app: kreta-plusz
     method: unknown
     state: unchecked
@@ -298,20 +286,8 @@ usage:
     evidence:
       - file: RadirKit/Sources/RadirKit/Kreta/AuthClient.swift
         line: 51
-      - file: RadirKit/Tests/RadirKitTests/AuthClientTests.swift
-        line: 14
-      - file: RadirKit/Tests/RadirKitTests/KretaSessionTests.swift
-        line: 33
-      - file: RadirKit/Tests/RadirKitTests/KretaSessionTests.swift
-        line: 57
       - file: marketing/og/og-api.html
         line: 35
-      - file: web/public/kreta-api/index.html
-        line: 156
-      - file: web/public/kreta-api/index.html
-        line: 169
-      - file: web/public/kreta-api/index.html
-        line: 200
   - app: rm2-vellum-packages
     method: unknown
     state: unchecked
@@ -320,8 +296,6 @@ usage:
         line: 113
       - file: tinta/backend/login.go
         line: 140
-      - file: tinta/dev/mini-kamu/server.py
-        line: 251
   - app: study-nest
     method: unknown
     state: unchecked

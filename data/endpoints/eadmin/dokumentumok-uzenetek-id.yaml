@@ -83,8 +83,6 @@ usage:
     evidence:
       - file: RadirKit/Sources/RadirKit/Messaging/Messaging.swift
         line: 136
-      - file: web/public/kreta-api/index.html
-        line: 367
   - app: sulihub
     method: unknown
     state: unchecked

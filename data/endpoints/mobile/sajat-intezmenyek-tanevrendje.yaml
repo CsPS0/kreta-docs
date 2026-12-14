@@ -18,6 +18,4 @@ usage:
     evidence:
       - file: tinta/backend/app.go
         line: 135
-      - file: tinta/dev/mini-kamu/server.py
-        line: 159
 sources: []

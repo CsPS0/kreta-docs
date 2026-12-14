@@ -14,10 +14,12 @@ operations:
 usage:
   - app: kreta-student-ios-app
     method: unknown
-    state: unchecked
+    state: docs-only
     evidence:
-      - file: api-tester/kreta_tester/mock_server.py
-        line: 152
+      - file: api-docs/endpoints.md
+        line: 89
+      - file: api-docs/feature-coverage.md
+        line: 14
   - app: webkreta
     method: unknown
     state: unchecked

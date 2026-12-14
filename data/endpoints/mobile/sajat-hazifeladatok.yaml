@@ -1,7 +1,7 @@
 id: mobile/sajat-hazifeladatok
 group: mobile
 host: school
-path: /ellenorzo/V3/Sajat/HaziFeladatok
+path: /ellenorzo/v3/sajat/HaziFeladatok
 address: confirmed
 quirks: []
 reviewed: false
@@ -172,20 +172,14 @@ usage:
     evidence:
       - file: RadirKit/Sources/RadirKit/School/SchoolData.swift
         line: 244
-      - file: RadirKit/Tests/RadirKitTests/SchoolDataTests.swift
-        line: 59
       - file: marketing/og/og-api.html
         line: 39
-      - file: web/public/kreta-api/index.html
-        line: 331
   - app: rm2-vellum-packages
     method: unknown
     state: unchecked
     evidence:
       - file: tinta/backend/app.go
         line: 124
-      - file: tinta/dev/mini-kamu/server.py
-        line: 155
   - app: sulihub
     method: unknown
     state: unchecked

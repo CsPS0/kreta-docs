@@ -66,8 +66,6 @@ usage:
     evidence:
       - file: RadirKit/Sources/RadirKit/Messaging/Messaging.swift
         line: 125
-      - file: RadirKit/Tests/RadirKitTests/MessagingTests.swift
-        line: 32
   - app: tinta
     method: GET
     state: unchecked

@@ -20,8 +20,6 @@ usage:
         line: 86
       - file: api-tester/kreta_tester/client.py
         line: 174
-      - file: api-tester/kreta_tester/mock_server.py
-        line: 204
   - app: novynaplo
     method: GET
     state: defined-only

@@ -28,8 +28,6 @@ usage:
         line: 78
       - file: api-tester/kreta_tester/client.py
         line: 156
-      - file: api-tester/kreta_tester/mock_server.py
-        line: 196
   - app: naplo
     method: unknown
     state: unchecked

@@ -58,8 +58,6 @@ usage:
     evidence:
       - file: tinta/backend/app.go
         line: 126
-      - file: tinta/dev/mini-kamu/server.py
-        line: 157
   - app: tinta
     method: unknown
     state: unchecked

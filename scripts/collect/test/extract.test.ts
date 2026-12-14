@@ -1,5 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import { extract } from "../src/extract.ts";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { extract, extractRepo, isTestPath } from "../src/extract.ts";
 
 const commentedOf = (text: string, file: string) => extract(text, file).map((h) => h.commented);
 
@@ -127,4 +130,61 @@ describe("documentation comments", () => {
     expect(doc("# /ellenorzo/v3/sajat/A", "a.py")).toEqual([[true, false]]);
   });
   test("code is neither", () => expect(doc('get("/ellenorzo/v3/sajat/A")', "a.ts")).toEqual([[false, false]]));
+});
+
+describe("test files and folders are skipped, whatever the case", () => {
+  const dir = mkdtempSync(join(tmpdir(), "collect-walk-"));
+  const line = 'get("https://klik.e-kreta.hu/ellenorzo/v3/sajat/Foo");\n';
+  const put = (rel: string) => {
+    mkdirSync(dirname(join(dir, rel)), { recursive: true });
+    writeFileSync(join(dir, rel), line);
+  };
+  for (const rel of [
+    "src/api.ts", "latest.js", "Tests/A.swift", "KretaStudent/Tests/B.swift", "Sources/LoginAttemptTests.swift",
+    "Sources/FooTest.java", "announced_tests.rs", "tests_ical.py", "test_x.py", "x_test.go", "x.test.ts", "x.spec.ts", "Test/C.kt", "__tests__/d.js",
+  ]) put(rel);
+  test("only real source files are read", () => {
+    const files = [...new Set(extractRepo(dir).map((h) => h.file))].sort();
+    rmSync(dir, { recursive: true, force: true });
+    expect(files).toEqual(["announced_tests.rs", "latest.js", "src/api.ts"]);
+  });
+});
+
+describe("addresses that are only checked or described are no hits", () => {
+  const raws = (line: string, file = "a.ts") => extract(line + "\n", file).map((h) => h.raw);
+  const X = "/Intezmeny/Faliujsag";
+
+  test("includes, contains, startsWith and hasPrefix checks", () => {
+    expect(raws(`if (window.location.href.includes("${X}")) {`)).toEqual([]);
+    expect(raws(`if (url.contains('kommunikacio/uzenetek')) {`, "a.dart")).toEqual([]);
+    expect(raws(`if (location.Contains("/connect/authorize/callback", StringComparison.OrdinalIgnoreCase))`, "a.cs")).toEqual([]);
+    expect(raws(`path.contains("/adminisztracio/belepeskezelo") ||`, "a.swift")).toEqual([]);
+    expect(raws(`#expect(x.hasPrefix("/connect/authorize/callback?"))`, "a.swift")).toEqual([]);
+  });
+
+  test("a regular expression", () => {
+    expect(raws(`final m = RegExp(r'href="(/connect/authorize/callback[^"]+)"').firstMatch(html);`, "a.dart")).toEqual([]);
+    expect(raws(`Match m = Regex.Match(html, "href=\\"([^\\"]*connect/authorize/callback[^\\"]*)\\"");`, "a.cs")).toEqual([]);
+  });
+
+  test("a Referer value or a refererPath value, but not the request next to it", () => {
+    expect(raws(`'Referer' => 'https://klik.e-kreta.hu/Adminisztracio/Login',`, "a.php")).toEqual([]);
+    expect(raws(`r.setValue("\\(origin)${X}", forHTTPHeaderField: "Referer")`, "a.swift")).toEqual([]);
+    expect(raws(`KretaEndpoint(path: "/Home/EUgyUzenetekRecheck", refererPath: "${X}")`, "a.swift")).toEqual(["/Home/EUgyUzenetekRecheck"]);
+  });
+
+  test("a request that only has a check elsewhere on the line is kept", () =>
+    expect(raws(`const r = await get("${X}"); if (r.url.includes("x")) {}`)).toEqual([X]));
+
+  test("the URL patterns of a manifest, also manifest_fox.json, are no hits", () => {
+    expect(raws(`"https://*.e-kreta.hu/Adminisztracio/Profil*",`, "ext/manifest_fox.json")).toEqual([]);
+  });
+
+  test("the URL patterns of a manifest are no hits", () =>
+    expect(raws(`"https://*.e-kreta.hu/Adminisztracio/Profil*",`, "ext/manifest.json")).toEqual([]));
+});
+
+test("isTestPath knows test folders and test files in any case", () => {
+  for (const f of ["Tests/A.swift", "a/Tests/B.swift", "tests_ical.py", "crates/x/integration_tests.rs", "kreta_cli_test.py", "LoginAttemptTests.swift"]) expect(isTestPath(f)).toBe(true);
+  for (const f of ["src/api.ts", "src/endpoints/announced_tests.rs".replace("_tests", "_latest"), "latest.js"]) expect(isTestPath(f)).toBe(false);
 });

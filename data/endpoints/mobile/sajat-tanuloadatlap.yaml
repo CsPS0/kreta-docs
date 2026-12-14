@@ -176,18 +176,12 @@ usage:
     evidence:
       - file: RadirKit/Sources/RadirKit/Kreta/KretaConstants.swift
         line: 16
-      - file: RadirKit/Tests/RadirKitTests/KretaSessionTests.swift
-        line: 12
-      - file: web/public/kreta-api/index.html
-        line: 238
   - app: rm2-vellum-packages
     method: unknown
     state: unchecked
     evidence:
       - file: tinta/backend/app.go
         line: 120
-      - file: tinta/dev/mini-kamu/server.py
-        line: 152
   - app: study-nest
     method: unknown
     state: unchecked

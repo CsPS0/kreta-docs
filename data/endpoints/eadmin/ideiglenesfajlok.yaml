@@ -16,18 +16,6 @@ operations:
     params: []
     errors: []
 usage:
-  - app: app-legacy
-    method: unknown
-    state: unchecked
-    evidence:
-      - file: refilc_kreta_api/lib/client/api.dart
-        line: 138
-  - app: bru02-kreten
-    method: unknown
-    state: unchecked
-    evidence:
-      - file: lib/client/api.dart
-        line: 76
   - app: ellenorzo
     method: unknown
     state: unchecked
@@ -36,12 +24,6 @@ usage:
         line: 77
       - file: src/app/_services/administration.service.ts
         line: 755
-  - app: folio
-    method: unknown
-    state: unchecked
-    evidence:
-      - file: folio_kreta_api/lib/client/api.dart
-        line: 158
   - app: kreta-api
     method: POST
     state: unchecked
@@ -62,23 +44,10 @@ usage:
         line: 70
       - file: src/app/_services/kreta-eugy.service.ts
         line: 554
-  - app: novynaplo
-    method: unknown
-    state: unchecked
-    evidence:
-      - file: lib/API/apiEndpoints.dart
-        line: 66
   - app: tinta
     method: POST
     state: unchecked
     evidence:
       - file: folio_kreta_api/lib/client/api.dart
         line: 141
-      - file: folio_kreta_api/lib/client/api.dart
-        line: 228
-      - file: folio_kreta_api/lib/models/justification.dart
-        line: 180
-      - file: folio_kreta_api/lib/models/justification.dart
-        line: 205
-sources:
-  - ekreta-docs-v3
+sources: []

@@ -1,25 +1,28 @@
-id: eadmin/kreta-tanulok-osztalyok
+id: eadmin/kreta-tanulok-osztalyok-id
 group: eadmin
 host: eugyintezes.e-kreta.hu
-path: /api/v1/kreta/tanulok/osztalyok
-address: assumed
+path: /api/v1/kreta/tanulok/osztalyok/{}
+address: confirmed
 quirks: []
 reviewed: false
 verified: null
 operations:
-  - method: unknown
+  - method: GET
     effect: unknown
-    params: []
+    params:
+      - name: id
+        in: path
+        required: true
     errors: []
 usage:
   - app: ellenorzo
-    method: unknown
+    method: GET
     state: unchecked
     evidence:
       - file: src/app/_services/administration.service.ts
         line: 73
   - app: naplo
-    method: unknown
+    method: GET
     state: unchecked
     evidence:
       - file: src/app/_services/kreta-eugy.service.ts

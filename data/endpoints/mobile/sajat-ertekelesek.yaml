@@ -184,20 +184,14 @@ usage:
     evidence:
       - file: RadirKit/Sources/RadirKit/Grades/GradesService.swift
         line: 9
-      - file: RadirKit/Tests/RadirKitTests/GradesServiceTests.swift
-        line: 29
       - file: marketing/og/og-api.html
         line: 36
-      - file: web/public/kreta-api/index.html
-        line: 253
   - app: rm2-vellum-packages
     method: unknown
     state: unchecked
     evidence:
       - file: tinta/backend/app.go
         line: 123
-      - file: tinta/dev/mini-kamu/server.py
-        line: 154
   - app: study-nest
     method: unknown
     state: unchecked

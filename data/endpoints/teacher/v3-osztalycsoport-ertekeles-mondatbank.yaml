@@ -1,7 +1,7 @@
 id: teacher/v3-osztalycsoport-ertekeles-mondatbank
 group: teacher
 host: school
-path: /naplo/v3/OsztalyCsoport/Ertekeles/Mondatbank
+path: /naplo/V3/OsztalyCsoport/Ertekeles/Mondatbank
 address: assumed
 quirks: []
 reviewed: false

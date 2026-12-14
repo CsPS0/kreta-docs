@@ -1,7 +1,7 @@
 id: mobile/sajat-faliujsagelemek
 group: mobile
 host: school
-path: /ellenorzo/V3/Sajat/FaliujsagElemek
+path: /ellenorzo/v3/sajat/FaliujsagElemek
 address: confirmed
 quirks: []
 reviewed: false
@@ -116,8 +116,6 @@ usage:
     evidence:
       - file: RadirKit/Sources/RadirKit/Messaging/Messaging.swift
         line: 205
-      - file: web/public/kreta-api/index.html
-        line: 344
   - app: tinta
     method: unknown
     state: unchecked

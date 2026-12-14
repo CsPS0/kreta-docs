@@ -68,7 +68,7 @@ usage:
         line: 153
   - app: radir
     method: unknown
-    state: unchecked
+    state: docs-only
     evidence:
       - file: web/public/kreta-api/index.html
         line: 351

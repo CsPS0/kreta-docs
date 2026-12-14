@@ -121,10 +121,6 @@ usage:
         line: 125
       - file: RadirKit/Sources/RadirKit/Messaging/Messaging.swift
         line: 132
-      - file: web/public/kreta-api/index.html
-        line: 361
-      - file: web/public/kreta-api/index.html
-        line: 364
   - app: sulihub
     method: unknown
     state: unchecked

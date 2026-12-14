@@ -1,7 +1,7 @@
 id: teacher/v3-orarend-jelenlet
 group: teacher
 host: school
-path: /naplo/v3/Orarend/Jelenlet
+path: /naplo/V3/Orarend/Jelenlet
 address: assumed
 quirks: []
 reviewed: false

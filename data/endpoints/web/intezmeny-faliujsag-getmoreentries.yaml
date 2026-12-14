@@ -34,8 +34,6 @@ usage:
         line: 213
       - file: api-tester/kreta_tester/client.py
         line: 327
-      - file: api-tester/kreta_tester/mock_server.py
-        line: 144
   - app: webkreta
     method: GET
     state: unchecked

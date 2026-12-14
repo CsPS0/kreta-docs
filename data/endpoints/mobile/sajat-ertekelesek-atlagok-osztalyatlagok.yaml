@@ -2,7 +2,7 @@ id: mobile/sajat-ertekelesek-atlagok-osztalyatlagok
 group: mobile
 host: school
 path: /ellenorzo/v3/sajat/Ertekelesek/Atlagok/OsztalyAtlagok
-address: confirmed
+address: assumed
 quirks: []
 reviewed: false
 verified: null
@@ -112,10 +112,6 @@ usage:
     evidence:
       - file: RadirKit/Sources/RadirKit/Grades/GradesService.swift
         line: 38
-      - file: RadirKit/Tests/RadirKitTests/GradesServiceTests.swift
-        line: 31
-      - file: web/public/kreta-api/index.html
-        line: 279
   - app: tinta
     method: unknown
     state: unchecked
