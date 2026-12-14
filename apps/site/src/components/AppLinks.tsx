@@ -7,15 +7,17 @@ export const AppLinks = ({ apps }: { apps: readonly App[] }) =>
   apps.map(({ slug, name }, i) => (
     <Fragment key={slug}>
       {i > 0 && ", "}
-      <Link href={`/alkalmazasok/${slug}`} prefetch={false}>{name}</Link>
+      <Link href={`/alkalmazasok/${slug}`} prefetch={false} className="max-sm:inline-flex max-sm:min-h-touch max-sm:items-center">{name}</Link>
     </Fragment>
   ));
 
 /** The same as a list of its own, with names that are easy to hit on a phone. */
 export const AppLinkList = ({ apps }: { apps: readonly App[] }) => (
-  <div className="mt-1 flex max-w-[68ch] flex-wrap gap-x-5">
+  <ul className="mt-1! flex max-w-[68ch]! list-none! flex-wrap gap-x-5 space-y-0! pl-0!">
     {apps.map(({ slug, name }) => (
-      <Link key={slug} href={`/alkalmazasok/${slug}`} prefetch={false} className="inline-flex min-h-touch items-center sm:min-h-8">{name}</Link>
+      <li key={slug}>
+        <Link href={`/alkalmazasok/${slug}`} prefetch={false} className="inline-flex min-h-touch items-center sm:min-h-8">{name}</Link>
+      </li>
     ))}
-  </div>
+  </ul>
 );

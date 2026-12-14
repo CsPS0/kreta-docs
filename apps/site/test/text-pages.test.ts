@@ -58,12 +58,16 @@ describe("/bejelentkezes", () => {
   });
 
   test("leaves captcha and two-factor to the user", () => {
-    expect(text).toContain("Ezeket a lépéseket mindig a felhasználó fejezi be, a Kréta saját oldalán.");
+    expect(text).toContain("Ezeket a lépéseket hagyd a felhasználóra, a Kréta saját oldalán.");
     expect(text).toContain("Ez az oldal nem ír le módszert a megkerülésükre.");
   });
 
   test("names every app that signs in", () => {
     for (const { slug } of Object.values(loginWays(ds.apps)).flat()) expect(links).toContain(`/alkalmazasok/${slug}`);
+  });
+
+  test("sends to a new login only for invalid_grant", () => {
+    expect(text).toContain("nézd meg az error mezőt. Az invalid_grant többnyire azt jelenti");
   });
 
   test("names the source of what happens on 401, 498 and 403", () => {
@@ -78,6 +82,11 @@ describe("/szabalyok", () => {
   test("names Pala as the source", () => {
     const pala = ds.apps.find((a) => a.slug === "pala")!;
     expect(links.some((l) => l.startsWith(repoLink(pala, "docs/DEV.md")))).toBe(true);
+  });
+
+  test("says what to keep in mind with a real account before anything else", () => {
+    expect(text.indexOf("Mielőtt valódi fiókkal próbálod")).toBeLessThan(text.indexOf("Mire figyelj a válaszok olvasásakor"));
+    expect(text).toContain("nem ad engedélyt a Kréta használatára");
   });
 
   test("holds the rules", () => {

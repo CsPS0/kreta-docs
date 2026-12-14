@@ -4,6 +4,7 @@ import { AppLinkList, AppLinks } from "@/components/AppLinks";
 import { CodeSource } from "@/components/CodeSource";
 import { EndpointLink } from "@/components/EndpointLink";
 import { type Section, TextPage } from "@/components/TextPage";
+import { CODE_REFS } from "@/lib/code-refs";
 import { getData } from "@/lib/data";
 import { loginWays } from "@/lib/login-ways";
 
@@ -35,7 +36,7 @@ grant_type=refresh_token
 &refresh_token=LEGUTOBBI_FRISSITO_TOKEN`;
 
 const Sample = ({ text, label }: { text: string; label: string }) => (
-  <pre tabIndex={0} aria-label={label} className="mt-4 max-w-[62ch] overflow-x-auto rounded-control bg-sheet p-4 font-mono text-small leading-relaxed">
+  <pre role="region" tabIndex={0} aria-label={label} className="mt-4 max-w-[62ch] overflow-x-auto rounded-control bg-sheet p-4 font-mono text-small leading-relaxed">
     {text}
   </pre>
 );
@@ -74,7 +75,7 @@ function sections(): Section[] {
             </li>
             <li>
               Webnézetben vagy böngészőben megnyitja
-              az <EndpointLink id="idp/connect-authorize" path="/connect/authorize" /> címet. Elküldi a lenyomatot, a
+              a <EndpointLink id="idp/connect-authorize" path="/connect/authorize" /> címet. Elküldi a lenyomatot, a
               kliensnevét, a visszatérési címet, a kért jogosultságokat és egy véletlen <code>state</code> értéket.
               A paraméterek teljes listája a végpont oldalán van.
             </li>
@@ -92,11 +93,7 @@ function sections(): Section[] {
               frissítő token és az, hogy hány másodpercig él az első.
             </li>
           </ol>
-          <CodeSource refs={[
-            ["radir", "RadirKit/Sources/RadirKit/Kreta/LoginRequest.swift", 14],
-            ["radir", "web/public/kreta-api/index.html", 127],
-            ["kreta-ora", "README.md", 56],
-          ]} />
+          <CodeSource refs={CODE_REFS.officialPage} />
           <Sample text={CODE_REQUEST} label="A kód beváltása, kitalált értékekkel" />
           <p>
             A minta értékei kitaláltak, és a sortörések csak az olvasást segítik: a valódi törzs egyetlen sor, benne
@@ -111,7 +108,7 @@ function sections(): Section[] {
             az alkalmazásnak a webnézetben kell figyelnie, mikor ér oda a böngésző.
             A többi kliensnév is annak a végpontnak az oldalán olvasható.
           </p>
-          <CodeSource refs={[["kreta-ora", "README.md", 54], ["kreta-api", "README.md", 81]]} />
+          <CodeSource refs={CODE_REFS.clientName} />
         </>
       ),
     },
@@ -121,8 +118,9 @@ function sections(): Section[] {
       body: (
         <>
           <p>
-            Ezeket a lépéseket mindig a felhasználó fejezi be, a Kréta saját oldalán. Az ő fiókját védik, és a
-            kétfaktoros belépést ő maga kapcsolta be. Ez az oldal nem ír le módszert a megkerülésükre.
+            Ezeket a lépéseket hagyd a felhasználóra, a Kréta saját oldalán. Az ő fiókját védik. Van projekt, amely a
+            kétfaktoros kódot maga kéri be; új klienshez ezt ne vedd át. Ez az oldal nem ír le módszert a
+            megkerülésükre.
           </p>
           <p>
             Ha az alkalmazás a Kréta oldalát nyitja meg, nincs külön teendője: a lépés ott jelenik meg, ahol a
@@ -130,11 +128,7 @@ function sections(): Section[] {
             belépést át kell adnia a Kréta oldalának. Így tesz a Pala és a KRÉTA Student. Az
             ekreta-caldav captchánál leáll, és kéri a felhasználót, hogy lépjen be kézzel.
           </p>
-          <CodeSource refs={[
-            ["pala", "lib/api/client.dart", 45],
-            ["kreta-student-ios-app", "KretaStudent/App/Authentication/OIDCAuthenticator.swift", 42],
-            ["ekreta-caldav", "README.md", 86],
-          ]} />
+          <CodeSource refs={CODE_REFS.extraSteps} />
         </>
       ),
     },
@@ -150,10 +144,10 @@ function sections(): Section[] {
             és ne menjen át más szerverén.
           </p>
           <p>
-            A Kréta Óra például iOS-en a Kulcskarikában, Androidon a Keystore-ral titkosítva tartja, és az órára csak
-            a kész órarendet küldi át, a tokent nem.
+            A Kréta Óra például iOS-en a Kulcskarikában, Androidon a Keystore-ral titkosítva tartja, és az Apple Watchra
+            csak a kész órarendet küldi át, a tokent nem.
           </p>
-          <CodeSource refs={[["kreta-ora", "README.md", 58]]} />
+          <CodeSource refs={CODE_REFS.storage} />
         </>
       ),
     },
@@ -167,7 +161,7 @@ function sections(): Section[] {
             a Kréta API és a Radír leírása szerint ez nagyjából 30 perc. A kódban mindig a kapott értékkel számolj.
             A frissítő token élettartamát a források nem adják meg.
           </p>
-          <CodeSource refs={[["kreta-api", "README.md", 61], ["radir", "web/public/kreta-api/index.html", 226]]} />
+          <CodeSource refs={CODE_REFS.tokenLife} />
           <Sample text={REFRESH_REQUEST} label="A token megújítása, kitalált értékekkel" />
           <ul>
             <li>
@@ -187,13 +181,7 @@ function sections(): Section[] {
               alakban kell elküldeni. A legtöbb HTTP-könyvtár ezt magától elvégzi.
             </li>
           </ul>
-          <CodeSource refs={[
-            ["kreta-tui", "src/api/auth.rs", 86],
-            ["pala", "extension/shared/kreta_api.js", 1017],
-            ["radir", "web/public/kreta-api/index.html", 212],
-            ["radir", "web/public/kreta-api/index.html", 227],
-            ["radir", "web/public/kreta-api/index.html", 451],
-          ]} />
+          <CodeSource refs={CODE_REFS.renewal} />
         </>
       ),
     },
@@ -212,20 +200,14 @@ function sections(): Section[] {
             jelez vagy új belépést kér. Így működik például a kreta-tui, a Radír, az Üzenőfüzet, a SuliHub, a Grafit
             és a Firka.
           </p>
-          <CodeSource refs={[
-            ["kreta-tui", "src/api/client.rs", 57],
-            ["radir", "RadirKit/Sources/RadirKit/Kreta/KretaSession.swift", 48],
-            ["uzenofuzet", "core/src/kreta/client.ts", 130],
-            ["sulihub", "kreta_api.py", 573],
-            ["grafit", "app/src/main/java/hu/grafit/data/KretaSync.kt", 106],
-            ["firka", "firka/lib/api/client/kreta_client.dart", 423],
-          ]} />
-          <h3>498: lejárt munkamenet</h3>
+          <CodeSource refs={CODE_REFS.status401} />
+          <h3>498: a webkreta szerint lejárt munkamenet</h3>
           <p>
-            Ezt a kódot egyetlen projekt, a webkreta kezeli. Ugyanúgy lejárt munkamenetnek veszi, mint a 401-et, de
-            nem újít meg semmit: új belépést kér a hívótól, mert sütikkel dolgozik, nem tokennel.
+            Ezt a kódot az átnézett projektek közül csak a webkreta kezeli, a 401-gyel egyformán. Az iskola webes
+            felületén új belépést kér a hívótól. A DKT-nél és az e-ügyintézésnél előbb új munkamenetet nyit, és
+            egyszer megismétli a kérést.
           </p>
-          <CodeSource refs={[["webkreta", "src/http/transport.ts", 12]]} />
+          <CodeSource refs={CODE_REFS.status498} />
           <h3>403: nincs hozzáférés</h3>
           <p>Ebben a kliensek nem egységesek:</p>
           <ul>
@@ -235,33 +217,24 @@ function sections(): Section[] {
             </li>
             <li>
               Az Okos Kréta és a Kreta Home Assistant egyszer új tokent kér, és megismétli a kérést. Az Okos Kréta a
-              második 403-at már úgy érti, hogy az iskola ehhez az adathoz nem ad hozzáférést.
+              második 403-at már úgy érti, hogy a Kréta ehhez az adathoz nem ad hozzáférést.
             </li>
             <li>A KrétaSync, a Nexus és a KRÉTA Student lejárt belépésnek tekinti.</li>
             <li>A KRÉTA Plusz a túl sok kéréssel (429) egyformán kezeli: szünetet tart, addig a tárolt adatot mutatja.</li>
           </ul>
-          <CodeSource refs={[
-            ["grafit", "app/src/main/java/hu/grafit/data/KretaApi.kt", 56],
-            ["micr0softstore-kreten", "api_diagnostics.py", 36],
-            ["kreten-desktop", "crates/kreten-core/src/sync.rs", 280],
-            ["okos-kreta", "custom_components/okos_kreta/api.py", 285],
-            ["kreta-homeassistant", "custom_components/kreta/api/client.py", 432],
-            ["kretasync", "src/kreta/client.ts", 153],
-            ["nexus-chat", "src/lib/kreta/server.ts", 140],
-            ["kreta-student-ios-app", "KretaStudent/App/Networking/KretaAPIClient.swift", 126],
-            ["kreta-plusz", "kreta_plusz/kreta.py", 325],
-          ]} />
+          <CodeSource refs={CODE_REFS.status403} />
           <p>
             Akárhogy döntesz, ne ismételd a kérést vég nélkül. Amihez a felhasználónak nincs joga, azt a kliens se
             próbálja más úton elérni.
           </p>
           <h3>Elutasított megújítás</h3>
           <p>
-            Ha a {TOKEN} 400-at vagy 401-et ad, a frissítő token lejárt, vagy már felhasználták. Ilyenkor nincs
-            értelme újra próbálni, a felhasználónak újra be kell lépnie. Hálózati hibánál viszont a token még jó
-            lehet, ezért azt a kettőt érdemes külön kezelni.
+            Ha a {TOKEN} 400-at vagy 401-et ad, nézd meg az <code>error</code> mezőt.
+            Az <code>invalid_grant</code> többnyire azt jelenti, hogy a frissítő token lejárt, vagy már felhasználták:
+            ilyenkor új belépés kell. Ugyanezt adhatja egy rosszul kódolt <code>+</code> jel is. Más hibánál előbb a
+            kérést ellenőrizd. Hálózati hiba után a token még jó lehet, ezért emiatt ne léptesd ki a felhasználót.
           </p>
-          <CodeSource refs={[["pala", "lib/api/client.dart", 944], ["kretasync", "src/kreta/client.ts", 99]]} />
+          <CodeSource refs={CODE_REFS.refusedRenewal} />
         </>
       ),
     },
@@ -276,10 +249,10 @@ function sections(): Section[] {
             visszavonatja a frissítő tokent, aztán törli a saját adatait. A helyi törlés akkor is megtörténik, ha a
             visszavonás nem sikerül.
           </p>
-          <CodeSource refs={[["pala", "app/lib/state/app_model.dart", 270]]} />
+          <CodeSource refs={CODE_REFS.logout} />
           {revoking.size > 0 && (
             <>
-              <p>Ezek a projektek vonják vissza a tokent:</p>
+              <p>Ezekben a projektekben van olyan kód, amely visszavonja a tokent:</p>
               <AppLinkList apps={apps.filter((a) => revoking.has(a.slug))} />
             </>
           )}
@@ -301,13 +274,9 @@ function sections(): Section[] {
           <p>
             Három hátránya van. A jelszó átmegy az alkalmazáson, tehát a felhasználónak meg kell bíznia benne. Ha a
             Kréta átalakítja a belépő oldalát, a belépés elromolhat. Ha pedig captcha vagy
-            kétfaktoros lépés jön, a felhasználót úgyis át kell küldeni a Kréta oldalára.
+            kétfaktoros lépés jön, a felhasználót érdemes átküldeni a Kréta oldalára.
           </p>
-          <CodeSource refs={[
-            ["radir", "web/public/kreta-api/index.html", 147],
-            ["radir", "web/public/kreta-api/index.html", 152],
-            ["kreta-tui", "src/api/auth.rs", 213],
-          ]} />
+          <CodeSource refs={CODE_REFS.ownForm} />
           <h3>Token névért és jelszóért</h3>
           <p>
             A kérés közvetlenül a nevet és a jelszót küldi el a {TOKEN} címre, <code>grant_type=password</code>{" "}
@@ -315,16 +284,13 @@ function sections(): Section[] {
             <EndpointLink id="legacy/idp-api-v1-token" path="/idp/api/v1/Token" /> végpontra. A Radír leírása
             mindkettőt elavultnak jelöli, új klienshez ne ezt válaszd.
           </p>
-          <CodeSource refs={[["radir", "web/public/kreta-api/index.html", 440], ["radir", "web/public/kreta-api/index.html", 442]]} />
+          <CodeSource refs={CODE_REFS.password} />
           <h3>Az iskola webes felülete</h3>
           <p>
             Néhány projekt nem a mobil API-t használja, hanem a böngészős naplót. Ott a munkamenetet sütik tartják
             fenn, nem token.
           </p>
-          <CodeSource refs={[
-            ["webkreta", "README.md", 558],
-            ["kreta-student-ios-app", "KretaStudent/App/Authentication/OIDCAuthenticator.swift", 37],
-          ]} />
+          <CodeSource refs={CODE_REFS.webPortal} />
         </>
       ),
     },

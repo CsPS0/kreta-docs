@@ -1,11 +1,9 @@
 import { Fragment } from "react";
+import type { CodeRef } from "@/lib/code-refs";
 import { getData } from "@/lib/data";
 import { repoLink } from "@/lib/repo-link";
 
-/** An app of the data, a file in it, and the line. The link goes to the version the data was read from. */
-export type CodeRef = readonly [app: string, file: string, line: number];
-
-/** Where a statement comes from, right below it. */
+/** Where a statement comes from, right below it. The links go to the version the data was read from. */
 export function CodeSource({ refs }: { refs: readonly CodeRef[] }) {
   const { apps } = getData();
   return (
@@ -13,13 +11,13 @@ export function CodeSource({ refs }: { refs: readonly CodeRef[] }) {
       Forrás:{" "}
       {refs.map(([slug, file, line], i) => {
         const app = apps.find((a) => a.slug === slug);
-        const place = `${app?.name ?? slug}, ${file.split("/").at(-1)} ${line}. sor`;
+        if (!app) throw new Error(`a source names the app "${slug}", which is not in the data`);
         return (
           <Fragment key={`${slug}/${file}/${line}`}>
             {i > 0 && "; "}
-            {app
-              ? <a href={repoLink(app, file, line)} rel="noreferrer" title={file} className="max-sm:inline-flex max-sm:min-h-touch max-sm:items-center">{place}</a>
-              : place}
+            <a href={repoLink(app, file, line)} rel="noreferrer" title={file} className="max-sm:inline-flex max-sm:min-h-touch max-sm:items-center">
+              {app.name}, {file.split("/").at(-1)} {line}. sor
+            </a>
           </Fragment>
         );
       })}

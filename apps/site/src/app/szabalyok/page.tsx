@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CodeSource } from "@/components/CodeSource";
 import { EndpointLink } from "@/components/EndpointLink";
 import { type Section, TextPage } from "@/components/TextPage";
+import { CODE_REFS } from "@/lib/code-refs";
 
 export const metadata: Metadata = {
   title: "Szabályok",
@@ -12,10 +13,25 @@ const GRADES = <EndpointLink id="mobile/sajat-ertekelesek" path="Ertekelesek" />
 const HOMEWORK = <EndpointLink id="mobile/sajat-hazifeladatok" path="HaziFeladatok" />;
 const ABSENCES = <EndpointLink id="mobile/sajat-mulasztasok" path="Mulasztasok" />;
 
-const QUIRKS = [["pala", "docs/DEV.md", 54]] as const;
-const RULES = [["pala", "docs/DEV.md", 62]] as const;
-
 const SECTIONS: Section[] = [
+  {
+    id: "valodi-fiok",
+    title: "Mielőtt valódi fiókkal próbálod",
+    body: (
+      <>
+        <p>
+          Ez nem hivatalos leírás, és nem ad engedélyt a Kréta használatára. Csak a saját fiókoddal próbálkozz, vagy
+          olyannal, amelynek a tulajdonosa ezt kérte. Ne kérj le olyan adatot, amelyhez a felhasználónak nincs joga, ne
+          kerüld meg a védelmi lépéseket, és ne küldj fölöslegesen sok kérést.
+        </p>
+        <p>
+          A jegyek, a mulasztások és az üzenetek személyes adatok, gyakran kiskorúaké: csak azt tárold, ami kell, a
+          felhasználó eszközén, és ne tedd hibajegybe vagy tesztfájlba. Hogy a te projektedre milyen jogi szabályok
+          vonatkoznak, azt ez az oldal nem tudja megmondani.
+        </p>
+      </>
+    ),
+  },
   {
     id: "valaszok",
     title: "Mire figyelj a válaszok olvasásakor",
@@ -49,7 +65,7 @@ const SECTIONS: Section[] = [
             például <code>felevi_jegy_ertekeles</code>. A felhasználónak az elsőt mutasd.
           </li>
         </ul>
-        <CodeSource refs={QUIRKS} />
+        <CodeSource refs={CODE_REFS.answers} />
       </>
     ),
   },
@@ -90,7 +106,7 @@ const SECTIONS: Section[] = [
             beszámított jegy, az kimarad.
           </li>
         </ul>
-        <CodeSource refs={RULES} />
+        <CodeSource refs={CODE_REFS.rules} />
       </>
     ),
   },
@@ -102,7 +118,7 @@ const SECTIONS: Section[] = [
         <p>A mulasztásokat és a késéseket együtt adja a {ABSENCES} végpont. Egy bejegyzés egy tanórát jelent.</p>
         <h3>Késés vagy hiányzás</h3>
         <p>
-          Késés az, aminek van <code>KesesPercben</code> értéke, vagy amelynek a típusa „késés”. A késést a Pala nem
+          Késés az, amelynél a <code>KesesPercben</code> nagyobb nullánál, vagy amelynek a típusa „késés”. A késést a Pala nem
           számolja bele a 250 órás keretbe, a perceit külön adja össze. Azt, hogy a késések perceiből mikor lesz
           hiányzott óra, nem számolja ki.
         </p>
@@ -112,7 +128,7 @@ const SECTIONS: Section[] = [
           <code>Igazolando</code> és az ismeretlen érték is, még nyitott: a Pala „igazolandó” felirattal mutatja. Így
           egy új vagy hiányzó érték nem jelenik meg tévesen igazolatlan óraként.
         </p>
-        <CodeSource refs={RULES} />
+        <CodeSource refs={[...CODE_REFS.rules, ...CODE_REFS.lateness]} />
       </>
     ),
   },

@@ -95,10 +95,7 @@ function sections(): Section[] {
       title: `Leírások (${sources.length})`,
       body: (
         <>
-          <p>
-            Ezeket mások írták. Hivatalos csak a KRÉTA Tudásbázis
-            {endpoints.some((e) => e.sources.includes("tudasbazis")) ? "." : ", de arra egyelőre egyetlen végpont sem hivatkozik."}
-          </p>
+          <p>Ezeket mások írták. Hivatalos csak a KRÉTA Tudásbázis.</p>
           <dl className="mt-4 border-t border-line">
             {sources.map((s) => (
               <div key={s.slug} className="border-b border-line py-3">
@@ -119,7 +116,7 @@ function sections(): Section[] {
       body: (
         <>
           <p>
-            Ezeknek a kódját olvastuk. A kód azóta változhatott, ezért minden hivatkozás pontosan arra a változatra
+            Minden projektet 2026. december 13-án és 14-én olvastunk. A kód azóta változhatott, ezért minden hivatkozás pontosan arra a változatra
             visz, amelyet láttunk. A projekt neve az itteni leírására visz, a változat a kódjára.
           </p>
           <table className="mt-4 w-full max-w-[46rem] table-fixed text-left">
@@ -150,8 +147,8 @@ function sections(): Section[] {
           <h3>Mit vettünk át</h3>
           <p>
             Tényeket: címeket, paramétereket, mezőneveket és azt, hogy melyik projekt mit hív. A szövegek a mieink, a
-            mintaválaszok értékei kitaláltak. Ahol a licenc nincs megadva, ott a szerző nem adott engedélyt a kód
-            felhasználására, ezért ha onnan vennél át kódot, előbb kérdezd meg.
+            mintaválaszok értékei kitaláltak. Ahol nincs licenc megadva, ott nem találtunk engedélyt a kód
+            felhasználására. Ha onnan vennél át kódot, előbb kérdezd meg a szerzőt.
           </p>
         </>
       ),
@@ -172,7 +169,7 @@ function sections(): Section[] {
               jelzi a sajátját, ezért nem dolgoztuk fel őket.
             </li>
             <li>
-              Codeberg: innen csak ezt olvastuk: <AppLinks apps={byName.filter(isOnCodeberg)} />. Más projektet ott nem
+              Codeberg: innen csak ezeket olvastuk: <AppLinks apps={byName.filter(isOnCodeberg)} />. Más projektet ott nem
               kerestünk.
             </li>
           </ul>
@@ -190,7 +187,8 @@ function sections(): Section[] {
         <p>
           A végpontok <a href="/openapi.json">OpenAPI 3.1 fájlként</a> is letölthetők. Ebben minden művelet mellett ott
           van a megbízhatósága (<code>x-confidence</code>) és az, hogy módosít-e adatot (<code>x-effect</code>). Azok a
-          műveletek, amelyeknek nem ismerjük a módszerét, kimaradtak belőle; a fájl leírása megmondja, hány ilyen van.
+          műveletek, amelyeknek nem ismerjük a módszerét, kimaradtak belőle; a fájl leírása megmondja, hány ilyen van. A csak feltételezett címeket
+          az <code>x-address: assumed</code> jelöli.
         </p>
       ),
     },
