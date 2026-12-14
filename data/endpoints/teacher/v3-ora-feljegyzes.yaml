@@ -23,7 +23,7 @@ usage:
         line: 85
       - file: src/lib/NaploApiV3.ts
         line: 196
-    how: A `getNotes` metódus hívja.
+    how: "Könyvtár: a `getNotes` metódus hívja."
 sources: []
 title: Óra feljegyzései (v3)
 summary: Tanulónként a naplózott feljegyzések típusait listázza.

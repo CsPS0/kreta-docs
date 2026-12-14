@@ -48,7 +48,7 @@
   sample:
     EvaluationId: 1
     Form: Mark
-    FormName: Elvegzett
+    FormName: Elégtelen (1) és Jeles (5) között az öt alapértelmezett érték
     Type: MidYear
     Subject: Matematika
     IsAtlagbaBeleszamit: true
@@ -59,6 +59,7 @@
     Date: 2020-10-05T00:00:00Z
     CreatingTime: 2020-10-05T08:15:00Z
     Value: Jeles(5)
+    TypeName: Évközi jegy/értékelés
 - name: legacy.TantargyiAtlag
   fields:
     - name: Subject
@@ -106,15 +107,17 @@
       type: string?
   sample:
     AbsenceId: 1
-    TypeName: Mulasztás
+    TypeName: Hiányzás
     Type: Absence
-    ModeName: Tanóra
+    ModeName: Tanórai mulasztás
     Subject: Matematika
     DelayTimeMinutes: 0
     Teacher: Minta Márta
     LessonStartTime: 2020-10-05T06:00:00Z
-    JustificationState: UnJustified
-    JustificationStateName: Igazolatlan
+    JustificationState: BeJustified
+    JustificationStateName: Igazolandó mulasztás
+    JustificationType: UnJustified
+    JustificationTypeName: Igazolatlan
 - name: legacy.Feljegyzes
   fields:
     - name: NoteId
@@ -161,9 +164,27 @@
       type: string
     - name: InstituteName
       type: string
+    - name: InstituteCode
+      type: string
+      note: Az e-kreta-api-docs mintájában szerepel.
+    - name: NameOfBirth
+      type: string?
+      note: Az e-kreta-api-docs mintájában szerepel.
+    - name: PlaceOfBirth
+      type: string?
+      note: Az e-kreta-api-docs mintájában szerepel.
+    - name: MothersName
+      type: string?
+      note: Az e-kreta-api-docs mintájában szerepel.
+    - name: DateOfBirthUtc
+      type: datetime?
+      note: Az e-kreta-api-docs mintájában szerepel.
+    - name: AddressDataList
+      type: unknown
+      note: Az e-kreta-api-docs mintájában szöveglista.
     - name: SchoolYearId
       type: integer?
-      note: A bejelentkezésre és az értesítés-regisztrációra az Arisztokréta ebből veszi.
+      note: Az Arisztokréta ebből veszi az értesítés-regisztrációhoz az évet; ezt csak az ott nem hívott régi regisztrációs kód használja.
     - name: Evaluations
       type: legacy.Ertekeles[]
     - name: SubjectAverages
@@ -181,10 +202,11 @@
     Name: Minta Béla
     InstituteName: Minta Iskola
     SchoolYearId: 20
+    AddressDataList: []
     Evaluations:
       - EvaluationId: 1
         Form: Mark
-        FormName: Elvegzett
+        FormName: Elégtelen (1) és Jeles (5) között az öt alapértelmezett érték
         Type: MidYear
         Subject: Matematika
         IsAtlagbaBeleszamit: true
@@ -194,6 +216,7 @@
         Teacher: Minta Márta
         Date: 2020-10-05T00:00:00Z
         CreatingTime: 2020-10-05T08:15:00Z
+        TypeName: Évközi jegy/értékelés
     SubjectAverages:
       - Subject: Matematika
         Value: 4.5
@@ -202,6 +225,7 @@
     Absences: []
     Notes: []
     Tutelaries: []
+    InstituteCode: klik000000000
 - name: legacy.Ora
   fields:
     - name: LessonId
@@ -210,6 +234,15 @@
       type: string
     - name: Count
       type: integer
+    - name: Date
+      type: datetime
+      note: Az e-kreta-api-docs mintájában szerepel.
+    - name: PresenceType
+      type: string?
+      note: Az e-kreta-api-docs mintájában szerepel (például `Present`).
+    - name: PresenceTypeName
+      type: string?
+      note: Az e-kreta-api-docs mintájában szerepel.
     - name: StartTime
       type: datetime
     - name: EndTime
@@ -250,15 +283,19 @@
     ClassRoom: "101"
     Teacher: Minta Márta
     DeputyTeacher: ""
-    StateName: Megtartott
-    State: Naplozva
+    StateName: Naplózott tanóra
+    State: Registered
     TeacherHomeworkId: "5501"
     CalendarOraType: TanitasiOra
     IsHaziFeladatMegoldva: false
+    Date: 2020-10-05T00:00:00Z
+    PresenceType: Present
+    PresenceTypeName: A tanuló részt vett a tanórán
 - name: legacy.Szamonkeres
   fields:
     - name: Uid
-      type: integer
+      type: unknown
+      note: Az e-kreta-api-docs mintájában szöveg (`"0000"`), és azt írja, hogy az azonosító csak szövegként értendő (2 -> "2"); más kliens számként kezeli.
     - name: Id
       type: integer
     - name: Datum
@@ -280,7 +317,7 @@
     - name: OsztalyCsoportUid
       type: unknown
   sample:
-    Uid: 1
+    Uid: "1"
     Id: 1
     Datum: 2020-10-12T00:00:00Z
     HetNapja: hétfő
@@ -316,7 +353,8 @@
     - name: Id
       type: integer
     - name: Uid
-      type: integer
+      type: unknown
+      note: Az e-kreta-api-docs mintájában szöveg (`"0000"`), és azt írja, hogy az azonosító csak szövegként értendő (2 -> "2"); más kliens számként kezeli.
     - name: FeladasDatuma
       type: datetime
     - name: TanuloNev
@@ -331,7 +369,7 @@
       type: boolean
   sample:
     Id: 1
-    Uid: 1
+    Uid: "1"
     FeladasDatuma: 2020-10-05T00:00:00Z
     TanuloNev: Minta Béla
     FeladatSzovege: Minta házi

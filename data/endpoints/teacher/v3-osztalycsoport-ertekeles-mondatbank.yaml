@@ -28,7 +28,7 @@ usage:
         line: 88
       - file: src/lib/NaploApiV3.ts
         line: 391
-    how: A `getSentenceBankItems` metódus hívja.
+    how: "Könyvtár: a `getSentenceBankItems` metódus hívja."
 sources: []
 title: Mondatbank
 summary: A szöveges értékeléshez használható kész mondatok listáját adja egy tantárgyhoz és osztályhoz.

@@ -8,7 +8,7 @@
       type: string?
     - name: GlobalMobileApiUrlPROD
       type: string
-      note: A ma használt globális mobil szolgáltatás címe.
+      note: A beállításfájlban megadott globális mobil szolgáltatás címe (a kreta.js ezt olvassa).
   sample:
     GlobalMobileApiUrlUAT: https://example.invalid
     GlobalMobileApiUrlPROD: https://example.invalid

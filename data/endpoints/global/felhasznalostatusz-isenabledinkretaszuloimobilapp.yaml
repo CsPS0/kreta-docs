@@ -25,7 +25,7 @@ usage:
     evidence:
       - file: IerApi.cs
         line: 17
-    how: Az `IerApi.getIerEnabled` kéri le, és logikai értékként adja vissza.
+    how: "Könyvtár: az `IerApi.getIerEnabled` kéri le, és logikai értékként adja vissza."
 sources: []
 title: Szülői mobilalkalmazás engedélye
 summary: Igaz vagy hamis értéket ad arról, hogy a bejelentkezett felhasználónál engedélyezett-e a Kréta szülői mobilalkalmazása (az útvonal neve szerint).

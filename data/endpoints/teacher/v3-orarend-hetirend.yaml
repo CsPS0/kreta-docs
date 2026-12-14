@@ -28,7 +28,7 @@ usage:
         line: 97
       - file: src/lib/NaploApiV3.ts
         line: 240
-    how: A `getTimetableWeeks` metódus hívja.
+    how: "Könyvtár: a `getTimetableWeeks` metódus hívja."
 sources: []
 title: Órarendi hetek
 summary: "Egy időszak hetei: sorszám, a hét első és utolsó napja, a hetirend jele."

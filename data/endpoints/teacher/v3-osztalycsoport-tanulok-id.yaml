@@ -17,7 +17,7 @@ operations:
         required: true
         note: A tanuló azonosítója (TanuloId).
     response: teacher.TanuloReszletek
-    responseNote: A kreta.js egyetlen elemet olvas; a mintában lista szerepel a közös mező-lista miatt.
+    responseNote: A kreta.js egyetlen elemet olvas.
     errors: []
 usage:
   - app: kreta-js
@@ -28,7 +28,7 @@ usage:
         line: 143
       - file: src/lib/NaploApiV3.ts
         line: 426
-    how: A `getStudent` metódus hívja.
+    how: "Könyvtár: a `getStudent` metódus hívja."
 sources: []
 title: Tanuló adatlapja
 summary: Egy tanuló nevét, születési idejét, anyja nevét, csoportjait és gondviselőit adja az azonosítója alapján.

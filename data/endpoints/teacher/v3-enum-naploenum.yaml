@@ -37,7 +37,7 @@ usage:
         line: 82
       - file: src/lib/NaploApiV3.ts
         line: 69
-    how: A `getEvaluationMode` metódus ezzel kéri le az értékelési módokat.
+    how: "Könyvtár: a `getEvaluationMode` metódus ezzel kéri le az értékelési módokat."
   - app: weboldal
     method: GET
     state: called

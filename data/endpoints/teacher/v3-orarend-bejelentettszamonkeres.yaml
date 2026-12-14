@@ -37,7 +37,7 @@ usage:
         line: 98
       - file: src/lib/NaploApiV3.ts
         line: 342
-    how: A `postAnnouncedTest` metódus hívja.
+    how: "Könyvtár: a `postAnnouncedTest` metódus hívja."
   - app: weboldal
     method: POST
     state: called

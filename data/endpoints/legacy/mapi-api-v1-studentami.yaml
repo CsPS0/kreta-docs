@@ -6,7 +6,8 @@ address: confirmed
 quirks:
   - Régi, `mapi` néven ismert cím az iskola saját szerverén (`<intézménykód>.e-kreta.hu`).
   - A Radír leírása szerint a régi v1/v2 címeket (`/idp/api/v1/Token`, `/mapi/api/v1/…`) az IdP és az `/ellenorzo/V3/Sajat/` címek váltották fel.
-  - A háttérben futó értesítő `fromDate=null&toDate=null` értéket küld.
+  - Az Arisztokréta háttér-értesítőjének kódja `fromDate=null&toDate=null` értéket küld; az értesítő ütemezése ki van kapcsolva (`app.component.ts:46-57`), ezért ez ma nem fut.
+  - "Az e-kreta-api-docs szerint az `EvaluationId` nem egyedi azonosító: az összetartozó magatartás- és szorgalomjegy ugyanazt kapja."
 reviewed: false
 verified: null
 operations:
@@ -31,23 +32,25 @@ usage:
     how: A `/kreta/studentdata` útvonalon továbbítja.
   - app: ellenorzo
     method: GET
-    state: called
+    state: defined-only
     evidence:
+      - file: src/app/_models/user.ts
+        line: 684
       - file: src/app/_services/kreta.service.ts
         line: 242
-      - file: src/assets/bgfetch/BackgroundFetchHeadlessTask.java
-        line: 379
-    how: A jegyek, hiányzások és feljegyzések képernyői ebből töltenek; az Android értesítő is ezt kérdezi.
+    how: A `getStudent` függvény létezik, de egyetlen képernyő, útvonal vagy ütemezett feladat sem hívja. A jegyek, hiányzások és feljegyzések képernyői a `…V3` függvényeket hívják.
   - app: neo-naplo
     method: GET
     state: called
     evidence:
       - file: app/KretaApi.php
         line: 236
+      - file: app/User.php
+        line: 167
     how: A `getStudent` tölti a jegyeket és hiányzásokat.
 sources: []
 title: Tanuló adatai (mapi, Ami)
 summary: A tanuló jegyeit, átlagait, mulasztásait és feljegyzéseit adja dátumok szerint szűrve.
 why:
-  text: Az Arisztokréta és a Neo Napló fő adatforrása; a háttérben futó értesítő is ebből látja az új jegyeket. A mai megfelelői a mobil csoport `TanuloAdatlap`, `Ertekelesek`, `Mulasztasok` és `Feljegyzesek` címei.
+  text: "A Neo Napló fő adatforrása a jegyekhez és a hiányzásokhoz, az Atlantisz-Proxy is továbbítja. Az Arisztokréta kódjában is megvan, de ott semmi nem hívja: a képernyők a v3 címeket használják. A mai megfelelői a mobil csoport `TanuloAdatlap`, `Ertekelesek`, `Mulasztasok` és `Feljegyzesek` címei."
   origin: our-reading

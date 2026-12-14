@@ -4,7 +4,7 @@ host: kretaglobalmobileapi2.ekreta.hu
 path: /api/v3/Registration
 address: confirmed
 quirks:
-  - A kliensek egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek ebben a fejlécben; az értékét itt nem közöljük.
+  - A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értékét itt nem közöljük.
   - "A Folio a paramétereket lekérdezési paraméterként küldi, nem törzsben: POST-nál `Handle`, `NotificationRole`, `NotificationEnvironment`, `Platform`, `NotificationType`, `NotificationSource`."
   - A szerepkör 1 a diáknak, 2 a gondviselőnek; a környezet `Tanulo_Native` vagy `Gondviselo_Native`.
   - Bearer tokent csak a POST kér, a PUT és DELETE a Folio szerint csak az `apiKey` fejléccel megy.
@@ -39,7 +39,7 @@ operations:
       - name: apiKey
         in: header
         required: unknown
-        note: A kliensek egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek ebben a fejlécben; az értékét itt nem közöljük.
+        note: A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értékét itt nem közöljük.
     response: global.Regisztracio
     responseNote: "A Folio a `registrationId` mezőt olvassa; siker: 200 vagy 201."
     errors:
@@ -69,7 +69,7 @@ operations:
       - name: apiKey
         in: header
         required: unknown
-        note: A kliensek egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek ebben a fejlécben; az értékét itt nem közöljük.
+        note: A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értékét itt nem közöljük.
     responseNote: A Folio 200 vagy 204 válaszkódot vár; a törzset nem olvassa.
     errors: []
   - method: DELETE
@@ -93,7 +93,7 @@ operations:
       - name: apiKey
         in: header
         required: unknown
-        note: A kliensek egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek ebben a fejlécben; az értékét itt nem közöljük.
+        note: A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értékét itt nem közöljük.
     responseNote: A Folio nem olvassa a választ.
     errors: []
 usage:
@@ -101,13 +101,19 @@ usage:
     method: POST
     state: called
     evidence:
+      - file: folio/lib/api/login.dart
+        line: 129
+      - file: folio/lib/app.dart
+        line: 129
+      - file: folio/lib/helpers/notification_helper.dart
+        line: 116
       - file: folio/lib/helpers/notification_helper.dart
         line: 127
       - file: folio/lib/helpers/notification_helper.dart
         line: 154
       - file: folio/lib/helpers/notification_helper.dart
         line: 199
-    how: Bejelentkezéskor feliratkozik, a telefon azonosítójának cseréjekor módosít, kijelentkezéskor leiratkozik.
+    how: A `NotificationHelper.initialize` bejelentkezéskor (`login.dart:129`) és induláskor (`app.dart:129`) feliratkozik (POST), azonosítócserénél módosít (PUT). A leiratkozást (DELETE) az `unsubscribe` függvény végezné, de egyetlen helyen sem hívják.
   - app: kreta-js
     method: unknown
     state: defined-only
@@ -130,5 +136,5 @@ sources: []
 title: Értesítés-regisztráció (v3)
 summary: A telefon értesítési azonosítóját regisztrálja (POST), cseréli (PUT) vagy törli (DELETE).
 why:
-  text: A Folio ezzel kapcsolja a Kréta push értesítéseit a telefonhoz.
+  text: "A Folio ezzel kapcsolja a Kréta push értesítéseit a telefonhoz: bejelentkezéskor és induláskor feliratkozik, a telefon azonosítójának cseréjekor módosít."
   origin: our-reading

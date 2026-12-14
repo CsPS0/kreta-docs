@@ -29,10 +29,10 @@ usage:
         line: 80
       - file: src/lib/NaploApiV3.ts
         line: 301
-    how: A `getAnnouncedTests` metódus hívja.
+    how: "Könyvtár: a `getAnnouncedTests` metódus hívja."
 sources: []
 title: Osztály számonkérései
 summary: Egy osztály vagy csoport bejelentett számonkéréseit adja, naponként is szűrhetően.
 why:
-  text: A tanári kliensek ebből látják, mi van már bejelentve, például a napi számonkérési korlát miatt.
+  text: "A kreta.js könyvtár ebből kérdezi le egy osztály bejelentett számonkéréseit. A weboldal nem hívja: a számonkéréseket az órarendből olvassa ki."
   origin: our-reading

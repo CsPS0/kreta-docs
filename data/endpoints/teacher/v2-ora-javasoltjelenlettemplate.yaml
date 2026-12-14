@@ -4,7 +4,6 @@ host: school
 path: /Naplo/v2/Ora/JavasoltJelenletTemplate
 address: confirmed
 quirks:
-  - A v2 válasz egy `Adatcsomag` nevű mezőbe csomagolva érkezik, a kliens ezt bontja ki; a lenti mezők a kicsomagolt tartalomra vonatkoznak.
   - Az `oraAllapot` értéke `Nem_naplozott` vagy `Naplozott` lehet.
 reviewed: false
 verified: null

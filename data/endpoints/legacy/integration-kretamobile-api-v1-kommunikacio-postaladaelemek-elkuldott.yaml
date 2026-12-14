@@ -4,7 +4,7 @@ host: eugyintezes.e-kreta.hu
 path: /integration-kretamobile-api/v1/kommunikacio/postaladaelemek/elkuldott
 address: confirmed
 quirks:
-  - Régi e-ügyintézési üzenetcím. Utódja az e-ügyintézés `/api/v1/kommunikacio/postaladaelemek/…` címe.
+  - Régi e-ügyintézési üzenetcím (`integration-kretamobile-api`). Az Arisztokréta a régi letöltést az e-ügyintézési API miatt elavultnak jelöli (`kreta.service.ts:1095`); az újabb API címe `/api/v1/kommunikacio/…` (`administration.service.ts:49`).
   - A Tinta Napló az újabb címmel együtt kéri, és a találatokat elküldöttként jelöli meg.
 reviewed: false
 verified: null
@@ -22,6 +22,8 @@ usage:
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 83
+      - file: lib/screens/more_screen.dart
+        line: 3764
       - file: lib/services/kreta_client.dart
         line: 2055
     how: Az üzenetek szinkronjakor az elküldött mappát kéri le.

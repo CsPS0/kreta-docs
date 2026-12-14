@@ -15,7 +15,7 @@ operations:
         in: query
         required: unknown
     response: teacher.OrarendElem
-    responseNote: A mintában lista szerepel a közös mező-lista miatt; a kreta.js egyetlen elemet olvas.
+    responseNote: A kreta.js egyetlen elemet olvas.
     errors: []
 usage:
   - app: kreta-js
@@ -26,7 +26,7 @@ usage:
         line: 96
       - file: src/lib/NaploApiV3.ts
         line: 225
-    how: A `getTimetableElement` metódus hívja.
+    how: "Könyvtár: a `getTimetableElement` metódus hívja."
   - app: weboldal
     method: GET
     state: called

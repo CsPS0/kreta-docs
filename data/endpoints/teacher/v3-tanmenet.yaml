@@ -31,7 +31,7 @@ usage:
         line: 94
       - file: src/lib/NaploApiV3.ts
         line: 541
-    how: A `getSyllabus` metódus hívja.
+    how: "Könyvtár: a `getSyllabus` metódus hívja."
 sources: []
 title: Tanmenet (v3)
 summary: Egy tanár tanmenetének tételeit adja egy tantárgyhoz és osztályhoz.

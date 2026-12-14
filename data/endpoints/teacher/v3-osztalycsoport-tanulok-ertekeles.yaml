@@ -6,7 +6,7 @@ address: confirmed
 quirks:
   - A weboldal az osztályzatot az `ErtekelesOsztalyzatId` (1501-1505) vagy az `Ertekeles` szöveg alapján olvassa; a szöveges és százalékos értékeléseket kihagyja.
   - "A súly mező eltérő léptékű lehet: a weboldal a 10 alatti értéket szorzónak, a többit százaléknak veszi."
-  - A kreta.js alapnévvel `getEvaluations`; a gyorsítótárból a weboldal 10 percig tartja.
+  - A kreta.js metódusa `getEvaluations`; a weboldal a választ 10 percig gyorsítótárban tartja.
 reviewed: false
 verified: null
 operations:
@@ -33,7 +33,7 @@ usage:
         line: 83
       - file: src/lib/NaploApiV3.ts
         line: 451
-    how: A `getEvaluations` metódus hívja.
+    how: "Könyvtár: a `getEvaluations` metódus hívja."
   - app: weboldal
     method: GET
     state: called

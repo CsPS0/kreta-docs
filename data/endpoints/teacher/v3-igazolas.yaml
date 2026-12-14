@@ -5,7 +5,7 @@ path: /naplo/V3/Igazolas
 address: confirmed
 quirks:
   - Csak a kreta.js ismeri; nincs olyan alkalmazás a gyűjteményben, ami meghívja.
-  - A kreta.js a lekérdezés válaszát egyetlen igazolásként típusozza, a címe viszont a többes számú gyűjteményé; hogy a szerver listát vagy egyetlen elemet ad, a kódból nem látszik.
+  - A kreta.js a lekérdezés válaszát egyetlen igazolásként olvassa (`NaploApiV3.ts:144-153`), a címe viszont a többes számú gyűjteményé; hogy a szerver valóban egyetlen elemet ad-e, a kódból nem látszik, a forrást követjük.
 reviewed: false
 verified: null
 operations:
@@ -15,8 +15,8 @@ operations:
       - name: tanuloId
         in: query
         required: unknown
-    response: teacher.Igazolas[]
-    responseNote: A kreta.js egyetlen objektumként olvassa; a mintában lista szerepel, mert a cím többes számú.
+    response: teacher.Igazolas
+    responseNote: A kreta.js egyetlen objektumként olvassa; a cím többes száma miatt lehet, hogy a szerver listát ad, de ezt nem bizonyítja semmi.
     errors: []
   - method: POST
     effect: write
@@ -54,7 +54,7 @@ usage:
         line: 146
       - file: src/lib/NaploApiV3.ts
         line: 162
-    how: A `getJustification` és a `postJustification` metódus hívja.
+    how: "Könyvtár: a `getJustification` (GET) és a `postJustification` (POST) metódus hívja."
 sources: []
 title: Igazolások
 summary: Egy tanuló igazolásait listázza, vagy új igazolást rögzít.

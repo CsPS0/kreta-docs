@@ -4,7 +4,7 @@ host: eugyintezes.e-kreta.hu
 path: /integration-kretamobile-api/v1/kommunikacio/uzenetek/kuld
 address: confirmed
 quirks:
-  - "A Tinta Napló sikertelenségnél nem jelez hibát: a küldött üzenetet helyben eltárolja, és az újabb `/api/v1/kommunikacio/uzenetek/kuld` címmel is megpróbálja."
+  - "A Tinta Napló sikertelenségnél nem jelez hibát: a küldött üzenetet helyben eltárolja, és az újabb `/api/v1/kommunikacio/uzenetek/kuld` címmel is megpróbálja. A kódjában megjegyzés is áll arról, hogy a közvetlen szabad szöveges küldést talán nem támogatja a szerver (`kreta_client.dart:2392`), tehát hogy a küldés működik-e, nem bizonyított."
   - Ha a szerver 405-öt ad POST-ra, a kliens PUT-tal ismétli.
   - "A törzs: `targy`, `szoveg`, `cimzettLista` (tagonként `nev`), `csatolmanyok`. Hogy a szerver a címzettet névből feloldja-e, a kódból nem derül ki."
 reviewed: false
@@ -34,8 +34,12 @@ usage:
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 104
+      - file: lib/screens/more_screen.dart
+        line: 5675
       - file: lib/services/kreta_client.dart
         line: 2381
+      - file: lib/services/kreta_client.dart
+        line: 2392
     how: Az üzenetküldés ezt próbálja előbb, az újabb címet tartaléknak.
 sources: []
 title: Üzenet küldése (régi)

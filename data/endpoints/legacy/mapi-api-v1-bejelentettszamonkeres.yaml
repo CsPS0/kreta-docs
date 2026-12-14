@@ -7,7 +7,7 @@ quirks:
   - Régi, `mapi` néven ismert cím az iskola saját szerverén (`<intézménykód>.e-kreta.hu`).
   - A Radír leírása szerint a régi v1/v2 címeket (`/idp/api/v1/Token`, `/mapi/api/v1/…`) az IdP és az `/ellenorzo/V3/Sajat/` címek váltották fel.
   - A Szivacs Napló `DatumTol` és `DatumIg` paramétert küld, mindkettőt `null` szöveggel.
-  - A többi régi kliens az `…Ami` végű változatot hívja.
+  - Az Atlantisz-Proxy és a Neo Napló az `…Ami` végű változatot hívja.
 reviewed: false
 verified: null
 operations:
@@ -29,6 +29,8 @@ usage:
     method: GET
     state: called
     evidence:
+      - file: lib/Datas/Account.dart
+        line: 89
       - file: lib/Helpers/RequestHelper.dart
         line: 84
     how: A `getTests` kéri le a számonkéréseket.

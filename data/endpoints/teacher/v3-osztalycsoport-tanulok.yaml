@@ -29,7 +29,7 @@ usage:
         line: 92
       - file: src/lib/NaploApiV3.ts
         line: 409
-    how: A `getStudents` metódus hívja.
+    how: "Könyvtár: a `getStudents` metódus hívja."
   - app: weboldal
     method: GET
     state: called

@@ -4,7 +4,6 @@ host: school
 path: /Naplo/v2/Tanar/Profil
 address: confirmed
 quirks:
-  - A v2 válasz egy `Adatcsomag` nevű mezőbe csomagolva érkezik, a kliens ezt bontja ki; a lenti mezők a kicsomagolt tartalomra vonatkoznak.
   - A Napló+ a kódjában megírta a hívást (`getTanarProfil`), de egyetlen képernyő sem használja.
 reviewed: false
 verified: null

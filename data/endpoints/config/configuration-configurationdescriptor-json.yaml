@@ -24,7 +24,7 @@ usage:
         line: 31
       - file: src/lib/GlobalApiV1.ts
         line: 21
-    how: A `getGlobalConfigurationDescriptors` metódus hívja; a `getInstitutesV1` is ebből veszi a címet.
+    how: "Könyvtár: a `getGlobalConfigurationDescriptors` metódus hívja; a `getInstitutesV1` is ebből veszi a címet."
   - app: tablafilc
     method: GET
     state: called

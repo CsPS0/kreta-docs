@@ -35,7 +35,7 @@ operations:
         in: body
         required: unknown
     response: teacher.Ertekeles
-    responseNote: A kreta.js egyetlen értékelést olvas a válaszból; a mintában lista szerepel a közös mező-lista miatt.
+    responseNote: A kreta.js egyetlen értékelést olvas a válaszból.
     errors: []
   - method: DELETE
     effect: write
@@ -58,7 +58,7 @@ usage:
         line: 470
       - file: src/lib/NaploApiV3.ts
         line: 482
-    how: Az `updateEvaluation` és a `deleteEvaluation` metódus hívja.
+    how: "Könyvtár: az `updateEvaluation` (PUT) és a `deleteEvaluation` (DELETE) metódus hívja."
   - app: weboldal
     method: PUT
     state: called
@@ -69,7 +69,7 @@ usage:
         line: 369
       - file: tanar/kreta_tanar/providers/kreta.py
         line: 372
-    how: A jegy szerkesztése és törlése a felületen.
+    how: A jegy szerkesztését (PUT) és törlését (DELETE) a felületről küldi (`kreta.py:369`, `:372`).
 sources: []
 title: Jegy módosítása vagy törlése
 summary: Egy tanuló egy jegyét módosítja vagy törli az értékelés azonosítója alapján.

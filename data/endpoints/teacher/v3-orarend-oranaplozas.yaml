@@ -36,7 +36,7 @@ usage:
         line: 102
       - file: src/lib/NaploApiV3.ts
         line: 256
-    how: A `postLogging` metódus hívja.
+    how: "Könyvtár: a `postLogging` metódus hívja."
   - app: weboldal
     method: POST
     state: called

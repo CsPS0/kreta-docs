@@ -8,6 +8,7 @@ quirks:
   - A Radír leírása szerint a régi v1/v2 címeket (`/idp/api/v1/Token`, `/mapi/api/v1/…`) az IdP és az `/ellenorzo/V3/Sajat/` címek váltották fel.
   - "A Neo Napló az osztályátlagot is innen veszi: `fromDate=1970-01-01&toDate=1970-01-01` paraméterrel, és csak a `SubjectAverages` mezőt olvassa."
   - A Szivacs Napló és az e-kreta-cli paraméter nélkül hívja.
+  - "Az e-kreta-api-docs szerint az `EvaluationId` nem egyedi azonosító: az összetartozó magatartás- és szorgalomjegy ugyanazt kapja."
 reviewed: false
 verified: null
 operations:
@@ -42,13 +43,15 @@ usage:
     evidence:
       - file: kreta_api.py
         line: 80
-    how: A `get_student` kéri le a tanuló adatait.
+    how: "Könyvtár: a nyilvános `get_student` függvény kéri le a tanuló adatait."
   - app: neo-naplo
     method: GET
     state: called
     evidence:
       - file: app/KretaApi.php
         line: 151
+      - file: app/User.php
+        line: 157
     how: Az osztályátlagokat olvassa ki belőle.
   - app: szivacs-naplo
     method: GET
@@ -56,6 +59,8 @@ usage:
     evidence:
       - file: lib/Helpers/RequestHelper.dart
         line: 94
+      - file: lib/Helpers/UserInfoHelper.dart
+        line: 71
     how: A `getEvaluations` tölti a jegyeket.
 sources:
   - e-kreta-api-docs

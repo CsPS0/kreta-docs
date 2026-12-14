@@ -22,7 +22,7 @@ usage:
         line: 81
       - file: src/lib/NaploApiV3.ts
         line: 437
-    how: A `getClassGroups` metódus hívja.
+    how: "Könyvtár: a `getClassGroups` metódus hívja."
 sources: []
 title: Osztályok és csoportok
 summary: A tanárhoz tartozó osztályok és csoportok listáját adja, jelezve, melyiket tanítja.

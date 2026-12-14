@@ -37,11 +37,13 @@ usage:
     evidence:
       - file: kreta_api.py
         line: 31
-    how: A `get_events` kéri le az eseményeket.
+    how: "Könyvtár: a nyilvános `get_events` függvény kéri le az eseményeket."
   - app: szivacs-naplo
     method: GET
     state: called
     evidence:
+      - file: lib/Datas/Account.dart
+        line: 122
       - file: lib/Helpers/RequestHelper.dart
         line: 107
     how: A `getEvents` tölti az események képernyőt.

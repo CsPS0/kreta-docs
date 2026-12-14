@@ -5,7 +5,7 @@ path: /api/v2/Institute/{}
 address: confirmed
 quirks:
   - Az adatban a `kretaglobalmobileapi.ekreta.hu` és a `kretaglobalmobileapi2.ekreta.hu` egy szolgáltatásnak számít; az Atlantisz-Proxy a `2` nélküli nevet hívja.
-  - A kliensek egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek ebben a fejlécben; az értékét itt nem közöljük.
+  - A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értékét itt nem közöljük.
 reviewed: false
 verified: null
 operations:
@@ -19,7 +19,7 @@ operations:
       - name: apiKey
         in: header
         required: unknown
-        note: A kliensek egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek ebben a fejlécben; az értékét itt nem közöljük.
+        note: A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értékét itt nem közöljük.
     response: global.Intezmeny
     responseNote: A proxy változtatás nélkül továbbadja a választ, ezért a mezők a v1 és v3 mintákból ismertek.
     errors: []

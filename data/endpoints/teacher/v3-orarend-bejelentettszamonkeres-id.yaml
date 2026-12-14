@@ -15,7 +15,7 @@ operations:
         in: path
         required: true
     response: teacher.BejelentettSzamonkeres
-    responseNote: A kreta.js egyetlen elemet vár; a mintában lista szerepel, mert a mező-lista közös a gyűjteménnyel.
+    responseNote: A kreta.js egyetlen elemet vár.
     errors: []
   - method: DELETE
     effect: write
@@ -38,7 +38,7 @@ usage:
         line: 318
       - file: src/lib/NaploApiV3.ts
         line: 330
-    how: A `getAnnouncedTest` és a `deleteAnnouncedTest` metódus hívja.
+    how: "Könyvtár: a `getAnnouncedTest` (GET) és a `deleteAnnouncedTest` (DELETE) metódus hívja."
   - app: weboldal
     method: DELETE
     state: called
@@ -47,7 +47,7 @@ usage:
         line: 394
       - file: tanar/kreta_tanar/providers/kreta.py
         line: 438
-    how: A számonkérés törlése és a törlés visszaellenőrzése.
+    how: A számonkérés törlését (DELETE) küldi; a kiadás és a törlés ellenőrzésére a GET-et használja.
 sources: []
 title: Bejelentett számonkérés azonosító szerint
 summary: Egy bejelentett számonkérést olvas vagy töröl az azonosítója alapján.

@@ -41,18 +41,20 @@ usage:
     evidence:
       - file: kreta_api.py
         line: 36
-    how: A `get_lessons` kéri le az órákat.
+    how: "Könyvtár: a nyilvános `get_lessons` függvény kéri le az órákat."
   - app: szivacs-naplo
     method: GET
     state: called
     evidence:
       - file: lib/Helpers/RequestHelper.dart
         line: 114
+      - file: lib/Helpers/TimetableHelper.dart
+        line: 39
     how: A `getTimeTable` tölti az órarendet.
 sources:
   - e-kreta-api-docs
 title: Órarend (mapi)
 summary: "A tanuló óráit adja dátumok között: tantárgy, tanár, terem, állapot."
 why:
-  text: A kliensek az órarend képernyőt ebből építik. A mai megfelelője a mobil csoport `OrarendElemek` címe.
+  text: A Szivacs Napló az órarendet, az e-kreta-cli a házik listáját ebből építi. A mai megfelelője a mobil csoport `OrarendElemek` címe.
   origin: our-reading

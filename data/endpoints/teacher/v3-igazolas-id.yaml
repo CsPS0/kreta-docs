@@ -26,7 +26,7 @@ usage:
         line: 140
       - file: src/lib/NaploApiV3.ts
         line: 174
-    how: A `deleteJustification` metódus hívja.
+    how: "Könyvtár: a `deleteJustification` metódus hívja."
 sources: []
 title: Igazolás törlése
 summary: Egy rögzített igazolást töröl az azonosítója alapján.

@@ -22,7 +22,7 @@ usage:
         line: 86
       - file: src/lib/NaploApiV3.ts
         line: 493
-    how: A `getProfile` metódus hívja.
+    how: "Könyvtár: a `getProfile` metódus hívja."
   - app: weboldal
     method: GET
     state: called

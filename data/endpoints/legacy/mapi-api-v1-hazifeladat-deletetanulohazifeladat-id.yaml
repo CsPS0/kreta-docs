@@ -8,6 +8,7 @@ quirks:
   - A Radír leírása szerint a régi v1/v2 címeket (`/idp/api/v1/Token`, `/mapi/api/v1/…`) az IdP és az `/ellenorzo/V3/Sajat/` címek váltották fel.
   - Az azonosító nem a tanári házi azonosítója, hanem a tanulói házilistából kapott `Id` (az Arisztokréta jegyzete szerint).
   - 'Az e-kreta-api-docs példájában a törzs is tartalmaz `{"id": …}` mezőt; az Arisztokréta és a Neo Napló törzs nélkül küldi.'
+  - Az e-kreta-api-docs szerint a kérés nem törli a házit a rendszerből, csak a `TanuloAltalTorolt` értékét állítja igazra; a hivatalos Kréta ezt áthúzott szöveggel mutatja.
 reviewed: false
 verified: null
 operations:
@@ -23,22 +24,26 @@ operations:
 usage:
   - app: ellenorzo
     method: DELETE
-    state: called
+    state: defined-only
     evidence:
+      - file: src/app/_models/user.ts
+        line: 800
       - file: src/app/_services/kreta.service.ts
         line: 946
-    how: A diák saját házijának törlése.
+      - file: src/app/timetable-homeworks/timetable-homeworks.page.ts
+        line: 189
+    how: A `deleteStudentHomework` függvény létezik, de egyetlen képernyő, útvonal vagy ütemezett feladat sem hívja. Az egyetlen hívása kikommentezve áll a `timetable-homeworks.page.ts` fájlban.
   - app: neo-naplo
     method: DELETE
-    state: called
+    state: defined-only
     evidence:
       - file: app/KretaApi.php
         line: 441
-    how: A `deleteStudentHomework` függvény törli.
+    how: A `deleteStudentHomework` függvény létezik, de egyetlen képernyő, útvonal vagy ütemezett feladat sem hívja. A Neo Napló felülete és az értesítője ezt nem használja.
 sources:
   - e-kreta-api-docs
 title: Tanulói házi feladat törlése
-summary: A tanuló egy saját házi feladatát törli.
+summary: A tanuló egy saját házi feladatát töröltnek jelöli.
 why:
-  text: A kliensek ezzel vonják vissza a diák felvett házijait.
+  text: "A tanuló ezzel vonná vissza a felvett házi feladatát. Ma egyetlen alkalmazás sem hívja: az Arisztokréta egyetlen hívása kikommentezve áll, a Neo Napló függvénye hívó nélkül marad."
   origin: our-reading

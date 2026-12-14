@@ -22,7 +22,7 @@ usage:
         line: 87
       - file: src/lib/NaploApiV3.ts
         line: 185
-    how: A `getSchoolGuard` metódus hívja.
+    how: "Könyvtár: a `getSchoolGuard` metódus hívja."
 sources: []
 title: Iskolaőrök
 summary: Az intézmény iskolaőreinek nevét, elérhetőségét és feladatellátási helyét adja.

@@ -4,7 +4,6 @@ host: school
 path: /Naplo/v2/Orarend/OraLista
 address: confirmed
 quirks:
-  - A v2 válasz egy `Adatcsomag` nevű mezőbe csomagolva érkezik, a kliens ezt bontja ki; a lenti mezők a kicsomagolt tartalomra vonatkoznak.
   - A `datumUtc` az adott nap 20:00 UTC időpontja (a kliens `setUTCHours(20,0,0,0)`-val állítja be).
   - Naplózás után a kliens kitörli ezt a címet a gyorsítótárból az adott napra.
 reviewed: false

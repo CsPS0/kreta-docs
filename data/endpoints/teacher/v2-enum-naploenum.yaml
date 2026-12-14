@@ -4,8 +4,7 @@ host: school
 path: /Naplo/v2/Enum/NaploEnum
 address: confirmed
 quirks:
-  - A v2 válasz egy `Adatcsomag` nevű mezőbe csomagolva érkezik, a kliens ezt bontja ki; a lenti mezők a kicsomagolt tartalomra vonatkoznak.
-  - A szótár neve a `engedelyezettEnumName` paraméterben megy; a `hash` mezőt a kliens üresen küldi.
+  - A szótár neve az `engedelyezettEnumName` paraméterben megy; a `hash` mezőt a kliens üresen küldi.
   - A Napló+ bejelentkezéskor mind az öt szótárat előre lekéri, hogy a gyorsítótárban legyenek.
 reviewed: false
 verified: null

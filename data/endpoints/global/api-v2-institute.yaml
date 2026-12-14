@@ -5,7 +5,7 @@ path: /api/v2/Institute
 address: confirmed
 quirks:
   - Az adatban a `kretaglobalmobileapi.ekreta.hu` és a `kretaglobalmobileapi2.ekreta.hu` egy szolgáltatásnak számít; a Neo Napló a `kretaglobalmobileapi2.ekreta.hu` címet hívja, az Atlantisz-Proxy a `2` nélkülit, a Táblafilc a beállításfájl `GlobalMobileApiUrlPROD` mezőjét, az útvonal előtt `:443` porttal.
-  - A kliensek egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek ebben a fejlécben; az értékét itt nem közöljük.
+  - A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értékét itt nem közöljük.
   - Az e-kreta-api-docs szerint a fejléc neve `apiKey` kell legyen; a kisbetűs fejlécet küldő nyelvekből (például Swift, Dart) a lekérdezés nem megy.
 reviewed: false
 verified: null
@@ -16,7 +16,7 @@ operations:
       - name: apiKey
         in: header
         required: unknown
-        note: A kliensek egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek ebben a fejlécben; az értékét itt nem közöljük.
+        note: A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értékét itt nem közöljük.
     response: global.Intezmeny[]
     responseNote: A Neo Napló az `instituteCode` és `name` mezőt olvassa; a többi mező a v1 és v3 mintákból ismert.
     errors: []
@@ -32,15 +32,21 @@ usage:
     method: GET
     state: called
     evidence:
+      - file: app/Http/Controllers/eFilcController.php
+        line: 100
       - file: app/KretaApi.php
         line: 84
-    how: A bejelentkező oldal iskolalistáját építi vele (név és kód).
+      - file: routes/api.php
+        line: 35
+    how: A bejelentkező oldal iskolalistáját építi vele (`/schools` útvonal, egy hónapig gyorsítótárban; név és kód).
   - app: tablafilc
     method: GET
     state: called
     evidence:
       - file: api.js
         line: 115
+      - file: index.js
+        line: 52
     how: A bejelentkezés iskolaválasztóját tölti vele.
 sources: []
 title: Intézménylista (v2)

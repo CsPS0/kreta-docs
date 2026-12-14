@@ -35,10 +35,10 @@ usage:
         line: 504
       - file: src/lib/NaploApiV3.ts
         line: 516
-    how: A `getSettings` és a `postSettings` metódus hívja.
+    how: "Könyvtár: a `getSettings` (GET) és a `postSettings` (POST) metódus hívja."
 sources: []
 title: Tanári beállítások
-summary: A tanár naplózási beállításait adja (hiányzó előző óráról szóló javaslat, napi számonkérési korlát), és az előző óra javaslatát átállítja.
+summary: A tanár naplózási beállításait adja (az előző órán hiányzók jelölésének javaslata, napi számonkérési korlát), és az előző órán hiányzók javaslatának beállítását módosítja.
 why:
   text: A szerzők nem írják le, miért.
   origin: our-reading

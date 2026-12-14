@@ -26,7 +26,7 @@ usage:
         line: 79
       - file: src/lib/NaploApiV3.ts
         line: 268
-    how: A `deleteLogging` metódus hívja.
+    how: "Könyvtár: a `deleteLogging` metódus hívja."
 sources: []
 title: Óra naplózásának törlése
 summary: Egy óra naplózását visszavonja, és az órarendi elemet adja vissza.

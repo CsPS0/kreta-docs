@@ -33,7 +33,7 @@ usage:
         line: 95
       - file: src/lib/NaploApiV3.ts
         line: 207
-    how: A `getTimetable` metódus hívja.
+    how: "Könyvtár: a `getTimetable` metódus hívja."
   - app: weboldal
     method: GET
     state: called
@@ -45,5 +45,5 @@ sources: []
 title: Tanári órarend
 summary: A tanár óráit adja egy időszakra, órarendi elemenként.
 why:
-  text: Az órarend és a naplózott órák, házik, számonkérések összes tanári kliens számára innen jönnek.
+  text: A weboldal ebből építi a csoportlistát, a házik és a számonkérések listáját; a kreta.js is tartalmazza. A Napló+ nem ezt használja, hanem a v2 `Orarend/OraLista` címet.
   origin: our-reading

@@ -6,8 +6,8 @@ address: confirmed
 quirks:
   - 'A válasz HTML: a találatok `<li><a class="dropdown-item" data-val="<kód>">Név (kód - OM)</a></li>` elemek; a kliensek reguláris kifejezéssel vagy HTML-elemzővel szedik ki.'
   - A `showOnlyLive=true` lekérdezési paramétert minden kliens elküldi.
-  - "Több kliens a saját oldalán korlátoz: a Pala legalább 2, a Folio és a Tinta legalább 3 karaktert kér, mielőtt hív."
-  - Bearer token nélkül megy; a Kréta-iskola cím a választott kódból épül.
+  - "Több kliens a saját oldalán korlátoz: a Pala böngészőbővítménye legalább 2 (`kreta_api.js:831`), a Pala Dart kliense (`client.dart:129`), a Folio és a Tinta legalább 3 karaktert kér, mielőtt hív."
+  - Bearer token nélkül megy; az iskola címe a választott kódból épül.
 reviewed: false
 verified: null
 operations:
@@ -41,6 +41,8 @@ usage:
     method: GET
     state: called
     evidence:
+      - file: KretaStudent/App/Authentication/LoginView.swift
+        line: 399
       - file: KretaStudent/App/Networking/KretaEndpoint.swift
         line: 48
     how: A bejelentkezés iskolakeresője ezt hívja (`searchInstitutes`).
@@ -67,10 +69,14 @@ usage:
     method: GET
     state: called
     evidence:
+      - file: extension/popup/popup.js
+        line: 533
       - file: extension/shared/kreta_api.js
         line: 833
       - file: lib/api/client.dart
         line: 131
+      - file: lib/app/login/login_flow.dart
+        line: 33
     how: A Pala iskolakeresője (a böngészőbővítményben és a Dart kliensben is).
   - app: tinta
     method: unknown
@@ -78,18 +84,14 @@ usage:
     evidence:
       - file: folio/lib/api/client.dart
         line: 91
-  - app: tinta-naplo
-    method: GET
-    state: unchecked
-    evidence:
-      - file: lib/services/school_year_schedule_service.dart
-        line: 1121
   - app: toll
     method: GET
     state: called
     evidence:
       - file: backend/kreta/institutes.go
         line: 16
+      - file: backend/services/school_service.go
+        line: 13
     how: A `SearchInstitutes` függvény keres vele.
   - app: uzenofuzet
     method: GET

@@ -6,8 +6,9 @@ address: confirmed
 quirks:
   - Régi, `mapi` néven ismert cím az iskola saját szerverén (`<intézménykód>.e-kreta.hu`).
   - A Radír leírása szerint a régi v1/v2 címeket (`/idp/api/v1/Token`, `/mapi/api/v1/…`) az IdP és az `/ellenorzo/V3/Sajat/` címek váltották fel.
-  - A Neo Napló GET kéréssel és lekérdezési paraméterekkel hívja (a `send` segédfüggvény csak törzsnél vált POST-ra), az Arisztokréta és a Szivacs Napló JSON-törzsű POST-ot küld, ahogy az e-kreta-api-docs példája is. Hogy a szerver a GET-et is elfogadja-e, a kódból nem látszik.
-  - Az Arisztokréta a címet záró perjellel hívja.
+  - "A Neo Napló kódjában a `createStudentHomework` GET kérést állít össze (a `send` segédfüggvény csak törzsnél vált POST-ra), de ezt a függvényt semmi nem hívja: a GET alak csak halott kódból ismert. A működő alak a JSON-törzsű POST (Szivacs Napló, az Arisztokréta kódja és az e-kreta-api-docs példája)."
+  - Az Arisztokréta kódja a címet záró perjellel hívja.
+  - Az e-kreta-api-docs szerint a felvett házi feladatot a többi diák (és valószínűleg a tanár) is látja; néhány iskolában le lehet tiltva. A válasz `TanarHaziFeladatId` mezője a tanulói házit jelöli, a név ellenére.
 reviewed: false
 verified: null
 operations:
@@ -51,34 +52,40 @@ operations:
       - name: FeladatSzovege
         in: query
         required: unknown
-    responseNote: A Neo Napló választ nem olvas belőle mezőként; hogy a szerver ezt a formát elfogadja-e, nem ismert.
+    responseNote: Csak a Neo Napló nem hívott függvényéből ismert; hogy a szerver ezt a formát elfogadja-e, nem ismert.
     errors: []
 usage:
   - app: ellenorzo
     method: POST
-    state: called
+    state: defined-only
     evidence:
+      - file: src/app/_models/user.ts
+        line: 791
       - file: src/app/_services/kreta.service.ts
         line: 910
-    how: A diák saját házi feladatot vehet fel egy órához.
+      - file: src/app/timetable-homeworks/timetable-homeworks.page.ts
+        line: 154
+    how: A `addStudentHomework` függvény létezik, de egyetlen képernyő, útvonal vagy ütemezett feladat sem hívja. Az egyetlen hívása kikommentezve áll a `timetable-homeworks.page.ts` fájlban.
   - app: neo-naplo
     method: GET
-    state: called
+    state: defined-only
     evidence:
       - file: app/KretaApi.php
         line: 424
-    how: A `createStudentHomework` függvény küldi.
+    how: A `createStudentHomework` függvény létezik, de egyetlen képernyő, útvonal vagy ütemezett feladat sem hívja. A Neo Napló felülete és az értesítője ezt nem használja.
   - app: szivacs-naplo
     method: POST
     state: called
     evidence:
+      - file: lib/Dialog/NewHomeworkDialog.dart
+        line: 36
       - file: lib/Helpers/RequestHelper.dart
         line: 152
     how: Az `uploadHomework` tölti fel a diák saját házi feladatát.
 sources:
   - e-kreta-api-docs
 title: Tanulói házi feladat rögzítése
-summary: A tanuló saját feljegyzett házi feladatot ad hozzá egy órához.
+summary: A tanuló egy órához házi feladatot vesz fel; a felvett házit a többi diák is látja.
 why:
-  text: A kliensek lehetővé teszik, hogy a diák a saját házijait is felvegye az órához.
+  text: Ezzel veheti fel a diák a saját házi feladatát egy órához. Ma csak a Szivacs Napló hívja.
   origin: our-reading

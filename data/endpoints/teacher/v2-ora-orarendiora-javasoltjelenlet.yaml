@@ -38,5 +38,5 @@ sources: []
 title: Jelenlét-javaslat órarendi órához
 summary: Az órarendi órához tanulónként javasolt jelenlét-típusokat adja.
 why:
-  text: A naplózó űrlap az előző óra és az igazolások alapján előre kitöltött jelenlétet mutat.
+  text: A naplózó űrlap ebből tölti elő a tanulók jelenlétét.
   origin: our-reading

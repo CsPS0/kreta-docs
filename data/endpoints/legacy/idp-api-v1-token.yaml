@@ -10,7 +10,8 @@ quirks:
   - Az Atlantisz-Proxy a kódja szerint GET kéréssel hívja (`axios.get`), a többi kliens POST-tal.
   - Az Asztal ezt a címet már csak kikommentezve tartalmazza, helyette az `idp.e-kreta.hu/connect/token` címet hívja.
   - Az e-kreta-api-docs szerint a Kréta egyes szerverei blokkolják a `szivacs_naplo` User-Agent fejlécű kéréseket.
-  - Hibás jelszónál `invalid_grant` hibakód jön; az Arisztokréta 401-es állapotból, a Szivacs Napló és a Neo Napló a válasz `error` mezőjéből ismeri fel.
+  - Hibás jelszónál `invalid_grant` hibakód jön; az Arisztokréta 401-es állapotból, a Szivacs Napló és a Neo Napló a válasz `error` mezőjéből ismeri fel. Az e-kreta-cli csak azt nézi, hogy kapott-e tokent.
+  - Az Arisztokréta háttér-értesítője (`BackgroundFetchHeadlessTask.java`) is tudna ezzel újítani, de az ütemezése ki van kapcsolva (`app.component.ts:46-57`, `enableBgFetch` kikommentezve).
 reviewed: false
 verified: null
 operations:
@@ -42,7 +43,7 @@ operations:
         note: Rögzített érték.
     response: legacy.Token
     errors:
-      - "`invalid_grant`: hibás név vagy jelszó (minden kliens ezt kezeli)."
+      - "`invalid_grant`: hibás név vagy jelszó. Az Arisztokréta, a Szivacs Napló és a Neo Napló külön kezeli; az e-kreta-cli csak a hiányzó tokent észleli."
 usage:
   - app: asztal
     method: POST
@@ -66,7 +67,7 @@ usage:
     evidence:
       - file: src/utils.js
         line: 23
-    how: Minden parancs elején belép a beállított adatokkal.
+    how: Minden parancs elején belép a beállított adatokkal (`utils.login`).
   - app: efilc
     method: unknown
     state: unchecked
@@ -79,20 +80,24 @@ usage:
     method: POST
     state: called
     evidence:
+      - file: src/app/_models/user.ts
+        line: 782
       - file: src/app/_services/kreta.service.ts
         line: 171
       - file: src/app/_services/kreta.service.ts
         line: 212
-      - file: src/assets/bgfetch/BackgroundFetchHeadlessTask.java
-        line: 333
-    how: A `getToken` jelszóval lép be, a `renewToken` és a háttérben futó értesítő frissítő tokennel újít.
+      - file: src/app/_services/user-manager.service.ts
+        line: 49
+      - file: src/app/home/home.page.ts
+        line: 258
+    how: A `getToken` és a `renewToken` az alkalmazás régi (mobil) belépési rétege. Az üzenet olvasottnak jelölése előtt a `loginWithRefreshToken` ezzel újít (a `home.page.ts:258` hívja meg), és a régi tárolt belépés átvitelekor a `user-manager.service.ts` is ezt használja. Az új belépés már a v3 címet hívja (`login.page.ts:90`).
   - app: kreta-api-python
     method: POST
     state: called
     evidence:
       - file: kreta_api.py
         line: 59
-    how: A `get_bearer_json` kéri le a tokent.
+    how: "Könyvtár: a nyilvános `get_bearer_json` függvény kéri le a tokent."
   - app: neo-naplo
     method: POST
     state: called
@@ -101,7 +106,11 @@ usage:
         line: 107
       - file: app/KretaApi.php
         line: 128
-    how: A bejelentkezéskor és a token frissítésekor hívja a `send` segédfüggvényen át.
+      - file: app/User.php
+        line: 66
+      - file: app/User.php
+        line: 220
+    how: A bejelentkezéskor és a token frissítésekor hívja a `send` segédfüggvényen át (`User::fromCredentials`, `refreshToken`).
   - app: radir
     method: unknown
     state: docs-only
@@ -114,7 +123,11 @@ usage:
     evidence:
       - file: lib/Helpers/RequestHelper.dart
         line: 122
-    how: A `getBearer` kéri le a tokent a mentett adatokkal, minden lekérés előtt.
+      - file: lib/Helpers/UserInfoHelper.dart
+        line: 66
+      - file: lib/main.dart
+        line: 414
+    how: A `getBearer` kéri le a tokent a mentett adatokkal, minden lekérés előtt (`UserInfoHelper`, `main.dart`).
 sources:
   - e-kreta-api-docs
 title: Régi bejelentkezés

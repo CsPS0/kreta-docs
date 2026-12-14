@@ -4,7 +4,6 @@ host: school
 path: /Naplo/v2/Ora/Feljegyzes
 address: confirmed
 quirks:
-  - A v2 válasz egy `Adatcsomag` nevű mezőbe csomagolva érkezik, a kliens ezt bontja ki; a lenti mezők a kicsomagolt tartalomra vonatkoznak.
   - Mentés után a kliens kitörli a gyorsítótárból ezt a címet, hogy újra lekérje.
 reviewed: false
 verified: null

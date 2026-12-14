@@ -4,7 +4,7 @@ host: eugyintezes.e-kreta.hu
 path: /integration-kretamobile-api/v1/kommunikacio/postaladaelemek/{}
 address: confirmed
 quirks:
-  - Régi e-ügyintézési üzenetcím. Utódja az e-ügyintézés `/api/v1/kommunikacio/postaladaelemek/…` címe.
+  - Régi e-ügyintézési üzenetcím (`integration-kretamobile-api`). Az Arisztokréta a régi letöltést az e-ügyintézési API miatt elavultnak jelöli (`kreta.service.ts:1095`); az újabb API címe `/api/v1/kommunikacio/…` (`administration.service.ts:49`).
   - A Tinta Napló előbb ezt hívja, és csak akkor próbálja az újabb `/api/v1/…/{id}` címet, ha a válasz nem objektum.
 reviewed: false
 verified: null
@@ -35,15 +35,21 @@ usage:
     how: A levelek mentésekor minden üzenetet külön kér le.
   - app: ellenorzo
     method: GET
-    state: called
+    state: defined-only
     evidence:
+      - file: src/app/_models/user.ts
+        line: 773
       - file: src/app/_services/kreta.service.ts
         line: 826
-    how: Az üzenet megnyitásakor tölti be a teljes üzenetet.
+    how: A `getMessage` függvény létezik, de egyetlen képernyő, útvonal vagy ütemezett feladat sem hívja. Az üzenet megnyitásakor az alkalmazás az e-ügyintézési API-ból tölt (`getMessageAdministration`).
   - app: szivacs-naplo
     method: GET
     state: called
     evidence:
+      - file: lib/Dialog/MessageDialog.dart
+        line: 31
+      - file: lib/Helpers/MessageHelper.dart
+        line: 56
       - file: lib/Helpers/RequestHelper.dart
         line: 90
     how: A `getMessageById` kéri le az üzenetet.
@@ -53,6 +59,8 @@ usage:
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 92
+      - file: lib/screens/more_screen.dart
+        line: 4755
       - file: lib/services/kreta_client.dart
         line: 2130
     how: Az üzenet részleteit ezzel tölti, tartaléknak az újabb címmel.
@@ -61,5 +69,5 @@ sources:
 title: Üzenet azonosító szerint (régi)
 summary: "Egy postaládaelem teljes adatait adja: feladó, címzettek, szöveg, csatolmányok."
 why:
-  text: A kliensek az üzenet megnyitásakor ezzel töltik be a teljes szöveget.
+  text: Az Atlantisz-Proxy, az e-kreta-cli, a Szivacs Napló és a Tinta Napló ezzel tölti be az üzenet teljes szövegét.
   origin: our-reading

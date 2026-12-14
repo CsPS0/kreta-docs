@@ -43,31 +43,35 @@ usage:
         line: 548
   - app: ellenorzo
     method: GET
-    state: called
+    state: defined-only
     evidence:
+      - file: src/app/_models/user.ts
+        line: 749
       - file: src/app/_services/kreta.service.ts
         line: 554
       - file: src/app/_services/kreta.service.ts
         line: 595
-    how: A házi feladatok képernyő ebből tölti a tanári házik szövegét.
+    how: A `getTeacherHomeworks` függvény létezik, de egyetlen képernyő, útvonal vagy ütemezett feladat sem hívja. A házi feladatok lapja a v3 címeket használja.
   - app: kreta-api-python
     method: GET
     state: called
     evidence:
       - file: kreta_api.py
         line: 27
-    how: A `get_homework_teacher` kéri le.
+    how: "Könyvtár: a nyilvános `get_homework_teacher` függvény kéri le."
   - app: neo-naplo
     method: GET
-    state: called
+    state: defined-only
     evidence:
       - file: app/KretaApi.php
         line: 412
-    how: A `getTeacherHomeWork` kéri le a házit.
+    how: A `getTeacherHomeWork` függvény létezik, de egyetlen képernyő, útvonal vagy ütemezett feladat sem hívja. A Neo Napló felülete és az értesítője ezt nem használja.
   - app: szivacs-naplo
     method: GET
     state: called
     evidence:
+      - file: lib/Helpers/HomeworkHelper.dart
+        line: 19
       - file: lib/Helpers/RequestHelper.dart
         line: 103
     how: A `getHomeworkByTeacher` kéri le a házit.
@@ -75,5 +79,5 @@ sources: []
 title: Tanári házi feladat
 summary: "A tanár által kiadott házi feladat részletei: szöveg, határidő, óra, tantárgy."
 why:
-  text: A kliensek az órarendben látott `TeacherHomeworkId` alapján ebből mutatják a házi szövegét.
+  text: Az Atlantisz-Proxy, az e-kreta-cli és a Szivacs Napló az órarendben látott `TeacherHomeworkId` alapján ebből mutatja a házi szövegét.
   origin: our-reading

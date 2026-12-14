@@ -4,9 +4,9 @@ host: kretaglobalmobileapi2.ekreta.hu
 path: /api/v3/Institute
 address: confirmed
 quirks:
-  - A Radír leírása szerint ez a lista 2026. november 13-án 404-et adott; helyette az intézménykereső (`instituteSelector`) oldalát ajánlja.
+  - A Radír leírása (`web/public/kreta-api/index.html:116`, `:441`) szerint ez a lista a 2026. november 13-i próbán 404-et adott; helyette az `idp.e-kreta.hu/logininstituteselector?searchValue=…` címet ajánlja.
   - Az adatban a `kretaglobalmobileapi.ekreta.hu` és a `kretaglobalmobileapi2.ekreta.hu` egy szolgáltatásnak számít; az okos-kreta és a két forrás a `kretaglobalmobileapi2.ekreta.hu` címet hívja.
-  - A kliensek egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek ebben a fejlécben; az értékét itt nem közöljük.
+  - A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értékét itt nem közöljük.
 reviewed: false
 verified: null
 operations:
@@ -16,9 +16,9 @@ operations:
       - name: apiKey
         in: header
         required: unknown
-        note: A kliensek egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek ebben a fejlécben; az értékét itt nem közöljük.
+        note: A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értékét itt nem közöljük.
     response: global.Intezmeny[]
-    responseNote: Az okos-kreta az `instituteCode`, `name` és `city` mezőt olvassa; a többi mező az ekreta-docs v3 mintájából való. A Radír szerint a szerver ma 404-et ad.
+    responseNote: Az okos-kreta az `instituteCode`, `name` és `city` mezőt olvassa; a többi mező az ekreta-docs v3 mintájából való. A Radír szerint a szerver 2026. november 13-án 404-et adott.
     errors: []
 usage:
   - app: okos-kreta
@@ -29,6 +29,8 @@ usage:
         line: 47
       - file: custom_components/okos_kreta/api.py
         line: 380
+      - file: custom_components/okos_kreta/config_flow.py
+        line: 111
     how: Az iskolaválasztó kódját, nevét és városát építi belőle; hibánál üres listát ad.
   - app: radir
     method: unknown
@@ -42,7 +44,7 @@ sources:
   - ekreta-api-docs-2022
   - ekreta-docs-v3
 title: Intézménylista (v3)
-summary: Az összes intézmény listája névvel, kóddal, várossal és az iskola címével.
+summary: "Az intézmények listája a v3 címen: név, kód, város és az iskola címe."
 why:
-  text: A kliensek ebből töltötték az iskolaválasztót.
+  text: Az okos-kreta ebből tölti az iskolaválasztót; a Radír szerint a lista a 2026. november 13-i próbán 404-et adott.
   origin: our-reading

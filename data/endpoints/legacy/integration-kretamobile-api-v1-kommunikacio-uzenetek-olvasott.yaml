@@ -4,8 +4,8 @@ host: eugyintezes.e-kreta.hu
 path: /integration-kretamobile-api/v1/kommunikacio/uzenetek/olvasott
 address: confirmed
 quirks:
-  - "Régi e-ügyintézési üzenetcím (`integration-kretamobile-api`). Utódja az e-ügyintézés `/api/v1/kommunikacio/…` címe: a Tinta Napló mindkét címet használja."
-  - Olvasásnak hangzó, de módosítja az üzenet állapotát a szerveren.
+  - Régi e-ügyintézési üzenetcím (`integration-kretamobile-api`). Az Arisztokréta a régi letöltést az e-ügyintézési API miatt elavultnak jelöli (`kreta.service.ts:1095`); az újabb API címe `/api/v1/kommunikacio/…` (`administration.service.ts:49`).
+  - "Nem olvasás: a kérés a szerveren átállítja az üzenet olvasottsági állapotát."
   - A Szivacs Napló a címet dupla törtvonallal hívja (`https://eugyintezes.e-kreta.hu//integration-kretamobile-api/…`).
   - "A törzs: `isOlvasott` és `uzenetAzonositoLista`. A Tinta Napló 405-ös válasznál PUT-tal is megpróbálja."
 reviewed: false
@@ -36,22 +36,28 @@ usage:
     method: POST
     state: called
     evidence:
+      - file: src/app/_models/user.ts
+        line: 783
       - file: src/app/_services/kreta.service.ts
         line: 857
-    how: Az üzenet megnyitásakor olvasottnak jelöli.
+      - file: src/app/home/home.page.ts
+        line: 258
+    how: Az üzenet megnyitásakor a `home.page.ts:258` olvasottnak jelöli (`setMessageAsRead`).
   - app: neo-naplo
     method: POST
-    state: called
+    state: defined-only
     evidence:
       - file: app/KretaApi.php
         line: 499
-    how: A `markAsread` függvény jelöli az üzenetet.
+    how: A `markAsread` függvény létezik, de egyetlen képernyő, útvonal vagy ütemezett feladat sem hívja. A Neo Napló felülete és az értesítője ezt nem használja.
   - app: szivacs-naplo
     method: POST
     state: called
     evidence:
       - file: lib/Helpers/RequestHelper.dart
         line: 208
+      - file: lib/screens/messageScreen.dart
+        line: 134
     how: A `seeMessage` jelöli olvasottnak az üzenetet.
   - app: tinta-naplo
     method: POST
@@ -59,6 +65,8 @@ usage:
     evidence:
       - file: kreta_api/lib/src/endpoints.dart
         line: 98
+      - file: lib/screens/more_screen.dart
+        line: 4733
       - file: lib/services/kreta_client.dart
         line: 2200
     how: Az üzenet elolvasásakor küldi, az újabb címet tartaléknak.

@@ -26,7 +26,7 @@ usage:
         line: 139
       - file: src/lib/NaploApiV3.ts
         line: 134
-    how: A `deleteHomeworkAttachment` metódus hívja.
+    how: "Könyvtár: a `deleteHomeworkAttachment` metódus hívja."
 sources: []
 title: Házi feladat csatolmányának törlése
 summary: Egy házi feladathoz csatolt fájlt töröl az azonosítója alapján.
