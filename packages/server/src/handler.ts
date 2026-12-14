@@ -3,7 +3,7 @@ import { confidenceOf, type Dataset, type Endpoint, type Group, type Operation }
 import { gyakorloHeader, jsonAnswer, practiceError } from "./answer.ts";
 import { createChangesStore, createEmptyChanges, type Changes } from "./changes.ts";
 import { ClockError, clockFor, type Clock } from "./clock.ts";
-import { createLoginModule, readToken, renderOauthRedirectPage } from "./login/index.ts";
+import { createLoginModule, fixedTokens, readToken, renderOauthRedirectPage } from "./login/index.ts";
 import { createMessageAnswerers } from "./messages/index.ts";
 import { createMobileAnswerers } from "./mobile/index.ts";
 import { loadPractice, type Account, type Practice } from "./practice.ts";
@@ -137,10 +137,17 @@ function defaultSampleAnswer(
 
 /** Creates the HTTP request handler for the Kréta practice server. */
 export function createPracticeServer(options: PracticeServerOptions): (request: Request) => Promise<Response> {
-  const { dataset, mode, log, realNow = () => new Date(), sleep = (ms) => Bun.sleep(ms) } = options;
+  const {
+    dataset,
+    mode,
+    log,
+    realNow = () => new Date(),
+    sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+  } = options;
   const practice = options.practice ?? defaultPractice();
   const situations = options.situations ?? defaultSituations();
   const situationIds = new Set(situations.map((s) => s.id));
+  const allowedFixedTokens = new Set(Object.values(fixedTokens(practice)));
   const store = createChangesStore();
   const { answerers, state: loginState } = createLoginModule(practice, realNow);
   for (const [key, fn] of createMobileAnswerers(practice, dataset)) answerers.set(key, fn);
@@ -153,7 +160,9 @@ export function createPracticeServer(options: PracticeServerOptions): (request: 
     const url = new URL(request.url);
     const finish = (response: Response): Response => {
       const finalized = withCors(response, request);
-      log?.(`${request.method.toUpperCase()} ${url.pathname} ${finalized.status}`);
+      if (mode !== "hosted") {
+        log?.(`${request.method.toUpperCase()} ${url.pathname} ${finalized.status}`);
+      }
       return finalized;
     };
 
@@ -228,15 +237,24 @@ export function createPracticeServer(options: PracticeServerOptions): (request: 
       );
     }
 
+    if (mode === "hosted" && endpoint.group === "idp") {
+      return finish(
+        practiceError(403, "hosztolt-modban-tiltva", "A bejelentkezési végpontok hosztolt módban nem használhatók."),
+      );
+    }
+
     let account: Account | undefined;
     if (endpoint.group === "mobile" || endpoint.group === "eadmin") {
       const authHeader = request.headers.get("Authorization");
+      const rawTok = /^Bearer\s+(\S+)$/i.exec(authHeader?.trim() ?? "")?.[1] ?? "";
+      if (mode === "hosted" && !allowedFixedTokens.has(rawTok)) {
+        return finish(new Response(null, { status: 401 }));
+      }
       const auth = readToken(authHeader, realNow(), practice);
       if (typeof auth === "string") {
         return finish(new Response(null, { status: 401 }));
       }
       if (prefixes.situation === "lejart-token") {
-        const rawTok = /^Bearer\s+(\S+)$/i.exec(authHeader?.trim() ?? "")?.[1] ?? "";
         if (!loginState.refreshedTokens.has(rawTok)) {
           return finish(new Response(null, { status: 401 }));
         }

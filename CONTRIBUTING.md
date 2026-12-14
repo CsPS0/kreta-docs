@@ -58,6 +58,12 @@ A szerkezetet a `packages/schema/src/types.ts` írja le, és a `bun run check` e
 - A `data/history.yaml` eseményeihez (`date`, `kind`, `title`, `text`) legalább egy forrás kell, `url` és teljes dátumú `readOn` mezővel, és az eseményeknek időrendben kell állniuk.
 - A `data/manual.yaml` a mintakereső által nem talált címeket és a kihagyandó sorokat sorolja fel, a `data/corrections.yaml` a téves olvasatok javításait. Mindegyik bejegyzés indoklást kér.
 
+## Gyakorlószerver: személyek, helyzetek és példakliensek
+
+- Új kitalált személy felvételéhez hozz létre egy `data/practice/people/<azonosito>.yaml` fájlt a meglévő személyek sémája szerint, majd vedd fel a hozzá tartozó fiókokat a `data/practice/accounts.yaml` fájlba (kitalált jelszóval és `person: <azonosito>` hivatkozással). A `bun run check` mindkettőt ellenőrzi.
+- Új helyzet felvételéhez add hozzá a `data/practice/situations.yaml` listához (`id`, `title`, `effect`, `source` mezőkkel; ha nincs külső hivatkozás, írd a megjegyzésbe a `Saját döntés` jelzést), valósítsd meg a viselkedését a `packages/server` kezelőiben, és írj rá tesztet a `packages/server/test/situations.test.ts` fájlban.
+- Az `examples/` alatti négynyelvű klienspéldák futtatásához az alábbi eszközök kellenek: `bun` (`examples/js`), Dart SDK (`examples/dart`), Python 3 (`examples/python`), valamint .NET 10 SDK (`examples/csharp`). A `packages/server/test/examples.test.ts` csak azokat a nyelveket futtatja le, amelyek eszköze elérhető a gépen; ha be van állítva a `PALA_DIR` változó egy Pala munkakönyvtárra, a böngészőbővítmény-teszt is lefut (a tároló csak olvasható marad).
+
 ## Szabályok
 
 - Nem másolunk szöveget, kódot vagy mintaválaszt licenc nélküli forrásból. A Firka és a tinta-naplo (CC BY-NC-SA) is csak tényforrás. Saját szavaiddal írj.
