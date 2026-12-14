@@ -1,5 +1,6 @@
 import type { Dataset } from "@kreta-docs/schema";
 import { jsonAnswer, practiceError } from "../answer.ts";
+import { readJsonBody, type Changes } from "../changes.ts";
 import { dayStart, dayTime } from "../clock.ts";
 import type { Answerer, Call } from "../handler.ts";
 import type { Person, Practice } from "../practice.ts";
@@ -14,7 +15,7 @@ import {
   subjectObj,
 } from "./common.ts";
 
-function buildHomework(person: Person, practice: Practice) {
+function buildHomework(person: Person, practice: Practice, changes?: Changes) {
   const groupUid = classGroupUid(person, practice);
   return person.homework.map((hw, i) => ({
     Uid: hw.id,
@@ -27,7 +28,7 @@ function buildHomework(person: Person, practice: Practice) {
     RogzitesIdopontja: dayTime(hw.assignedDate, "08:50"),
     IsTanarRogzitette: true,
     IsTanuloHaziFeladatEnabled: false,
-    IsMegoldva: hw.solved ?? false,
+    IsMegoldva: changes?.solvedHomework.get(hw.id) ?? hw.solved ?? false,
     IsBeadhato: false,
     IsCsatolasEngedelyezes: false,
     Csatolmanyok: hw.attachmentName
@@ -71,18 +72,32 @@ export function registerHomeworkAnswerers(
     const range = parseDateRange(call.query, call.clock);
     if ("error" in range) return range.error;
     const person = personOf(call, practice);
-    const items = buildHomework(person, practice);
+    const items = buildHomework(person, practice, call.changes);
     const filtered = inRange(items, range.from, range.to, (item) => new Date(item.FeladasDatuma));
     return jsonAnswer(filtered, 200, peopleHeader(call, dataset));
   });
 
   map.set("GET mobile/sajat-hazifeladatok-id", (call: Call) => {
     const person = personOf(call, practice);
-    const found = buildHomework(person, practice).find((item) => item.Uid === call.params.id);
+    const found = buildHomework(person, practice, call.changes).find((item) => item.Uid === call.params.id);
     if (!found) {
       return practiceError(404, "nem-talalhato", "A házi feladat nem található.", peopleHeader(call, dataset));
     }
     return jsonAnswer(found, 200, peopleHeader(call, dataset));
+  });
+
+  map.set("POST mobile/sajat-hazifeladatok-megoldva", async (call: Call) => {
+    const body = await readJsonBody(call.request);
+    if ("error" in body) return body.error;
+    const { IsMegoldva, TanarHaziFeladatUid } = body.data;
+    if (typeof IsMegoldva !== "boolean") {
+      return practiceError(400, "hianyzo-mezo", "Hiányzik vagy hibás a(z) IsMegoldva mező.");
+    }
+    if (typeof TanarHaziFeladatUid !== "string" || TanarHaziFeladatUid.trim() === "") {
+      return practiceError(400, "hianyzo-mezo", "Hiányzik vagy hibás a(z) TanarHaziFeladatUid mező.");
+    }
+    call.changes.solvedHomework.set(TanarHaziFeladatUid, IsMegoldva);
+    return new Response(null, { status: 200, headers: peopleHeader(call, dataset) });
   });
 
   map.set("GET mobile/sajat-bejelentettszamonkeresek", (call: Call) => {

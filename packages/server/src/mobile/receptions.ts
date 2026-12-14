@@ -1,5 +1,6 @@
 import type { Dataset } from "@kreta-docs/schema";
 import { jsonAnswer, practiceError } from "../answer.ts";
+import type { Changes } from "../changes.ts";
 import { dayStart, dayTime } from "../clock.ts";
 import type { Answerer, Call } from "../handler.ts";
 import type { Person, Practice } from "../practice.ts";
@@ -10,7 +11,7 @@ function teacherUidFor(name: string, practice: Practice): string {
   return String(found?.id ?? 3099);
 }
 
-function buildReceptions(person: Person, practice: Practice) {
+function buildReceptions(person: Person, practice: Practice, changes?: Changes) {
   const byTeacher = new Map<
     string,
     Array<{
@@ -40,7 +41,7 @@ function buildReceptions(person: Person, practice: Practice) {
           Uid: slotUid,
           KezdoIdopont: kezdet,
           VegIdopont: veg,
-          IsJelentkeztem: rec.booked ?? false,
+          IsJelentkeztem: changes?.bookedSlots.get(slotUid) ?? rec.booked ?? false,
         },
       ],
     };
@@ -64,7 +65,7 @@ export function registerReceptionAnswerers(
     const range = parseDateRange(call.query, call.clock);
     if ("error" in range) return range.error;
     const person = personOf(call, practice);
-    const groups = buildReceptions(person, practice)
+    const groups = buildReceptions(person, practice, call.changes)
       .map((g) => ({
         ...g,
         Fogadoorak: inRange(g.Fogadoorak, range.from, range.to, (f) => new Date(f.KezdoIdopont)),
@@ -75,7 +76,7 @@ export function registerReceptionAnswerers(
 
   map.set("GET mobile/sajat-fogadoorak-id", (call: Call) => {
     const person = personOf(call, practice);
-    const groups = buildReceptions(person, practice);
+    const groups = buildReceptions(person, practice, call.changes);
     const flat = groups.flatMap((g) => g.Fogadoorak);
     const found = flat.find((f) => f.Uid === call.params.id);
     if (!found) {
@@ -83,4 +84,17 @@ export function registerReceptionAnswerers(
     }
     return jsonAnswer(found, 200, peopleHeader(call, dataset));
   });
+
+  const book = (booked: boolean) => (call: Call) => {
+    const id = call.params.id;
+    if (!id) {
+      return practiceError(400, "hianyzo-mezo", "Hiányzik az időpont azonosítója.");
+    }
+    call.changes.bookedSlots.set(id, booked);
+    return new Response(null, { status: 200, headers: peopleHeader(call, dataset) });
+  };
+
+  map.set("POST mobile/sajat-fogadoorak-idopontok-jelentkezesek-id", book(true));
+  map.set("POST mobile/fogadoorak-idopontok-jelentkezesek-id", book(true));
+  map.set("DELETE mobile/sajat-fogadoorak-idopontok-jelentkezesek-id", book(false));
 }

@@ -16,7 +16,6 @@ const EXPECTED_501 = new Set([
   "mobile/sajat-hazifeladatok-id-kommentek",
   "mobile/sajat-rendszeruzenetek",
   "mobile/targyieszkoz-isregisztralt",
-  "eadmin/kommunikacio-postaladaelemek-olvasatlanokszama",
 ]);
 
 const MUST_BE_FROM_PEOPLE = new Set([

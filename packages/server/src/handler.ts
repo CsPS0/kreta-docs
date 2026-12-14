@@ -1,8 +1,10 @@
 import { join } from "node:path";
 import { confidenceOf, type Dataset, type Endpoint, type Group, type Operation } from "@kreta-docs/schema";
 import { gyakorloHeader, jsonAnswer, practiceError } from "./answer.ts";
+import { createChangesStore, createEmptyChanges, type Changes } from "./changes.ts";
 import { ClockError, clockFor, type Clock } from "./clock.ts";
 import { createLoginAnswerers, readToken, renderOauthRedirectPage } from "./login/index.ts";
+import { createMessageAnswerers } from "./messages/index.ts";
 import { createMobileAnswerers } from "./mobile/index.ts";
 import { loadPractice, type Account, type Practice } from "./practice.ts";
 import { PrefixError, readPrefixes } from "./prefix.ts";
@@ -32,6 +34,7 @@ export type Call = {
   room: string;
   clock: Clock;
   account?: Account;
+  changes: Changes;
   endpoint: Endpoint;
   operation: Operation;
   mode: "local" | "hosted";
@@ -124,8 +127,10 @@ function defaultSampleAnswer(
 export function createPracticeServer(options: PracticeServerOptions): (request: Request) => Promise<Response> {
   const { dataset, mode, log, realNow = () => new Date() } = options;
   const practice = options.practice ?? defaultPractice();
+  const store = createChangesStore();
   const answerers = createLoginAnswerers(practice, realNow);
   for (const [key, fn] of createMobileAnswerers(practice, dataset)) answerers.set(key, fn);
+  for (const [key, fn] of createMessageAnswerers(practice, dataset)) answerers.set(key, fn);
   if (options.answerers) {
     for (const [key, fn] of options.answerers) answerers.set(key, fn);
   }
@@ -158,6 +163,11 @@ export function createPracticeServer(options: PracticeServerOptions): (request: 
     }
 
     const cleanPath = prefixes.path.replace(/\/+$/, "").toLowerCase() || "/";
+    if (mode === "local" && request.method.toUpperCase() === "POST" && cleanPath === "/_gyakorlo/reset") {
+      store.resetChanges(prefixes.room);
+      return finish(new Response(null, { status: 204 }));
+    }
+
     if (request.method.toUpperCase() === "GET" && OAUTH_LANDING_PATHS.has(cleanPath)) {
       const html = renderOauthRedirectPage(`https://mobil.e-kreta.hu${cleanPath}${url.search}`);
       return finish(new Response(html, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } }));
@@ -202,15 +212,19 @@ export function createPracticeServer(options: PracticeServerOptions): (request: 
     const key = `${operation.method.toUpperCase()} ${endpoint.id}`;
     const custom = answerers.get(key);
     if (custom) {
+      const room = prefixes.room ?? DEFAULT_ROOM;
+      const changes =
+        mode === "hosted" ? createEmptyChanges() : store.changesOf(room, account?.user ?? "anonymous");
       const call: Call = {
         request,
         params,
         query: url.searchParams,
         base: prefixes.base,
         origin: url.origin,
-        room: prefixes.room ?? DEFAULT_ROOM,
+        room,
         clock,
         ...(account ? { account } : {}),
+        changes,
         endpoint,
         operation,
         mode,

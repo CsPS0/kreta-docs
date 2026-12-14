@@ -1,5 +1,6 @@
 import type { Dataset } from "@kreta-docs/schema";
-import { jsonAnswer } from "../answer.ts";
+import { jsonAnswer, practiceError } from "../answer.ts";
+import { readJsonBody } from "../changes.ts";
 import { dayStart, dayTime } from "../clock.ts";
 import type { Answerer, Call } from "../handler.ts";
 import type { Person, Practice } from "../practice.ts";
@@ -48,6 +49,14 @@ export function registerStudentAnswerers(
     const pIdx = personIndex(person, practice);
     const isEmpty = person.id === "ede";
     const [y, m, d] = person.birthDate.split("-").map(Number);
+    const email = call.changes.contact?.email ?? person.email;
+    const phone = call.changes.contact?.phone ?? person.phone;
+    const bankAccount =
+      call.changes.bankAccount === undefined
+        ? person.bankAccount
+        : call.changes.bankAccount === null
+          ? undefined
+          : call.changes.bankAccount;
 
     const payload = {
       Uid: `${250000 + pIdx}`,
@@ -59,17 +68,17 @@ export function registerStudentAnswerers(
       SzuletesiNev: person.name,
       SzuletesiHely: person.birthPlace,
       AnyjaNeve: person.motherName,
-      ...(person.phone ? { Telefonszam: person.phone } : {}),
-      ...(person.email ? { EmailCim: person.email } : {}),
+      ...(phone ? { Telefonszam: phone } : {}),
+      ...(email ? { EmailCim: email } : {}),
       Cimek: person.address ? [person.address] : [],
       SzuletesiDatum: dayStart(person.birthDate),
       SzuletesiEv: y!,
       SzuletesiHonap: m!,
       SzuletesiNap: d!,
       Gondviselok: buildGuardians(person, pIdx),
-      Bankszamla: person.bankAccount
+      Bankszamla: bankAccount
         ? {
-            BankszamlaSzam: person.bankAccount,
+            BankszamlaSzam: bankAccount,
             BankszamlaTulajdonosTipusId: 1,
             BankszamlaTulajdonosNeve: person.name,
             IsReadOnly: false,
@@ -107,14 +116,49 @@ export function registerStudentAnswerers(
 
   map.set("GET mobile/sajat-elerhetoseg", (call: Call) => {
     const person = personOf(call, practice);
+    const email = call.changes.contact?.email ?? person.email;
+    const phone = call.changes.contact?.phone ?? person.phone;
     return jsonAnswer(
       {
-        ...(person.email ? { Email: person.email } : {}),
-        ...(person.phone ? { Telefonszam: person.phone } : {}),
+        ...(email ? { Email: email } : {}),
+        ...(phone ? { Telefonszam: phone } : {}),
       },
       200,
       peopleHeader(call, dataset),
     );
+  });
+
+  map.set("POST mobile/sajat-elerhetoseg", async (call: Call) => {
+    const body = await readJsonBody(call.request);
+    if ("error" in body) return body.error;
+    const { email, telefonszam } = body.data;
+    const hasEmail = typeof email === "string" && email.trim() !== "";
+    const hasPhone = typeof telefonszam === "string" && telefonszam.trim() !== "";
+    if (!hasEmail && !hasPhone) {
+      return practiceError(400, "hianyzo-mezo", "Legalább az email vagy a telefonszam mező szükséges.");
+    }
+    call.changes.contact = {
+      ...call.changes.contact,
+      ...(hasEmail ? { email: email as string } : {}),
+      ...(hasPhone ? { phone: telefonszam as string } : {}),
+    };
+    return new Response(null, { status: 200, headers: peopleHeader(call, dataset) });
+  });
+
+  map.set("POST mobile/sajat-bankszamla", async (call: Call) => {
+    const body = await readJsonBody(call.request);
+    if ("error" in body) return body.error;
+    const { BankszamlaSzam } = body.data;
+    if (typeof BankszamlaSzam !== "string" || BankszamlaSzam.trim() === "") {
+      return practiceError(400, "hianyzo-mezo", "Hiányzik vagy hibás a(z) BankszamlaSzam mező.");
+    }
+    call.changes.bankAccount = BankszamlaSzam;
+    return new Response(null, { status: 200, headers: peopleHeader(call, dataset) });
+  });
+
+  map.set("DELETE mobile/sajat-bankszamla", (call: Call) => {
+    call.changes.bankAccount = null;
+    return new Response(null, { status: 200, headers: peopleHeader(call, dataset) });
   });
 
   map.set("GET mobile/sajat-gondviseloadatlap", (call: Call) => {

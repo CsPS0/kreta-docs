@@ -51,6 +51,7 @@ describe("createPracticeServer", () => {
         if (ep.id === "mobile/sajat-bejelentettszamonkeresek-id") return "700101";
         if (ep.id === "mobile/sajat-feljegyzesek-id") return "800101";
         if (ep.id === "mobile/sajat-fogadoorak-id") return "950101";
+        if (ep.id === "eadmin/kommunikacio-postaladaelemek-id") return "8012";
         return "1";
       });
       let concrete = concretePath;
@@ -61,7 +62,15 @@ describe("createPracticeServer", () => {
         if (ep.id === "idp/connect-token") continue;
         const headers =
           ep.group === "mobile" || ep.group === "eadmin" ? { Authorization: `Bearer ${annaToken}` } : undefined;
-        const res = await server(new Request(`http://127.0.0.1:4010${concrete}`, { method: op.method, headers }));
+        let reqBody: FormData | undefined;
+        if (ep.id === "eadmin/ideiglenesfajlok" && op.method === "POST") {
+          const fd = new FormData();
+          fd.append("fajl", new File(["teszt"], "teszt.txt"));
+          reqBody = fd;
+        }
+        const res = await server(
+          new Request(`http://127.0.0.1:4010${concrete}`, { method: op.method, headers, body: reqBody }),
+        );
         expect(res.status).toBe(200);
         const body = await res.json();
         if (op.response.endsWith("[]")) {
@@ -121,9 +130,9 @@ describe("createPracticeServer", () => {
     expect(await calledRes.text()).toBe("");
     expect(calledRes.headers.get("X-Gyakorlo")).toContain("torzs=ismeretlen; hatas=nincs");
 
-    // Uncalled write without response: mobile/sajat-hazifeladatok-megoldva (POST)
+    // Uncalled write without response: eadmin/root-ideiglenesfajlok (POST /ideiglenesfajlok)
     const uncalledRes = await server(
-      new Request("http://127.0.0.1:4010/ellenorzo/v3/sajat/HaziFeladatok/Megoldva", {
+      new Request("http://127.0.0.1:4010/ideiglenesfajlok", {
         method: "POST",
         headers: { Authorization: `Bearer ${annaToken}` },
       }),
@@ -153,11 +162,10 @@ describe("createPracticeServer", () => {
     const sampleRes = await server(new Request("http://127.0.0.1:4010/api/v2/Institute"));
     expect(sampleRes.headers.get("X-Gyakorlo")).toMatch(/^forras=minta; bizonyossag=/);
 
-    // Write with field list: eadmin/ideiglenesfajlok POST -> hatas=nincs
+    // Write with field list that has no side effect: global/api-v2-registration POST -> hatas=nincs
     const writeRes = await server(
-      new Request("http://127.0.0.1:4010/api/v1/ideiglenesfajlok", {
+      new Request("http://127.0.0.1:4010/api/v2/Registration", {
         method: "POST",
-        headers: { Authorization: `Bearer ${annaToken}` },
       }),
     );
     expect(writeRes.headers.get("X-Gyakorlo")).toMatch(/^forras=minta; bizonyossag=[^;]+; hatas=nincs$/);
