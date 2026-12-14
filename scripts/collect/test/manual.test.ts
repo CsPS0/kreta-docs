@@ -68,6 +68,25 @@ describe("checkAdd", () => {
     expect(checkAdd(add(), read({ "x.ts": ["a", "nothing"] }), never)).toMatch(/holds no part/);
   });
 
+  describe("wordsNotChecked", () => {
+    const why = "the address is only written in a file we do not use";
+    test("skips the word search but still needs the file and a non-empty line", () => {
+      const entry = add({ wordsNotChecked: why });
+      expect(checkAdd(entry, read({ "x.ts": ["a", "nothing here"] }), never)).toBeNull();
+      expect(checkAdd(entry, read({}), never)).toMatch(/does not exist/);
+      expect(checkAdd({ ...entry, line: 9 }, read({ "x.ts": ["a"] }), never)).toMatch(/past the end/);
+      expect(checkAdd(entry, read({ "x.ts": ["a", "   "] }), never)).toMatch(/empty/);
+    });
+    test("needs no base file", () =>
+      expect(checkAdd(add({ wordsNotChecked: why, path: "/api/v1/foo" }), read({ "x.ts": ["a", "x"] }), never)).toBeNull());
+    test("is an error when the words are found anyway", () =>
+      expect(checkAdd(add({ wordsNotChecked: why }), read({ "x.ts": ["a", "get('sajat/foo')"] }), never)).toMatch(/wordsNotChecked is not needed/));
+    test("a reason of fewer than 10 characters is refused", () => {
+      writeFileSync(join(work, "manual.yaml"), "add:\n  - {app: a, group: mobile, host: school, path: /x, method: GET, file: f.ts, line: 1, wordsNotChecked: short}\n");
+      expect(() => loadManual(work)).toThrow(/wordsNotChecked/);
+    });
+  });
+
   test("a fixed word put in for a variable must appear somewhere in the app", () => {
     const files = { "x.ts": ["a", "get(`/sajat/${kind}`)"] };
     const entry = add({ path: "/sajat/hazifeladatok" });

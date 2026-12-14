@@ -204,6 +204,8 @@ export function runEvidence(args: { data: string; cache: string; group?: Group }
     ...(g ? [] : checkAccounted(ds, keys, loadCorrections(args.data))),
   ].map((p) => `${p.file}: ${p.message}`);
   console.log(`Végpont: ${scoped.endpoints.length}, kihagyott: ${ds.leftOut.length}, kutatási cím: ${keys.length}`);
+  const unchecked = manual.add.filter((a) => a.wordsNotChecked !== undefined).length;
+  if (unchecked > 0) console.log(`Kézi bejegyzés a szavak ellenőrzése nélkül: ${unchecked}`);
   if (problems.length > 0) {
     console.error(problems.join("\n"));
     console.error(`${problems.length} hiba a bizonyítékokban.`);

@@ -18,6 +18,8 @@ export const AddSchema = z.strictObject({
   commented: z.boolean().optional(),
   /** A Hungarian sentence for the endpoint's quirks. */
   quirk: z.string().optional(),
+  /** Why the search for the path's words is skipped: the address is written only where the check cannot look. */
+  wordsNotChecked: z.string().min(10).optional(),
 });
 
 /** A line the extractor finds that is no request: a comment, a check on an address, a Referer value. */
@@ -79,7 +81,7 @@ function refuseExcluded(manual: Manual, dataDir: string) {
 }
 
 /** The excluded files of one app. */
-export const excludedFilesOf = (excluded: { app: string; file: string; baseFile?: string }[], app: string): Set<string> =>
+export const excludedFilesOf = (excluded: { app: string; file: string }[], app: string): Set<string> =>
   new Set(excluded.filter((x) => x.app === app).map((x) => x.file));
 
 /** The files of one app that are read although they look like tests. */
@@ -91,7 +93,8 @@ const lower = (s: string) => s.toLowerCase();
 /**
  * Checks one added address against the checkout: the file and the line exist, and the line (with the base line)
  * holds the path's fixed parts. Parts the code only fills in with a fixed word for a variable may stand anywhere
- * in the app's code. Returns a message, or null when the entry holds.
+ * in the app's code. An entry with wordsNotChecked skips the word search (the file and a non-empty line are still
+ * needed), and is an error when the words would be found anyway. Returns a message, or null when the entry holds.
  */
 export function checkAdd(
   add: Add,
@@ -101,6 +104,15 @@ export function checkAdd(
   const lines = read(add.file);
   if (!lines) return `${add.file} does not exist in ${add.app}`;
   if (add.line > lines.length) return `${add.file}:${add.line} is past the end of the file (${lines.length} lines)`;
+  if (add.wordsNotChecked !== undefined) {
+    if (lines[add.line - 1]!.trim() === "") return `${add.file}:${add.line} is an empty line`;
+    return wordsMessage(add, read, appHas) === null ? `${add.file}:${add.line}: wordsNotChecked is not needed, the path words are found` : null;
+  }
+  return wordsMessage(add, read, appHas);
+}
+
+function wordsMessage(add: Add, read: (file: string) => string[] | null, appHas: (word: string) => boolean): string | null {
+  const lines = read(add.file)!;
   let text = lines[add.line - 1]!;
   if (add.baseFile !== undefined && add.baseLine !== undefined) {
     const base = read(add.baseFile);
