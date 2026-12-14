@@ -3,6 +3,7 @@ import { confidenceOf, type Dataset, type Endpoint, type Group, type Operation }
 import { gyakorloHeader, jsonAnswer, practiceError } from "./answer.ts";
 import { ClockError, clockFor, type Clock } from "./clock.ts";
 import { createLoginAnswerers, readToken, renderOauthRedirectPage } from "./login/index.ts";
+import { createMobileAnswerers } from "./mobile/index.ts";
 import { loadPractice, type Account, type Practice } from "./practice.ts";
 import { PrefixError, readPrefixes } from "./prefix.ts";
 import { findOperation } from "./route.ts";
@@ -124,6 +125,7 @@ export function createPracticeServer(options: PracticeServerOptions): (request: 
   const { dataset, mode, log, realNow = () => new Date() } = options;
   const practice = options.practice ?? defaultPractice();
   const answerers = createLoginAnswerers(practice, realNow);
+  for (const [key, fn] of createMobileAnswerers(practice, dataset)) answerers.set(key, fn);
   if (options.answerers) {
     for (const [key, fn] of options.answerers) answerers.set(key, fn);
   }
