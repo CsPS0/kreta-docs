@@ -29,7 +29,7 @@ export function AppList({ apps }: { apps: readonly AppEntry[] }) {
         ref={form}
         aria-label="Szűrés"
         onSubmit={(e) => e.preventDefault()}
-        className="needs-script mt-6 grid max-w-[34rem] gap-x-4 sm:grid-cols-2"
+        className="needs-script mt-6 grid max-w-[34rem] gap-4 sm:grid-cols-2"
       >
         <Field id="fajta" label="Fajta">
           <Choice id="fajta" value={filters.kind} onChange={(kind) => change({ kind })}>

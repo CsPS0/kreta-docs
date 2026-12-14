@@ -11,7 +11,7 @@ import { compareData } from "@/lib/compare";
 import { getData } from "@/lib/data";
 import { huDate } from "@/lib/dates";
 import { licenseName } from "@/lib/license";
-import { repoLink } from "@/lib/repo-link";
+import { evidenceUrl, repoLink } from "@/lib/repo-link";
 import { builtPage } from "./built";
 import { endpoint, fixture, operation } from "./fixture";
 
@@ -181,6 +181,54 @@ describe("the page of an app", () => {
     expect(textOf(uses)).toMatch(/\|GET\|hívja\|GET\|csak a leírásában\|DELETE\|hívja\|/);
   });
 
+  describe("a row", () => {
+    const withUse = {
+      ...ds,
+      endpoints: [
+        endpoint("web/egy", "/Egy", [], {
+          title: "Egy dolog", address: "assumed",
+          usage: [{
+            app: "ora", method: "POST", state: "called", how: "A `kuld()` küldi <b>.",
+            evidence: [{ file: "src/a/api.ts", line: 7 }, { file: "src/b/api.ts", line: 9 }, { url: "https://example.org/leiras", readOn: "2026-12-14" }],
+          }],
+        }),
+        endpoint("web/ketto", "/Ketto", ["ora", "kek"]),
+      ],
+    };
+    const html = renderToStaticMarkup(<AppPage ds={withUse} app={ora} />);
+    const row = (id: string) => html.slice(html.indexOf(`/vegpontok/${id}"`)).split("</section>")[0]!.split('href="/vegpontok/')[0]!;
+
+    test("says how the app uses the endpoint, as text", () => {
+      expect(row("web/egy")).toMatch(/A <code[^>]*>kuld\(\)<\/code> küldi &lt;b&gt;\./);
+      expect(row("web/ketto")).not.toContain("<code");
+    });
+
+    test("links every place in the code, with names that tell the files apart", () => {
+      const at = "https://github.com/a/ora/blob/0123456789abcdef/src";
+      expect(hrefsOf(row("web/egy").replace(/^[^>]*>/, ""))).toEqual([`${at}/a/api.ts#L7`, `${at}/b/api.ts#L9`, "https://example.org/leiras"]);
+      const text = row("web/egy").replace(/<[^>]*>/g, "");
+      for (const name of ["a/api.ts:7", "b/api.ts:9", "leírás, olvasva: 2026. december 14."]) expect(text).toContain(name);
+    });
+
+    test("says how sure the address is, and if it is assumed", () => {
+      expect(textOf(row("web/egy"))).toMatch(/\|egy forrás\|.*feltételezett cím/);
+      expect(textOf(row("web/ketto"))).toContain("több forrás");
+      expect(textOf(row("web/ketto"))).not.toContain("feltételezett");
+      expect(textOf(html)).toContain("hány egymástól független forrásból");
+      expect(textOf(page("ora"))).not.toContain("feltételezett");
+    });
+
+    test("has nothing but the title and the path in its link", () =>
+      expect(/<a [^>]*href="\/vegpontok\/web\/egy"[^>]*>(.*?)<\/a>/.exec(html)![1]!.replace(/<[^>]*>/g, "")).toBe("Egy dolog/Egy"));
+  });
+
+  test("has links to its groups when there is more than one", () => {
+    const jumps = (slug: string) => hrefsOf(page(slug)).filter((href) => href.startsWith("#"));
+    expect(jumps("ora")).toEqual(["#mobile", "#idp"]);
+    for (const id of ["mobile", "idp"]) expect(page("ora")).toContain(`id="${id}"`);
+    expect(jumps("szurke-ora")).toEqual([]);
+  });
+
   test("lists the history entries that name it, each with a link to its year", () => {
     const html = page("ora");
     expect(headingsOf(html, 2)).toContain("Történet");
@@ -220,7 +268,8 @@ describe("the comparison", () => {
   test("has a column for each app in the chosen order, and the groups in the site's order", () => {
     const html = table(["ora", "never-used"]);
     expect([...html.matchAll(/<th scope="col"[^>]*>(.*?)<\/th>/g)].map((m) => textOf(m[1]!)))
-      .toEqual(["Végpont", "|Kréta Óra|4 végpont (hívja: 1, még nem néztük meg: 3)|", "|Senkié|0 végpont|"]);
+      .toEqual(["Végpont", "|Kréta Óra|", "|Senkié|"]);
+    expect(textOf(/<thead.*?<\/thead>/s.exec(html)![0])).toContain("|Összesen|4 végpont (hívja: 1, még nem néztük meg: 3)|0 végpont|");
     expect([...html.matchAll(/<th scope="rowgroup"[^>]*>(.*?)<\/th>/g)].map((m) => textOf(m[1]!).replaceAll("|", "")))
       .toEqual(["Mobil API", "Bejelentkezés", "Webes napló"]);
   });
@@ -283,9 +332,7 @@ describe("the comparison", () => {
 
   test("says everything about a cell and a column once", () => {
     expect(table(["ora", "kek"])).not.toContain("title=");
-    const html = table(["ora"]);
-    expect(html).toMatch(/<caption[^>]*>[^<]*Kréta Óra: 4 végpont \(hívja: 1, még nem néztük meg: 3\)/);
-    expect(html).toMatch(/<span aria-hidden="true"[^>]*>4 végpont/);
+    expect(table(["ora"]).match(/hívja: 1/g)).toHaveLength(1);
   });
 
   test("keeps the hidden words inside the box that scrolls, or else they make the page itself wider than a phone", () => {
@@ -317,10 +364,20 @@ describe("the built pages", () => {
   const data = getData();
 
   // One test for each app: reading all pages for the first time after a build takes longer than one test may.
-  test.each(data.apps.map((app) => app.slug))("%s has a page with every endpoint it uses", (slug) => {
+  test.each(data.apps.map((app) => app.slug))("%s has a page with every endpoint it uses, how, and where in its code", (slug) => {
     const used = data.endpoints.filter((e) => e.usage.some((u) => u.app === slug)).map((e) => `/vegpontok/${e.id}`);
-    const links = hrefsOf(builtPage(`/alkalmazasok/${slug}`)).filter((href) => href.startsWith("/vegpontok/"));
-    expect(links.toSorted()).toEqual(used.toSorted());
+    const html = builtPage(`/alkalmazasok/${slug}`);
+    const links = hrefsOf(html);
+    expect(links.filter((href) => href.startsWith("/vegpontok/")).toSorted()).toEqual(used.toSorted());
+
+    const app = data.apps.find((a) => a.slug === slug)!;
+    const usages = data.endpoints.flatMap((e) => e.usage.filter((u) => u.app === slug));
+    const missing = usages.flatMap((u) => u.evidence.map((e) => evidenceUrl(app, e))).filter((url) => !links.includes(url));
+    expect(missing).toEqual([]);
+    let text = "";
+    new HTMLRewriter().on("article p", { text: (t) => void (text += t.text) }).transform(html);
+    const inHtml = (how: string) => renderToStaticMarkup(<>{how.replaceAll("`", "")}</>);
+    expect(usages.filter(({ how }) => how !== undefined && !text.includes(inHtml(how)))).toEqual([]);
   });
 
   test("links to the history lead to a year that is there", () => {

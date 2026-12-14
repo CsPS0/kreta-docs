@@ -62,9 +62,7 @@ function Table({ data, apps, rows }: { data: CompareData; apps: string[]; rows: 
         style={{ "--apps": apps.length } as CSSProperties}
         className="w-full min-w-[calc(10rem+var(--apps)*6rem)] table-fixed border-separate border-spacing-0 text-left sm:min-w-[calc(19rem+var(--apps)*7.5rem)]"
       >
-        <caption className="sr-only">
-          {`Melyik végpont melyik alkalmazásban szerepel. ${columns.map((app) => `${app.name}: ${countText(app)}`).join("; ")}.`}
-        </caption>
+        <caption className="sr-only">Melyik végpont melyik alkalmazásban szerepel</caption>
         <colgroup>
           <col />
           {apps.map((slug) => <col key={slug} className="w-[6rem] sm:w-[7.5rem]" />)}
@@ -77,10 +75,13 @@ function Table({ data, apps, rows }: { data: CompareData; apps: string[]; rows: 
                 <Link href={`/alkalmazasok/${app.slug}`} prefetch={false} className="inline-flex min-h-touch items-end leading-tight max-sm:text-small">
                   {app.name}
                 </Link>
-                {/* Said in the caption: a screen reader would read it again in every cell. */}
-                <span aria-hidden="true" className="block text-small font-normal tabular-nums text-soft">{countText(app)}</span>
               </th>
             ))}
+          </tr>
+          {/* Not in the headers: they stay in sight, and a screen reader says them again in every cell. */}
+          <tr className="text-small text-soft">
+            <th scope="row" className={`${CELL} sticky left-0 z-1 bg-paper align-top font-normal`}>Összesen</th>
+            {columns.map((app) => <td key={app.slug} className={`${CELL} align-top tabular-nums`}>{countText(app)}</td>)}
           </tr>
         </thead>
         {GROUP_ORDER.map((group) => {

@@ -19,6 +19,7 @@ describe("Label", () => {
     [<Label key="" kind="state" value="defined-only" />, "benne van, de nem hívja"],
     [<Label key="" kind="state" value="docs-only" />, "csak a leírásában"],
     [<Label key="" kind="state" value="unchecked" />, "még nem néztük meg"],
+    [<Label key="" kind="address" value="assumed" />, "feltételezett cím"],
     [<Label key="" kind="app-kind" value="library" />, "könyvtár"],
     [<Label key="" kind="status" value="working" />, "friss kiadása van"],
     [<Label key="" kind="status" value="retired" />, "valószínűleg már nem működik"],

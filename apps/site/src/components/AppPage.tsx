@@ -4,21 +4,28 @@ import type { ReactNode } from "react";
 import { countsOf, countText, OWN_APP, relativesOf } from "@/lib/apps";
 import { inUseOrder } from "@/lib/compare";
 import { huDate } from "@/lib/dates";
+import { shortNames } from "@/lib/file-names";
 import { GROUPS, GROUP_ORDER } from "@/lib/groups";
 import { historyOf, yearAnchor, yearOf } from "@/lib/history";
 import { licenseName } from "@/lib/license";
 import { repoLink } from "@/lib/repo-link";
 import { buildIndex, groupOf, pageOf, type SearchEntry } from "@/lib/search";
+import { DataText } from "./DataText";
 import { EndpointName } from "./EndpointName";
+import { EvidenceLink } from "./EvidenceLink";
 import { Label, wordsOf } from "./Label";
+import { WhyText } from "./WhyText";
 
-type UsedEndpoint = { entry: SearchEntry; usages: Usage[] };
+type UsedEndpoint = { entry: SearchEntry; assumed: boolean; usages: Usage[] };
 
 /** One app: what it is, how it signs in, what it is related to, and its endpoints. */
 export function AppPage({ ds, app }: { ds: Dataset; app: App }) {
-  const usagesOf = new Map(ds.endpoints.map((e) => [e.id, e.usage.filter((u) => u.app === app.slug)]));
+  const byId = new Map(ds.endpoints.map((e) => [e.id, e]));
   const used = buildIndex(ds).endpoints
-    .map((entry) => ({ entry, usages: usagesOf.get(entry.id)! }))
+    .map((entry) => {
+      const { address, usage } = byId.get(entry.id)!;
+      return { entry, assumed: address === "assumed", usages: usage.filter((u) => u.app === app.slug) };
+    })
     .filter(({ usages }) => usages.length > 0);
 
   return (
@@ -118,6 +125,9 @@ function AppHistory({ ds, app }: { ds: Dataset; app: App }) {
 
 function UsedEndpoints({ app, count, used }: { app: App; count: string; used: UsedEndpoint[] }) {
   const usages = used.flatMap((u) => u.usages);
+  const groups = GROUP_ORDER
+    .map((group) => ({ group, rows: used.filter(({ entry }) => groupOf(entry) === group) }))
+    .filter(({ rows }) => rows.length > 0);
   return (
     <section className="mt-10">
       <h2>Végpontok</h2>
@@ -131,6 +141,12 @@ function UsedEndpoints({ app, count, used }: { app: App; count: string; used: Us
           </Link>
         </p>
       )}
+      {used.length > 0 && (
+        <p className="mt-2 max-w-[68ch] text-soft">
+          A cím alatti jelzés magára a címre vonatkozik: azt mutatja, hány egymástól független forrásból ismerjük.
+          {used.some((u) => u.assumed) && " A feltételezett cím teljes alakját mi következtettük ki; hogy miből, azt a végpont oldala írja le."}
+        </p>
+      )}
       {usages.some((u) => u.state === "unchecked") && (
         <p className="mt-2 max-w-[68ch] text-soft">
           Ahol az áll, hogy még nem néztük meg, ott a cím szerepel a kódban, de azt nem ellenőriztük, hogy a projekt
@@ -142,42 +158,63 @@ function UsedEndpoints({ app, count, used }: { app: App; count: string; used: Us
           A kérdőjel azt jelzi, hogy ennél a projektnél nem ismerjük a módszert.
         </p>
       )}
-      {GROUP_ORDER.map((group) => {
-        const rows = used.filter(({ entry }) => groupOf(entry) === group);
-        return rows.length > 0 && (
-          <section key={group} className="mt-8">
-            <header className="flex flex-wrap justify-between gap-x-6 rounded-control bg-sheet px-4 py-3">
-              <h3>{GROUPS[group].name}</h3>
-              <p className="tabular-nums text-soft">{rows.length} végpont</p>
-            </header>
-            <ul>{rows.map((row) => <UsedRow key={row.entry.id} {...row} />)}</ul>
-          </section>
-        );
-      })}
+      {groups.length > 1 && (
+        <nav aria-label="Csoportok" className="mt-3">
+          <ul className="flex flex-wrap gap-x-7">
+            {groups.map(({ group, rows }) => (
+              <li key={group}>
+                <a href={`#${group}`} className="inline-flex min-h-touch items-center">{GROUPS[group].name} ({rows.length})</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+      {groups.map(({ group, rows }) => (
+        <section key={group} className="mt-8">
+          <header className="flex flex-wrap justify-between gap-x-6 rounded-control bg-sheet px-4 py-3">
+            <h3 id={group} className="scroll-mt-6">{GROUPS[group].name}</h3>
+            <p className="tabular-nums text-soft">{rows.length} végpont</p>
+          </header>
+          <ul>{rows.map((row) => <UsedRow key={row.entry.id} app={app} {...row} />)}</ul>
+        </section>
+      ))}
     </section>
   );
 }
 
-function UsedRow({ entry, usages }: UsedEndpoint) {
-  const sorted = usages.toSorted(inUseOrder);
-  const uses = sorted.filter((u, i) => u.method !== sorted[i - 1]?.method || u.state !== sorted[i - 1]?.state);
+/** An endpoint and how sure its address is, and beside it each way the app uses it. */
+function UsedRow({ app, entry, assumed, usages }: UsedEndpoint & { app: App }) {
   return (
-    <li>
-      <Link
-        href={pageOf(entry)}
-        prefetch={false}
-        className="group grid items-center gap-x-4 gap-y-1 border-b border-line px-1 py-2.5 text-inherit no-underline hover:bg-sheet sm:grid-cols-[minmax(0,1fr)_17rem] sm:px-4"
-      >
-        <span><EndpointName path={entry.path} title={entry.title} /></span>
-        <span className="flex flex-col gap-1">
-          {uses.map(({ method, state }) => (
-            <span key={method + state} className="flex items-center gap-4">
-              <Label kind="method" value={method} />
-              <Label kind="state" value={state} />
-            </span>
-          ))}
-        </span>
-      </Link>
+    <li className="grid gap-x-10 gap-y-2.5 border-b border-line px-1 py-4 sm:px-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+      <div>
+        <Link href={pageOf(entry)} prefetch={false} className="group block text-inherit no-underline">
+          <EndpointName path={entry.path} title={entry.title} />
+        </Link>
+        <p className="mt-1 flex flex-wrap gap-x-5 text-soft">
+          {entry.confidence && <Label kind="confidence" value={entry.confidence} />}
+          {assumed && <Label kind="address" value="assumed" />}
+        </p>
+      </div>
+      <ul className="space-y-5">
+        {usages.toSorted(inUseOrder).map((usage, i) => <li key={i}><OneUse app={app} usage={usage} /></li>)}
+      </ul>
     </li>
+  );
+}
+
+function OneUse({ app, usage: { method, state, how, why, evidence } }: { app: App; usage: Usage }) {
+  const names = shortNames(evidence.flatMap((e) => ("file" in e ? [e.file] : [])));
+  return (
+    <>
+      <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <Label kind="method" value={method} />
+        <Label kind="state" value={state} />
+      </p>
+      {how !== undefined && <p className="mt-1.5 max-w-[68ch]"><DataText text={how} /></p>}
+      {why && <div className="mt-1.5 max-w-[68ch]"><WhyText why={why} /></div>}
+      <ul className="flex flex-wrap gap-x-5 sm:mt-1">
+        {evidence.map((e, i) => <li key={i}><EvidenceLink app={app} evidence={e} names={names} /></li>)}
+      </ul>
+    </>
   );
 }

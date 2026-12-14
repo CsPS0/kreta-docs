@@ -50,7 +50,7 @@ export function Comparison({ data }: { data: CompareData }) {
           ))}
         </ul>
         <form onSubmit={add} className="mt-4 flex max-w-[34rem] flex-wrap items-end gap-3">
-          <div className="min-w-[12rem] grow">
+          <div className="min-w-[12rem] flex-1">
             <label htmlFor="uj-app" className="mb-1.5 block font-bold">Alkalmazás hozzáadása</label>
             <select
               ref={field}
