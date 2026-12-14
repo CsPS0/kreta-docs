@@ -28,7 +28,7 @@ export const IgnoreSchema = z.strictObject({
   reason: z.string(),
 });
 
-/** A whole file of an app: a mock or fake server (ignoreFiles) or a page that documents addresses (docFiles). */
+/** A whole file of an app that the general rules would read wrongly; the list it stands in says how. */
 export const FileRuleSchema = z.strictObject({
   app: z.string(),
   file: z.string(),
@@ -42,6 +42,8 @@ export const ManualSchema = z.strictObject({
   ignoreFiles: z.array(FileRuleSchema).default([]),
   /** Files that only describe addresses: their lines count as documentation, like a .md file. */
   docFiles: z.array(FileRuleSchema).default([]),
+  /** Files named like a test that are part of the app: read like any other source file. */
+  appFiles: z.array(FileRuleSchema).default([]),
 });
 
 export type Add = z.infer<typeof AddSchema>;
@@ -52,11 +54,15 @@ export type Manual = z.infer<typeof ManualSchema>;
 /** data/manual.yaml; a missing file means nothing. The loader of the dataset ignores it. */
 export function loadManual(dataDir: string): Manual {
   const file = join(dataDir, "manual.yaml");
-  if (!existsSync(file)) return { add: [], ignore: [], ignoreFiles: [], docFiles: [] };
+  if (!existsSync(file)) return { add: [], ignore: [], ignoreFiles: [], docFiles: [], appFiles: [] };
   const result = ManualSchema.safeParse(parse(readFileSync(file, "utf8")) ?? {});
   if (!result.success) throw new DataError(result.error.issues.map((i) => `manual.yaml: ${i.path.join(".")}: ${i.message}`));
   return result.data;
 }
+
+/** The files of one app that are read although they look like tests. */
+export const appFilesOf = (manual: Manual, app: string): Set<string> =>
+  new Set(manual.appFiles.filter((f) => f.app === app).map((f) => f.file));
 
 const lower = (s: string) => s.toLowerCase();
 

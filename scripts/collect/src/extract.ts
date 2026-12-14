@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 /** `commented` is true inside any comment; `doc` is true when that comment is a documentation comment (text about the code). */
@@ -53,11 +53,11 @@ function isCheck(line: string, start: number, end: number): boolean {
 
 const TEST_DIRS = new Set(["test", "tests", "__tests__", "fixtures"]);
 
-/** A path that holds a test: a test folder or a test file, also integration_tests.rs (which the walk keeps, as announced_tests.rs is a real module). */
+/** A path that holds a test: a test folder or a test file, also integration_tests.rs. Other x_tests.rs files are real modules (announced_tests.rs). */
 export function isTestPath(file: string): boolean {
   const parts = file.split("/");
   const name = parts[parts.length - 1]!;
-  return parts.slice(0, -1).some((d) => TEST_DIRS.has(d.toLowerCase())) || TEST_FILE.test(name) || TEST_CLASS_FILE.test(name) || /_tests?\.[a-z0-9]+$/i.test(name);
+  return parts.slice(0, -1).some((d) => TEST_DIRS.has(d.toLowerCase())) || TEST_FILE.test(name) || TEST_CLASS_FILE.test(name) || /^integration_tests\.[a-z0-9]+$/i.test(name);
 }
 
 /** What starts a comment in a file type. */
@@ -327,10 +327,14 @@ function listFiles(dir: string, rel = ""): string[] {
   return found;
 }
 
-/** Walks a checked-out repository: no test files, no build output, nothing over 900 kB, no symlinks. */
-export function extractRepo(dir: string): Hit[] {
+/** The source files of a repository, and the app files the walk took for tests. */
+const sourceFiles = (dir: string, appFiles: ReadonlySet<string>): string[] =>
+  [...new Set([...listFiles(dir), ...[...appFiles].filter((f) => existsSync(join(dir, f)))])];
+
+/** Walks a checked-out repository: no test files unless listed in appFiles, no build output, nothing over 900 kB, no symlinks. */
+export function extractRepo(dir: string, appFiles: ReadonlySet<string> = new Set()): Hit[] {
   const hits: Hit[] = [];
-  for (const path of listFiles(dir).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))) {
+  for (const path of sourceFiles(dir, appFiles).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))) {
     const full = join(dir, path);
     let text: string;
     try {
@@ -345,9 +349,9 @@ export function extractRepo(dir: string): Hit[] {
 }
 
 /** All the text of a checked-out repository, lowercase: to see whether the app uses a word anywhere. */
-export function repoText(dir: string): string {
+export function repoText(dir: string, appFiles: ReadonlySet<string>): string {
   const parts: string[] = [];
-  for (const path of listFiles(dir)) {
+  for (const path of sourceFiles(dir, appFiles)) {
     const full = join(dir, path);
     try {
       if (statSync(full).size > MAX_FILE) continue;

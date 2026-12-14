@@ -148,17 +148,35 @@ describe("hand-added entries", () => {
     checkEvidence(d, repoDir, pins, manual).map((p) => p.message).filter((m) => !m.includes("commit"));
 
   test("a line the extractor cannot read is fine when the entry holds", () =>
-    expect(run({ add: [added()], ignore: [], ignoreFiles: [], docFiles: [] })).toEqual([]));
+    expect(run({ add: [added()], ignore: [], ignoreFiles: [], docFiles: [], appFiles: [] })).toEqual([]));
 
   test("without the entry the same line is not evidence", () =>
-    expect(run({ add: [], ignore: [], ignoreFiles: [], docFiles: [] })).toEqual([expect.stringContaining("does not hold this endpoint")]));
+    expect(run({ add: [], ignore: [], ignoreFiles: [], docFiles: [], appFiles: [] })).toEqual([expect.stringContaining("does not hold this endpoint")]));
 
   test("an entry whose line does not hold the path is reported", () =>
-    expect(run({ add: [added({ path: "/ellenorzo/v3/Sajat/Hazifeladatok", line: 1 })], ignore: [], ignoreFiles: [], docFiles: [] })).toEqual([expect.stringContaining("does not hold this endpoint")]));
+    expect(run({ add: [added({ path: "/ellenorzo/v3/Sajat/Hazifeladatok", line: 1 })], ignore: [], ignoreFiles: [], docFiles: [], appFiles: [] })).toEqual([expect.stringContaining("does not hold this endpoint")]));
 
   test("a commented entry with a defined-only state is fine, and a live one is not", () => {
-    expect(run({ add: [added({ commented: true })], ignore: [], ignoreFiles: [], docFiles: [] }, dataset("defined-only"))).toEqual([]);
-    expect(run({ add: [added()], ignore: [], ignoreFiles: [], docFiles: [] }, dataset("defined-only"))).toEqual([expect.stringContaining("defined-only but an evidence line is live code")]);
+    expect(run({ add: [added({ commented: true })], ignore: [], ignoreFiles: [], docFiles: [], appFiles: [] }, dataset("defined-only"))).toEqual([]);
+    expect(run({ add: [added()], ignore: [], ignoreFiles: [], docFiles: [], appFiles: [] }, dataset("defined-only"))).toEqual([expect.stringContaining("defined-only but an evidence line is live code")]);
+  });
+
+  test("a word that only an app file named like a test holds counts as used by the app", () => {
+    put("delta/api.js", "const root = 'ellenorzo/v3/sajat';\ncall(root, kind);\n");
+    put("delta/tests_app.js", "kind = 'Hazifeladatok';\n");
+    const d = dataset();
+    d.endpoints[0]!.usage[0]!.app = "delta";
+    const entry = added({ app: "delta", baseFile: "api.js", baseLine: 1 });
+    const check = (appFiles: Manual["appFiles"]) =>
+      checkEvidence(d, repoDir, [{ ...pins[0]!, slug: "delta" }], { add: [entry], ignore: [], ignoreFiles: [], docFiles: [], appFiles })
+        .map((p) => p.message).filter((m) => !m.includes("commit"));
+    expect(check([])).toEqual([expect.stringContaining('never uses the word "hazifeladatok"')]);
+    expect(check([{ app: "delta", file: "tests_app.js", reason: "the app itself" }])).toEqual([]);
+  });
+
+  test("checkManual: an app file that is gone is reported", () => {
+    const manual: Manual = { add: [], ignore: [], ignoreFiles: [], docFiles: [], appFiles: [{ app: "gamma", file: "tests_gone.py", reason: "r" }] };
+    expect(checkManual(dataset(), manual, repoDir).map((p) => p.message)).toEqual([expect.stringContaining("tests_gone.py: the file does not exist")]);
   });
 
   test("checkManual: an entry with no endpoint or no evidence, and an ignored line that is gone", () => {
@@ -166,7 +184,7 @@ describe("hand-added entries", () => {
     const manual: Manual = {
       add: [added(), added({ line: 1 }), added({ path: "/ellenorzo/v3/Sajat/Other" })],
       ignore: [{ app: "gamma", file: "api.js", line: 1, reason: "r" }, { app: "gamma", file: "api.js", line: 9, reason: "r" }],
-      ignoreFiles: [], docFiles: [],
+      ignoreFiles: [], docFiles: [], appFiles: [],
     };
     const messages = checkManual(d, manual, repoDir).map((p) => p.message);
     expect(messages).toHaveLength(3);

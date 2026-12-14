@@ -505,6 +505,22 @@ describe("the hand-kept file", () => {
     expect(read("mobile/sajat-real").usage).toHaveLength(1);
   });
 
+  test("an app file named like a test is evidence, also for a line the research names; other test files are not", () => {
+    const line = (name: string) => js(`get("${url(`/ellenorzo/v3/Sajat/${name}`)}")`);
+    setup({ repos: [{ slug: "alpha", files: { "tests_app.py": line("App"), "tests/app.py": line("Folder"), "tests_other.py": line("Other") } }] });
+    manual("appFiles:\n  - {app: alpha, file: tests_app.py, reason: the README starts it}\n  - {app: alpha, file: tests/app.py, reason: part of the app}\n");
+    call(research({ "{school}/ellenorzo/v3/sajat/other": ep({ code: { o_alpha: ["tests_other.py:1"] } }) }));
+    expect(read("mobile/sajat-app").usage).toMatchObject([{ app: "alpha", state: "unchecked", evidence: [{ file: "tests_app.py", line: 1 }] }]);
+    expect(read("mobile/sajat-folder").usage[0].evidence).toEqual([{ file: "tests/app.py", line: 1 }]);
+    expect(read("mobile/sajat-other").usage).toEqual([]);
+  });
+
+  test("an app file of an unknown app is refused", () => {
+    setup({ repos: [{ slug: "alpha", files: { "api.js": base } }] });
+    manual("appFiles:\n  - {app: nope, file: tests_app.py, reason: r}\n");
+    expect(() => call(research({}))).toThrow(/unknown app/);
+  });
+
   test("a documentation file gives docs-only evidence when the app has no other line", () => {
     setup({ repos: [{ slug: "alpha", files: { "web/index.html": js(`<code>${url("/ellenorzo/v3/Sajat/Doc")}</code>`), "api.js": js(`get("${url("/ellenorzo/v3/Sajat/Doc")}")`) } },
       { slug: "beta", files: { "web/index.html": js(`<code>${url("/ellenorzo/v3/Sajat/Doc")}</code>`) } }] });

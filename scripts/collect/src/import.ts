@@ -8,7 +8,7 @@ import { Document, parse, parseDocument, visit } from "yaml";
 import { z } from "zod";
 import { canonical, type Candidate } from "./canonical.ts";
 import { extract, extractRepo, isTestPath, type Hit } from "./extract.ts";
-import { loadManual } from "./manual.ts";
+import { appFilesOf, loadManual } from "./manual.ts";
 import { fetchAll, loadRepos, type RepoEntry } from "./repos.ts";
 
 const ResearchEndpointSchema = z.object({
@@ -129,16 +129,16 @@ function addHit(index: Index, repo: string, hit: Hit, skip: Skip) {
   index.set(id, list);
 }
 
-function buildIndex(dir: string, repo: string, skip: Skip): Index {
+function buildIndex(dir: string, repo: string, skip: Skip, appFiles: Set<string>): Index {
   const index: Index = new Map();
-  for (const hit of extractRepo(dir)) addHit(index, repo, hit, skip);
+  for (const hit of extractRepo(dir, appFiles)) addHit(index, repo, hit, skip);
   return index;
 }
 
 /** The walk skips some folders (specs, test); a line the research names there is read from its file. */
-function addNamedLine(index: Index, dir: string, repo: string, file: string, line: number, skip: Skip) {
+function addNamedLine(index: Index, dir: string, repo: string, file: string, line: number, skip: Skip, appFiles: Set<string>) {
   const full = join(dir, file);
-  if (!existsSync(full) || isTestPath(file)) return;
+  if (!existsSync(full) || (isTestPath(file) && !appFiles.has(file))) return;
   for (const hit of extract(readFileSync(full, "utf8"), file)) if (hit.line === line) addHit(index, repo, hit, skip);
 }
 
@@ -181,7 +181,7 @@ export function importEndpoints(research: Research, repoDir: string, dataDir: st
   const isText = (slug: string, file: string) => isMarkdown(file) || docs.has(`${slug}\0${file}`);
   const skipFor = (slug: string): Skip => (file, line) => ignored.has(`${slug}\0${file}\0${line}`) || mocks.has(`${slug}\0${file}`);
   for (const a of manual.add) if (!bySlug.has(a.app)) throw new DataError([`manual.yaml: unknown app "${a.app}"`]);
-  for (const f of [...manual.ignoreFiles, ...manual.docFiles]) if (!bySlug.has(f.app)) throw new DataError([`manual.yaml: unknown app "${f.app}"`]);
+  for (const f of [...manual.ignoreFiles, ...manual.docFiles, ...manual.appFiles]) if (!bySlug.has(f.app)) throw new DataError([`manual.yaml: unknown app "${f.app}"`]);
   for (const i of manual.ignore) if (!bySlug.has(i.app)) throw new DataError([`manual.yaml: unknown app "${i.app}"`]);
 
   const summary: ImportSummary = {
@@ -218,7 +218,7 @@ export function importEndpoints(research: Research, repoDir: string, dataDir: st
   for (const repo of repos) {
     const dir = join(repoDir, repo.slug);
     if (!existsSync(dir)) continue;
-    indexes.set(repo.slug, buildIndex(dir, repo.repo, skipFor(repo.slug)));
+    indexes.set(repo.slug, buildIndex(dir, repo.repo, skipFor(repo.slug), appFilesOf(manual, repo.slug)));
   }
   for (const e of Object.values(research.endpoints)) {
     for (const kind of ["code", "docs"] as const) {
@@ -227,7 +227,7 @@ export function importEndpoints(research: Research, repoDir: string, dataDir: st
         if (!index) continue;
         for (const line of lines.filter((l) => l !== "")) {
           const [file, n] = fileLine(slug, line);
-          addNamedLine(index, join(repoDir, slug), bySlug.get(slug)!.repo, file, n, skipFor(slug));
+          addNamedLine(index, join(repoDir, slug), bySlug.get(slug)!.repo, file, n, skipFor(slug), appFilesOf(manual, slug));
         }
       }
     }

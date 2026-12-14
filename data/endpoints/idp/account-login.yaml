@@ -92,6 +92,14 @@ usage:
         line: 54
       - file: custom_components/kreta/api/client.py
         line: 88
+  - app: kreta-ical
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: tests_ical.py
+        line: 33
+      - file: tests_ical.py
+        line: 54
   - app: kreta-ora
     method: GET
     state: unchecked
@@ -215,11 +223,9 @@ usage:
       - file: kreta_api.py
         line: 56
   - app: tinta-naplo
-    method: unknown
+    method: GET
     state: unchecked
     evidence:
-      - file: kreta_cli_test.py
-        line: 579
       - file: lib/core/kreta_auth_config.dart
         line: 54
       - file: shared/kreta_config.json

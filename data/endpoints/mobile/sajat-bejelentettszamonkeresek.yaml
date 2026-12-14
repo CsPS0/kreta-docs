@@ -102,6 +102,12 @@ usage:
     evidence:
       - file: custom_components/kreta/api/client.py
         line: 276
+  - app: kreta-ical
+    method: unknown
+    state: unchecked
+    evidence:
+      - file: tests_ical.py
+        line: 136
   - app: kreta-js
     method: unknown
     state: unchecked

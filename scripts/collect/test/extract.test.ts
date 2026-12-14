@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { afterAll, describe, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -141,12 +141,18 @@ describe("test files and folders are skipped, whatever the case", () => {
   };
   for (const rel of [
     "src/api.ts", "latest.js", "Tests/A.swift", "KretaStudent/Tests/B.swift", "Sources/LoginAttemptTests.swift",
-    "Sources/FooTest.java", "announced_tests.rs", "tests_ical.py", "test_x.py", "x_test.go", "x.test.ts", "x.spec.ts", "Test/C.kt", "__tests__/d.js",
+    "Sources/FooTest.java", "src/endpoints/announced_tests.rs", "tests_ical.py", "test_x.py", "x_test.go", "x.test.ts", "x.spec.ts", "Test/C.kt", "__tests__/d.js",
   ]) put(rel);
+  afterAll(() => rmSync(dir, { recursive: true, force: true }));
+  const walked = (appFiles?: Set<string>) => [...new Set(extractRepo(dir, appFiles).map((h) => h.file))].sort();
   test("only real source files are read", () => {
-    const files = [...new Set(extractRepo(dir).map((h) => h.file))].sort();
-    rmSync(dir, { recursive: true, force: true });
-    expect(files).toEqual(["announced_tests.rs", "latest.js", "src/api.ts"]);
+    expect(walked()).toEqual(["latest.js", "src/api.ts", "src/endpoints/announced_tests.rs"]);
+  });
+  test("a listed app file is read although its name or folder looks like a test", () => {
+    expect(walked(new Set(["tests_ical.py", "Test/C.kt"]))).toEqual(["Test/C.kt", "latest.js", "src/api.ts", "src/endpoints/announced_tests.rs", "tests_ical.py"]);
+  });
+  test("a listed app file the walk reads anyway gives its hits once", () => {
+    expect(extractRepo(dir, new Set(["src/api.ts"])).filter((h) => h.file === "src/api.ts")).toHaveLength(1);
   });
 });
 
@@ -186,5 +192,5 @@ describe("addresses that are only checked or described are no hits", () => {
 
 test("isTestPath knows test folders and test files in any case", () => {
   for (const f of ["Tests/A.swift", "a/Tests/B.swift", "tests_ical.py", "crates/x/integration_tests.rs", "kreta_cli_test.py", "LoginAttemptTests.swift"]) expect(isTestPath(f)).toBe(true);
-  for (const f of ["src/api.ts", "src/endpoints/announced_tests.rs".replace("_tests", "_latest"), "latest.js"]) expect(isTestPath(f)).toBe(false);
+  for (const f of ["src/api.ts", "src/endpoints/announced_tests.rs", "latest.js"]) expect(isTestPath(f)).toBe(false);
 });

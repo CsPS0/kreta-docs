@@ -12,7 +12,7 @@ const add = (over: Partial<Add> = {}): Add => ({
 });
 
 describe("loadManual", () => {
-  test("a missing file means nothing", () => expect(loadManual(work)).toEqual({ add: [], ignore: [], ignoreFiles: [], docFiles: [] }));
+  test("a missing file means nothing", () => expect(loadManual(work)).toEqual({ add: [], ignore: [], ignoreFiles: [], docFiles: [], appFiles: [] }));
 
   test("reads both lists", () => {
     writeFileSync(join(work, "manual.yaml"), [

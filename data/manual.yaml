@@ -332,7 +332,6 @@ add:
   - {"app":"tinta","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kommunikacio/postaladaelemek/torolt","method":"GET","file":"folio_kreta_api/lib/providers/message_provider.dart","line":80,"baseFile":"folio_kreta_api/lib/client/api.dart","baseLine":163}
   - {"app":"tinta","group":"eadmin","host":"eugyintezes.e-kreta.hu","path":"/api/v1/kommunikacio/postaladaelemek/olvasott","method":"POST","file":"folio_kreta_api/lib/providers/message_provider.dart","line":129,"baseFile":"folio_kreta_api/lib/client/api.dart","baseLine":163}
   - {"app":"tinta","group":"dkt-web","host":"dkttanulo.e-kreta.hu","path":"/sso","method":"GET","file":"folio_mobile_ui/lib/screens/settings/profile_screen.dart","line":270}
-  - {"app":"tinta-naplo","group":"idp","host":"idp.e-kreta.hu","path":"/Account/Login","method":"POST","file":"kreta_cli_test.py","line":579,"baseFile":"kreta_cli_test.py","baseLine":51}
   - {"app":"tinta-naplo","group":"idp","host":"idp.e-kreta.hu","path":"/Account/Login","method":"GET","file":"lib/core/kreta_auth_config.dart","line":54,"baseFile":"lib/core/kreta_auth_config.dart","baseLine":52}
   - {"app":"tinta-naplo","group":"global","host":"intezmenykereso.e-kreta.hu","path":"/instituteSelector/{}","method":"GET","file":"lib/services/school_year_schedule_service.dart","line":1121,"baseFile":"lib/core/kreta_auth_config.dart","baseLine":52,"quirk":"Az idp.e-kreta.hu gépen is elérhető ugyanez az intézménykereső (instituteSelector): tinta-naplo."}
   - {"app":"toll","group":"idp","host":"idp.e-kreta.hu","path":"/account/login","method":"POST","file":"backend/kreta/auth.go","line":136,"baseFile":"backend/kreta/client.go","baseLine":12}
@@ -385,6 +384,7 @@ ignore:
   - {"app":"grafit","file":"app/src/main/java/hu/grafit/data/KretaApi.kt","line":18,"reason":"The callback path is only the ReturnUrl value of the login page here; the line is evidence of /Account/Login."}
   - {"app":"kr-ta-api-try","file":"server.js","line":76,"reason":"The callback path is only the ReturnUrl value of the login page here; the line is evidence of /Account/Login."}
   - {"app":"kreta-homeassistant","file":"custom_components/kreta/api/client.py","line":76,"reason":"The callback path is only the ReturnUrl value of the login page here; the line is evidence of /Account/Login."}
+  - {"app":"kreta-ical","file":"tests_ical.py","line":40,"reason":"The callback path is only the ReturnUrl value of the login form here; the request itself is on line 64."}
   - {"app":"kreta-ora","file":"android/core/src/main/kotlin/hu/kretaora/core/auth/LoginAttempt.kt","line":96,"reason":"The callback path is only the ReturnUrl value of the login page here; the line is evidence of /Account/Login."}
   - {"app":"kreta-ora","file":"apple/KretaKit/Sources/KretaKit/Auth/LoginAttempt.swift","line":64,"reason":"The callback path is only the ReturnUrl value of the login page here; the line is evidence of /Account/Login."}
   - {"app":"kreta-recap","file":"src/lib/kreta/api.ts","line":56,"reason":"The callback path is only the ReturnUrl value of the login page here; the line is evidence of /Account/Login."}
@@ -423,6 +423,7 @@ ignore:
   - {"app":"sulihub","file":"kreta_api.py","line":43,"reason":"The callback path is only the ReturnUrl value of the login page here; the line is evidence of /Account/Login."}
   - {"app":"tinta","file":"folio_kreta_api/lib/models/justification.dart","line":180,"reason":"A documentation comment, not a request."}
   - {"app":"tinta","file":"folio_kreta_api/lib/models/justification.dart","line":205,"reason":"A documentation comment, not a request."}
+  - {"app":"tinta-naplo","file":"kreta_cli_test.py","line":579,"reason":"A developer's stand-alone login test script, not the app; its base address can be a mock server. The app's own login is in lib."}
   - {"app":"tinta-naplo","file":"lib/core/kreta_auth_config.dart","line":81,"reason":"A documentation comment, not a request."}
   - {"app":"tinta-naplo","file":"lib/core/kreta_auth_config.dart","line":115,"reason":"The callback path is only the ReturnUrl value of the login page here; the line is evidence of /Account/Login."}
 ignoreFiles:
@@ -430,3 +431,5 @@ ignoreFiles:
   - {"app":"rm2-vellum-packages","file":"tinta/dev/mini-kamu/server.py","reason":"A mock Kreta server for development, not a request to the real one."}
 docFiles:
   - {"app":"radir","file":"web/public/kreta-api/index.html","reason":"A page that documents the API; it describes addresses and does not request them."}
+appFiles:
+  - {"app":"kreta-ical","file":"tests_ical.py","reason":"The app itself: the README starts it, it is a Flask app and the only file that talks to Kreta."}
