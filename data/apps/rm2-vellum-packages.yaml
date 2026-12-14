@@ -11,4 +11,5 @@ statusReason: A tinta mappa README-je szerint a program valódi tableten és val
 license: AGPL-3.0
 lastActive: "2026-12-01"
 login: Saját űrlapján kéri a nevet és a jelszót, majd ezekkel végigmegy a Kréta belépő oldalán, és PKCE értékkel kap tokent. A tokent a frissítő tokennel újítja meg. Kijelentkezéskor vissza is vonja.
+loginWays: [form]
 summary: reMarkable 2 tabletre írt programgyűjtemény, benne egy Tinta nevű Kréta-klienssel órarenddel és jegyekkel. A licenc a tinta mappa LICENSE fájljából való.

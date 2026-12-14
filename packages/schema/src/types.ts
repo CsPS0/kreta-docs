@@ -68,6 +68,12 @@ export const EndpointSchema = obj({
   sources: z.array(z.string()),
 });
 
+/**
+ * How an app signs in: on Kréta's own page ("page"), with a password it asks for and fills into that page ("form"),
+ * with a password sent for a token without the page ("password"), on the web portal with cookies ("web"), or none of these.
+ */
+export const LoginWaySchema = z.enum(["page", "form", "password", "web", "other"]);
+
 export const AppSchema = obj({
   slug: z.string(),
   repo: z.string(),
@@ -82,6 +88,8 @@ export const AppSchema = obj({
   license: z.string().nullable(),
   lastActive: z.string(),
   login: z.string().optional(),
+  /** Every way the login text names. */
+  loginWays: z.array(LoginWaySchema).optional(),
   summary: z.string().optional(),
 });
 
@@ -133,6 +141,7 @@ export type Operation = z.infer<typeof OperationSchema>;
 export type Usage = z.infer<typeof UsageSchema>;
 export type Endpoint = z.infer<typeof EndpointSchema>;
 export type App = z.infer<typeof AppSchema>;
+export type LoginWay = z.infer<typeof LoginWaySchema>;
 export type Source = z.infer<typeof SourceSchema>;
 export type FieldList = z.infer<typeof FieldListSchema>;
 export type LeftOut = z.infer<typeof LeftOutSchema>;

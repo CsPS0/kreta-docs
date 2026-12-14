@@ -70,6 +70,10 @@ operations:
         in: body
         required: unknown
         note: Csak a jelszavas kérésben.
+      - name: Content-Type
+        in: header
+        required: unknown
+        note: application/x-www-form-urlencoded
     response: IdpToken
     errors:
       - "400 vagy 401: a kód vagy a frissítő token nem érvényes, a legtöbb kliens ilyenkor új belépést kér. Az okos-kreta és a kreta-homeassistant a 403-at is így kezeli."

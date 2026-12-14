@@ -11,4 +11,5 @@ statusReason: Az adatlekérései régi v1 címek, de az intézménylistához a v
 license: GPL-3.0
 lastActive: "2024-03-18"
 login: Az iskola saját címén (/idp/api/v1/Token), névvel és jelszóval kér tokent. A megújításhoz külön útvonala van.
+loginWays: [password]
 summary: Node.js-ben írt közvetítő szerver, amely a Kréta és a Neptun lekérdezéseit egyszerűbb saját végpontokon adja tovább.

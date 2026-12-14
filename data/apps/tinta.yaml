@@ -11,4 +11,5 @@ statusReason: Az 1.8.2 kiadás 2026-12-12-én jelent meg.
 license: AGPL-3.0
 lastActive: "2026-12-12"
 login: Webnézetben nyitja meg a Kréta belépő oldalát, és PKCE értékkel váltja tokenre a kapott kódot. Szülőként más kliensnévvel lép be; a tokent a frissítő tokennel újítja meg.
+loginWays: [page]
 summary: Nem hivatalos Kréta-kliens Androidra és iPhone-ra, a Folio továbbfejlesztése.

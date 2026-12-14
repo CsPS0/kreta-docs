@@ -11,4 +11,5 @@ statusReason: A README szerint a projektet valódi Kréta ellen még nem tesztel
 license: null
 lastActive: "2026-11-16"
 login: Saját űrlapján kéri a nevet és a jelszót, majd ezekkel végigmegy a Kréta belépő oldalán, és PKCE értékkel kap tokent. A tokent a frissítő tokennel újítja meg.
+loginWays: [form]
 summary: Webszolgáltatás, amely a diákok órarendjét titkos ICS-naptárlinkre szinkronizálja.

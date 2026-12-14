@@ -11,4 +11,5 @@ statusReason: A README maga figyelmeztet, hogy éles fiókos és Windows-futtat�
 license: null
 lastActive: "2026-11-13"
 login: Külön ablakban nyitja meg a Kréta belépő oldalát, és PKCE értékkel váltja tokenre a kapott kódot. A tokent a frissítő tokennel újítja meg.
+loginWays: [page]
 summary: Linuxon, Windowson és macOS-en futó, helyi adattárolású Kréta-kliens (Rust és Tauri).

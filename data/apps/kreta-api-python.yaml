@@ -11,4 +11,5 @@ statusReason: Az összes címe régi v1 (mapi/api/v1, idp/api/v1/token és az in
 license: BSD-3-Clause
 lastActive: "2019-02-02"
 login: Az iskola saját címén (/idp/api/v1/Token), névvel és jelszóval kér tokent. A frissítő tokent eltárolja, de megújítást nem végez.
+loginWays: [password]
 summary: "Python könyvtár a régi Kréta API-hoz: tanuló adatai, jegyek és órák."

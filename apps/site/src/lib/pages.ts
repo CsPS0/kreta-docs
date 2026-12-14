@@ -11,4 +11,7 @@ export const PAGES: readonly Page[] = [
   { href: "/vegpontok", label: "Végpontok" },
   { href: "/tortenet", label: "Történet" },
   { href: "/alkalmazasok", label: "Alkalmazások" },
+  { href: "/bejelentkezes", label: "Bejelentkezés" },
+  { href: "/szabalyok", label: "Szabályok" },
+  { href: "/forrasok", label: "Források" },
 ];

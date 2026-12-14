@@ -11,4 +11,5 @@ statusReason: Az 5.18.0 kiadás 2026-12-02-án jelent meg, és a README szerint 
 license: null
 lastActive: "2026-12-02"
 login: A hívó által megadott névvel és jelszóval megy végig a Kréta belépő oldalán, PKCE értékkel; a kétfaktoros kódot is átveszi a hívótól. A megújításhoz külön függvénye van.
+loginWays: [form]
 summary: C# könyvtár a Kréta bejelentkezéséhez, mobil API-jához, e-ügyintézéséhez és DKT-jéhez.

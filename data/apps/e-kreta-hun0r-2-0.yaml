@@ -11,4 +11,5 @@ statusReason: A 2.1.0 kiadás 2026-04-02-án jelent meg.
 license: MIT
 lastActive: "2026-04-02"
 login: A hívó által megadott névvel és jelszóval megy végig a Kréta belépő oldalán, PKCE értékkel. A token objektum megújítható és visszavonható.
+loginWays: [form]
 summary: Python programkönyvtár a Kréta mobil API-jához és a bejelentkezéshez, PyPI-ról telepíthető.

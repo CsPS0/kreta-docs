@@ -9,9 +9,6 @@ import { isOtherHost, requestsInCss, requestsInHtml, requestsInJs } from "./requ
 
 const ENDPOINT_PAGES = new Set(getData().endpoints.map((e) => `/vegpontok/${e.id}`));
 
-/** Task 10 builds this page and removes this exception from the link test. */
-const LOGIN_PAGE = "/bejelentkezes";
-
 /** Pages of one type share their layout, so the first of each stands for the rest. */
 const typeOf = (route: string): string => (ENDPOINT_PAGES.has(route) ? "endpoint" : route);
 const ONE_OF_EACH_TYPE = [...new Map(builtRoutes().reverse().map((route) => [typeOf(route), route])).values()];
@@ -78,7 +75,7 @@ describe.each(builtRoutes())("built page %s", (route) => {
     for (const { attributes } of tags.filter((t) => t.name === "a")) {
       const href = attributes.href ?? "";
       if (isOtherHost(href)) expect(attributes.rel).toContain("noreferrer");
-      else if (href.startsWith("/") && href !== LOGIN_PAGE)
+      else if (href.startsWith("/"))
         expect({ href, built: isBuilt(href) }).toEqual({ href, built: true });
     }
   });

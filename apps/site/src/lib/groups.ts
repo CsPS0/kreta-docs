@@ -11,21 +11,21 @@ type About = {
   };
 };
 
-const TOKEN = "Ebben a csoportban a kliensek a bejelentkezéskor kapott tokent küldik a kéréssel, az `Authorization: Bearer {token}` fejlécben.";
+const TOKEN = "Ebben a csoportban a kliensek a bejelentkezéskor kapott tokent küldik a kéréssel, az `Authorization: Bearer {token}` fejlécben";
 
 /** Names and one-sentence descriptions of the endpoint groups, in the order the site shows them. */
 export const GROUPS: Record<Group, About> = {
   mobile: {
     name: "Mobil API",
     about: "Értékelések, órarend, mulasztások és házi feladatok a tanuló és a szülő szemével.",
-    login: { text: TOKEN },
+    login: { text: `${TOKEN}, és mellette egy \`apiKey\` fejlécet is.` },
   },
   idp: { name: "Bejelentkezés", about: "Belépés, kétlépcsős azonosítás, token és kijelentkezés." },
   eadmin: {
     name: "Üzenetek és ügyintézés",
     about: "Üzenetek, címzettek, csatolmányok és ügyek.",
     login: {
-      text: "Ebben a csoportban a mobilalkalmazások a bejelentkezéskor kapott tokent küldik a kéréssel, az `Authorization: Bearer {token}` fejlécben, a böngészős bejelentkezést használó kliensek pedig a `bff` sütit és az `X-CSRF: 1` fejlécet.",
+      text: "Ebben a csoportban a bejelentkezéskor kapott tokent használó kliensek az `Authorization: Bearer {token}` fejlécet küldik a kéréssel, a böngészős bejelentkezést használók pedig a `bff` sütit és az `X-CSRF: 1` fejlécet.",
       except: ["eadmin/status"],
     },
   },
@@ -44,14 +44,14 @@ export const GROUPS: Record<Group, About> = {
     name: "DKT web",
     about: "Feladatok, tananyagok és üzenőfalak a böngészős felületről.",
     login: {
-      text: TOKEN,
+      text: `${TOKEN}. Ha a DKT beállítása BFF módot ír elő, a webkreta token helyett a munkamenet sütijét küldi.`,
       except: ["dkt-web/assets-config-config-deploy-json", "dkt-web/intezmenyek-bff-user-login", "dkt-web/sso"],
     },
   },
   teacher: {
     name: "Tanári API",
     about: "Óranaplózás, osztályok, értékelés és tanmenet a tanár szemével.",
-    login: { text: TOKEN },
+    login: { text: `${TOKEN}.` },
   },
   web: {
     name: "Webes napló",
@@ -66,7 +66,7 @@ export const GROUPS: Record<Group, About> = {
   legacy: {
     name: "Régi API",
     about: "Korábbi címek, főleg régebbi alkalmazások kódjából.",
-    login: { text: TOKEN, except: ["legacy/idp-api-v1-token"] },
+    login: { text: `${TOKEN}.`, except: ["legacy/idp-api-v1-token"] },
   },
 };
 

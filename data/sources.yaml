@@ -60,7 +60,7 @@
   license: null
   readOn: "2026-12-13"
   family: tudasbazis
-  covers: A KRÉTA hivatalos tudásbázisa; végpontot egyelőre egyik adatfájl sem hivatkozik rá.
+  covers: A KRÉTA hivatalos tudásbázisa. Egyelőre egyetlen végpont sem hivatkozik rá.
   era: current
 - slug: webapi-documentation
   name: eKreta-WebAPI-documentation

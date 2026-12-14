@@ -179,6 +179,13 @@ export function checkDataset(ds: Dataset, today = localToday()): Problem[] {
     });
   }
 
+  for (const { slug, login, loginWays } of ds.apps) {
+    const add = (message: string) => problems.push({ file: `apps/${slug}.yaml`, message });
+    if (login !== undefined && !loginWays?.length) add("login: loginWays must name at least one way");
+    if (login === undefined && loginWays !== undefined) add("loginWays: the login text is missing");
+    if (new Set(loginWays).size < (loginWays?.length ?? 0)) add("loginWays: a way is named twice");
+  }
+
   const byPath = new Map<string, Endpoint[]>();
   for (const e of ds.endpoints) {
     const key = normalizedPath(e.path);
