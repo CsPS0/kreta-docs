@@ -623,6 +623,19 @@ describe("the hand-kept file", () => {
     expect(JSON.stringify(usage)).toContain("other.rs");
   });
 
+  test("an excluded file is never opened by a line the research names", () => {
+    setup({ repos: [{ slug: "alpha", files: { "api.js": js(`get("${url("/ellenorzo/v3/Sajat/Shown")}")`) } }] });
+    mkdirSync(join(repoDir, "alpha", "Secret.js"));
+    write(dataDir, "excluded-sources.yaml", "- {app: alpha, file: secret.js, reason: r}\n");
+    expect(() => call(research({ "{school}/ellenorzo/v3/sajat/hidden": ep({ code: { o_alpha: ["Secret.js:1"] } }) }))).not.toThrow();
+  });
+
+  test("a research line with a non-canonical file path is refused", () => {
+    setup({ repos: [{ slug: "alpha", files: { "api.js": base } }] });
+    for (const bad of ["./api.js:1", "/api.js:1", "a//api.js:1", "../api.js:1"])
+      expect(() => call(research({ "{school}/ellenorzo/v3/sajat/x": ep({ code: { o_alpha: [bad] } }) }))).toThrow(/non-canonical/);
+  });
+
   test("an app file of an unknown app is refused", () => {
     setup({ repos: [{ slug: "alpha", files: { "api.js": base } }] });
     manual("appFiles:\n  - {app: nope, file: tests_app.py, reason: r}\n");

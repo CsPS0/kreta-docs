@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { loadDataset, type Dataset, type Group, type Problem } from "@kreta-docs/schema";
+import { excludedKey, loadDataset, type Dataset, type Group, type Problem } from "@kreta-docs/schema";
 import { canonical } from "./canonical.ts";
 import { extract, repoText, type Hit } from "./extract.ts";
 import { keyOf, loadCorrections, type Correction } from "./import.ts";
@@ -37,6 +37,7 @@ export function checkEvidence(ds: Dataset, repoDir: string, pins: Pin[] = ds.app
     }
     return text.value.includes(word);
   };
+  const excluded = new Set(ds.excluded.map((x) => excludedKey(x.app, x.file)));
   const hitsOf = new Map<string, { lines: number; hits: Hit[] } | null>();
 
   const readFile = (slug: string, file: string) => {
@@ -91,6 +92,7 @@ export function checkEvidence(ds: Dataset, repoDir: string, pins: Pin[] = ds.app
         }
         if (state.get(u.app) === "reported") return;
 
+        if (excluded.has(excludedKey(u.app, ev.file))) return; // `check` reports it; the file is never opened
         const file = readFile(u.app, ev.file);
         if (!file) return void bad(`${ev.file} does not exist in ${u.app}`);
         if (ev.line > file.lines) return void bad(`${ev.file}:${ev.line} is past the end of the file (${file.lines} lines)`);
@@ -190,6 +192,13 @@ export function checkManual(ds: Dataset, manual: Manual, repoDir: string): Probl
   return problems;
 }
 
+/** Every excluded file must exist in the pinned checkout (an app that is not checked out is skipped): otherwise the entry is stale. */
+export function checkExcludedFiles(ds: Dataset, repoDir: string): Problem[] {
+  return ds.excluded.flatMap((x, i) =>
+    existsSync(join(repoDir, x.app)) && !existsSync(join(repoDir, x.app, x.file))
+      ? [{ file: "excluded-sources.yaml", message: `excluded[${i}] (${x.app}): the file does not exist in the checkout` }] : []);
+}
+
 export function runEvidence(args: { data: string; cache: string; group?: Group }) {
   const ds = loadDataset(args.data);
   const pins = loadRepos(args.data);
@@ -199,6 +208,7 @@ export function runEvidence(args: { data: string; cache: string; group?: Group }
   const scoped = g ? { ...ds, endpoints: ds.endpoints.filter((e) => e.group === g) } : ds;
   const problems = [
     ...checkApps(ds, pins),
+    ...checkExcludedFiles(ds, args.cache),
     ...checkEvidence(scoped, args.cache, pins, manual),
     ...checkManual(ds, g ? { ...manual, add: manual.add.filter((a) => a.group === g) } : manual, args.cache),
     ...(g ? [] : checkAccounted(ds, keys, loadCorrections(args.data))),

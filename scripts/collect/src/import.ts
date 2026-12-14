@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import {
-  AppSchema, DataError, GroupSchema, LeftOutSchema, MethodSchema, readExcludedSources,
+  AppSchema, DataError, GroupSchema, isCanonicalFile, LeftOutSchema, MethodSchema, readExcludedSources,
   type Evidence, type Group, type Method, type Usage,
 } from "@kreta-docs/schema";
 import { Document, parse, parseDocument, visit } from "yaml";
@@ -137,6 +137,7 @@ function buildIndex(dir: string, repo: string, skip: Skip, appFiles: Set<string>
 
 /** The walk skips some folders (specs, test); a line the research names there is read from its file. */
 function addNamedLine(index: Index, dir: string, repo: string, file: string, line: number, skip: Skip, appFiles: Set<string>) {
+  if (skip(file, line)) return; // an excluded file is not even opened
   const full = join(dir, file);
   if (!existsSync(full) || (isTestPath(file) && !appFiles.has(file))) return;
   for (const hit of extract(readFileSync(full, "utf8"), file)) if (hit.line === line) addHit(index, repo, hit, skip);
@@ -235,7 +236,7 @@ export function importEndpoints(
   const docs = new Set(manual.docFiles.map((f) => `${f.app}\0${f.file}`));
   const isText = (slug: string, file: string) => isMarkdown(file) || docs.has(`${slug}\0${file}`);
   const skipFor = (slug: string): Skip => (file, line) =>
-    ignored.has(`${slug}\0${file}\0${line}`) || mocks.has(`${slug}\0${file}`) || excludedOf(slug).has(file);
+    ignored.has(`${slug}\0${file}\0${line}`) || mocks.has(`${slug}\0${file}`) || excludedOf(slug).has(file.toLowerCase());
   for (const a of manual.add) if (!bySlug.has(a.app)) throw new DataError([`manual.yaml: unknown app "${a.app}"`]);
   for (const f of [...manual.ignoreFiles, ...manual.docFiles, ...manual.appFiles]) if (!bySlug.has(f.app)) throw new DataError([`manual.yaml: unknown app "${f.app}"`]);
   for (const i of manual.ignore) if (!bySlug.has(i.app)) throw new DataError([`manual.yaml: unknown app "${i.app}"`]);
@@ -261,6 +262,7 @@ export function importEndpoints(
   };
   const fileLine = (slug: string, line: string): [string, number] => {
     const [file, n] = parseLine(slug === "ekreta-rs" && line.startsWith(ECKRETA_PREFIX) ? line.slice(ECKRETA_PREFIX.length) : line);
+    if (!isCanonicalFile(file)) throw new DataError([`the research names a non-canonical file path: ${slug} line ${n}`]);
     return [file, n];
   };
   for (const e of Object.values(research.endpoints)) {
@@ -421,7 +423,7 @@ export function importEndpoints(
           if (!index) missing.add(slug);
           const evidence = lines.filter((l) => l !== "").flatMap((l): Evidence[] => {
             const [file, n] = fileLine(slug, l);
-            if (excludedOf(slug).has(file)) return [];
+            if (excludedOf(slug).has(file.toLowerCase())) return [];
             return [slug === "ekreta-rs" ? docsRs(file, n) : { file, line: n }];
           });
           if (evidence.length === 0 && lines.some((l) => l !== "")) continue; // every line was in an excluded file

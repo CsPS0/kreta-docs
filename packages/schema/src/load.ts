@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { parse } from "yaml";
 import { z } from "zod";
 import {
-  AppSchema, EndpointSchema, ExcludedSourceSchema, FieldListSchema, type FieldList, LeftOutSchema, SourceSchema,
+  AppSchema, EndpointSchema, ExcludedSourceSchema, excludedKey, isCanonicalFile, FieldListSchema, type FieldList, LeftOutSchema, SourceSchema,
   type Dataset, type ExcludedSource, type ManualFile,
 } from "./types.ts";
 
@@ -26,31 +26,41 @@ function describe(rel: string, error: z.ZodError): string[] {
 const MANUAL_LISTS = ["add", "ignore", "ignoreFiles", "docFiles", "appFiles"] as const;
 
 /**
- * The files that entries of data/manual.yaml name, read without the collector's schema (a broken entry is
- * the collector's problem, not ours). `add` entries also name a base file.
+ * The files that entries of data/manual.yaml name (`add` entries also a base file), read without the collector's
+ * schema: the one reader for them. A file that cannot be read, a list that is no list, an entry without app and
+ * a file that is not a canonical path are DataErrors.
  */
 export function readManualFiles(root: string): ManualFile[] {
   const file = join(root, "manual.yaml");
   if (!existsSync(file)) return [];
   let raw: unknown;
   try {
-    raw = parse(readFileSync(file, "utf8"));
-  } catch {
-    return [];
+    raw = parse(readFileSync(file, "utf8")) ?? {};
+  } catch (e) {
+    throw new DataError([`manual.yaml: (file): ${(e as Error).message.split("\n")[0]}`]);
   }
-  if (typeof raw !== "object" || raw === null) return [];
+  const problems: string[] = [];
   const found: ManualFile[] = [];
+  const lists = typeof raw === "object" && !Array.isArray(raw) ? (raw as Record<string, unknown>) : null;
+  if (!lists) throw new DataError(["manual.yaml: (file): expected lists of entries"]);
   for (const list of MANUAL_LISTS) {
-    const entries = (raw as Record<string, unknown>)[list];
-    if (!Array.isArray(entries)) continue;
+    const entries = lists[list] ?? [];
+    if (!Array.isArray(entries)) {
+      problems.push(`manual.yaml: ${list}: expected a list`);
+      continue;
+    }
     entries.forEach((entry, i) => {
-      if (typeof entry !== "object" || entry === null) return;
-      const { app, file, baseFile } = entry as Record<string, unknown>;
-      if (typeof app !== "string") return;
-      for (const f of [file, baseFile])
-        if (typeof f === "string") found.push({ app, file: f, where: `${list}[${i}]` });
+      const where = `${list}[${i}]`;
+      const { app, file, baseFile } = (entry ?? {}) as Record<string, unknown>;
+      if (typeof app !== "string" || typeof file !== "string") return void problems.push(`manual.yaml: ${where}: needs an app and a file`);
+      for (const f of [file, baseFile]) {
+        if (f === undefined) continue;
+        if (typeof f !== "string" || !isCanonicalFile(f)) problems.push(`manual.yaml: ${where} (${app}): not a canonical file path`);
+        else found.push({ app, file: f, where });
+      }
     });
   }
+  if (problems.length) throw new DataError(problems);
   return found;
 }
 
@@ -69,7 +79,7 @@ export function readExcludedSources(root: string): ExcludedSource[] {
   if (!result.success) throw new DataError(describe("excluded-sources.yaml", result.error));
   const seen = new Set<string>();
   result.data.forEach((x, i) => {
-    const key = `${x.app}\0${x.file}`;
+    const key = excludedKey(x.app, x.file);
     if (seen.has(key)) problems.push(`excluded-sources.yaml: ${i}: ${x.app} lists the same file twice`);
     seen.add(key);
   });
@@ -171,7 +181,13 @@ export function loadDataset(root: string): Dataset {
     if (!(e instanceof DataError)) throw e;
     problems.push(...e.problems);
   }
-  const manualFiles = readManualFiles(root);
+  let manualFiles: ManualFile[] = [];
+  try {
+    manualFiles = readManualFiles(root);
+  } catch (e) {
+    if (!(e instanceof DataError)) throw e;
+    problems.push(...e.problems);
+  }
 
   if (problems.length) throw new DataError(problems);
 

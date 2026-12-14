@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import type { Dataset, Endpoint, Evidence } from "@kreta-docs/schema";
-import { checkAccounted, checkApps, checkEvidence, checkManual } from "../src/evidence.ts";
+import { checkAccounted, checkApps, checkEvidence, checkExcludedFiles, checkManual } from "../src/evidence.ts";
 import type { Manual } from "../src/manual.ts";
 
 const work = mkdtempSync(join(tmpdir(), "collect-evidence-"));
@@ -222,4 +222,20 @@ describe("checkApps", () => {
     expect(run([{ ...app, slug: "ghost" }])).toEqual([expect.stringContaining("ghost")]));
 
   test("a repository with no app file is fine", () => expect(run([])).toEqual([]));
+});
+
+describe("excluded files", () => {
+  const excluded = [{ app: "alpha", file: "Secret/data.js", reason: "r" }];
+  test("an excluded file is never opened: a folder at its path does not throw", () => {
+    mkdirSync(join(repoDir, "alpha", "secret", "data.js"), { recursive: true });
+    const d = { ...ds(endpoint([{ file: "secret/data.js", line: 1 }])), excluded };
+    expect(() => checkEvidence(d, repoDir, [{ slug: "alpha", repo: "o/alpha", commit: "a".repeat(40) }])).not.toThrow();
+  });
+  test("an excluded file that is not in the checkout is reported, by app and index", () => {
+    const d = { ...ds(endpoint([])), excluded: [...excluded, { app: "alpha", file: "gone.js", reason: "r" }] };
+    expect(checkExcludedFiles(d, repoDir).map((p) => p.message)).toEqual(["excluded[1] (alpha): the file does not exist in the checkout"]);
+  });
+  test("an app that is not checked out is not reported", () => {
+    expect(checkExcludedFiles({ ...ds(endpoint([])), excluded: [{ app: "nowhere", file: "a.js", reason: "r" }] }, repoDir)).toEqual([]);
+  });
 });

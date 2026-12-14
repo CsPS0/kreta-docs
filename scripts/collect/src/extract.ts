@@ -329,7 +329,7 @@ function listFiles(dir: string, rel = ""): string[] {
 
 /** The source files of a repository, and the app files the walk took for tests; never an excluded file. */
 const sourceFiles = (dir: string, appFiles: ReadonlySet<string>, excluded: ReadonlySet<string>): string[] =>
-  [...new Set([...listFiles(dir), ...[...appFiles].filter((f) => existsSync(join(dir, f)))])].filter((f) => !excluded.has(f));
+  [...new Set([...listFiles(dir), ...[...appFiles].filter((f) => existsSync(join(dir, f)))])].filter((f) => !excluded.has(f.toLowerCase()));
 
 /** Walks a checked-out repository: no test files unless listed in appFiles, no build output, nothing over 900 kB, no symlinks, no excluded file. */
 export function extractRepo(dir: string, appFiles: ReadonlySet<string> = new Set(), excluded: ReadonlySet<string> = new Set()): Hit[] {

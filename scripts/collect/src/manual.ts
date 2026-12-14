@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { DataError, GroupSchema, MethodSchema, readExcludedSources } from "@kreta-docs/schema";
+import { DataError, GroupSchema, MethodSchema, excludedKey, FilePathSchema, readExcludedSources, readManualFiles } from "@kreta-docs/schema";
 import { parse } from "yaml";
 import { z } from "zod";
 
@@ -11,9 +11,9 @@ export const AddSchema = z.strictObject({
   host: z.string(), // "school" or a host name
   path: z.string().startsWith("/"),
   method: MethodSchema,
-  file: z.string(),
+  file: FilePathSchema,
   line: z.number().int().positive(),
-  baseFile: z.string().optional(),
+  baseFile: FilePathSchema.optional(),
   baseLine: z.number().int().positive().optional(),
   commented: z.boolean().optional(),
   /** A Hungarian sentence for the endpoint's quirks. */
@@ -25,7 +25,7 @@ export const AddSchema = z.strictObject({
 /** A line the extractor finds that is no request: a comment, a check on an address, a Referer value. */
 export const IgnoreSchema = z.strictObject({
   app: z.string(),
-  file: z.string(),
+  file: FilePathSchema,
   line: z.number().int().positive(),
   reason: z.string(),
 });
@@ -33,7 +33,7 @@ export const IgnoreSchema = z.strictObject({
 /** A whole file of an app that the general rules would read wrongly; the list it stands in says how. */
 export const FileRuleSchema = z.strictObject({
   app: z.string(),
-  file: z.string(),
+  file: FilePathSchema,
   reason: z.string(),
 });
 
@@ -59,30 +59,22 @@ export function loadManual(dataDir: string): Manual {
   if (!existsSync(file)) return { add: [], ignore: [], ignoreFiles: [], docFiles: [], appFiles: [] };
   const result = ManualSchema.safeParse(parse(readFileSync(file, "utf8")) ?? {});
   if (!result.success) throw new DataError(result.error.issues.map((i) => `manual.yaml: ${i.path.join(".")}: ${i.message}`));
-  refuseExcluded(result.data, dataDir);
+  refuseExcluded(dataDir);
   return result.data;
 }
 
-/** An entry of any kind that names an excluded file is an error. The base file counts too: an excluded file is never read. */
-function refuseExcluded(manual: Manual, dataDir: string) {
-  const excluded = new Set(readExcludedSources(dataDir).map((x) => `${x.app}\0${x.file}`));
-  if (excluded.size === 0) return;
-  const problems: string[] = [];
-  const lists: [string, { app: string; file: string; baseFile?: string }[]][] = [
-    ["add", manual.add], ["ignore", manual.ignore], ["ignoreFiles", manual.ignoreFiles],
-    ["docFiles", manual.docFiles], ["appFiles", manual.appFiles],
-  ];
-  for (const [kind, entries] of lists)
-    entries.forEach((e, i) => {
-      if (excluded.has(`${e.app}\0${e.file}`) || (e.baseFile !== undefined && excluded.has(`${e.app}\0${e.baseFile}`)))
-        problems.push(`manual.yaml: ${kind}[${i}] (${e.app}): points to an excluded source`);
-    });
+/** An entry of any kind that names an excluded file, also as a base file, is an error: such a file is never read. */
+function refuseExcluded(dataDir: string) {
+  const excluded = new Set(readExcludedSources(dataDir).map((x) => excludedKey(x.app, x.file)));
+  const problems = readManualFiles(dataDir)
+    .filter((m) => excluded.has(excludedKey(m.app, m.file)))
+    .map((m) => `manual.yaml: ${m.where} (${m.app}): points to an excluded source`);
   if (problems.length) throw new DataError(problems);
 }
 
-/** The excluded files of one app. */
+/** The excluded files of one app, in lower case: see excludedKey. */
 export const excludedFilesOf = (excluded: { app: string; file: string }[], app: string): Set<string> =>
-  new Set(excluded.filter((x) => x.app === app).map((x) => x.file));
+  new Set(excluded.filter((x) => x.app === app).map((x) => x.file.toLowerCase()));
 
 /** The files of one app that are read although they look like tests. */
 export const appFilesOf = (manual: Manual, app: string): Set<string> =>

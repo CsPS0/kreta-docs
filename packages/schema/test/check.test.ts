@@ -252,7 +252,28 @@ describe("excluded sources", () => {
       excluded: [{ app: "ekreta-rs", file: "src/endpoints/messages.rs", reason: "r" }],
       endpoints: [withUsage([{ url: "https://docs.rs/ekreta/0.4.5/src/ekreta/endpoints/messages.rs.html#12", readOn: "2026-01-01" }], "ekreta-rs")],
     });
-    expect(checkDataset(ds).map((p) => p.message)).toEqual(["usage[0] (ekreta-rs): evidence[0] points to an excluded source"]);
+    expect(checkDataset(ds).map((p) => p.message)).toEqual(["usage[0].evidence[0].url: links to an excluded source of ekreta-rs"]);
+  });
+  test("the file name is compared without regard to case", () => {
+    const ds = base({ endpoints: [withUsage([{ file: "X/Secret.JS", line: 4 }])] });
+    expect(checkDataset(ds).map((p) => p.message)).toEqual(["usage[0] (a): evidence[0] points to an excluded source"]);
+  });
+  test("any text with the repository and the excluded path is a link, also percent-encoded and in another case", () => {
+    const link = "https://github.com/X/A/blob/main/x%2FSECRET.js#L3";
+    const ds = base({
+      apps: [{ ...app("a", "f"), repo: "x/a" }, app("ekreta-rs", "f")],
+      endpoints: [endpoint({ quirks: [`see ${link}`], why: { text: "t", origin: "our-reading", link } })],
+    });
+    expect(checkDataset(ds).map((p) => p.message)).toEqual([
+      "quirks[0]: links to an excluded source of a", "why.link: links to an excluded source of a",
+    ]);
+  });
+  test("the same path of another repository, or the repository alone, is no link", () => {
+    const ds = base({
+      apps: [{ ...app("a", "f"), repo: "x/a" }, app("ekreta-rs", "f")],
+      endpoints: [endpoint({ quirks: ["https://github.com/y/b/blob/main/x/secret.js", "https://github.com/x/a"] })],
+    });
+    expect(checkDataset(ds)).toEqual([]);
   });
   test("an excluded entry names a known app", () => {
     const ds = base({ excluded: [{ app: "ghost", file: "a.js", reason: "r" }] });
