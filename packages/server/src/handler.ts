@@ -156,7 +156,7 @@ export function createPracticeServer(options: PracticeServerOptions): (request: 
     for (const [key, fn] of options.answerers) answerers.set(key, fn);
   }
 
-  return async (request: Request): Promise<Response> => {
+  const handle = async (request: Request): Promise<Response> => {
     const url = new URL(request.url);
     const finish = (response: Response): Response => {
       const finalized = withCors(response, request);
@@ -299,5 +299,15 @@ export function createPracticeServer(options: PracticeServerOptions): (request: 
     }
 
     return finish(defaultSampleAnswer(endpoint, operation, dataset, confidence, assumed));
+  };
+
+  // An unexpected error must not reach Bun, which would print the whole address and send its own error page.
+  return async (request: Request): Promise<Response> => {
+    try {
+      return await handle(request);
+    } catch {
+      if (mode !== "hosted") log?.(`${request.method.toUpperCase()} ${new URL(request.url).pathname} 500`);
+      return withCors(practiceError(500, "belso-hiba", "A gyakorlószerver nem tudta megválaszolni ezt a kérést."), request);
+    }
   };
 }

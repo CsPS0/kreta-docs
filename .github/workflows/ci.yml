@@ -55,3 +55,5 @@ jobs:
           python-version: "3.13"
       - run: bun install --frozen-lockfile
       - run: bun test packages/server/test/examples.test.ts
+        env:
+          REQUIRE_EXAMPLES: "1"

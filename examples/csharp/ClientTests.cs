@@ -4,17 +4,12 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
-using Xunit;
-using Xunit.Abstractions;
+using NUnit.Framework;
 
 namespace Practice.Tests;
 
 public class ClientTests
 {
-    private readonly ITestOutputHelper _output;
-
-    public ClientTests(ITestOutputHelper output) => _output = output;
-
     private sealed class CountingHandler(HttpMessageHandler inner) : DelegatingHandler(inner)
     {
         public int Count { get; private set; }
@@ -29,15 +24,15 @@ public class ClientTests
     private static string ExtractInput(string html, string name)
     {
         var match = Regex.Match(html, $"name=\"{Regex.Escape(name)}\"[^>]+value=\"([^\"]+)\"");
-        Assert.True(match.Success, $"Missing input {name}");
+        Assert.That(match.Success, Is.True, $"Missing input {name}");
         return WebUtility.HtmlDecode(match.Groups[1].Value);
     }
 
-    [Fact]
+    [Test]
     public async Task Login_Reads_Grades_Refreshes_And_Blocks_Unknown_Hosts()
     {
         var baseEnv = Environment.GetEnvironmentVariable("PRACTICE_BASE");
-        Assert.False(string.IsNullOrEmpty(baseEnv), "PRACTICE_BASE environment variable is required");
+        Assert.That(baseEnv, Is.Not.Null.And.Not.Empty, "PRACTICE_BASE environment variable is required");
         var baseUri = new Uri(baseEnv);
 
         var cookieHandler = new HttpClientHandler
@@ -48,13 +43,13 @@ public class ClientTests
         var counter = new CountingHandler(cookieHandler);
         using var client = new HttpClient(new PracticeHandler(baseUri, counter));
 
-        var ex1 = await Assert.ThrowsAsync<InvalidOperationException>(
+        var ex1 = Assert.ThrowsAsync<InvalidOperationException>(
             () => client.GetAsync("https://example.com/test"));
-        Assert.Contains("A gyakorló segéd nem enged ki kérést ide: example.com", ex1.Message);
+        Assert.That(ex1!.Message, Does.Contain("A gyakorló segéd nem enged ki kérést ide: example.com"));
 
-        var ex2 = await Assert.ThrowsAsync<InvalidOperationException>(
+        var ex2 = Assert.ThrowsAsync<InvalidOperationException>(
             () => client.GetAsync("https://e-kreta.hu.example.com/test"));
-        Assert.Contains("A gyakorló segéd nem enged ki kérést ide: e-kreta.hu.example.com", ex2.Message);
+        Assert.That(ex2!.Message, Does.Contain("A gyakorló segéd nem enged ki kérést ide: e-kreta.hu.example.com"));
 
         // Verify 3xx redirect to external host throws
         using var listener = new System.Net.Sockets.TcpListener(IPAddress.Loopback, 0);
@@ -71,9 +66,9 @@ public class ClientTests
         });
         using (var redirClient = new HttpClient(new PracticeHandler(new Uri($"http://127.0.0.1:{redirPort}"))))
         {
-            var exRedir = await Assert.ThrowsAsync<InvalidOperationException>(
+            var exRedir = Assert.ThrowsAsync<InvalidOperationException>(
                 () => redirClient.GetAsync("https://idp.e-kreta.hu/test"));
-            Assert.Contains("A gyakorló segéd nem enged ki kérést ide: example.com", exRedir.Message);
+            Assert.That(exRedir!.Message, Does.Contain("A gyakorló segéd nem enged ki kérést ide: example.com"));
         }
         await acceptTask;
 
@@ -89,7 +84,7 @@ public class ClientTests
             $"&code_challenge={challenge}&redirect_uri={Uri.EscapeDataString(redirectUri)}&client_id={clientId}&state=st1";
 
         var step1 = await client.GetAsync(authUrl);
-        Assert.Equal(HttpStatusCode.OK, step1.StatusCode);
+        Assert.That(step1.StatusCode, Is.EqualTo(HttpStatusCode.OK));
         var html = await step1.Content.ReadAsStringAsync();
         var csrf = ExtractInput(html, "__RequestVerificationToken");
         var returnUrl = ExtractInput(html, "ReturnUrl");
@@ -105,11 +100,11 @@ public class ClientTests
             ["loginType"] = "InstituteLogin",
         });
         var step2 = await client.PostAsync("https://idp.e-kreta.hu/Account/Login", loginForm);
-        Assert.Equal(HttpStatusCode.OK, step2.StatusCode);
+        Assert.That(step2.StatusCode, Is.EqualTo(HttpStatusCode.OK));
         var finalUri = step2.RequestMessage?.RequestUri;
-        Assert.NotNull(finalUri);
+        Assert.That(finalUri, Is.Not.Null);
         var codeMatch = Regex.Match(finalUri!.Query, @"[?&]code=([^&]+)");
-        Assert.True(codeMatch.Success, $"Missing code in {finalUri}");
+        Assert.That(codeMatch.Success, Is.True, $"Missing code in {finalUri}");
         var code = Uri.UnescapeDataString(codeMatch.Groups[1].Value);
 
         var tokenRes = await client.PostAsync("https://idp.e-kreta.hu/connect/token", new FormUrlEncodedContent(new Dictionary<string, string>
@@ -120,7 +115,7 @@ public class ClientTests
             ["code"] = code,
             ["code_verifier"] = verifier,
         }));
-        Assert.Equal(HttpStatusCode.OK, tokenRes.StatusCode);
+        Assert.That(tokenRes.StatusCode, Is.EqualTo(HttpStatusCode.OK));
         using var tokDoc = JsonDocument.Parse(await tokenRes.Content.ReadAsStringAsync());
         var accessToken = tokDoc.RootElement.GetProperty("access_token").GetString()!;
         var refreshToken = tokDoc.RootElement.GetProperty("refresh_token").GetString()!;
@@ -128,9 +123,9 @@ public class ClientTests
         var gradesReq = new HttpRequestMessage(HttpMethod.Get, "https://gyakorloiskola.e-kreta.hu/ellenorzo/V3/Sajat/Ertekelesek");
         gradesReq.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
         var gradesRes = await client.SendAsync(gradesReq);
-        Assert.Equal(HttpStatusCode.OK, gradesRes.StatusCode);
+        Assert.That(gradesRes.StatusCode, Is.EqualTo(HttpStatusCode.OK));
         using var gradesDoc = JsonDocument.Parse(await gradesRes.Content.ReadAsStringAsync());
-        Assert.True(gradesDoc.RootElement.GetArrayLength() > 0);
+        Assert.That(gradesDoc.RootElement.GetArrayLength() > 0, Is.True);
 
         var refreshRes = await client.PostAsync("https://idp.e-kreta.hu/connect/token", new FormUrlEncodedContent(new Dictionary<string, string>
         {
@@ -138,23 +133,23 @@ public class ClientTests
             ["client_id"] = clientId,
             ["refresh_token"] = refreshToken,
         }));
-        Assert.Equal(HttpStatusCode.OK, refreshRes.StatusCode);
+        Assert.That(refreshRes.StatusCode, Is.EqualTo(HttpStatusCode.OK));
         using var refDoc = JsonDocument.Parse(await refreshRes.Content.ReadAsStringAsync());
         var accessToken2 = refDoc.RootElement.GetProperty("access_token").GetString()!;
 
         var ttReq = new HttpRequestMessage(HttpMethod.Get, "https://gyakorloiskola.e-kreta.hu/ellenorzo/V3/Sajat/OrarendElemek");
         ttReq.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken2);
         var ttRes = await client.SendAsync(ttReq);
-        Assert.Equal(HttpStatusCode.OK, ttRes.StatusCode);
+        Assert.That(ttRes.StatusCode, Is.EqualTo(HttpStatusCode.OK));
         using var ttDoc = JsonDocument.Parse(await ttRes.Content.ReadAsStringAsync());
-        Assert.True(ttDoc.RootElement.GetArrayLength() > 0);
+        Assert.That(ttDoc.RootElement.GetArrayLength() > 0, Is.True);
 
         using var expiredClient = new HttpClient(new PracticeHandler(new Uri($"{baseUri.GetLeftPart(UriPartial.Authority)}/_helyzet/lejart-token"), counter));
         var expReq = new HttpRequestMessage(HttpMethod.Get, "https://gyakorloiskola.e-kreta.hu/ellenorzo/V3/Sajat/Ertekelesek");
         expReq.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
         var expRes = await expiredClient.SendAsync(expReq);
-        Assert.Equal(HttpStatusCode.Unauthorized, expRes.StatusCode);
+        Assert.That(expRes.StatusCode, Is.EqualTo(HttpStatusCode.Unauthorized));
 
-        _output.WriteLine($"REQUESTS={counter.Count}");
+        TestContext.Progress.WriteLine($"REQUESTS={counter.Count}");
     }
 }

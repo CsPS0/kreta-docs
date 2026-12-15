@@ -50,6 +50,8 @@ try {
     hostname: "127.0.0.1",
     port,
     fetch,
+    // the last guard: Bun's own error page would show the request
+    error: () => new Response(null, { status: 500 }),
   });
   console.log(`Gyakorlószerver: http://127.0.0.1:${server.port}`);
 } catch (err) {

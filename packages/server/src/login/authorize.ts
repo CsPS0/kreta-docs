@@ -10,7 +10,15 @@ export const FIXED_KRETA_REDIRECTS = new Set([
 ]);
 
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "::1", "[::1]"]);
-const DISALLOWED_SCHEMES = new Set(["http:", "https:", "javascript:", "data:", "vbscript:", "file:"]);
+/** Schemes that open something other than an app: never a return address. */
+const NOT_APP_SCHEMES = new Set([
+  "http:", "https:", "javascript:", "data:", "vbscript:", "file:", "intent:", "ftp:", "ws:", "wss:", "blob:", "about:",
+  "mailto:", "tel:", "sms:", "filesystem:", "view-source:", "jar:", "chrome:", "chrome-extension:", "moz-extension:",
+  "edge:", "ldap:", "gopher:", "news:", "ssh:", "sftp:", "smb:", "git:",
+]);
+const KRETA_HOST = /(^|\.)(e-kreta|ekreta)\.hu\.?$/i;
+const APP_SCHEME = /^[a-z][a-z0-9+.-]*:$/;
+const CONTROL = /[\u0000-\u001f\u007f]/;
 
 export type AuthCodeEntry = {
   account: Account;
@@ -64,7 +72,9 @@ export function isAllowedRedirectUri(raw: string | null | undefined): boolean {
   if (parsed.protocol === "http:" || parsed.protocol === "https:") {
     return LOCAL_HOSTS.has(parsed.hostname.toLowerCase());
   }
-  return !DISALLOWED_SCHEMES.has(parsed.protocol.toLowerCase());
+  // an app scheme, but never one that names a Kréta host: it could open the real return address
+  const scheme = parsed.protocol.toLowerCase();
+  return APP_SCHEME.test(scheme) && !NOT_APP_SCHEMES.has(scheme) && !KRETA_HOST.test(parsed.hostname);
 }
 
 function readCookies(header: string | null): Map<string, string> {
@@ -80,16 +90,17 @@ function readCookies(header: string | null): Map<string, string> {
   return cookies;
 }
 
-function safeRelativePath(raw: string | null | undefined): string | undefined {
-  if (!raw) return undefined;
-  const trimmed = raw.trim();
-  if (!trimmed.startsWith("/") || trimmed.startsWith("//") || trimmed.includes("\\")) return undefined;
-  return trimmed;
+/** The login's next step: only the callback of this server, with the request's prefixes; anything else is "<base>/". */
+export function callbackTarget(raw: string | null | undefined, base: string): string {
+  const home = `${base}/`;
+  if (!raw || CONTROL.test(raw) || raw.includes("\\")) return home;
+  const path = base && raw.toLowerCase().startsWith(`${base.toLowerCase()}/`) ? raw.slice(base.length) : raw;
+  return /^\/connect\/authorize\/callback(\?|$)/i.test(path) ? `${base}${path}` : home;
 }
 
 function clientIdFromReturnUrl(returnUrl: string): string {
-  const safe = safeRelativePath(returnUrl);
-  if (!safe) return "";
+  const safe = callbackTarget(returnUrl, "");
+  if (safe === "/") return "";
   try {
     return new URL(safe, "http://127.0.0.1").searchParams.get("client_id") ?? "";
   } catch {
@@ -173,10 +184,7 @@ export function registerAuthorizeAnswerers(
     }
 
     const sessionId = randomBytes(24).toString("base64url");
-    let target = safeRelativePath(rawReturnUrl) ?? `${call.base}/`;
-    if (call.base && !target.startsWith(`${call.base}/`) && target.startsWith("/connect/authorize/callback")) {
-      target = `${call.base}${target}`;
-    }
+    const target = callbackTarget(rawReturnUrl, call.base);
 
     if (call.situation === "ketfaktor") {
       state.sessions.set(sessionId, { account, pending2fa: true });
@@ -250,10 +258,7 @@ export function registerAuthorizeAnswerers(
     }
 
     session.pending2fa = false;
-    let target = safeRelativePath(rawReturnUrl) ?? `${call.base}/`;
-    if (call.base && !target.startsWith(`${call.base}/`) && target.startsWith("/connect/authorize/callback")) {
-      target = `${call.base}${target}`;
-    }
+    const target = callbackTarget(rawReturnUrl, call.base);
     return new Response(null, { status: 302, headers: { Location: target } });
   });
 

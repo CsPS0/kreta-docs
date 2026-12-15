@@ -19,7 +19,8 @@ def practice_opener(base: str, *handlers):
         def http_request(self, req):
             req.full_url = _rewrite(base, req.full_url)
             return req
-        https_request = http_request
+        # every scheme urllib can open goes through the same rule, so none leaves the computer
+        https_request = ftp_request = file_request = data_request = http_request
     class _Redirect(HTTPRedirectHandler):
         def redirect_request(self, req, fp, code, msg, hdrs, newurl):
             return super().redirect_request(req, fp, code, msg, hdrs, _rewrite(base, newurl))

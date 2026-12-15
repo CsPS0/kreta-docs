@@ -20,6 +20,13 @@ const pythonCmd = hasCommand("python", ["--version"])
 const dartAvailable = hasCommand("dart", ["--version"]);
 const dotnetAvailable = hasCommand("dotnet", ["--version"]);
 
+// CI sets REQUIRE_EXAMPLES=1: there a missing tool fails the run instead of skipping its client.
+if (process.env.REQUIRE_EXAMPLES === "1") {
+  const missing = [!dartAvailable && "dart", !pythonCmd && "python", !dotnetAvailable && "dotnet", !process.env.PALA_DIR && "PALA_DIR"]
+    .filter(Boolean);
+  if (missing.length > 0) throw new Error(`REQUIRE_EXAMPLES=1, de hiányzik: ${missing.join(", ")}`);
+}
+
 let server: ReturnType<typeof Bun.serve> | undefined;
 let serverRequests = 0;
 
@@ -89,8 +96,8 @@ describe("example redirect helpers and test clients", () => {
     });
   }
 
-  if (dartAvailable) {
-    test(
+  {
+    test.skipIf(!dartAvailable)(
       "Dart test client passes and hits the practice server for every request",
       async () => {
         const dartDir = join(root, "examples", "dart");
@@ -104,14 +111,12 @@ describe("example redirect helpers and test clients", () => {
     );
   }
 
-  if (pythonCmd) {
-    test("Python test client passes and hits the practice server for every request", async () => {
-      await runClient(pythonCmd, ["-m", "unittest", "test_client.py"], join(root, "examples", "python"));
-    });
-  }
+  test.skipIf(!pythonCmd)("Python test client passes and hits the practice server for every request", async () => {
+    await runClient(pythonCmd!, ["-m", "unittest", "test_client.py"], join(root, "examples", "python"));
+  });
 
-  if (dotnetAvailable) {
-    test(
+  {
+    test.skipIf(!dotnetAvailable)(
       "C# test client passes and hits the practice server for every request",
       async () => {
         await runClient(

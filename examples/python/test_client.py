@@ -48,6 +48,12 @@ class PracticePythonClientTest(unittest.TestCase):
             opener.open("https://example.com/test")
         with self.assertRaisesRegex(ValueError, "A gyakorló segéd nem enged ki kérést ide: e-kreta.hu.example.com"):
             opener.open("https://e-kreta.hu.example.com/test")
+        with self.assertRaisesRegex(ValueError, "A gyakorló segéd nem enged ki kérést ide"):
+            opener.open("ftp://127.0.0.1:1/x")
+        with self.assertRaisesRegex(ValueError, "A gyakorló segéd nem enged ki kérést ide"):
+            opener.open("file:///C:/Windows/win.ini")
+        with self.assertRaisesRegex(ValueError, "A gyakorló segéd nem enged ki kérést ide"):
+            opener.open("data:,x")
 
         # Also check PracticeAdapter host rewriting/blocking
         adapter = PracticeAdapter(base)
