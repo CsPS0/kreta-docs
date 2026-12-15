@@ -43,6 +43,10 @@ if (base) {
     (err) => err instanceof Error && err.message.includes("A gyakorló segéd nem enged ki kérést ide: e-kreta.hu.example.com"),
   );
 
+  for (const url of ["https://xe-kreta.hu/x", "https://e-kreta.hu@example.com/x", "https://E-KRETA.HU.example.com/x"]) {
+    await assert.rejects(() => apiFetch(url), (err) => err instanceof Error && err.message.includes("A gyakorló segéd nem enged ki kérést ide"));
+  }
+
   // Redirect check: 3xx redirect to a disallowed host must throw before leaving 127.0.0.1
   const redirSrv = Bun.serve({
     hostname: "127.0.0.1",

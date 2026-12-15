@@ -20,6 +20,9 @@ const pythonCmd = hasCommand("python", ["--version"])
 const dartAvailable = hasCommand("dart", ["--version"]);
 const dotnetAvailable = hasCommand("dotnet", ["--version"]);
 
+// In CI only the examples job, which installs Dart, Python and .NET, runs those clients.
+const otherLanguages = process.env.CI !== "true" || process.env.REQUIRE_EXAMPLES === "1";
+
 // CI sets REQUIRE_EXAMPLES=1: there a missing tool fails the run instead of skipping its client.
 if (process.env.REQUIRE_EXAMPLES === "1") {
   const missing = [!dartAvailable && "dart", !pythonCmd && "python", !dotnetAvailable && "dotnet", !process.env.PALA_DIR && "PALA_DIR"]
@@ -97,7 +100,7 @@ describe("example redirect helpers and test clients", () => {
   }
 
   {
-    test.skipIf(!dartAvailable)(
+    test.skipIf(!dartAvailable || !otherLanguages)(
       "Dart test client passes and hits the practice server for every request",
       async () => {
         const dartDir = join(root, "examples", "dart");
@@ -111,12 +114,12 @@ describe("example redirect helpers and test clients", () => {
     );
   }
 
-  test.skipIf(!pythonCmd)("Python test client passes and hits the practice server for every request", async () => {
+  test.skipIf(!pythonCmd || !otherLanguages)("Python test client passes and hits the practice server for every request", async () => {
     await runClient(pythonCmd!, ["-m", "unittest", "test_client.py"], join(root, "examples", "python"));
   });
 
   {
-    test.skipIf(!dotnetAvailable)(
+    test.skipIf(!dotnetAvailable || !otherLanguages)(
       "C# test client passes and hits the practice server for every request",
       async () => {
         await runClient(

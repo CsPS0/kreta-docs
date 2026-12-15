@@ -84,7 +84,7 @@ describe("hosted mode", () => {
 
     const reset1 = await server(new Request("http://127.0.0.1:4010/_gyakorlo/reset", { method: "POST" }));
     expect(reset1.status).toBe(404);
-    const reset2 = await server(new Request("http://127.0.0.1:4010/_szoba/teszt/_gyakorlo/reset", { method: "POST" }));
+    const reset2 = await server(new Request("http://127.0.0.1:4010/_terem/teszt/_gyakorlo/reset", { method: "POST" }));
     expect(reset2.status).toBe(404);
 
     // Update contact email and verify TanuloAdatlap is unchanged on the next request

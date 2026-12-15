@@ -136,6 +136,8 @@ function defaultSampleAnswer(
 }
 
 /** Creates the HTTP request handler for the Kréta practice server. */
+const LOCAL_NAMES = new Set(["127.0.0.1", "localhost", "[::1]"]);
+
 export function createPracticeServer(options: PracticeServerOptions): (request: Request) => Promise<Response> {
   const {
     dataset,
@@ -165,6 +167,11 @@ export function createPracticeServer(options: PracticeServerOptions): (request: 
       }
       return finalized;
     };
+
+    // Addresses in answers are built from the request's host, so locally only this computer's names are answered.
+    if (mode === "local" && !LOCAL_NAMES.has(url.hostname.toLowerCase())) {
+      return finish(practiceError(400, "idegen-cim", "A gyakorlószerver csak a 127.0.0.1, a localhost és a [::1] néven válaszol."));
+    }
 
     if (request.method.toUpperCase() === "OPTIONS") {
       return finish(preflightResponse(request));
@@ -206,6 +213,7 @@ export function createPracticeServer(options: PracticeServerOptions): (request: 
     }
 
     if (request.method.toUpperCase() === "GET" && OAUTH_LANDING_PATHS.has(cleanPath)) {
+      if (mode === "hosted") return finish(practiceError(403, "hosztolt-modban-tiltva", "A hosztolt gyakorlószerveren nincs belépés."));
       const html = renderOauthRedirectPage(`https://mobil.e-kreta.hu${cleanPath}${url.search}`);
       return finish(new Response(html, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } }));
     }

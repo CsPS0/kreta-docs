@@ -132,6 +132,11 @@ export function registerAuthorizeAnswerers(
     if (!isAllowedRedirectUri(redirectUri)) {
       return practiceError(400, "ervenytelen-visszateresi-cim", "A megadott visszatérési cím (redirect_uri) nem engedélyezett.");
     }
+    // Kréta's rule is not known: PKCE may be left out, but if it is sent, only S256 is accepted
+    const method = call.query.get("code_challenge_method");
+    if (method !== null && method !== "S256") {
+      return practiceError(400, "ervenytelen-pkce", "A code_challenge_method értéke csak S256 lehet.");
+    }
     const callbackPath = `${call.base}/connect/authorize/callback?${call.query.toString()}`;
     const location = `${call.base}/Account/Login?ReturnUrl=${encodeURIComponent(callbackPath)}`;
     return new Response(null, { status: 302, headers: { Location: location } });
