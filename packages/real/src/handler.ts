@@ -36,6 +36,8 @@ export function createRealHandler(options: {
     let i = 0;
     const path = endpoint.path.split("/").map((seg) => (/^\{[^}]*\}$/.test(seg) ? encodeURIComponent(values[i++]!) : seg)).join("/");
     const host = endpoint.host === "school" ? `${session.instituteCode}.e-kreta.hu` : endpoint.host;
+    // the real token goes to Kréta only, even if a data file names another host
+    if (!/^[a-z0-9-]+\.e-kreta\.hu$/.test(host)) return refused(403, "nem-kreta-cim", "Ennek a végpontnak az adatfájl szerint nem Kréta a címe, ezért nem küldjük tovább.");
     const query = new URLSearchParams(url.search).toString();
     const upstream = `https://${host}${path}${query ? `?${query}` : ""}`;
 

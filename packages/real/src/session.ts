@@ -5,6 +5,21 @@ export type Session = { instituteCode: string; accessToken(): Promise<string>; r
 
 const INSTITUTE_CODE = /^[a-z0-9]{3,40}$/i;
 
+const post = (fetch: typeof globalThis.fetch, path: string, form: Record<string, string>) =>
+  fetch(`${IDP}${path}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded", ...APP_HEADERS },
+    body: new URLSearchParams(form).toString(),
+    redirect: "manual",
+    signal: AbortSignal.timeout(20000),
+  });
+
+/** Asks Kréta to cancel both tokens. Failures are ignored: there is nothing more to do on the way out. */
+export async function revokeTokens(fetch: typeof globalThis.fetch, tokens: Pick<Tokens, "access_token" | "refresh_token">): Promise<void> {
+  for (const [token, hint] of [[tokens.refresh_token, "refresh_token"], [tokens.access_token, "access_token"]] as const)
+    await post(fetch, "/connect/revocation", { client_id: CLIENT_ID, token, token_type_hint: hint }).catch(() => undefined);
+}
+
 function instituteCodeOf(accessToken: string): string {
   try {
     const claims = JSON.parse(Buffer.from(accessToken.split(".")[1] ?? "", "base64url").toString()) as Record<string, unknown>;
@@ -25,17 +40,8 @@ export function createSession(options: { fetch: typeof fetch; now: () => Date; t
   let revoked: Promise<void> | null = null;
   const instituteCode = instituteCodeOf(tokens.access_token);
 
-  const post = (path: string, form: Record<string, string>) =>
-    fetch(`${IDP}${path}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded", ...APP_HEADERS },
-      body: new URLSearchParams(form).toString(),
-      redirect: "manual",
-      signal: AbortSignal.timeout(20000),
-    });
-
   const refresh = async () => {
-    const res = await post("/connect/token", { client_id: CLIENT_ID, grant_type: "refresh_token", refresh_token: tokens.refresh_token });
+    const res = await post(fetch, "/connect/token", { client_id: CLIENT_ID, grant_type: "refresh_token", refresh_token: tokens.refresh_token });
     if (res.status !== 200) throw new Error("A token frissítése nem sikerült. Lépj be újra.");
     const next = (await res.json()) as Partial<Tokens>;
     if (typeof next.access_token !== "string" || typeof next.expires_in !== "number") throw new Error("A token frissítése nem sikerült. Lépj be újra.");
@@ -54,8 +60,9 @@ export function createSession(options: { fetch: typeof fetch; now: () => Date; t
     },
     revoke() {
       revoked ??= (async () => {
-        for (const [token, hint] of [[tokens.refresh_token, "refresh_token"], [tokens.access_token, "access_token"]] as const)
-          await post("/connect/revocation", { client_id: CLIENT_ID, token, token_type_hint: hint }).catch(() => undefined);
+        // a refresh in flight would otherwise leave its new tokens alive
+        await refreshing?.catch(() => undefined);
+        await revokeTokens(fetch, tokens);
       })();
       return revoked;
     },

@@ -5,7 +5,8 @@ export type ReportFinding = { path: string; kind: string; expected?: string };
 export type Result = { endpoint: string; method: "GET"; status: number | null; outcome: Outcome; reason?: string; findings: ReportFinding[] };
 export type Report = { tool: "kreta-docs real:check"; day: string; results: Result[] };
 
-const FIELD_NAME = /^[A-Za-z][A-Za-z0-9]{0,39}$/;
+// at least two words, like UjMezo or cimzettKod: a single word could be a surname, a letter-led id is not shown
+const FIELD_NAME = /^(?=.{1,40}$)(?:[A-Z][a-z0-9]+|[a-z][a-z0-9]*)(?:[A-Z][a-z0-9]*)+$/;
 const MANY = 5;
 const noPositions = (path: string) => path.replace(/\[\d+\]/g, "[]");
 
@@ -24,10 +25,19 @@ export function cleanFindings(findings: AnswerFinding[]): ReportFinding[] {
       out.push(f.expected === undefined ? { path: noPositions(f.path), kind: f.kind } : { path: noPositions(f.path), kind: f.kind, expected: f.expected });
     }
   }
+  // first per object (a dictionary), then per place in the answer (one odd key on each of many list items)
+  const many = `{${MANY}+ ismeretlen kulcs}`;
+  const shown = new Map<string, Set<string>>();
   for (const [parent, fields] of extras) {
-    const at = noPositions(parent);
-    if (fields.length > MANY) out.push({ path: `${at}.{${MANY}+ ismeretlen kulcs}`, kind: "extra" });
-    else for (const field of fields) out.push({ path: `${at}.${FIELD_NAME.test(field) ? field : "{kulcs}"}`, kind: "extra" });
+    const at = shown.get(noPositions(parent)) ?? new Set<string>();
+    shown.set(noPositions(parent), at);
+    if (fields.length > MANY) at.add(many);
+    else for (const field of fields) at.add(FIELD_NAME.test(field) ? field : "{kulcs}");
+  }
+  for (const [at, keys] of shown) {
+    const names = [...keys].filter((k) => k !== many);
+    if (names.length > MANY) out.push({ path: `${at}.${many}`, kind: "extra" });
+    else for (const key of keys) out.push({ path: `${at}.${key}`, kind: "extra" });
   }
   const seen = new Set<string>();
   return out

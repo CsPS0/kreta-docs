@@ -4,7 +4,8 @@ import { createRealHandler } from "./handler.ts";
 import { createKey } from "./key.ts";
 import { startLogin } from "./login.ts";
 import { createPace } from "./pace.ts";
-import { createSession, type Session } from "./session.ts";
+import { refusal } from "./gate.ts";
+import { createSession, revokeTokens, type Session, type Tokens } from "./session.ts";
 
 /** Everything the commands touch outside themselves, so the tests can run them against a fake Kréta. */
 export type RealIo = {
@@ -29,10 +30,17 @@ export async function logIn(io: RealIo): Promise<Session | null> {
   io.print("Lépj be ott (a captchát és a kétlépcsős azonosítást is ott végezd el).");
   io.print("A végén a böngésző egy mobil.e-kreta.hu/.../oauthredirect címre jut. Másold be ide azt a teljes címet, és nyomj Entert:");
   io.openBrowser(login.url);
+  let tokens: Tokens;
   try {
-    const tokens = await login.finish(await io.readLine(), io.fetch);
+    tokens = await login.finish(await io.readLine(), io.fetch);
+  } catch (err) {
+    io.print((err as Error).message);
+    return null;
+  }
+  try {
     return createSession({ fetch: io.fetch, now: io.now, tokens });
   } catch (err) {
+    await revokeTokens(io.fetch, tokens);
     io.print((err as Error).message);
     return null;
   }
@@ -60,9 +68,24 @@ export async function runReal(argv: string[], io: RealIo): Promise<number> {
     return 1;
   }
 
+  // the server starts before the login, so a busy port shows before any token exists
+  let forward: ((request: Request) => Promise<Response>) | null = null;
+  let server: { port: number; stop(): void };
+  try {
+    server = io.serve({
+      port,
+      fetch: async (request) => (forward ? forward(request) : (gate.check(request) ?? refusal(503, "nincs-belepes", "Még nem léptél be."))),
+    });
+  } catch {
+    io.print(`A(z) ${port} port foglalt. Adj meg másikat: --port <szám>`);
+    return 1;
+  }
   const session = await logIn(io);
-  if (!session) return 1;
-  const handler = createRealHandler({
+  if (!session) {
+    server.stop();
+    return 1;
+  }
+  forward = createRealHandler({
     dataset: io.dataset,
     fetch: io.fetch,
     session,
@@ -70,7 +93,6 @@ export async function runReal(argv: string[], io: RealIo): Promise<number> {
     pace: createPace({ sleep: io.sleep }),
     log: io.print,
   });
-  const server = io.serve({ port, fetch: handler });
   io.onExit(async () => {
     server.stop();
     await session.revoke();
