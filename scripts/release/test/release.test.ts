@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { inflateRawSync } from "node:zlib";
-import { buildRelease, checkVersion, zip } from "../src/release.ts";
+import { buildRelease, checkVersion, readMe, zip } from "../src/release.ts";
 
 /** Reads a zip's central directory: name, unix mode and the unpacked bytes. */
 function unzip(bytes: Uint8Array) {
@@ -49,6 +49,11 @@ describe("release build", () => {
     expect(files[1]!.data).toEqual(text);
   });
 
+  test("the read-me starts the program from its own folder on every system", () => {
+    expect(readMe("0.1.0", "windows-x64")).toContain(".\\kreta-docs.exe gyakorlo");
+    for (const target of ["linux-x64", "macos-arm64"]) expect(readMe("0.1.0", target)).toContain("./kreta-docs gyakorlo");
+  });
+
   test("the host's download holds the program, the data, the licence and the read-me", async () => {
     const out = join(import.meta.dir, "..", "..", "..", "dist-test");
     const [file] = await buildRelease("0.0.0", { onlyHost: true, out });
@@ -58,6 +63,8 @@ describe("release build", () => {
       expect(names).toContain(`${top}${process.platform === "win32" ? "kreta-docs.exe" : "kreta-docs"}`);
       expect(names).toContain(`${top}LICENSE`);
       expect(names).toContain(`${top}OLVASSEL.txt`);
+      const notices = new TextDecoder().decode(unzip(readFileSync(file!)).find((f) => f.name === `${top}HARMADIK-FELEK.txt`)!.data);
+      for (const words of ["zod", "yaml", "Bun", "Permission is hereby granted", "Permission to use, copy, modify"]) expect(notices).toContain(words);
       expect(names.some((n) => n.startsWith(`${top}data/endpoints/`))).toBe(true);
     } finally {
       rmSync(out, { recursive: true, force: true });

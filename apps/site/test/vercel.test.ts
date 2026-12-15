@@ -13,6 +13,8 @@ test("Vercel serves the built static site and nothing else", () => {
     installCommand: `bunx bun@${bun} install --frozen-lockfile`,
     buildCommand: "bun run build",
     outputDirectory: "apps/site/out",
+    // the export writes sajat-fiok.html; without this, /sajat-fiok is a 404 on a direct load
+    cleanUrls: true,
   });
 });
 

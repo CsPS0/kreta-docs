@@ -36,7 +36,9 @@ describe("the page of the real-account tool", () => {
       "A jelszavadat soha nem kéri",
       "a captchát és a kétlépcsős azonosítást is ott végzed el",
       "Csak olvas",
-      "Kilépéskor kijelentkezik a Krétából",
+      "Ctrl+C-vel kilépve kijelentkezik a Krétából",
+      "háromszor egymás után szerverhibát ad vagy nem válaszol",
+      "a mobil, az e-ügyintézési és a DKT mobil csoport több forrásból ismert olvasó végpontjait",
       "Nincs benne érték, név, azonosító, darabszám vagy iskolakód",
     ])
       expect(page.text).toContain(words);
@@ -45,13 +47,25 @@ describe("the page of the real-account tool", () => {
 
   test("asks for nothing on the page", () => expect(page.fields).toEqual([]));
 
+  test("--vegpont is shown as adding an endpoint, with an example it really adds", () => {
+    const example = "mobile/sajat-igazolasok";
+    expect(page.text).toContain(`# egy csak egy forrásból ismert végpont hozzávétele: kreta-docs ellenorzes --vegpont ${example}`);
+    // packages/real/test/page-example.test.ts checks that the check really adds it
+  });
+
+  test("starts the program from its own folder, as a terminal needs it", () => {
+    expect(page.text).toContain("./kreta-docs valodi");
+    expect(page.text).toContain(".\\kreta-docs.exe valodi");
+  });
+
   test("links the downloads", () => expect(page.links).toContain(`${REPO}/releases`));
 });
 
 describe("downloads and corrections", () => {
   test("the practice page names the program and links the downloads", () => {
     const practice = read("/gyakorloszerver", "main");
-    expect(practice.text).toContain("kreta-docs gyakorlo");
+    expect(practice.text).toContain("./kreta-docs gyakorlo");
+    expect(practice.text).toContain(".\\kreta-docs.exe gyakorlo");
     expect(practice.links).toContain(`${REPO}/releases`);
     expect(practice.text).not.toContain("amíg nem készül");
   });

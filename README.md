@@ -46,10 +46,12 @@ A Windowson épített oldal működik, de a böngésző konzoljában 404-es hib�
 
 Bun nélkül a [kiadások oldaláról](https://github.com/CsPS0/kreta-docs/releases) tölthető le egy program Windowsra, Linuxra és macOS-re (Apple processzorral). Csomagold ki egy mappába; a `data` mappának a program mellett kell maradnia.
 
+A program mappájából, parancssorból indítsd (Windowson `.\kreta-docs.exe`):
+
 ```
-kreta-docs gyakorlo     # mint a bun run practice
-kreta-docs valodi       # mint a bun run real
-kreta-docs ellenorzes   # mint a bun run real:check
+./kreta-docs gyakorlo     # mint a bun run practice
+./kreta-docs valodi       # mint a bun run real
+./kreta-docs ellenorzes   # mint a bun run real:check
 ```
 
 A program nincs aláírva fejlesztői tanúsítvánnyal, ezért az első indításnál a rendszer figyelmeztethet. A kiadást a `v` betűvel kezdődő, három számból álló címke (például `v0.1.0`) indítja; a `.github/workflows/release.yml` építi meg.

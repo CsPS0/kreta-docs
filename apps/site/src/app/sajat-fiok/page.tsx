@@ -35,9 +35,12 @@ const SECTIONS: Section[] = [
         </li>
         <li>
           Csak olvas. Csak a leírásban olvasónak jelölt kéréseket adja tovább, egyszerre egyet, legalább egy másodperc
-          szünettel. Ha a Kréta lassítást kér, vagy háromszor egymás után hibát ad, leáll.
+          szünettel. Ha a Kréta lassítást kér, vagy háromszor egymás után szerverhibát ad vagy nem válaszol, leáll.
         </li>
-        <li>A belépés adatai csak a memóriában vannak. Kilépéskor kijelentkezik a Krétából.</li>
+        <li>
+          A belépés adatai csak a memóriában vannak. Ctrl+C-vel kilépve kijelentkezik a Krétából; ha csak bezárod az
+          ablakot, a belépés a lejártáig érvényes marad.
+        </li>
       </ul>
     ),
   },
@@ -48,9 +51,12 @@ const SECTIONS: Section[] = [
       <>
         <p>
           A tároló gyökeréből <a href="https://bun.sh" rel="noreferrer">Bun</a> segítségével, vagy a{" "}
-          <a href={RELEASES} rel="noreferrer">letölthető programmal</a>:
+          <a href={RELEASES} rel="noreferrer">letölthető programmal</a> a program mappájából:
         </p>
-        <CodeBlock text={"bun run real\n# vagy a letöltött programmal:\nkreta-docs valodi"} label="A saját fiók módjának indítása" />
+        <CodeBlock
+          text={"bun run real\n# vagy a letöltött programmal (Linux, macOS):\n./kreta-docs valodi\n# Windowson:\n.\\kreta-docs.exe valodi"}
+          label="A saját fiók módjának indítása"
+        />
         <ol>
           <li>Megnyílik a Kréta belépőoldala. Lépj be ott.</li>
           <li>
@@ -76,10 +82,14 @@ const SECTIONS: Section[] = [
     body: (
       <>
         <p>
-          Az ellenőrzés belépés után végighívja azokat az olvasó végpontokat, amelyeknek a válaszát leírtuk, és
-          összeveti a valódi választ a leírással.
+          Az ellenőrzés belépés után végighívja a mobil, az e-ügyintézési és a DKT mobil csoport több forrásból
+          ismert olvasó végpontjait, amelyeknek a válaszát leírtuk, és összeveti a valódi választ a leírással. A{" "}
+          <code>--vegpont</code> kapcsolóval egy csak egy forrásból ismert végpontot is hozzávehetsz.
         </p>
-        <CodeBlock text={"bun run real:check\n# vagy:\nkreta-docs ellenorzes\n# csak egy végpont:\nkreta-docs ellenorzes --vegpont mobile/sajat-ertekelesek"} label="Az ellenőrzés indítása" />
+        <CodeBlock
+          text={"bun run real:check\n# vagy a letöltött programmal:\n./kreta-docs ellenorzes\n# egy csak egy forrásból ismert végpont hozzávétele:\nkreta-docs ellenorzes --vegpont mobile/sajat-igazolasok"}
+          label="Az ellenőrzés indítása"
+        />
         <p>
           A végén egy <code>kreta-ellenorzes-&lt;nap&gt;.json</code> jelentést ír az aktuális mappába. Nincs benne
           érték, név, azonosító, darabszám vagy iskolakód: csak az, hogy melyik mező egyezik, melyik hiányzik, és

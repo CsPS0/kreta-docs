@@ -1,11 +1,27 @@
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { deflateRawSync } from "node:zlib";
 
 const root = join(import.meta.dir, "..", "..", "..");
 const entry = join(root, "packages", "real", "src", "bin.ts");
 
 type Target = { target: string; name: string; exe: string; host: boolean };
+/** Notices of the code bundled into the program, which their licences ask to ship with every copy. */
+function notices(): string {
+  const licence = (name: string) => readFileSync(join(dirname(Bun.resolveSync(`${name}/package.json`, join(root, "packages", "schema"))), "LICENSE"), "utf8");
+  return [
+    "A program a kreta-docs saját kódja mellett az alábbi programokat tartalmazza.",
+    "",
+    "Bun (a futtatókörnyezet), MIT licenc; a beépített JavaScriptCore az LGPL-2 alá esik.",
+    "A teljes licenc és a forrás: https://github.com/oven-sh/bun/blob/main/LICENSE.md",
+    "",
+    "--- zod ---",
+    licence("zod"),
+    "--- yaml ---",
+    licence("yaml"),
+  ].join("\n");
+}
+
 const TARGETS: Target[] = [
   { target: "bun-windows-x64", name: "windows-x64", exe: "kreta-docs.exe", host: process.platform === "win32" },
   { target: "bun-linux-x64", name: "linux-x64", exe: "kreta-docs", host: process.platform === "linux" },
@@ -66,9 +82,12 @@ export function zip(entries: ZipEntry[]): Uint8Array {
   return Buffer.concat([...parts, ...central, end]);
 }
 
-const readMe = (version: string, exe: string) => `kreta-docs ${version}
+/** The read-me of a download; the program is started with its folder in front, as a terminal needs it. */
+export function readMe(version: string, target: string): string {
+  const exe = target === "windows-x64" ? ".\\kreta-docs.exe" : "./kreta-docs";
+  return `kreta-docs ${version}
 
-Nyiss egy parancssort ebben a mappában, és indítsd így:
+Nyiss egy parancssort ebben a mappában (dupla kattintással nem indul), és indítsd így:
 
   ${exe} gyakorlo      helyi gyakorlószerver kitalált adatokkal (http://127.0.0.1:4010)
   ${exe} valodi        a saját Kréta-fiókod, csak ezen a gépen
@@ -78,6 +97,7 @@ A data mappának a program mellett kell maradnia.
 A program nincs aláírva fejlesztői tanúsítvánnyal, ezért az első indításnál a rendszer figyelmeztethet.
 Leírás és forráskód: https://github.com/CsPS0/kreta-docs
 `;
+}
 
 function run(command: string[]): void {
   const res = Bun.spawnSync(command, { stdout: "pipe", stderr: "pipe" });
@@ -115,7 +135,8 @@ export async function buildRelease(version: string, { onlyHost = false, out = jo
       zip([
         { name: `${top}/${t.exe}`, data: readFileSync(program), mode: 0o755 },
         { name: `${top}/LICENSE`, data: readFileSync(join(root, "LICENSE")), mode: 0o644 },
-        { name: `${top}/OLVASSEL.txt`, data: new TextEncoder().encode(readMe(version, t.exe)), mode: 0o644 },
+        { name: `${top}/OLVASSEL.txt`, data: new TextEncoder().encode(readMe(version, t.name)), mode: 0o644 },
+        { name: `${top}/HARMADIK-FELEK.txt`, data: new TextEncoder().encode(notices()), mode: 0o644 },
         ...data,
       ]),
     );

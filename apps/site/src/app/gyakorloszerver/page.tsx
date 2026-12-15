@@ -58,7 +58,7 @@ function sections(): Section[] {
             vagy Bun nélkül a <a href="https://github.com/CsPS0/kreta-docs/releases" rel="noreferrer">letölthető programmal</a>{" "}
             indíthatod:
           </p>
-          <CodeBlock text={"bun run practice\n# opcionálisan más porttal:\nbun run practice --port 4010\n# vagy a letöltött programmal:\nkreta-docs gyakorlo"} label="Gyakorlószerver indítása" />
+          <CodeBlock text={"bun run practice\n# opcionálisan más porttal:\nbun run practice --port 4010\n# vagy a letöltött programmal (Linux, macOS):\n./kreta-docs gyakorlo\n# Windowson:\n.\\kreta-docs.exe gyakorlo"} label="Gyakorlószerver indítása" />
           <p>
             Alapértelmezés szerint a <code>http://127.0.0.1:4010</code> címen figyel. Minden módosítás szobánként a
             memóriában marad a szerver leállításáig vagy visszaállításáig.

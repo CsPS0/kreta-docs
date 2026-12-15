@@ -21,6 +21,16 @@ describe("finding the data folder", () => {
     }
   });
 
+  test("in a program, its own data wins over a data folder at the source's place", () => {
+    const dir = mkdtempSync(join(tmpdir(), "kreta-docs-"));
+    try {
+      for (const d of ["source", "program/data"]) mkdirSync(join(dir, d, "endpoints"), { recursive: true });
+      expect(dataDir(join(dir, "source"), join(dir, "program", "kreta-docs"))).toBe(join(dir, "program", "data"));
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   test("without either, a Hungarian message says where it belongs", () => {
     expect(() => dataDir("Z:/no/source", "Z:/no/kreta-docs.exe")).toThrow("Nem található a data mappa. A programmal egy mappában kell lennie.");
   });

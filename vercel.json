@@ -3,5 +3,6 @@
   "framework": null,
   "installCommand": "bunx bun@1.4.5 install --frozen-lockfile",
   "buildCommand": "bun run build",
-  "outputDirectory": "apps/site/out"
+  "outputDirectory": "apps/site/out",
+  "cleanUrls": true
 }
