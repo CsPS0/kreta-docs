@@ -34,16 +34,21 @@ function parseType(type: string): ParsedType | undefined {
   return m ? { base: m[1]!, list: !!m[2], optional: !!m[3] } : undefined;
 }
 
+/** One way an answer differs from its field list. It names the place and the expected type, never the value. */
+/** `field` is the raw name of an extra field, so a reader can split `path` without guessing at dots in it. */
+export type AnswerFinding = { path: string; kind: "missing" | "extra" | "type"; expected?: string; field?: string };
+type Found = AnswerFinding & { message: string };
+
 function checkSample(
-  value: unknown, list: FieldList, lists: Map<string, FieldList>, path: string, out: string[],
+  value: unknown, list: FieldList, lists: Map<string, FieldList>, path: string, out: Found[],
 ) {
   if (!isObject(value)) {
-    out.push(`${path}: expected an object for field list "${list.name}"`);
+    out.push({ path, kind: "type", expected: list.name, message: `${path}: expected an object for field list "${list.name}"` });
     return;
   }
   const known = new Set(list.fields.map((f) => f.name));
   for (const key of Object.keys(value))
-    if (!known.has(key)) out.push(`${path}.${key}: not a field of "${list.name}"`);
+    if (!known.has(key)) out.push({ path: `${path}.${key}`, kind: "extra", field: key, message: `${path}.${key}: not a field of "${list.name}"` });
 
   for (const field of list.fields) {
     const here = `${path}.${field.name}`;
@@ -52,12 +57,12 @@ function checkSample(
     const v = value[field.name];
     if (v === undefined || v === null) {
       if (!type.optional && !(v === null && type.base === "unknown" && !type.list))
-        out.push(`${here}: missing, but type "${field.type}" is not optional`);
+        out.push({ path: here, kind: "missing", expected: field.type, message: `${here}: missing, but type "${field.type}" is not optional` });
       continue;
     }
     if (type.list) {
       if (!Array.isArray(v)) {
-        out.push(`${here}: expected a list for type "${field.type}"`);
+        out.push({ path: here, kind: "type", expected: field.type, message: `${here}: expected a list for type "${field.type}"` });
         continue;
       }
       v.forEach((item, i) => checkValue(item, type.base, field.type, lists, `${here}[${i}]`, out));
@@ -68,9 +73,9 @@ function checkSample(
 }
 
 function checkValue(
-  v: unknown, base: string, typeText: string, lists: Map<string, FieldList>, path: string, out: string[],
+  v: unknown, base: string, typeText: string, lists: Map<string, FieldList>, path: string, out: Found[],
 ) {
-  const wrong = (what: string) => out.push(`${path}: expected ${what} for type "${typeText}"`);
+  const wrong = (what: string) => out.push({ path, kind: "type", expected: typeText, message: `${path}: expected ${what} for type "${typeText}"` });
   switch (base) {
     case "unknown": return;
     case "string": if (typeof v !== "string") wrong("a string"); return;
@@ -83,24 +88,23 @@ function checkValue(
   if (inner) checkSample(v, inner, lists, path, out);
 }
 
-/** Validates a response value against a field list or primitive type expression (e.g. "MobilErtekeles[]"). */
-export function checkAnswer(value: unknown, type: string, ds: Dataset): string[] {
+function findAnswer(value: unknown, type: string, ds: Dataset): Found[] {
   const parsed = parseType(type);
-  if (!parsed) return [`type "${type}" cannot be parsed`];
+  if (!parsed) return [{ path: "$", kind: "type", expected: type, message: `type "${type}" cannot be parsed` }];
   const lists = new Map(ds.fields.map((f) => [f.name, f]));
   if (!BUILTIN_TYPES.has(parsed.base) && !lists.has(parsed.base)) {
-    return [`unknown field list "${parsed.base}"`];
+    return [{ path: "$", kind: "type", expected: type, message: `unknown field list "${parsed.base}"` }];
   }
-  const out: string[] = [];
+  const out: Found[] = [];
   if (value === undefined || value === null) {
     if (!parsed.optional && !(value === null && parsed.base === "unknown" && !parsed.list)) {
-      out.push(`$: missing, but type "${type}" is not optional`);
+      out.push({ path: "$", kind: "missing", expected: type, message: `$: missing, but type "${type}" is not optional` });
     }
     return out;
   }
   if (parsed.list) {
     if (!Array.isArray(value)) {
-      out.push(`$: expected a list for type "${type}"`);
+      out.push({ path: "$", kind: "type", expected: type, message: `$: expected a list for type "${type}"` });
       return out;
     }
     value.forEach((item, i) => checkValue(item, parsed.base, type, lists, `$[${i}]`, out));
@@ -110,11 +114,21 @@ export function checkAnswer(value: unknown, type: string, ds: Dataset): string[]
   return out;
 }
 
+/** Validates a response value against a field list or primitive type expression (e.g. "MobilErtekeles[]"). */
+export const checkAnswer = (value: unknown, type: string, ds: Dataset): string[] => findAnswer(value, type, ds).map((f) => f.message);
+
+/** The same check as checkAnswer, as data: path, kind and expected type, sorted by path. */
+export const answerFindings = (value: unknown, type: string, ds: Dataset): AnswerFinding[] =>
+  findAnswer(value, type, ds)
+    .map(({ message: _, ...finding }) => finding)
+    .sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
+
 function checkFieldLists(ds: Dataset): Problem[] {
   const problems: Problem[] = [];
   const lists = new Map(ds.fields.map((f) => [f.name, f]));
   for (const list of ds.fields) {
     const out: string[] = [];
+    const found: Found[] = [];
     for (const field of list.fields) {
       const type = parseType(field.type);
       const at = `${list.name}.${field.name}`;
@@ -122,7 +136,8 @@ function checkFieldLists(ds: Dataset): Problem[] {
       else if (!BUILTIN_TYPES.has(type.base) && !lists.has(type.base))
         out.push(`${at}: type "${field.type}" names an unknown field list "${type.base}"`);
     }
-    checkSample(list.sample, list, lists, `${list.name}.sample`, out);
+    checkSample(list.sample, list, lists, `${list.name}.sample`, found);
+    out.push(...found.map((f) => f.message));
     const file = ds.fieldFiles?.[list.name] ?? "fields";
     problems.push(...out.map((message) => ({ file, message })));
   }
