@@ -16,12 +16,15 @@ Kell hozzá a [bun](https://bun.sh) 1.4.5 (lásd `.bun-version`) és a Node.
 bun install
 bun run dev          # fejlesztői szerver
 bun run build        # statikus oldal az apps/site/out mappába
+bun run practice     # helyi gyakorlószerver (http://127.0.0.1:4010)
 bun test             # tesztek (előtte futtasd a bun run build parancsot)
 bun run typecheck    # típusellenőrzés
 bun run lint         # kódellenőrzés
 bun run check        # az adatfájlok ellenőrzése
 bun run check --complete   # a teljesség ellenőrzése is
 ```
+
+A gyakorlószerver indításához csak `bun` szükséges (opcionálisan `--port <szám>` kapcsolóval). Az `examples/` alatti példakliensek tesztjei a JS/Bun mellett automatikusan lefutnak `dart` (Dart SDK, `pubspec.yaml` függőséggel), `python` vagy `python3` (Python 3 szabványkönyvtár) és `dotnet` (.NET 10 SDK) parancsok megléte esetén.
 
 A letöltött tárolók a `.cache` mappába kerülnek (nincs a gitben), és csak olvassuk őket: semmit nem telepítünk, építünk vagy futtatunk belőlük.
 
@@ -51,8 +54,9 @@ A `data/` mappában, YAML fájlokban:
 - `data/left-out.yaml`: ami nem végpont, indoklással
 - `data/checked-calls.yaml`: kézzel ellenőrzött hívások, amelyeket a `collect evidence` nem ismer fel
 - `data/excluded-sources.yaml`: fájlok, amelyekre nem hivatkozunk
+- `data/practice/`: a gyakorlószerver kitalált fiókjai, személyei, naptára és helyzetleírásai
 
-Az oldal ebből épül, az `apps/site` mappában.
+Az oldal ebből épül, az `apps/site` mappában; a gyakorlószerver a `packages/server` csomagban él.
 
 ## Hiba jelentése
 

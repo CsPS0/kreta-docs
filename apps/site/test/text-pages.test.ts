@@ -60,8 +60,8 @@ describe("the first steps of a new reader", () => {
     expect(read("/alkalmazasok").text).toContain("Ha egy projektnél nincs licenc megadva"));
 });
 
-test("the menu leads to the login, rules and source pages, in this order", () => {
-  expect(PAGES.map((p) => p.href).slice(-3)).toEqual(["/bejelentkezes", "/szabalyok", "/forrasok"]);
+test("the menu leads to the login, practice server, rules and source pages, in this order", () => {
+  expect(PAGES.map((p) => p.href).slice(-4)).toEqual(["/bejelentkezes", "/gyakorloszerver", "/szabalyok", "/forrasok"]);
 });
 
 describe("/bejelentkezes", () => {

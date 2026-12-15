@@ -16,6 +16,7 @@
         "@fontsource-variable/atkinson-hyperlegible-mono": "^5.3.1",
         "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
         "@kreta-docs/schema": "workspace:*",
+        "@kreta-docs/server": "workspace:*",
         "next": "^16.3.5",
         "react": "^19.2.8",
         "react-dom": "^19.2.8",
@@ -40,6 +41,15 @@
       },
       "devDependencies": {
         "@seriousme/openapi-schema-validator": "^2.12.0",
+      },
+    },
+    "packages/server": {
+      "name": "@kreta-docs/server",
+      "version": "0.0.0",
+      "dependencies": {
+        "@kreta-docs/schema": "workspace:*",
+        "yaml": "^2.8.0",
+        "zod": "^4.0.0",
       },
     },
     "scripts/collect": {
@@ -190,6 +200,8 @@
     "@kreta-docs/collect": ["@kreta-docs/collect@workspace:scripts/collect"],
 
     "@kreta-docs/schema": ["@kreta-docs/schema@workspace:packages/schema"],
+
+    "@kreta-docs/server": ["@kreta-docs/server@workspace:packages/server"],
 
     "@kreta-docs/site": ["@kreta-docs/site@workspace:apps/site"],
 

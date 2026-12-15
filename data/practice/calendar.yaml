@@ -1,0 +1,130 @@
+# Gyakorló tanévi naptár (2026/27).
+# Ezek kitalált gyakorló dátumok, nem a hivatalos tanév rendje.
+school:
+  code: gyakorloiskola
+  name: Gyakorló Minta Gimnázium
+  city: Budapest
+  omId: "000000"
+  schoolYearId: 20262027
+
+schoolYear:
+  start: "2026-08-31"
+  end: "2027-08-29"
+  firstDay: "2026-09-01"
+  lastDay: "2027-06-15"
+  firstSemesterEnd: "2027-01-22"
+
+breaks:
+  - name: Őszi szünet
+    from: "2026-10-26"
+    to: "2026-10-30"
+  - name: Téli szünet
+    from: "2026-12-21"
+    to: "2027-01-03"
+  - name: Tavaszi szünet
+    from: "2027-03-25"
+    to: "2027-04-02"
+
+holidays:
+  - date: "2026-10-23"
+    name: 1956-os forradalom ünnepe
+  - date: "2027-03-15"
+    name: 1848-as forradalom ünnepe
+  - date: "2027-05-17"
+    name: Pünkösdhétfő
+
+bellTimes:
+  - number: 1
+    start: "08:00"
+    end: "08:45"
+  - number: 2
+    start: "08:55"
+    end: "09:40"
+  - number: 3
+    start: "09:55"
+    end: "10:40"
+  - number: 4
+    start: "10:50"
+    end: "11:35"
+  - number: 5
+    start: "11:45"
+    end: "12:30"
+  - number: 6
+    start: "12:45"
+    end: "13:30"
+  - number: 7
+    start: "13:40"
+    end: "14:25"
+
+subjects:
+  - id: "200045"
+    name: Matematika
+    category: matematika
+    categoryName: Matematika
+    sortIndex: 0
+  - id: "200046"
+    name: Magyar nyelv és irodalom
+    category: magyar
+    categoryName: Magyar nyelv és irodalom
+    sortIndex: 1
+  - id: "200047"
+    name: Történelem
+    category: tortenelem
+    categoryName: Történelem
+    sortIndex: 2
+  - id: "200048"
+    name: Angol nyelv
+    category: idegen_nyelv
+    categoryName: Idegen nyelv
+    sortIndex: 3
+  - id: "200049"
+    name: Digitális kultúra
+    category: informatika
+    categoryName: Informatika
+    sortIndex: 4
+  - id: "200050"
+    name: Fizika
+    category: termeszettudomany
+    categoryName: Természettudomány
+    sortIndex: 5
+  - id: "200051"
+    name: Biológia
+    category: termeszettudomany
+    categoryName: Természettudomány
+    sortIndex: 6
+  - id: "200052"
+    name: Testnevelés
+    category: testneveles
+    categoryName: Testnevelés
+    sortIndex: 7
+  - id: "200053"
+    name: Osztályfőnöki
+    category: egyeb
+    categoryName: Egyéb
+    sortIndex: 8
+
+teachers:
+  - id: 3001
+    name: Dr. Számoló Szilárd
+    title: Szaktanár
+    isClassTeacher: true
+  - id: 3002
+    name: Példa Ágnes
+    title: Szaktanár
+    isClassTeacher: true
+  - id: 3003
+    name: Kovács-Minta Péter
+    title: Szaktanár
+  - id: 3004
+    name: Varga Dóra
+    title: Szaktanár
+  - id: 3005
+    name: Németh Gábor
+    title: Szaktanár
+    isClassTeacher: true
+  - id: 3006
+    name: Horváth Eszter
+    title: Szaktanár
+  - id: 3007
+    name: Tóth Balázs
+    title: Testnevelő tanár

@@ -32,7 +32,8 @@ export default function Home() {
       <section className="wrap py-section">
         <p className="mb-8 max-w-[68ch]">
           Első klienst írsz? Kezdd a <Link href="/bejelentkezes" prefetch={false}>Bejelentkezés</Link> oldallal, aztán
-          nézd meg a <Link href={`/vegpontok/${EXAMPLE}`} prefetch={false}>Jegyek és értékelések</Link> végpontot.
+          nézd meg a <Link href={`/vegpontok/${EXAMPLE}`} prefetch={false}>Jegyek és értékelések</Link> végpontot.{" "}
+          Valódi fiók nélküli próbához ott a <Link href="/gyakorloszerver" prefetch={false}>Gyakorlószerver</Link>.
         </p>
         <h2>Végpontok csoportonként</h2>
         <ul className="mt-5">

@@ -10,7 +10,8 @@
     "collect": "bun run scripts/collect/src/import.ts",
     "dev": "bun run --cwd apps/site dev",
     "build": "bun run --cwd apps/site build",
-    "lint": "bun run --cwd apps/site lint"
+    "lint": "bun run --cwd apps/site lint",
+    "practice": "bun run packages/server/src/cli.ts"
   },
   "devDependencies": {
     "@types/bun": "^1.3.0",

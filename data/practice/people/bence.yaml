@@ -1,0 +1,144 @@
+id: bence
+name: Próba Bence
+birthDate: "2009-09-03"
+motherName: Próba Julianna
+birthPlace: Debrecen
+educationId: "00000001003"
+className: 11.C
+email: bence.proba@gyakorlo.example
+phone: "+36 30 555 0103"
+address: 1112 Budapest, Teszt köz 5.
+classTeacher: Németh Gábor
+guardians:
+  - name: Próba Julianna
+    email: julianna.proba@gyakorlo.example
+    isLegalRepresentative: true
+
+timetable:
+  - weekday: 1
+    period: 1
+    subject: Matematika
+    teacher: Dr. Számoló Szilárd
+    room: 201. terem
+  - weekday: 2
+    period: 1
+    subject: Digitális kultúra
+    teacher: Németh Gábor
+    room: Info 2.
+  - weekday: 3
+    period: 1
+    subject: Fizika
+    teacher: Horváth Eszter
+    room: Fizika előadó
+  - weekday: 4
+    period: 1
+    subject: Történelem
+    teacher: Kovács-Minta Péter
+    room: 204. terem
+  - weekday: 5
+    period: 1
+    subject: Angol nyelv
+    teacher: Varga Dóra
+    room: Nyelvi labor
+
+topics:
+  - subject: Matematika
+    items:
+      - Exponenciális és logaritmikus függvények
+  - subject: Fizika
+    items:
+      - Elektromos mező és potenciál
+
+grades:
+  - date: "2026-09-15"
+    subject: Matematika
+    teacher: Dr. Számoló Szilárd
+    theme: Bemeneti felmérő
+    mode: Évközi jegy/értékelés
+    kind: Szazalekos
+    value: 84
+    text: 84%
+    weight: 100
+    type: evkozi
+  - date: "2026-09-17"
+    subject: Matematika
+    teacher: Dr. Számoló Szilárd
+    theme: Gyakorló feladatlap
+    mode: Évközi jegy/értékelés
+    kind: Szoveges
+    text: Megfelelt
+    type: evkozi
+  - date: "2026-09-24"
+    subject: Matematika
+    teacher: Dr. Számoló Szilárd
+    theme: Házi feladat
+    mode: Házi feladat
+    kind: Osztalyzat
+    value: 3
+    text: Közepes (3)
+    weight: 50
+    type: evkozi
+  - date: "2026-10-08"
+    subject: Matematika
+    teacher: Dr. Számoló Szilárd
+    theme: Órai munka
+    mode: Órai feladat
+    kind: Osztalyzat
+    value: 4
+    text: Jó (4)
+    weight: 100
+    type: evkozi
+  - date: "2026-10-21"
+    subject: Matematika
+    teacher: Dr. Számoló Szilárd
+    theme: Függvények témazáró
+    mode: Írásbeli témazáró dolgozat
+    kind: Osztalyzat
+    value: 5
+    text: Jeles (5)
+    weight: 200
+    type: evkozi
+  - date: "2026-10-14"
+    subject: Fizika
+    teacher: Horváth Eszter
+    theme: Elektrosztatika mérés
+    mode: Laboratóriumi munka
+    kind: Szazalekos
+    value: 4
+    text: 4%
+    weight: 100
+    type: evkozi
+  - date: "2026-10-22"
+    subject: Fizika
+    teacher: Horváth Eszter
+    theme: Coulomb-törvény
+    mode: Szóbeli felelet
+    kind: Osztalyzat
+    value: 5
+    text: Jeles (5)
+    weight: 100
+    type: evkozi
+  - date: "2026-11-05"
+    subject: Fizika
+    teacher: Horváth Eszter
+    theme: Kondenzátorok
+    mode: Írásbeli röpdolgozat
+    kind: Osztalyzat
+    value: 2
+    text: Elégséges (2)
+    weight: 50
+    type: evkozi
+
+classAverages:
+  - subject: Matematika
+    classAverage: 3.85
+  - subject: Fizika
+    classAverage: 3.60
+
+absences: []
+homework: []
+tests: []
+notes: []
+notices: []
+receptions: []
+messages: []

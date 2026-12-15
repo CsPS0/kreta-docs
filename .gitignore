@@ -5,3 +5,9 @@ out
 .env*
 next-env.d.ts
 *.tsbuildinfo
+examples/dart/.dart_tool/
+examples/dart/pubspec.lock
+examples/python/__pycache__/
+*.pyc
+examples/csharp/bin/
+examples/csharp/obj/

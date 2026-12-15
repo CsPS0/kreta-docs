@@ -3,6 +3,7 @@ import type { Dataset, Endpoint } from "@kreta-docs/schema";
 import { namedPath, shownHost } from "@/lib/address";
 import { headingOf } from "@/lib/endpoint-metadata";
 import { GROUPS, loginOf } from "@/lib/groups";
+import { practiceCurl } from "@/lib/practice";
 import { oneStepAway } from "@/lib/related";
 import { buildIndex } from "@/lib/search";
 import { AddressParts } from "./AddressParts";
@@ -24,6 +25,7 @@ export function EndpointPage({ endpoint, data }: { endpoint: Endpoint; data: Dat
   const fullAddress = `https://${shownHost(host)}${path}`;
   const effects = [...new Set(operations.map(({ effect }) => effect))];
   const login = loginOf(endpoint);
+  const curlCommand = practiceCurl(endpoint, data);
   const relatives = oneStepAway(endpoint, data.endpoints);
   const near = relatives.slice(0, MOST_RELATIVES);
   const entries = new Map(buildIndex({ ...data, endpoints: [endpoint, ...near] }).endpoints.map((entry) => [entry.id, entry]));
@@ -96,6 +98,32 @@ export function EndpointPage({ endpoint, data }: { endpoint: Endpoint; data: Dat
               called={usage.some(({ state, method }) => state === "called" && method === operation.method && method !== "unknown")}
             />
           ))}
+
+          {curlCommand && (
+            <section>
+              <h2 className="mb-3">Kipróbálás a gyakorlószerveren</h2>
+              <p className="max-w-[68ch]">
+                Elindított helyi <Link href="/gyakorloszerver" prefetch={false}>gyakorlószerverrel</Link> azonnal
+                kipróbálható <code>minta.anna</code> beégetett tokenjével:
+              </p>
+              <div className="mt-3">
+                <CopyButton
+                  text={curlCommand}
+                  label="Parancs másolása"
+                  instead={<>Jelöld ki innen: <code className="select-all break-all font-mono">{curlCommand}</code></>}
+                  on="paper"
+                />
+              </div>
+              <pre
+                role="region"
+                tabIndex={0}
+                aria-label="Kipróbálás curl paranccsal"
+                className="mt-3 max-w-[68ch] overflow-x-auto rounded-control bg-sheet p-4 font-mono text-small leading-relaxed"
+              >
+                {curlCommand}
+              </pre>
+            </section>
+          )}
 
           {quirks.length > 0 && (
             <section>
