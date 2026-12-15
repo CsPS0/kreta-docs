@@ -46,6 +46,13 @@ void main() {
         throwsA(predicate((e) => e.toString().contains('A gyakorló segéd nem enged ki kérést ide: e-kreta.hu.example.com'))),
       );
 
+      for (final url in ['https://xe-kreta.hu/x', 'https://e-kreta.hu@example.com/x', 'https://E-KRETA.HU.example.com/x']) {
+        await expectLater(
+          () => client.get(Uri.parse(url)),
+          throwsA(predicate((e) => e.toString().contains('A gyakorló segéd nem enged ki kérést ide'))),
+        );
+      }
+
       // Verify 3xx redirect to an external host is also blocked.
       final redirServer = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
       try {

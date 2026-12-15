@@ -1,8 +1,18 @@
 using System.Net;
 
 public class PracticeHandler(Uri baseAddress, HttpMessageHandler? inner = null)
-    : DelegatingHandler(inner ?? new HttpClientHandler { AllowAutoRedirect = false, CookieContainer = new CookieContainer() })
+    : DelegatingHandler(NoAutoRedirect(inner ?? new HttpClientHandler { CookieContainer = new CookieContainer() }))
 {
+    // A handler that follows redirects itself would pass them by the host rule.
+    private static HttpMessageHandler NoAutoRedirect(HttpMessageHandler handler)
+    {
+        var h = handler;
+        while (h is DelegatingHandler d && d.InnerHandler is not null) h = d.InnerHandler;
+        if (h is HttpClientHandler { AllowAutoRedirect: true } c) c.AllowAutoRedirect = false;
+        else if (h is SocketsHttpHandler { AllowAutoRedirect: true } s) s.AllowAutoRedirect = false;
+        return handler;
+    }
+
     private Uri Rewrite(Uri uri)
     {
         var h = uri.Host.ToLowerInvariant();

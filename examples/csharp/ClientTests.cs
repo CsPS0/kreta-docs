@@ -51,6 +51,16 @@ public class ClientTests
             () => client.GetAsync("https://e-kreta.hu.example.com/test"));
         Assert.That(ex2!.Message, Does.Contain("A gyakorló segéd nem enged ki kérést ide: e-kreta.hu.example.com"));
 
+        foreach (var url in new[] { "https://xe-kreta.hu/x", "https://e-kreta.hu@example.com/x", "https://E-KRETA.HU.example.com/x" })
+        {
+            var exLook = Assert.ThrowsAsync<InvalidOperationException>(() => client.GetAsync(url));
+            Assert.That(exLook!.Message, Does.Contain("A gyakorló segéd nem enged ki kérést ide"));
+        }
+
+        var following = new HttpClientHandler();
+        using (new HttpClient(new PracticeHandler(baseUri, following)))
+            Assert.That(following.AllowAutoRedirect, Is.False, "the inner handler must not follow redirects itself");
+
         // Verify 3xx redirect to external host throws
         using var listener = new System.Net.Sockets.TcpListener(IPAddress.Loopback, 0);
         listener.Start();

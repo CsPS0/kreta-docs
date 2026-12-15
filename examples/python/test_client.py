@@ -25,6 +25,13 @@ class CountingHandler(urllib.request.HTTPHandler):
         return super().http_open(req)
 
 
+class NoHttps(urllib.request.HTTPSHandler):
+    """Takes the place of urllib's https handler: an https request that was not rewritten fails here."""
+
+    def https_open(self, req):
+        raise AssertionError(f"https request left the helper: {req.host}")
+
+
 class RedirectLeakServer(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         self.send_response(302)
@@ -42,12 +49,15 @@ class PracticePythonClientTest(unittest.TestCase):
 
         jar = http.cookiejar.CookieJar()
         counter = CountingHandler()
-        opener = practice_opener(base, urllib.request.HTTPCookieProcessor(jar), counter)
+        opener = practice_opener(base, urllib.request.HTTPCookieProcessor(jar), counter, NoHttps())
 
         with self.assertRaisesRegex(ValueError, "A gyakorló segéd nem enged ki kérést ide: example.com"):
             opener.open("https://example.com/test")
         with self.assertRaisesRegex(ValueError, "A gyakorló segéd nem enged ki kérést ide: e-kreta.hu.example.com"):
             opener.open("https://e-kreta.hu.example.com/test")
+        for url in ("https://xe-kreta.hu/x", "https://e-kreta.hu@example.com/x", "https://E-KRETA.HU.example.com/x"):
+            with self.assertRaisesRegex(ValueError, "A gyakorló segéd nem enged ki kérést ide"):
+                opener.open(url)
         with self.assertRaisesRegex(ValueError, "A gyakorló segéd nem enged ki kérést ide"):
             opener.open("ftp://127.0.0.1:1/x")
         with self.assertRaisesRegex(ValueError, "A gyakorló segéd nem enged ki kérést ide"):
@@ -60,6 +70,18 @@ class PracticePythonClientTest(unittest.TestCase):
         self.assertTrue(adapter.rewrite("https://idp.e-kreta.hu/connect/token").startswith(base))
         with self.assertRaisesRegex(ValueError, "A gyakorló segéd nem enged ki kérést ide: example.com"):
             adapter.rewrite("https://example.com/x")
+        try:
+            import requests
+        except ImportError:
+            print("requests is not installed: PracticeAdapter.send is not run", flush=True)
+        else:
+            session = requests.Session()
+            session.mount("http://", adapter)
+            session.mount("https://", adapter)
+            self.assertEqual(session.get("https://idp.e-kreta.hu/nonce").status_code, 200)
+            counter.count += 1  # the server counted it, urllib did not
+            with self.assertRaisesRegex(ValueError, "A gyakorló segéd nem enged ki kérést ide: example.com"):
+                session.get("https://example.com/x")
 
         # Check 3xx redirect blocking
         srv = http.server.HTTPServer(("127.0.0.1", 0), RedirectLeakServer)

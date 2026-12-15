@@ -50,7 +50,7 @@ export function parseDateRange(
   if (rawFrom !== undefined && rawFrom !== "") {
     from = readDate(rawFrom);
     if (!from) {
-      return { error: practiceError(400, "ervenytelen-datum", `Érvénytelen datumTol érték: "${rawFrom}".`) };
+      return { error: practiceError(400, "ervenytelen-datum", "Érvénytelen datumTol érték.") };
     }
   }
 
@@ -58,7 +58,7 @@ export function parseDateRange(
   if (rawTo !== undefined && rawTo !== "") {
     const parsed = readDate(rawTo);
     if (!parsed) {
-      return { error: practiceError(400, "ervenytelen-datum", `Érvénytelen datumIg érték: "${rawTo}".`) };
+      return { error: practiceError(400, "ervenytelen-datum", "Érvénytelen datumIg érték.") };
     }
     to = parsed;
   } else {

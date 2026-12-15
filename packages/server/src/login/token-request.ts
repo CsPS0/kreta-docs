@@ -86,6 +86,8 @@ export function registerTokenAnswerers(
       if (entry) state.refreshTokens.delete(token);
 
       if (!entry) return invalidGrant();
+      // a refresh token belongs to the client it was given to
+      if (clientId && clientId !== entry.clientId) return invalidGrant();
       const instituteCode = form.get("institute_code") ?? "";
       if (instituteCode !== "" && instituteCode.toLowerCase() !== "gyakorloiskola") {
         return invalidGrant();

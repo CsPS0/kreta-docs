@@ -1,8 +1,7 @@
 from urllib.parse import urlparse, urlunparse
-from urllib.request import BaseHandler, HTTPRedirectHandler, build_opener
+from urllib.request import BaseHandler, HTTPRedirectHandler, ProxyHandler, build_opener
 
 ALLOWED = ("e-kreta.hu", "ekreta.hu", "kretamobile.blob.core.windows.net")
-
 def _rewrite(base: str, raw: str) -> str:
     b, u = urlparse(base), urlparse(raw)
     h = (u.hostname or "").lower()
@@ -24,12 +23,13 @@ def practice_opener(base: str, *handlers):
     class _Redirect(HTTPRedirectHandler):
         def redirect_request(self, req, fp, code, msg, hdrs, newurl):
             return super().redirect_request(req, fp, code, msg, hdrs, _rewrite(base, newurl))
-    return build_opener(_Processor(), _Redirect(), *handlers)
+    return build_opener(ProxyHandler({}), _Processor(), _Redirect(), *handlers)  # the empty ProxyHandler ignores system settings: the base is local
 
 try:
     from requests.adapters import HTTPAdapter as _Base
 except ImportError:
     _Base = object
+# requests: mount it on both "http://" and "https://", or a redirect to another host passes the default adapter
 class PracticeAdapter(_Base):
     def __init__(self, base: str, *a, **kw):
         self.base = base
