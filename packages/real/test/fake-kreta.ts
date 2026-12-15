@@ -1,5 +1,5 @@
 /** A made-up Kréta for the tests: it answers in memory and never opens a connection. */
-export type FakeRequest = { method: string; url: string; headerNames: string[]; body: string };
+export type FakeRequest = { method: string; url: string; headerNames: string[]; authorization: string | null; body: string };
 type Answer = { status: number; body: unknown; headers?: Record<string, string> };
 
 const isKretaHost = (host: string) => /(^|\.)(e-kreta|ekreta)\.hu$/.test(host);
@@ -13,7 +13,7 @@ export function createFakeKreta() {
     if (!isKretaHost(url.hostname)) throw new Error(`fake Kréta: not a Kréta host: ${url.hostname}`);
     const headers = new Headers(init?.headers);
     const body = typeof init?.body === "string" ? init.body : init?.body ? String(init.body) : "";
-    requests.push({ method: init?.method ?? "GET", url: url.href, headerNames: [...headers.keys()].sort(), body });
+    requests.push({ method: init?.method ?? "GET", url: url.href, headerNames: [...headers.keys()].sort(), authorization: headers.get("authorization"), body });
     const failure = failures.shift();
     if (failure !== undefined) return new Response(null, { status: failure });
     const answer = answers.get(url.pathname.toLowerCase());
@@ -43,3 +43,16 @@ export function blockNetwork(): () => void {
   }) as typeof globalThis.fetch;
   return () => void (globalThis.fetch = real);
 }
+
+/** A made-up access token: an unsigned JWT with the school code, as Kréta's tokens carry it. */
+export function fakeAccessToken(instituteCode: string, tag: string): string {
+  const part = (v: object) => Buffer.from(JSON.stringify(v)).toString("base64url");
+  return `${part({ alg: "RS256", typ: "JWT" })}.${part({ "kreta:institute_code": instituteCode, tag })}.c2lnbmF0dXJl`;
+}
+
+export const fakeTokenAnswer = (instituteCode: string, tag: string, expiresIn = 1800) => ({
+  access_token: fakeAccessToken(instituteCode, tag),
+  refresh_token: `refresh-${tag}`,
+  expires_in: expiresIn,
+  token_type: "Bearer",
+});
