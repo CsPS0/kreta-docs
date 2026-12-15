@@ -1,5 +1,5 @@
-import { join } from "node:path";
 import { loadDataset } from "@kreta-docs/schema";
+import { dataDir } from "./data-dir.ts";
 import { createPracticeServer } from "./handler.ts";
 
 const USAGE = "Használat: bun run practice [--port <szám>]";
@@ -36,28 +36,32 @@ function isAddrInUse(err: unknown): boolean {
   return msg.includes("EADDRINUSE") || msg.toLowerCase().includes("port") && msg.toLowerCase().includes("in use");
 }
 
-const { port } = parseArgs(process.argv.slice(2));
-const dataDir = join(import.meta.dir, "..", "..", "..", "data");
-const dataset = loadDataset(dataDir);
-const fetch = createPracticeServer({
-  dataset,
-  mode: "local",
-  log: (line) => console.log(line),
-});
-
-try {
-  const server = Bun.serve({
-    hostname: "127.0.0.1",
-    port,
-    fetch,
-    // the last guard: Bun's own error page would show the request
-    error: () => new Response(null, { status: 500 }),
+/** Starts the local practice server; exits the process on a wrong option or a busy port. */
+export function runPractice(argv: string[]): void {
+  const { port } = parseArgs(argv);
+  const dataset = loadDataset(dataDir());
+  const fetch = createPracticeServer({
+    dataset,
+    mode: "local",
+    log: (line) => console.log(line),
   });
-  console.log(`Gyakorlószerver: http://127.0.0.1:${server.port}`);
-} catch (err) {
-  if (isAddrInUse(err)) {
-    console.error(`A(z) ${port} port foglalt. Adj meg másikat: --port <szám>`);
-    process.exit(1);
+
+  try {
+    const server = Bun.serve({
+      hostname: "127.0.0.1",
+      port,
+      fetch,
+      // the last guard: Bun's own error page would show the request
+      error: () => new Response(null, { status: 500 }),
+    });
+    console.log(`Gyakorlószerver: http://127.0.0.1:${server.port}`);
+  } catch (err) {
+    if (isAddrInUse(err)) {
+      console.error(`A(z) ${port} port foglalt. Adj meg másikat: --port <szám>`);
+      process.exit(1);
+    }
+    throw err;
   }
-  throw err;
 }
+
+if (import.meta.main) runPractice(process.argv.slice(2));

@@ -1,6 +1,7 @@
 export * from "./answer.ts";
 export * from "./changes.ts";
 export * from "./clock.ts";
+export * from "./data-dir.ts";
 export * from "./handler.ts";
 export * from "./login/index.ts";
 export * from "./messages/index.ts";

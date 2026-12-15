@@ -6,6 +6,7 @@ import { ClockError, clockFor, type Clock } from "./clock.ts";
 import { createLoginModule, fixedTokens, readToken, renderOauthRedirectPage } from "./login/index.ts";
 import { createMessageAnswerers } from "./messages/index.ts";
 import { createMobileAnswerers } from "./mobile/index.ts";
+import { dataDir } from "./data-dir.ts";
 import { loadPractice, type Account, type Practice } from "./practice.ts";
 import { PrefixError, readPrefixes } from "./prefix.ts";
 import { findOperation } from "./route.ts";
@@ -21,7 +22,7 @@ const OAUTH_LANDING_PATHS = new Set([
 let cachedDefaultPractice: Practice | undefined;
 function defaultPractice(): Practice {
   if (!cachedDefaultPractice) {
-    cachedDefaultPractice = loadPractice(join(import.meta.dir, "..", "..", "..", "data", "practice"));
+    cachedDefaultPractice = loadPractice(join(dataDir(), "practice"));
   }
   return cachedDefaultPractice;
 }
@@ -29,7 +30,7 @@ function defaultPractice(): Practice {
 let cachedDefaultSituations: Situation[] | undefined;
 function defaultSituations(): Situation[] {
   if (!cachedDefaultSituations) {
-    cachedDefaultSituations = loadSituations(join(import.meta.dir, "..", "..", "..", "data", "practice", "situations.yaml"));
+    cachedDefaultSituations = loadSituations(join(dataDir(), "practice", "situations.yaml"));
   }
   return cachedDefaultSituations;
 }

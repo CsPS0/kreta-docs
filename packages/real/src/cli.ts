@@ -1,12 +1,12 @@
-import { join } from "node:path";
 import { loadDataset } from "@kreta-docs/schema";
+import { dataDir } from "@kreta-docs/server";
 import { runReal, type RealIo } from "./run.ts";
 
 /** The real computer: network, terminal, browser and signals. Only this file talks to the real Kréta. */
 export function realIo(): RealIo {
   const lines = console[Symbol.asyncIterator]();
   return {
-    dataset: loadDataset(join(import.meta.dir, "..", "..", "..", "data")),
+    dataset: loadDataset(dataDir()),
     fetch: globalThis.fetch,
     now: () => new Date(),
     sleep: (ms) => Bun.sleep(ms),
