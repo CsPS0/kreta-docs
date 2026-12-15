@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "NEXT_TELEMETRY_DISABLED=1 bun --bun next dev",
-    "build": "NEXT_TELEMETRY_DISABLED=1 next build",
+    "build": "NEXT_TELEMETRY_DISABLED=1 next build && bun ../../packages/real/src/guard-site.ts out .next",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit"
   },

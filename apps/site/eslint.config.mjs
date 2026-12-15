@@ -6,6 +6,14 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   globalIgnores([".next/**", "out/**", "next-env.d.ts"]),
+  {
+    rules: {
+      "no-restricted-imports": ["error", {
+        paths: [{ name: "@kreta-docs/real", message: "A valódi fiók modulja nem kerülhet a webhelybe." }],
+        patterns: [{ group: ["@kreta-docs/real/*"], message: "A valódi fiók modulja nem kerülhet a webhelybe." }],
+      }],
+    },
+  },
 ]);
 
 export default eslintConfig;

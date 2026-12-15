@@ -32,6 +32,14 @@
         "typescript": "^5.9.3",
       },
     },
+    "packages/real": {
+      "name": "@kreta-docs/real",
+      "version": "0.0.0",
+      "dependencies": {
+        "@kreta-docs/schema": "workspace:*",
+        "@kreta-docs/server": "workspace:*",
+      },
+    },
     "packages/schema": {
       "name": "@kreta-docs/schema",
       "version": "0.0.0",
@@ -198,6 +206,8 @@
     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.31", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.1.0", "@jridgewell/sourcemap-codec": "^1.4.14" } }, "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="],
 
     "@kreta-docs/collect": ["@kreta-docs/collect@workspace:scripts/collect"],
+
+    "@kreta-docs/real": ["@kreta-docs/real@workspace:packages/real"],
 
     "@kreta-docs/schema": ["@kreta-docs/schema@workspace:packages/schema"],
 

@@ -1,0 +1,12 @@
+{
+  "name": "@kreta-docs/real",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": {
+    "@kreta-docs/schema": "workspace:*",
+    "@kreta-docs/server": "workspace:*"
+  }
+}
