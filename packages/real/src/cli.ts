@@ -24,10 +24,11 @@ export function realIo(): RealIo {
     onExit: (handler) => {
       let leaving = false;
       const leave = () => {
-        if (leaving) return;
+        // a second Ctrl+C does not wait for Kréta any longer
+        if (leaving) process.exit(130);
         leaving = true;
-        console.log("Kijelentkezés a Krétából...");
-        void handler().finally(() => process.exit(0));
+        console.log("Kijelentkezés a Krétából... (még egy Ctrl+C: kilépés azonnal)");
+        void handler().finally(() => process.exit(130));
       };
       process.on("SIGINT", leave);
       process.on("SIGTERM", leave);

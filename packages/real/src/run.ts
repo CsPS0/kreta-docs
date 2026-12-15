@@ -20,7 +20,7 @@ export type RealIo = {
   serve: (options: { port: number; fetch: (request: Request) => Promise<Response> }) => { port: number; stop(): void };
 };
 
-const USAGE = "Használat: bun run real [--port <szám>] [--bovitmeny <azonosító>]";
+const USAGE = "Használat: bun run real [--port <1024 és 65535 közötti szám>] [--bovitmeny <azonosító>]";
 
 /** Opens Kréta's login page and waits for the pasted address. Prints the reason and returns null on failure. */
 export async function logIn(io: RealIo): Promise<Session | null> {
@@ -52,7 +52,7 @@ export async function runReal(argv: string[], io: RealIo): Promise<number> {
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     const value = argv[i + 1];
-    if (arg === "--port" && value !== undefined && /^\d{1,5}$/.test(value) && Number(value) <= 65535) port = Number(argv[++i]);
+    if (arg === "--port" && value !== undefined && /^\d{1,5}$/.test(value) && Number(value) >= 1024 && Number(value) <= 65535) port = Number(argv[++i]);
     else if (arg === "--bovitmeny" && value !== undefined) extensionId = argv[++i];
     else {
       io.print(`Ismeretlen vagy hibás kapcsoló: ${arg ?? ""}\n${USAGE}`);

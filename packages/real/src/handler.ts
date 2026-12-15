@@ -42,6 +42,7 @@ export function createRealHandler(options: {
     const upstream = `https://${host}${path}${query ? `?${query}` : ""}`;
 
     let res: Response;
+    let body: ArrayBuffer | undefined;
     try {
       res = await pace.run(async () => {
         const headers: Record<string, string> = { Authorization: `Bearer ${await session.accessToken()}`, ...APP_HEADERS };
@@ -49,20 +50,24 @@ export function createRealHandler(options: {
           const value = request.headers.get(name);
           if (value !== null) headers[name] = value;
         }
-        return fetch(upstream, { headers, redirect: "manual", signal: AbortSignal.timeout(20000) });
+        const answer = await fetch(upstream, { headers, redirect: "manual", signal: AbortSignal.timeout(20000) });
+        // the body is read in the same turn, so the next call waits for it and a broken body is an error here
+        body = await answer.arrayBuffer();
+        return answer;
       });
     } catch {
       log(`GET ${endpoint.path} 502`);
       return refusal(502, "kreta-nem-valaszol", "A Kréta nem válaszolt, vagy a token frissítése nem sikerült.");
     }
     log(`GET ${endpoint.path} ${res.status}`);
+    if (body === undefined) return res; // the pace's own refusal: Kréta was not called
     if (res.status >= 300 && res.status < 400) return refusal(502, "atiranyitas", "A Kréta átirányított; nem követjük.");
     const headers = new Headers();
     for (const name of ["Content-Type", "Content-Length"]) {
       const value = res.headers.get(name);
       if (value !== null) headers.set(name, value);
     }
-    return new Response(await res.arrayBuffer(), { status: res.status, headers });
+    return new Response(body, { status: res.status, headers });
   };
 
   return async (request) => gate.finish(request, gate.check(request) ?? (await forward(request)));
