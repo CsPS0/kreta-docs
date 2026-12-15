@@ -8,6 +8,7 @@ export function createFakeKreta() {
   const requests: FakeRequest[] = [];
   const answers = new Map<string, Answer>();
   const failures: number[] = [];
+  let fallback: Answer | undefined;
   const fetch = async (input: string | URL | Request, init?: RequestInit): Promise<Response> => {
     const url = new URL(input instanceof Request ? input.url : input);
     if (!isKretaHost(url.hostname)) throw new Error(`fake Kréta: not a Kréta host: ${url.hostname}`);
@@ -16,7 +17,7 @@ export function createFakeKreta() {
     requests.push({ method: init?.method ?? "GET", url: url.href, headerNames: [...headers.keys()].sort(), authorization: headers.get("authorization"), body });
     const failure = failures.shift();
     if (failure !== undefined) return new Response(null, { status: failure });
-    const answer = answers.get(url.pathname.toLowerCase());
+    const answer = answers.get(url.pathname.toLowerCase()) ?? (url.hostname === "idp.e-kreta.hu" ? undefined : fallback);
     if (!answer) return new Response(null, { status: 404 });
     const text = typeof answer.body === "string" ? answer.body : JSON.stringify(answer.body);
     return new Response(text, { status: answer.status, headers: { "Content-Type": "application/json", ...answer.headers } });
@@ -26,6 +27,10 @@ export function createFakeKreta() {
     requests,
     setAnswer(path: string, status: number, body: unknown, headers?: Record<string, string>) {
       answers.set(path.toLowerCase(), { status, body, headers });
+    },
+    /** The answer for every non-idp path without its own answer. */
+    setDefault(status: number, body: unknown) {
+      fallback = { status, body };
     },
     failNext(status: number) {
       failures.push(status);
