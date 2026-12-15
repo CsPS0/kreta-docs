@@ -10,7 +10,7 @@ const eslintConfig = defineConfig([
     rules: {
       "no-restricted-imports": ["error", {
         paths: [{ name: "@kreta-docs/real", message: "A valódi fiók modulja nem kerülhet a webhelybe." }],
-        patterns: [{ group: ["@kreta-docs/real/*"], message: "A valódi fiók modulja nem kerülhet a webhelybe." }],
+        patterns: [{ group: ["@kreta-docs/real/*", "**/packages/real/**"], message: "A valódi fiók modulja nem kerülhet a webhelybe." }],
       }],
     },
   },
