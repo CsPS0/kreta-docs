@@ -64,7 +64,7 @@ describe("projects are called by their name, not by their folder", () => {
 
   test("in the data", () => expect(found([...markedTexts(ds), ...plainTexts(ds)], folderNames)).toEqual([]));
 
-  test.each(["/", "/bejelentkezes", "/gyakorloszerver", "/szabalyok", "/forrasok", "/kimaradt", "/tortenet", "/alkalmazasok"])("on %s", (route) => {
+  test.each(["/", "/bejelentkezes", "/gyakorloszerver", "/sajat-fiok", "/szabalyok", "/forrasok", "/kimaradt", "/tortenet", "/alkalmazasok"])("on %s", (route) => {
     let text = "";
     // An address is shown in pieces: put them together, so that a part of it is not read as a word.
     const html = builtPage(route).replaceAll('</span><wbr/><span class="whitespace-nowrap">', "");

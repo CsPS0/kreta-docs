@@ -17,6 +17,8 @@ bun install
 bun run dev          # fejlesztői szerver
 bun run build        # statikus oldal az apps/site/out mappába
 bun run practice     # helyi gyakorlószerver (http://127.0.0.1:4010)
+bun run real         # a saját Kréta-fiókod, csak ezen a gépen (http://127.0.0.1:4020)
+bun run real:check   # a valódi válaszok összevetése a leírással
 bun test             # tesztek (előtte futtasd a bun run build parancsot)
 bun run typecheck    # típusellenőrzés
 bun run lint         # kódellenőrzés
@@ -39,6 +41,18 @@ A `fetch` és a `report` csak olyan mappát ír felül, amelyet ez az eszköz ho
 A `report` parancs csak kiír: új címeket, már nem található címeket és elmozdult sorokat. A `data/` mappához nem nyúl, és a rögzített letöltésekhez sem (a legújabb kód a `.cache/newest` mappába kerül). A kézzel felvett címek (`data/manual.yaml`) változását csak részben látja.
 
 A Windowson épített oldal működik, de a böngésző konzoljában 404-es hibák jelennek meg: a Next.js ott más néven menti az előre betöltött fájlokat. Linuxon ez nem fordul elő.
+
+## Letölthető program
+
+Bun nélkül a [kiadások oldaláról](https://github.com/CsPS0/kreta-docs/releases) tölthető le egy program Windowsra, Linuxra és macOS-re (Apple processzorral). Csomagold ki egy mappába; a `data` mappának a program mellett kell maradnia.
+
+```
+kreta-docs gyakorlo     # mint a bun run practice
+kreta-docs valodi       # mint a bun run real
+kreta-docs ellenorzes   # mint a bun run real:check
+```
+
+A program nincs aláírva fejlesztői tanúsítvánnyal, ezért az első indításnál a rendszer figyelmeztethet. A kiadást a `v` betűvel kezdődő, három számból álló címke (például `v0.1.0`) indítja; a `.github/workflows/release.yml` építi meg.
 
 ## Hol vannak az adatok
 

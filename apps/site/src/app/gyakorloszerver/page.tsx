@@ -54,10 +54,11 @@ function sections(): Section[] {
       body: (
         <>
           <p>
-            A helyi szerver elindításához <a href="https://bun.sh" rel="noreferrer">Bun</a> szükséges, amíg nem készül
-            önállóan letölthető bináris. A tároló gyökerében futtasd az alábbi parancsot:
+            A helyi szervert a tároló gyökeréből <a href="https://bun.sh" rel="noreferrer">Bun</a> segítségével,
+            vagy Bun nélkül a <a href="https://github.com/CsPS0/kreta-docs/releases" rel="noreferrer">letölthető programmal</a>{" "}
+            indíthatod:
           </p>
-          <CodeBlock text={"bun run practice\n# opcionálisan más porttal:\nbun run practice --port 4010"} label="Gyakorlószerver indítása" />
+          <CodeBlock text={"bun run practice\n# opcionálisan más porttal:\nbun run practice --port 4010\n# vagy a letöltött programmal:\nkreta-docs gyakorlo"} label="Gyakorlószerver indítása" />
           <p>
             Alapértelmezés szerint a <code>http://127.0.0.1:4010</code> címen figyel. Minden módosítás szobánként a
             memóriában marad a szerver leállításáig vagy visszaállításáig.

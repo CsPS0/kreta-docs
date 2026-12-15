@@ -1,0 +1,62 @@
+import { describe, expect, test } from "bun:test";
+import { PAGES } from "@/lib/pages";
+import { builtPage, builtRoutes } from "./built";
+
+const REPO = "https://github.com/CsPS0/kreta-docs";
+
+/** The text, the links and the form fields of a part of a built page. */
+function read(route: string, part: "main" | "footer") {
+  const links: string[] = [];
+  const fields: string[] = [];
+  let text = "";
+  new HTMLRewriter()
+    .on(`${part} a`, { element: (e) => void links.push(e.getAttribute("href") ?? "") })
+    .on(`${part} form, ${part} input, ${part} textarea, ${part} select`, { element: (e) => void fields.push(e.tagName) })
+    .on(part, { text: (t) => void (text += t.text) })
+    .transform(builtPage(route));
+  return { links, fields, text: text.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ") };
+}
+
+describe("the page of the real-account tool", () => {
+  test("is in the menu right after Gyakorlószerver", () => {
+    const at = PAGES.findIndex((p) => p.href === "/gyakorloszerver");
+    expect(PAGES[at + 1]).toEqual({ href: "/sajat-fiok", label: "Saját fiók" });
+  });
+
+  const page = read("/sajat-fiok", "main");
+
+  test("names both ways to start it and every option", () => {
+    for (const words of ["bun run real", "bun run real:check", "kreta-docs valodi", "kreta-docs ellenorzes", "--port", "--bovitmeny", "--vegpont"])
+      expect(page.text).toContain(words);
+  });
+
+  test("says what it does and what it never does", () => {
+    for (const words of [
+      "Csak ezen a gépen fut",
+      "A jelszavadat soha nem kéri",
+      "a captchát és a kétlépcsős azonosítást is ott végzed el",
+      "Csak olvas",
+      "Kilépéskor kijelentkezik a Krétából",
+      "Nincs benne érték, név, azonosító, darabszám vagy iskolakód",
+    ])
+      expect(page.text).toContain(words);
+    expect(page.text).not.toMatch(/kikapcsol/i);
+  });
+
+  test("asks for nothing on the page", () => expect(page.fields).toEqual([]));
+
+  test("links the downloads", () => expect(page.links).toContain(`${REPO}/releases`));
+});
+
+describe("downloads and corrections", () => {
+  test("the practice page names the program and links the downloads", () => {
+    const practice = read("/gyakorloszerver", "main");
+    expect(practice.text).toContain("kreta-docs gyakorlo");
+    expect(practice.links).toContain(`${REPO}/releases`);
+    expect(practice.text).not.toContain("amíg nem készül");
+  });
+
+  test("every page's footer says where to report a mistake", () => {
+    for (const route of builtRoutes()) expect(read(route, "footer").links, route).toContain(`${REPO}/issues`);
+  });
+});
