@@ -5,7 +5,7 @@ commit: "a3d588fd490446c8454adbbecd3a2fba3a232c98"
 name: rm2 csomagok és appok
 kind: app
 family: rm2-tinta
-familyReason: A README csak a Tinta stílusát és az együttműködést említi; közös kódot vagy API-forrást nem találtunk.
+familyReason: A README csak a Tinta stílusát és az együttműködést említi; közös kód vagy API-forrás nem ismert.
 status: unknown
 statusReason: A tinta mappa README-je szerint a program valódi tableten és valódi Kréta-fiókkal még nem futott.
 license: AGPL-3.0

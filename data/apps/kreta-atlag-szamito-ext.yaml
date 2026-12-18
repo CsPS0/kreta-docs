@@ -5,9 +5,9 @@ commit: "219a8c7aad015b9f926e5f2574335733b2d1b3e6"
 name: Kréta Átlag Számító
 kind: app
 family: kreta-atlag-szamito-ext
-familyReason: Nem találtunk közös eredetre utaló jelet.
+familyReason: Nincs közös eredetre utaló jel.
 status: unknown
-statusReason: Nem találtunk 2026-os kiadást vagy változásnaplót, és a README sem írja, hogy működik-e.
+statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem írja, hogy működik-e.
 license: null
 lastActive: "2024-05-31"
 login: "Nincs saját belépése: a felhasználó böngészőben megnyitott Kréta-oldalán dolgozik."

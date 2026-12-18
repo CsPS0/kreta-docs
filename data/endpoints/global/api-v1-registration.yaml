@@ -4,8 +4,8 @@ host: kretaglobalmobileapi2.ekreta.hu
 path: /api/v1/Registration
 address: confirmed
 quirks:
-  - A `kretaglobalmobileapi.ekreta.hu` és a `kretaglobalmobileapi2.ekreta.hu` nevet itt egy szolgáltatásnak vesszük; az eFilc a `2` nélküli nevet hívja.
-  - A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értékét itt nem közöljük.
+  - A `kretaglobalmobileapi.ekreta.hu` és a `kretaglobalmobileapi2.ekreta.hu` név itt egy szolgáltatásnak számít; az eFilc a `2` nélküli nevet hívja.
+  - A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értéke itt nem szerepel.
   - Az űrlap-kódolású törzsben az intézmény kódja és a felhasználó azonosítója van; bearer token nincs a kérésben.
   - Az eFilc függvénye a választ JSON-ként dekódolná és továbbadná; a tartalma a kódból nem derül ki.
 reviewed: false
@@ -17,7 +17,7 @@ operations:
       - name: apiKey
         in: header
         required: unknown
-        note: A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értékét itt nem közöljük.
+        note: A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értéke itt nem szerepel.
       - name: instituteCode
         in: body
         required: unknown

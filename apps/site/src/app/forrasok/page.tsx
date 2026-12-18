@@ -11,7 +11,7 @@ import { repoLink } from "@/lib/repo-link";
 
 export const metadata: Metadata = {
   title: "Források",
-  description: "Milyen projektekből és leírásokból készült az oldal, mennyire megbízható egy adat, és mit nem olvastunk el.",
+  description: "Milyen projektekből és leírásokból készült az oldal, mennyire megbízható egy adat, és mit nem tartalmaz.",
 };
 
 const LABELS: readonly { value: Confidence; meaning: string }[] = [
@@ -19,7 +19,7 @@ const LABELS: readonly { value: Confidence; meaning: string }[] = [
   { value: "multiple", meaning: "Legalább két egymástól független forrásban szerepel. Jó jel, de nem próba." },
   {
     value: "single",
-    meaning: "Egyetlen független forrásban találtuk meg. Lehet pontos, de nincs mivel összevetni, ezért ha erre építesz, előbb próbáld ki.",
+    meaning: "Egyetlen független forrásban szerepel. Lehet pontos, de nincs mivel összevetni, ezért ha erre építesz, előbb próbáld ki.",
   },
   { value: "old", meaning: "Csak már nem működő alkalmazásokban vagy a régi mobil API leírásában szerepel. Új klienshez ne ezt válaszd." },
 ];
@@ -47,7 +47,7 @@ function sections(): Section[] {
       body: (
         <>
           <p>
-            Minden végpont mellett egy címke áll. Azt mutatja, hány egymástól független helyen találtuk meg a címet.
+            Minden végpont mellett egy címke áll. Azt mutatja, hány egymástól független helyen szerepel a cím.
             Azt, hogy ma is működik-e, csak az ellenőrzött címke jelenti.
           </p>
           <dl className="mt-4 border-t border-line">
@@ -70,12 +70,12 @@ function sections(): Section[] {
         <>
           <p>
             Sok kliens egy korábbi kliens kódjából indult, vagy egy másik projekt leírása alapján készült. Ha egy cím
-            az eredetiben hibás, a másolatokban is az lesz. Ezért az ilyen projekteket egy családnak vesszük, és egy
+            az eredetiben hibás, a másolatokban is az lesz. Ezért az ilyen projektek egy családot alkotnak, és egy
             család mindig egyetlen forrásnak számít, akárhány tagja ismeri a címet. A „több forrás” címkéhez
             legalább két család kell.
           </p>
           <p>
-            Hogy miért soroltunk egy projektet a családjába, az az alkalmazás oldalán olvasható. Ezek a családok
+            Hogy egy projekt miért tartozik a családjába, az az alkalmazás oldalán olvasható. Ezek a családok
             állnak több tagból:
           </p>
           <ul className="list-none! pl-0!">
@@ -116,8 +116,8 @@ function sections(): Section[] {
       body: (
         <>
           <p>
-            Minden projektet 2026. december 13-án és 14-én olvastunk. A kód azóta változhatott, ezért minden hivatkozás pontosan arra a változatra
-            visz, amelyet láttunk. A projekt neve az itteni leírására visz, a változat a kódjára.
+            Minden projektből a 2026. december 13-i vagy 14-i változat szerepel. A kód azóta változhatott, ezért minden hivatkozás pontosan arra a változatra
+            visz, amelyből az adat származik. A projekt neve az itteni leírására visz, a változat a kódjára.
           </p>
           <table className="mt-4 w-full max-w-[46rem] table-fixed text-left">
             <thead>
@@ -144,21 +144,21 @@ function sections(): Section[] {
               ))}
             </tbody>
           </table>
-          <h3>Mit vettünk át</h3>
+          <h3>Mi származik a projektekből</h3>
           <p>
-            Tényeket: címeket, paramétereket, mezőneveket és azt, hogy melyik projekt mit hív. A szövegek a mieink, a
-            mintaválaszok értékei kitaláltak. Ahol nincs licenc megadva, ott nem találtunk engedélyt a kód
+            Tényeket: címeket, paramétereket, mezőneveket és azt, hogy melyik projekt mit hív. A szövegek saját fogalmazásúak, a
+            mintaválaszok értékei kitaláltak. Ahol nincs licenc megadva, ott nincs ismert engedély a kód
             felhasználására. Ha onnan vennél át kódot, előbb kérdezd meg a szerzőt.
           </p>
         </>
       ),
     },
     {
-      id: "nem-olvastuk",
-      title: "Amit nem olvastunk el",
+      id: "nem-tartalmazza",
+      title: "Amit az oldal nem tartalmaz",
       body: (
         <>
-          <p>Ezekről tudunk, de semmi sem származik belőlük ezen az oldalon:</p>
+          <p>Ezek ismert források, de semmi sem származik belőlük ezen az oldalon:</p>
           <ul>
             <li>
               gokreta és kreta-cli: a gokreta két változatára az e-kreta-api-docs és a Radír leírása hivatkozik, a
@@ -166,15 +166,15 @@ function sections(): Section[] {
             </li>
             <li>
               Postman-gyűjtemények: az Atlantisz-Proxy és a Radír leírása hivatkozik egyre-egyre. Mindkettő réginek
-              jelzi a sajátját, ezért nem dolgoztuk fel őket.
+              jelzi a sajátját, ezért nincsenek feldolgozva.
             </li>
             <li>
-              Codeberg: innen csak ezeket olvastuk: <AppLinks apps={byName.filter(isOnCodeberg)} />. Más projektet ott nem
-              kerestünk.
+              Codeberg: innen csak ezek szerepelnek: <AppLinks apps={byName.filter(isOnCodeberg)} />. A Codeberg többi projektje
+              nincs átnézve.
             </li>
           </ul>
           <p>
-            Biztosan van olyan projekt is, amelyről nem tudunk. Amit megnéztünk, de nem bizonyult végpontnak, azt
+            Biztosan van olyan projekt is, amely innen hiányzik. Ami átnézett cím nem bizonyult végpontnak, azt
             a <Link href="/kimaradt">Kimaradt címek</Link> oldal sorolja fel.
           </p>
         </>
@@ -187,7 +187,7 @@ function sections(): Section[] {
         <p>
           A végpontok <a href="/openapi.json">OpenAPI 3.1 fájlként</a> is letölthetők. Ebben minden művelet mellett ott
           van a megbízhatósága (<code>x-confidence</code>) és az, hogy módosít-e adatot (<code>x-effect</code>). Azok a
-          műveletek, amelyeknek nem ismerjük a módszerét, kimaradtak belőle; a fájl leírása megmondja, hány ilyen van. A csak feltételezett címeket
+          műveletek, amelyeknek a módszere ismeretlen, kimaradtak belőle; a fájl leírása megmondja, hány ilyen van. A csak feltételezett címeket
           az <code>x-address: assumed</code> jelöli.
         </p>
       ),
@@ -201,8 +201,8 @@ export default function Sources() {
       title="Források"
       lead={
         <p>
-          Ez az oldal nyilvános projektek kódjából és mások leírásaiból készült. Hivatalos leírást ezekről a
-          végpontokról nem találtunk, ezért minden végpontnál ott van, honnan tudunk róla.
+          Ez az oldal nyilvános projektek kódjából és mások leírásaiból készült. Hivatalos leírás ezekről a
+          végpontokról nem ismert, ezért minden végpontnál ott van, honnan származik az adat.
         </p>
       }
       sections={sections()}

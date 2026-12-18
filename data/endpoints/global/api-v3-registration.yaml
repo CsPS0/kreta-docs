@@ -4,7 +4,7 @@ host: kretaglobalmobileapi2.ekreta.hu
 path: /api/v3/Registration
 address: confirmed
 quirks:
-  - A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értékét itt nem közöljük.
+  - A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értéke itt nem szerepel.
   - "A Folio a paramétereket lekérdezési paraméterként küldi, nem törzsben: POST-nál `Handle`, `NotificationRole`, `NotificationEnvironment`, `Platform`, `NotificationType`, `NotificationSource`."
   - A szerepkör 1 a diáknak, 2 a gondviselőnek; a környezet `Tanulo_Native` vagy `Gondviselo_Native`.
   - Bearer tokent csak a POST kér, a PUT és DELETE a Folio szerint csak az `apiKey` fejléccel megy.
@@ -39,7 +39,7 @@ operations:
       - name: apiKey
         in: header
         required: unknown
-        note: A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értékét itt nem közöljük.
+        note: A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értéke itt nem szerepel.
     response: global.Regisztracio
     responseNote: "A Folio a `registrationId` mezőt olvassa; siker: 200 vagy 201."
     errors:
@@ -69,7 +69,7 @@ operations:
       - name: apiKey
         in: header
         required: unknown
-        note: A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értékét itt nem közöljük.
+        note: A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értéke itt nem szerepel.
     responseNote: A Folio 200 vagy 204 válaszkódot vár; a törzset nem olvassa.
     errors: []
   - method: DELETE
@@ -93,7 +93,7 @@ operations:
       - name: apiKey
         in: header
         required: unknown
-        note: A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értékét itt nem közöljük.
+        note: A kliensek az `apiKey` fejlécben egy, a Kréta-alkalmazásokból ismert közös kulcsot küldenek; az értéke itt nem szerepel.
     responseNote: A Folio nem olvassa a választ.
     errors: []
 usage:

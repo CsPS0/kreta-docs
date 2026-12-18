@@ -5,7 +5,7 @@ commit: "b865f2a88dd28c7cdd3cd47f955f28aaa495c6d8"
 name: Nexus
 kind: app
 family: nexus-chat
-familyReason: Nem találtunk közös eredetre utaló jelet.
+familyReason: Nincs közös eredetre utaló jel.
 status: unknown
 statusReason: A 2026-os kiadások az alkalmazás iOS-változatáról szólnak, nem a Kréta-modulról.
 license: MIT

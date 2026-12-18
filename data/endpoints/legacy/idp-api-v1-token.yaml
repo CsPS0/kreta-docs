@@ -60,7 +60,7 @@ usage:
         line: 74
       - file: index.js
         line: 99
-    how: A `/kreta/getbearer` és a `/kreta/refreshtoken` útvonalon továbbítja a bejelentkezést és a frissítést; a kódban `axios.get` hívás áll, a többi kliens POST-ot küld, ezért a módszert nem rögzítjük.
+    how: A `/kreta/getbearer` és a `/kreta/refreshtoken` útvonalon továbbítja a bejelentkezést és a frissítést; a kódban `axios.get` hívás áll, a többi kliens POST-ot küld, ezért a módszer nincs megadva.
   - app: e-kreta-cli
     method: POST
     state: called

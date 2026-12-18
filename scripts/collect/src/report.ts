@@ -128,7 +128,7 @@ export function reportText(changes: Changes, unread: { slug: string; reason: str
       for (const item of items) lines.push(`    ${item}`);
     }
   }
-  if (!readAny) lines.push("Nem olvastunk be egy tárolót sem.");
+  if (!readAny) lines.push("Egy tároló sincs beolvasva.");
   else if (byApp.size === 0) lines.push("Nincs változás a vizsgált tárolókban.");
   for (const u of unread) lines.push(`Nem olvasható tároló: ${u.slug}: ${u.reason}`);
   return lines.join("\n");

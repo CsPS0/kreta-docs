@@ -5,7 +5,7 @@ commit: "709a540ecc6aa8689dbb32a1cb5b71a3671e1e28"
 name: kreten - kreta
 kind: app
 family: kretenkreta
-familyReason: Nem találtunk közös eredetre utaló jelet.
+familyReason: Nincs közös eredetre utaló jel.
 status: unknown
 statusReason: A README szerint a telepítők jelenleg nem működnek, de ez nem azt mondja, hogy maga a kliens megszűnt; 2026-os kiadás nincs.
 license: MIT

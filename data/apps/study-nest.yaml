@@ -5,9 +5,9 @@ commit: "2b0713a564f5fc4372b2ab0baacfc9e1d25b1814"
 name: study_nest
 kind: app
 family: study-nest
-familyReason: Nem találtunk közös eredetre utaló jelet.
+familyReason: Nincs közös eredetre utaló jel.
 status: unknown
-statusReason: Nem találtunk 2026-os kiadást vagy változásnaplót, és a README sem írja, hogy működik-e.
+statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem írja, hogy működik-e.
 license: null
 lastActive: "2025-12-04"
 login: Webnézetben nyitja meg a Kréta belépő oldalát, és PKCE értékkel váltja tokenre a kapott kódot. A frissítő tokent elteszi, de megújítást nem kér.

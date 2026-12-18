@@ -19,7 +19,7 @@ export default function History() {
         Mi történt a Krétával, az API-jával és a nem hivatalos alkalmazásokkal, időrendben, a legrégebbitől.
         Az összeállítás nyilvános forrásokból készült: sajtócikkekből, egy hatósági határozatból és a projektek
         saját oldalaiból. Hiányozhat belőle esemény, és ahol a források eltérnek vagy valami nem derült ki, azt
-        megjegyzés jelzi.{readDay && ` A forrásokat ${huOnDay(readDay)} olvastuk.`}
+        megjegyzés jelzi.{readDay && ` Az összeállítás ${huOnDay(readDay)} készült.`}
       </p>
       <HistoryList items={items} readDay={readDay} />
     </div>

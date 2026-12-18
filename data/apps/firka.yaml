@@ -7,7 +7,7 @@ kind: app
 family: filc-firka
 familyReason: Ugyanaz a szervezet (QwIT-Development) készítette, mint a Firka - reFilc legacy alkalmazást és a firka-extension bővítményt; a Tinta Napló, a Grafit és a KRETÉN Desktop a leírása szerint innen ismeri a címeket.
 status: unknown
-statusReason: A tároló egy tükör; a README sem írja, hogy működik-e, és 2026-os kiadást vagy változásnaplót nem találtunk benne.
+statusReason: A tároló egy tükör; a README sem írja, hogy működik-e, és 2026-os kiadás vagy változásnapló nincs benne.
 license: CC-BY-NC-SA-4.0
 lastActive: "2026-12-13"
 login: Webnézetben nyitja meg a Kréta belépő oldalát, és PKCE értékkel váltja tokenre a kapott kódot. A tokent a frissítő tokennel újítja meg.

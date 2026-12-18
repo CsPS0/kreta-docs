@@ -15,12 +15,12 @@ export default function LeftOut() {
       <h1 className="text-h1">Kimaradt címek</h1>
       <div className="max-w-[62ch] space-y-3 pt-3">
         <p>
-          A végpontok listája úgy készült, hogy a nyilvános projektek kódjából és a leírásokból kigyűjtöttünk minden
-          Kréta-címnek látszó szöveget, majd egyenként megnéztük, mire való. Ezekről a címekről kiderült, hogy nem
+          A végpontok listája a nyilvános projektek kódjában és a leírásokban talált minden Kréta-címnek látszó
+          szövegből készült, egyenként átnézve. Ezekről a címekről kiderült, hogy nem
           végpontok: van köztük kép, egy másik cím eleje és olyan is, amelyet csak egy megjegyzés említ.
         </p>
         <p>
-          Azért soroljuk fel őket, hogy ha valahol rájuk találsz, ne keresd hiába a listában, és lásd, hogy nem
+          Azért szerepelnek itt, hogy ha valahol rájuk találsz, ne keresd hiába a listában, és lásd, hogy nem
           véletlenül hiányoznak. A listában maradt címek a <Link href="/vegpontok">Végpontok</Link> oldalon vannak, a
           felhasznált projektek és leírások a <Link href="/forrasok">Források</Link> oldalon.
         </p>

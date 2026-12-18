@@ -5,7 +5,7 @@ commit: "5004a380f88a0076e494aed394e868b49e1d1708"
 name: Kreta Home Assistant
 kind: tool
 family: kreta-homeassistant
-familyReason: Nem találtunk közös eredetre utaló jelet.
+familyReason: Nincs közös eredetre utaló jel.
 status: working
 statusReason: A 2026.09.16.4 kiadás 2026-09-16-án jelent meg.
 license: MIT

@@ -5,7 +5,7 @@ commit: "e5ec416eb5ac13a28fe6ffda7f9b53c6587f489d"
 name: kreta-tui
 kind: app
 family: kreta-tui
-familyReason: A README csak előzményként említi a reFilc/Firka tárolót és az ekreta-docs-v3 dokumentációt; ez nem elég a közös családhoz, más kapcsolatot nem találtunk.
+familyReason: A README csak előzményként említi a reFilc/Firka tárolót és az ekreta-docs-v3 dokumentációt; ez nem elég a közös családhoz, más kapcsolat nem ismert.
 status: working
 statusReason: A v0.2.1 kiadás 2026-12-07-én jelent meg.
 license: MIT

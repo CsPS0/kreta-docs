@@ -7,7 +7,7 @@ kind: library
 family: hun0r
 familyReason: Ugyanaz a készítő (hun0r) és ugyanaz a PyPI-csomagnév, mint az e-kreta-hun0r-2.0 esetében.
 status: unknown
-statusReason: Nem találtunk 2026-os kiadást vagy változásnaplót, és a README sem írja, hogy működik-e.
+statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem írja, hogy működik-e.
 license: MIT
 lastActive: "2024-10-12"
 login: A hívó által megadott névvel és jelszóval megy végig a Kréta belépő oldalán, PKCE értékkel. A megújításra és a visszavonásra külön függvény szolgál.

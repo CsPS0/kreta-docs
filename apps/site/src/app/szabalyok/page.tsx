@@ -39,7 +39,7 @@ const SECTIONS: Section[] = [
       <>
         <h3>Az időpontok UTC szerint jönnek</h3>
         <p>
-          Váltsd át őket helyi időre, mielőtt megjeleníted vagy napokra bontod. Ami nálunk éjfélkor kezdődik, az UTC
+          Váltsd át őket helyi időre, mielőtt megjeleníted vagy napokra bontod. Ami magyar idő szerint éjfélkor kezdődik, az UTC
           szerint még az előző nap, ezért átváltás nélkül rossz naphoz kerülhet.
         </p>
         <h3>Lehet olyan paraméter, amely nélkül hiba jön</h3>

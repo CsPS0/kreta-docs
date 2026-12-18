@@ -6,7 +6,7 @@ Nem hivatalos oldal. Nincs kapcsolatban a KRÉTA üzemeltetőivel. Az oldal nem 
 
 ## Honnan származnak az adatok
 
-A hívásoknál odaírjuk, melyik nyílt forrású program melyik fájljának melyik sorában látszik a cím (rögzített commit mellett), a leírásoknál pedig azt a dokumentációt, amelyik írja. Az összefoglalókat és a magyarázatokat mi írtuk, nem idézetek. Ahol a módszer, a paraméterek vagy a válasz nem ismert, ott az oldal ezt `Nem ismert` felirattal jelzi, és nem találgat. A megbízhatóság a függetlenül dolgozó forráscsaládok számából jön, nem becslésből.
+A hívásoknál ott áll, melyik nyílt forrású program melyik fájljának melyik sorában látszik a cím (rögzített commit mellett), a leírásoknál pedig azt a dokumentációt, amelyik írja. Az összefoglalók és a magyarázatok saját fogalmazásúak, nem idézetek. Ahol a módszer, a paraméterek vagy a válasz nem ismert, ott az oldal ezt `Nem ismert` felirattal jelzi, és nem találgat. A megbízhatóság a függetlenül dolgozó forráscsaládok számából jön, nem becslésből.
 
 ## Futtatás
 
@@ -28,7 +28,7 @@ bun run check --complete   # a teljesség ellenőrzése is
 
 A gyakorlószerver indításához csak `bun` szükséges (opcionálisan `--port <szám>` kapcsolóval). Az `examples/` alatti példakliensek tesztjei a JS/Bun mellett automatikusan lefutnak `dart` (Dart SDK, `pubspec.yaml` függőséggel), `python` vagy `python3` (Python 3 szabványkönyvtár) és `dotnet` (.NET 10 SDK) parancsok megléte esetén.
 
-A letöltött tárolók a `.cache` mappába kerülnek (nincs a gitben), és csak olvassuk őket: semmit nem telepítünk, építünk vagy futtatunk belőlük.
+A letöltött tárolók a `.cache` mappába kerülnek (nincs a gitben), és csak olvasásra kellenek: semmi nem települ, épül vagy fut belőlük.
 
 ```
 bun run collect fetch --only <tároló>    # egy tároló letöltése a rögzített commitra
@@ -69,7 +69,7 @@ A `data/` mappában, YAML fájlokban:
 - `data/manual.yaml`, `data/corrections.yaml`: kézzel javított vagy kihagyott címek az importhoz
 - `data/left-out.yaml`: ami nem végpont, indoklással
 - `data/checked-calls.yaml`: kézzel ellenőrzött hívások, amelyeket a `collect evidence` nem ismer fel
-- `data/excluded-sources.yaml`: fájlok, amelyekre nem hivatkozunk
+- `data/excluded-sources.yaml`: fájlok, amelyekre az oldal nem hivatkozik
 - `data/practice/`: a gyakorlószerver kitalált fiókjai, személyei, naptára és helyzetleírásai
 
 Az oldal ebből épül, az `apps/site` mappában; a gyakorlószerver a `packages/server` csomagban él.
@@ -80,8 +80,4 @@ Ha valami téves vagy hiányzik, nyiss hibajegyet a tároló hibajegykezelőjéb
 
 ## Licenc
 
-Az oldal kódja és szövege MIT licenc alatt áll (`LICENSE`). A vizsgált tárolók saját licencükkel rendelkeznek: belőlük csak tényeket (cím, módszer, fájl és sor) veszünk át, kódot és szöveget nem másolunk. A forrásoknak a licencét az `apps` és a `sources` adatfájlok tartalmazzák.
-
-## Kapcsolódó
-
-A [Pala](https://github.com/CsPS0/pala) ugyanattól a szerzőtől van.
+Az oldal kódja és szövege MIT licenc alatt áll (`LICENSE`). A vizsgált tárolók saját licencükkel rendelkeznek: belőlük csak tények (cím, módszer, fájl és sor) kerülnek át, kód és szöveg nem. A forrásoknak a licencét az `apps` és a `sources` adatfájlok tartalmazzák.

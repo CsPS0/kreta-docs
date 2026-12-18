@@ -261,7 +261,7 @@ function sections(): Section[] {
     },
     {
       id: "mas-utak",
-      title: "Más utak, amelyeket a projektekben találtunk",
+      title: "Más utak a projektekben",
       body: (
         <>
           <h3>Saját űrlap</h3>

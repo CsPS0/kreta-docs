@@ -5,7 +5,7 @@ path: /naplo/V3/Igazolas
 address: confirmed
 quirks:
   - Csak a kreta.js ismeri; nincs olyan alkalmazás a gyűjteményben, ami meghívja.
-  - A kreta.js a lekérdezés válaszát egyetlen igazolásként olvassa (`NaploApiV3.ts:144-153`), a címe viszont a többes számú gyűjteményé; hogy a szerver valóban egyetlen elemet ad-e, a kódból nem látszik, a forrást követjük.
+  - A kreta.js a lekérdezés válaszát egyetlen igazolásként olvassa (`NaploApiV3.ts:144-153`), a címe viszont a többes számú gyűjteményé; hogy a szerver valóban egyetlen elemet ad-e, a kódból nem látszik, ezért a leírás a forrást követi.
 reviewed: false
 verified: null
 operations:

@@ -44,7 +44,7 @@ const STATE: Record<Usage["state"], Look> = {
   called: { text: "hívja", mark: <Round className="bg-current" /> },
   "defined-only": { text: "benne van, de nem hívja", mark: <Round /> },
   "docs-only": { text: "csak a leírásában", mark: <Sheet /> },
-  unchecked: { text: "még nem néztük meg", mark: <Round className="border-dashed" /> },
+  unchecked: { text: "még nincs átnézve", mark: <Round className="border-dashed" /> },
 };
 
 const ASSUMED: Look = { text: "feltételezett cím", tone: "font-bold text-ink" };
@@ -59,7 +59,7 @@ const APP_KIND: Record<App["kind"], Look> = {
 const STATUS: Record<App["status"], Look> = {
   working: { text: "friss kiadása van" },
   retired: { text: "valószínűleg már nem működik" },
-  unknown: { text: "nem tudjuk, működik-e" },
+  unknown: { text: "nem ismert, működik-e" },
 };
 
 /** A piece of chalk's round end, the two slashes of an address, a phone. */

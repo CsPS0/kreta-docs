@@ -5,7 +5,7 @@ commit: "5a884cdb470c11c4fa0378316022acdcff101ca5"
 name: e-Kréta CLI
 kind: app
 family: e-kreta-cli
-familyReason: A README csak köszönetet mond a boapps dokumentációjáért, ez nem elég a közös családhoz; más kapcsolatot nem találtunk.
+familyReason: A README csak köszönetet mond a boapps dokumentációjáért, ez nem elég a közös családhoz; más kapcsolat nem ismert.
 status: retired
 statusReason: Az összes címe régi v1 (mapi/api/v1, idp/api/v1/token, integration-kretamobile-api/v1 és az intézménylista v1 címe).
 license: MIT

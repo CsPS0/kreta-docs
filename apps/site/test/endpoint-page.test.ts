@@ -51,7 +51,7 @@ describe("operations", () => {
     expect(count(read(html), "Nem ismert.")).toBe(3);
     expect(read(html)).toContain("Ehhez a végponthoz még nem készült leírás.");
     expect(read(html)).toContain("hatása nem ismert");
-    for (const absent of ["Minta, kitalált adatokkal", "Hibák", "Amire figyelni kell", "Források", "A mi olvasatunk", "A válasz mezői"])
+    for (const absent of ["Minta, kitalált adatokkal", "Hibák", "Amire figyelni kell", "Források", "Az oldal olvasata", "A válasz mezői"])
       expect(read(html)).not.toContain(absent);
   });
 
@@ -143,7 +143,7 @@ describe("answer fields", () => {
 describe("why", () => {
   test("our reading is called that", () => {
     const text = textOf(x({ why: { text: "Ebből készül a lista.", origin: "our-reading" } }));
-    expect(text).toContain("A mi olvasatunk");
+    expect(text).toContain("Az oldal olvasata");
     expect(text).not.toContain("A szerző szerint");
   });
 
@@ -155,18 +155,18 @@ describe("why", () => {
 
   test("an app may have a reason of its own", () => {
     const why = { text: "Értesítéshez kell.", origin: "our-reading" } as const;
-    expect(textOf(x({ usage: [usage("ora", "called", { why })] }))).toContain("A mi olvasatunk: Értesítéshez kell.");
+    expect(textOf(x({ usage: [usage("ora", "called", { why })] }))).toContain("Az oldal olvasata: Értesítéshez kell.");
   });
 
   test("an unknown reason is not called a reading of ours", () => {
     const text = textOf(x({ why: { text: "Nem ismert, mire használják.", origin: "our-reading" } }));
     expect(text).toContain("Nem ismert, mire használják.");
-    expect(text).not.toContain("A mi olvasatunk");
+    expect(text).not.toContain("Az oldal olvasata");
   });
 });
 
 describe("apps", () => {
-  const NOBODY = "Egyik átnézett alkalmazás kódjában sem találtuk meg";
+  const NOBODY = "Egyik átnézett alkalmazás kódjában sem szerepel";
 
   test("an endpoint that no code holds says so", () => {
     expect(textOf(x())).toContain(NOBODY);
@@ -179,7 +179,7 @@ describe("apps", () => {
   test("are grouped by state, with counts", () => {
     const html = htmlOf(x({ usage: [usage("ora", "unchecked"), usage("kek", "called", { how: "Listát rajzol.", method: "POST" }), usage("szurke-ora", "defined-only")] }));
     expect(headingsOf(html).filter((h) => /\(\d+\)$/.test(h))).toEqual([
-      "Hívják (1)", "Benne van a kódjukban, de még nem néztük meg, hogyan hívják (1)", "Benne van, de nem hívják (1)",
+      "Hívják (1)", "Benne van a kódjukban, de még nincs átnézve, hogyan hívják (1)", "Benne van, de nem hívják (1)",
     ]);
     expect(read(html)).toMatch(/Kék .*POST .*Listát rajzol\. .*api\.ts:7/);
     expect(html).toContain('href="/alkalmazasok/kek"');
@@ -410,7 +410,7 @@ describe("built pages", () => {
   const { endpoints } = getData();
   const STATES = [
     ["called", "Hívják"],
-    ["unchecked", "Benne van a kódjukban, de még nem néztük meg, hogyan hívják"],
+    ["unchecked", "Benne van a kódjukban, de még nincs átnézve, hogyan hívják"],
     ["defined-only", "Benne van, de nem hívják"],
     ["docs-only", "Csak a leírásukban szerepel"],
   ] as const;

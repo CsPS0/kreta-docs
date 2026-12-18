@@ -5,7 +5,7 @@ commit: "88c2315cfcd07c8dc48bcfc83281d660de77ff01"
 name: KrétaSync
 kind: tool
 family: kretasync
-familyReason: A README egy, a tárolóban nem szereplő kreta.py nevű programra hivatkozik, amelynek eredetét nem ismerjük; ezért önálló család.
+familyReason: A README egy, a tárolóban nem szereplő kreta.py nevű programra hivatkozik, amelynek eredete ismeretlen; ezért önálló család.
 status: unknown
 statusReason: A README szerint a projektet valódi Kréta ellen még nem tesztelték.
 license: null

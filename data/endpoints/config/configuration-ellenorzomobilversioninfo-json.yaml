@@ -4,7 +4,7 @@ host: kretamobile.blob.core.windows.net
 path: /configuration/EllenorzoMobilVersionInfo.json
 address: confirmed
 quirks:
-  - A mezőket az Arisztokréta `MobileVersionInfo` modelljéből ismerjük, amelyet a kódja nem használ; a neve alapján tartozik ide. A fájl mai tartalmát nem láttuk.
+  - A mezők az Arisztokréta `MobileVersionInfo` modelljéből ismertek, amelyet a kódja nem használ; a neve alapján tartozik ide. A fájl mai tartalma nem ismert.
 reviewed: false
 verified: null
 operations:

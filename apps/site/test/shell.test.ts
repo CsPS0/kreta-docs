@@ -198,7 +198,7 @@ describe("history page", () => {
 
   test("says once when the sources were read", () => {
     const days = new Set(history.flatMap((e) => e.sources.map((s) => s.readOn)));
-    expect(textOf(html, "main > div > p").match(/olvastuk/g)).toHaveLength(1);
+    expect(textOf(html, "main > div > p").match(/Az összeállítás \d{4}\./g)).toHaveLength(1);
     if (days.size === 1) expect(textOf(html, "main")).not.toContain("olvasva:");
   });
 

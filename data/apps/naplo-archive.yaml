@@ -7,7 +7,7 @@ kind: app
 family: filc-firka
 familyReason: "Fork: a GitHub adat szerint másik tároló forkja (a reFilc egyik ága); a Filc Napló archivált tárolója."
 status: unknown
-statusReason: A tároló archivált, de ez még nem jelenti azt, hogy az alkalmazás nem működik; 2026-os kiadást vagy változásnaplót nem találtunk.
+statusReason: A tároló archivált, de ez még nem jelenti azt, hogy az alkalmazás nem működik; 2026-os kiadás vagy változásnapló nincs.
 license: BSD-3-Clause
 lastActive: "2023-06-07"
 login: Jelszavas belépés egyszer használatos értékkel. Megújítást a meglévő kód nem hív.

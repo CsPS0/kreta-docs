@@ -83,7 +83,7 @@ const SECTIONS: Section[] = [
       <>
         <p>
           Az ellenőrzés belépés után végighívja a mobil, az e-ügyintézési és a DKT mobil csoport több forrásból
-          ismert olvasó végpontjait, amelyeknek a válaszát leírtuk, és összeveti a valódi választ a leírással. A{" "}
+          ismert olvasó végpontjait, amelyeknek a válasza le van írva, és összeveti a valódi választ a leírással. A{" "}
           <code>--vegpont</code> kapcsolóval egy csak egy forrásból ismert végpontot is hozzávehetsz.
         </p>
         <CodeBlock

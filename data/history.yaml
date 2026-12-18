@@ -34,7 +34,7 @@
     - title: "Eduline: A diákok mára megbarátkoztak a KRÉTA-val (2023. 05. 15.)"
       url: https://eduline.hu/kozoktatas/20230515_KRETA-diakok-szulok-visszajelzesek-alkalmazas-adatvedelem
       readOn: 2026-12-14
-  note: "A források eltérnek: egy 2023-as Eduline-cikk a 2017/2018-as tanévet írja, a Telex 2026-ban 2018 elejét, és 2018. augusztusi miniszteri jóváhagyást említ. A köznevelési törvénybe a Telex szerint csak 2024-ben került be, hogy az állami iskoláknak a miniszter által jóváhagyott rendszert kell használniuk. Hivatalos dokumentumot a kezdőnapról nem találtunk."
+  note: "A források eltérnek: egy 2023-as Eduline-cikk a 2017/2018-as tanévet írja, a Telex 2026-ban 2018 elejét, és 2018. augusztusi miniszteri jóváhagyást említ. A köznevelési törvénybe a Telex szerint csak 2024-ben került be, hogy az állami iskoláknak a miniszter által jóváhagyott rendszert kell használniuk. Hivatalos dokumentum a kezdőnapról nem ismert."
 - date: 2018-09-01
   kind: app
   title: Elindul a Szivacs Napló
@@ -48,7 +48,7 @@
     - title: "Telex: Az állami e-napló üzemeltetője letiltatta a diákok által a rendszerhez fejlesztett appokat (2021. 02. 07.)"
       url: https://telex.hu/belfold/2021/02/07/az-allami-e-naplo-uzemeltetoje-letilttatta-a-diakok-altal-a-rendszerhez-fejlesztett-appokat
       readOn: 2026-12-14
-  note: Nem tudjuk, melyik volt a legelső nem hivatalos kliens. A Telex 2021-ben a Szivacsot az első ismertebbnek nevezte.
+  note: Nem ismert, melyik volt a legelső nem hivatalos kliens. A Telex 2021-ben a Szivacsot az első ismertebbnek nevezte.
 - date: 2018-10-21
   kind: api
   title: Elindul a mobil API közösségi leírása, az e-kreta-api-docs
@@ -116,7 +116,7 @@
     - title: "Telex: Az állami e-napló üzemeltetője letiltatta a diákok által a rendszerhez fejlesztett appokat (2021. 02. 07.)"
       url: https://telex.hu/belfold/2021/02/07/az-allami-e-naplo-uzemeltetoje-letilttatta-a-diakok-altal-a-rendszerhez-fejlesztett-appokat
       readOn: 2026-12-14
-  note: Ez a fejlesztő és a felhasználók beszámolója. A Telex 2021-ben azt írta, hogy az üzemeltető megnehezítette a fejlesztő dolgát, de a lassítást nem említette. Az üzemeltető álláspontját nem találtuk meg, így a lassulás oka nincs bizonyítva.
+  note: Ez a fejlesztő és a felhasználók beszámolója. A Telex 2021-ben azt írta, hogy az üzemeltető megnehezítette a fejlesztő dolgát, de a lassítást nem említette. Az üzemeltető álláspontja nem ismert, így a lassulás oka nincs bizonyítva.
 - date: 2019-12-15
   kind: app
   title: A Szivacs Napló fejlesztője abbahagyja a munkát
@@ -133,7 +133,7 @@
     - title: "Telex: Az állami e-napló üzemeltetője letiltatta a diákok által a rendszerhez fejlesztett appokat (2021. 02. 07.)"
       url: https://telex.hu/belfold/2021/02/07/az-allami-e-naplo-uzemeltetoje-letilttatta-a-diakok-altal-a-rendszerhez-fejlesztett-appokat
       readOn: 2026-12-14
-  note: Az okokat a fejlesztő beszámolójából ismerjük. Az üzemeltető álláspontját nem találtuk meg.
+  note: Az okok a fejlesztő beszámolójából ismertek. Az üzemeltető álláspontja nem ismert.
 - date: 2019-12-24
   kind: app
   title: Elindul a Napló+ és az Arisztokréta
@@ -181,7 +181,7 @@
     - title: "ekreta-docs-v3: commitok"
       url: https://github.com/bczsalba/ekreta-docs-v3/commits/master
       readOn: 2026-12-14
-  note: Ez a leírás dátuma. Azt, hogy a Kréta mikor indította el a v3 API-t, és mikor kapcsolta ki a v1-et, nem találtuk meg.
+  note: Ez a leírás dátuma. Nem ismert, hogy a Kréta mikor indította el a v3 API-t, és mikor kapcsolta ki a v1-et.
 - date: 2020-09-05
   kind: api
   title: A kliensek áttérnek a v3 API-ra
@@ -242,7 +242,7 @@
     - title: "Eduline: A diákok mára megbarátkoztak a KRÉTA-val (2023. 05. 15.)"
       url: https://eduline.hu/kozoktatas/20230515_KRETA-diakok-szulok-visszajelzesek-alkalmazas-adatvedelem
       readOn: 2026-12-14
-  note: A panaszról a sajtó és az érintett fejlesztők beszámolóiból tudunk, az üzemeltető nyilatkozatát nem találtuk meg. A Filc Napló az Eduline szerint a Play áruházon kívül 2023-ban is elérhető volt.
+  note: A panasz a sajtó és az érintett fejlesztők beszámolóiból ismert, az üzemeltető nyilatkozata nem. A Filc Napló az Eduline szerint a Play áruházon kívül 2023-ban is elérhető volt.
 - date: 2021-01-26
   kind: app
   title: Véget ér a Napló+ fejlesztése
@@ -277,7 +277,7 @@
     - title: "ekreta-docs-v3, 9. pull request: Support the new auth system (2021. 09. 24.)"
       url: https://github.com/bczsalba/ekreta-docs-v3/pull/9
       readOn: 2026-12-14
-  note: A dátumok a kliensekből valók. A Kréta-oldali változás napját nem találtuk meg.
+  note: A dátumok a kliensekből valók. A Kréta-oldali változás napja nem ismert.
 - date: 2022-09
   kind: kreta
   title: Adathalász támadás éri a Kréta fejlesztőcégét
@@ -311,7 +311,7 @@
     - title: "ekreta-docs-v3, 14. pull request: Client ID changed (2022. 11. 02.)"
       url: https://github.com/bczsalba/ekreta-docs-v3/pull/14
       readOn: 2026-12-14
-  note: A kliensek a szeptember közepén jelzett adathalász támadás előtt váltottak. A forrásaink nem kötik össze a két eseményt. A Kréta-oldali változás napját nem találtuk meg.
+  note: A kliensek a szeptember közepén jelzett adathalász támadás előtt váltottak. A források nem kötik össze a két eseményt. A Kréta-oldali változás napja nem ismert.
 - date: 2022-09-22
   kind: kreta
   title: A Klebelsberg Központ a külföldi elérés tiltását kéri
@@ -323,7 +323,7 @@
     - title: "Eduline: Szülők és diákok tucatjainak okoz gondot, hogy külföldről nem elérhető a KRÉTA (2025. 10. 06.)"
       url: https://eduline.hu/kozoktatas/20250930_KRETA_nem_mukodik_kulfoldon_gondok
       readOn: 2026-12-14
-  note: Hivatalos forrást arról, hogy a korlátozás ma is él-e, nem találtunk. Az Eduline cikkében olyan szülő is szerepel, aki külföldről gond nélkül be tudott lépni.
+  note: Hivatalos forrás arról, hogy a korlátozás ma is él-e, nem ismert. Az Eduline cikkében olyan szülő is szerepel, aki külföldről gond nélkül be tudott lépni.
 - date: 2022-11-07
   kind: kreta
   title: Nyilvánosságra kerül a támadás
@@ -371,7 +371,7 @@
     - title: Kreta-API a GitHubon
       url: https://github.com/TheBlueLines/Kreta-API
       readOn: 2026-12-14
-  note: Azt, hogy a Kréta mikor vezette be az új intézménylistát, nem találtuk meg.
+  note: Nem ismert, hogy a Kréta mikor vezette be az új intézménylistát.
 - date: 2023-04-20
   kind: kreta
   title: Nevet vált az eKRÉTA Informatikai Zrt.
@@ -422,7 +422,7 @@
     - title: A Filc Napló archívuma a GitHubon
       url: https://github.com/filc/naplo-archive
       readOn: 2026-12-14
-  note: Azt, hogy az eredeti tárolók miért nem érhetők el, nem találtuk meg.
+  note: Nem ismert, hogy az eredeti tárolók miért nem érhetők el.
 - date: 2023-07
   kind: kreta
   title: Minden felhasználó bekapcsolhatja a kétfaktoros belépést
@@ -448,7 +448,7 @@
     - title: "Telex: 110 milliós bírságot kapott a KRÉTA meghekkelt fejlesztője (2024. 02. 21.)"
       url: https://telex.hu/techtud/2024/02/21/kreta-hekkertamadas-feltores-szemelyes-adatok-naih-vizsgalat-eredmeny-adatvedelmi-birsag
       readOn: 2026-12-14
-  note: A Telex szerint a cég bíróságon támadta meg a határozatot. A per eredményét nem találtuk meg.
+  note: A Telex szerint a cég bíróságon támadta meg a határozatot. A per eredménye nem ismert.
 - date: 2024-01-05
   kind: app
   title: Az Arisztokréta fejlesztője lezárja a projektet
@@ -477,7 +477,7 @@
     - title: "Eduline: Kiszivárogtak KRÉTA-s adatok (2024. 04. 25.)"
       url: https://eduline.hu/kozoktatas/20240424_Kiszivarogtak-KRETAs-adatok-akar-a-diakok-lakcimei-bankszamlaszamai-is-kikerulhettek-a-Dark-Webre
       readOn: 2026-12-14
-  note: Az Eduline a Népszavára hivatkozva azt írta, hogy a NAIH vizsgálatot indított. Ennek eredményét nem találtuk meg.
+  note: Az Eduline a Népszavára hivatkozva azt írta, hogy a NAIH vizsgálatot indított. Ennek eredménye nem ismert.
 - date: 2024-08-15
   kind: api
   title: A kliensek böngészős belépésre állnak át
@@ -495,7 +495,7 @@
     - title: "Novy Napló, 43. issue: Új kréta login rendszer (2024. 09. 01.)"
       url: https://github.com/NovySoft/novyNaplo/issues/43
       readOn: 2026-12-14
-  note: A dátumok a kliensekből valók. A Kréta-oldali váltás napját nem találtuk meg.
+  note: A dátumok a kliensekből valók. A Kréta-oldali váltás napja nem ismert.
 - date: 2025-02-20
   kind: app
   title: A reFilc kódja Firka néven folytatódik
@@ -537,7 +537,7 @@
     - title: "Tinta commit: fix: login with captcha (2026. 10. 26.)"
       url: https://github.com/Pacuka/tinta/commit/c283a92b705201a2929042df9632c1cdb47a7ddd
       readOn: 2026-12-14
-  note: Azt, hogy a Kréta mikor vezette be a captchát, nem találtuk meg; lehet, hogy jóval korábban.
+  note: Nem ismert, hogy a Kréta mikor vezette be a captchát; lehet, hogy jóval korábban.
 - date: 2025-09-08
   kind: app
   title: Az új Firka alkalmazás kódja felkerül a GitHubra
@@ -578,7 +578,6 @@
     - title: "Pala commit: átnevezés (2026. 08. 24.)"
       url: https://github.com/CsPS0/pala/commit/8596be0d3f73ca043443d0987ddb7d41a165db6a
       readOn: 2026-12-14
-  note: A Pala ennek az oldalnak a készítőjétől származik.
 - date: 2026-10-26
   kind: app
   title: Megjelenik a Tinta, a Folio továbbfejlesztése
@@ -603,4 +602,4 @@
     - title: "Kreta-API commit: IDP login on OAuth 2.0 Authorization Code + PKCE (2026. 12. 02.)"
       url: https://github.com/TheBlueLines/Kreta-API/commit/55b12e4ed2ba71017f8d30811ba0e269ac7aaa45
       readOn: 2026-12-14
-  note: Azt, hogy a jelszavas tokenkérés pontosan mikor szűnt meg, nem találtuk meg.
+  note: Nem ismert, hogy a jelszavas tokenkérés pontosan mikor szűnt meg.
