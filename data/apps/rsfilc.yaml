@@ -1,6 +1,7 @@
 slug: rsfilc
 repo: jark/rsfilc
 url: https://codeberg.org/jark/rsfilc
+website: https://crates.io/crates/rsfilc
 commit: "c4b9d1604c102898b312124b55534f5655592eb6"
 name: RozsdásFilc
 kind: app

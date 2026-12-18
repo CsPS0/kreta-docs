@@ -55,6 +55,20 @@ export default function Home() {
           Hogyan változott a Kréta, az API és az alkalmazások köre az évek során:{" "}
           <Link href="/tortenet" prefetch={false} className="-my-2.5 inline-block py-2.5 font-bold">Történet</Link>
         </p>
+        <h2 className="mt-section">Más leírások</h2>
+        <p className="mt-3 max-w-[68ch]">
+          Ez nem az egyetlen leírás a Kréta API-ról. Az alábbiak is elérhetők, és mind forrásai ennek az oldalnak; hogy
+          melyik mit fed le, a <Link href="/forrasok#leirasok" prefetch={false}>Források</Link> oldalon olvasható.
+        </p>
+        <ul className="mt-3">
+          {data.sources.map((s) => (
+            <li key={s.slug} className="border-t border-line py-2.5">
+              <a href={s.url} rel="noreferrer">{s.name}</a>
+              {s.era === "v1" && <span className="text-soft"> (a régi, v1-es API)</span>}
+              {s.slug === "tudasbazis" && <span className="text-soft"> (a Kréta hivatalos tudásbázisa)</span>}
+            </li>
+          ))}
+        </ul>
       </section>
     </>
   );

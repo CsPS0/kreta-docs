@@ -127,6 +127,12 @@ describe("home page", () => {
     }
   });
 
+  test("points to every other description, with its address", () => {
+    const hrefs = tagsOf(html).filter((t) => t.name === "a").map((t) => t.attributes.href);
+    expect(main).toContain("Ez nem az egyetlen leírás a Kréta API-ról.");
+    for (const s of getData().sources) expect({ s: s.slug, linked: hrefs.includes(s.url) }).toEqual({ s: s.slug, linked: true });
+  });
+
   test("takes the address of the grades apart", () => {
     expect(textOf(builtPage("/"), "main dl")).toContain("/ellenorzo/v3/sajat");
     expect(textOf(builtPage("/"), "main dl")).toContain("/Ertekelesek");

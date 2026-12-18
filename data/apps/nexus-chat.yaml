@@ -1,6 +1,7 @@
 slug: nexus-chat
 repo: qyopyy/nexus-chat
 url: https://github.com/qyopyy/nexus-chat
+website: https://nexus-chat-plum.vercel.app
 commit: "b865f2a88dd28c7cdd3cd47f955f28aaa495c6d8"
 name: Nexus
 kind: app

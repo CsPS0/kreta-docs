@@ -1,6 +1,7 @@
 slug: kretasync
 repo: sarkozilenard/kretasync
 url: https://github.com/sarkozilenard/kretasync
+website: https://kretasync.vercel.app
 commit: "88c2315cfcd07c8dc48bcfc83281d660de77ff01"
 name: KrétaSync
 kind: tool

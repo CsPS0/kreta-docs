@@ -40,6 +40,14 @@ export function AppPage({ ds, app }: { ds: Dataset; app: App }) {
           <strong>{wordsOf({ kind: "status", value: app.status })}</strong>: {app.statusReason}
         </Fact>
         <Fact name="Licenc">{licenseName(app.license)}</Fact>
+        <Fact name="Tároló">
+          <a href={app.url} rel="noreferrer">{app.url.replace(/^https:\/\//, "")}</a>
+        </Fact>
+        {app.website !== undefined && (
+          <Fact name="Weboldal">
+            <a href={app.website} rel="noreferrer">{app.website.replace(/^https:\/\//, "").replace(/\/$/, "")}</a>
+          </Fact>
+        )}
         <Fact name="Olvasott változat">
           <a href={repoLink(app)} rel="noreferrer">
             {app.repo} (<span className="font-mono">{app.commit.slice(0, 7)}</span>)

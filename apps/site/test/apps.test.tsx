@@ -156,6 +156,15 @@ describe("the page of an app", () => {
     expect(hrefsOf(page("ora"))).toContain("https://github.com/a/ora/tree/0123456789abcdef");
   });
 
+  test("links the repository as it is now, and a website only when the project has one", () => {
+    const ora = ds.apps.find((a) => a.slug === "ora")!;
+    expect(hrefsOf(page("ora"))).toContain(ora.url);
+    expect(textOf(page("ora"))).not.toContain("Weboldal");
+    const html = renderToStaticMarkup(<AppPage ds={ds} app={{ ...ora, website: "https://ora.example/" }} />);
+    expect(hrefsOf(html)).toContain("https://ora.example/");
+    expect(textOf(html)).toContain("|Weboldal|ora.example|");
+  });
+
   test("says how it signs in only when that is known", () => {
     expect(headingsOf(page("ora"), 2)).toEqual(["Bejelentkezés", "Rokon projektek", "Történet", "Végpontok"]);
     expect(page("ora")).toContain("Webnézetben lép be.");

@@ -79,6 +79,8 @@ export const AppSchema = obj({
   slug: z.string(),
   repo: z.string(),
   url: HttpsUrlSchema,
+  /** The project's own page or package page, as its repository names it; left out when that page is gone. */
+  website: HttpsUrlSchema.optional(),
   commit: z.string(),
   name: z.string(),
   kind: z.enum(["app", "library", "tool", "docs"]),
