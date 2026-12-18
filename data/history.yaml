@@ -49,6 +49,15 @@
       url: https://telex.hu/belfold/2021/02/07/az-allami-e-naplo-uzemeltetoje-letilttatta-a-diakok-altal-a-rendszerhez-fejlesztett-appokat
       readOn: 2026-12-14
   note: Nem ismert, melyik volt a legelső nem hivatalos kliens. A Telex 2021-ben a Szivacsot az első ismertebbnek nevezte.
+- date: 2018-09-24
+  kind: kreta
+  title: Több mint 310 ezren töltik le a szülői alkalmazást
+  text: Az Origo szerint a 2016/2017-es tanévben 1584 iskola élt azzal a lehetőséggel, hogy kipróbálja a Kréta e-napló modulját. A cikk megjelenéséig a szülői alkalmazást több mint 310 ezren töltötték le, és 2018 szeptemberének első hetében naponta több mint 300 ezer belépés volt a rendszerbe.
+  sources:
+    - title: "Origo: Sikeres az iskolák digitális átállása (2018. 09. 24.)"
+      url: https://www.origo.hu/techbazis/2018/09/klebelsberg-kreta-bevezetes
+      readOn: 2026-12-18
+  note: A cikk nem nevezi meg, honnan származnak a számok.
 - date: 2018-10-21
   kind: api
   title: Elindul a mobil API közösségi leírása, az e-kreta-api-docs
@@ -466,6 +475,15 @@
       url: https://telex.hu/belfold/2021/02/07/az-allami-e-naplo-uzemeltetoje-letilttatta-a-diakok-altal-a-rendszerhez-fejlesztett-appokat
       readOn: 2026-12-14
   note: Ez a fejlesztő beszámolója, aki azt is írja, hogy a lezárás körülményeit később foglalta össze.
+- date: 2024-02-21
+  kind: kreta
+  title: A cég szerint 1,5 millió diák adata van a Krétában
+  text: A Telex a NAIH határozatáról írva azt közölte, hogy a cég szerint az éles rendszerben körülbelül 225 ezer alkalmazott, 1,5 millió diák és 1,87 millió gondviselő adata található.
+  sources:
+    - title: "Telex: 110 milliós bírságot kapott a KRÉTA meghekkelt fejlesztője (2024. 02. 21.)"
+      url: https://telex.hu/techtud/2024/02/21/kreta-hekkertamadas-feltores-szemelyes-adatok-naih-vizsgalat-eredmeny-adatvedelmi-birsag
+      readOn: 2026-12-18
+  note: A számok a cég saját közlései, független forrás nem erősíti meg őket. Azt mutatják, hány ember adata van a rendszerben, nem azt, hányan használják.
 - date: 2024-04
   kind: kreta
   title: Jelszócserére kérik az érintett felhasználókat
@@ -496,6 +514,15 @@
       url: https://github.com/NovySoft/novyNaplo/issues/43
       readOn: 2026-12-14
   note: A dátumok a kliensekből valók. A Kréta-oldali váltás napja nem ismert.
+- date: 2025-02
+  kind: kreta
+  title: Három évre több mint 21 milliárd forint a Kréta terméktámogatására
+  text: Az Mfor szerint a Kréta terméktámogatásáról szóló szerződés 2025. február 1. és 2028. január 31. között kicsit több mint 21,25 milliárd forintról szól, ez évente több mint 7 milliárd forint. Az előző, 2023-ban kötött és 2025. január 31-ig tartó szerződés a Közbeszerzési Adatbázis szerint nettó 3,7 milliárd forintos volt.
+  sources:
+    - title: "Mfor: Kormányváltás után is nyert a Kréta-rendszer cége (2026. 06. 16.)"
+      url: https://mfor.hu/cikkek/oktatas/kormanyvaltas-utan-is-nyert-a-kreta-rendszer-cege.html
+      readOn: 2026-12-18
+  note: Az Mfor nem nevezi meg, honnan ismeri az új szerződés összegét.
 - date: 2025-02-20
   kind: app
   title: A reFilc kódja Firka néven folytatódik
@@ -578,6 +605,23 @@
     - title: "Pala commit: átnevezés (2026. 08. 24.)"
       url: https://github.com/CsPS0/pala/commit/8596be0d3f73ca043443d0987ddb7d41a165db6a
       readOn: 2026-12-14
+- date: 2026-05
+  kind: kreta
+  title: A Klebelsberg Központ 475 millió forintért rendeli meg a Kréta EDM-modulját
+  text: Az Mfor szerint a Klebelsberg Központ hirdetmény nélküli eljárásban kért ajánlatot a Kréta EDM-moduljára, amely a Digitális Kollaborációs Térben az elektronikus diagnosztikus mérést és értékelést szolgálja. Egyetlen ajánlat érkezett, a Kréta fejlesztőjéé (Educational Development Informatikai Zrt.). A döntés április 22-én született, a szerződést május 8-án írták alá.
+  sources:
+    - title: "Mfor: Kormányváltás után is nyert a Kréta-rendszer cége (2026. 06. 16.)"
+      url: https://mfor.hu/cikkek/oktatas/kormanyvaltas-utan-is-nyert-a-kreta-rendszer-cege.html
+      readOn: 2026-12-18
+- date: 2026-07-19
+  kind: kreta
+  title: A minisztérium feljelentést tesz a Kréta, a Neptun és a Poszeidon beszerzései miatt
+  text: A Kontroll szerint a tudományos és technológiai minisztérium vizsgálata azt találta, hogy 2019 és 2026 között a három rendszerre több mint 100 milliárd forint értékben kötöttek szerződéseket, sokszor valódi verseny nélkül. A tárca ezért ismeretlen tettes ellen feljelentést tesz.
+  sources:
+    - title: "Kontroll: Feljelentés készül a KRÉTA, a Neptun és a Poszeidon beszerzései miatt (2026. 07. 19.)"
+      url: https://kontroll.hu/cikk/belfold/2026/07/19/feljelentes-keszuel-a-kreta-a-neptun-es-a-poseidon-beszerzesei-miatt
+      readOn: 2026-12-18
+  note: A 100 milliárd forint a három rendszer együttes összege, nem csak a Krétáé. A cikk nem írja, hogy a feljelentést már be is adták.
 - date: 2026-10-26
   kind: app
   title: Megjelenik a Tinta, a Folio továbbfejlesztése

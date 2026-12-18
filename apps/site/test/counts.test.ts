@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import type { App, Dataset, Endpoint, Group, Source } from "@kreta-docs/schema";
-import { completeness, groupCounts, newestUse, siteCounts } from "@/lib/counts";
+import { completeness, groupCounts, newestUse, siteCounts, yearly } from "@/lib/counts";
 
 const endpoint = (group: Group, ...apps: string[]): Endpoint => ({
   id: `${group}/x`, group, host: "school", path: "/x", address: "confirmed", quirks: [], reviewed: false,
@@ -18,6 +18,18 @@ const ds: Dataset = {
   endpoints: [endpoint("web", "a"), endpoint("mobile", "a", "b"), { ...endpoint("web"), sources: ["s"] }, { ...endpoint("web", "a", "a"), sources: ["s"] }],
   apps: [app("a"), app("b"), app("never-used")], sources: [source("s"), source("never-cited")], fields: [], leftOut: [], excluded: [], manualFiles: [],
 };
+
+test("yearly fills every year between the first and the last, projects by their read version", () => {
+  const event = (date: string, kind: "kreta" | "api" | "app") => ({ date, kind, title: "", text: "", sources: [] });
+  const apps = [{ ...app("a"), lastActive: "2020-01-05", status: "working" as const }, { ...app("b"), lastActive: "2022-05-05" }, app("no-date")];
+  expect(yearly({ ...ds, apps, history: [event("2019", "kreta"), event("2022-03", "api"), event("2022-04-01", "api")] })).toEqual([
+    { year: "2019", projects: 0, working: 0, kreta: 1, api: 0, app: 0 },
+    { year: "2020", projects: 1, working: 1, kreta: 0, api: 0, app: 0 },
+    { year: "2021", projects: 0, working: 0, kreta: 0, api: 0, app: 0 },
+    { year: "2022", projects: 1, working: 0, kreta: 0, api: 2, app: 0 },
+  ]);
+  expect(yearly({ ...ds, apps: [app("no-date")], history: [] })).toEqual([]);
+});
 
 test("every project counts, a description only when an endpoint comes from it", () =>
   expect(siteCounts(ds)).toEqual({ endpoints: 4, projects: 3, sources: 1 }));

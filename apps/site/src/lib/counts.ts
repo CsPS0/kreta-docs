@@ -24,6 +24,26 @@ export function completeness(ds: Dataset): Completeness[] {
   });
 }
 
+export type Year = { year: string; projects: number; working: number; kreta: number; api: number; app: number };
+
+/**
+ * Every year from the first to the last that has anything: the projects whose read version is from that year (and how
+ * many of them work today), and the history entries of each kind.
+ */
+export function yearly(ds: Dataset): Year[] {
+  const history = ds.history ?? [];
+  const known = [...ds.apps.map((a) => a.lastActive), ...history.map((h) => h.date)].map((d) => Number(d.slice(0, 4))).filter((y) => y > 0);
+  if (known.length === 0) return [];
+  const rows: Year[] = [];
+  for (let y = Math.min(...known); y <= Math.max(...known); y++) {
+    const year = String(y);
+    const apps = ds.apps.filter((a) => a.lastActive.startsWith(year));
+    const kind = (k: string) => history.filter((h) => h.date.startsWith(year) && h.kind === k).length;
+    rows.push({ year, projects: apps.length, working: apps.filter((a) => a.status === "working").length, kreta: kind("kreta"), api: kind("api"), app: kind("app") });
+  }
+  return rows;
+}
+
 /** The newest code that uses the endpoint: the read version's date and the project, if any project uses it. */
 export function newestUse(endpoint: Dataset["endpoints"][number], ds: Dataset): { date: string; name: string } | undefined {
   const using = new Set(endpoint.usage.map((u) => u.app));

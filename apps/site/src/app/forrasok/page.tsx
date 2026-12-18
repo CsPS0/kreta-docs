@@ -4,9 +4,10 @@ import Link from "next/link";
 import { AppLinkList, AppLinks } from "@/components/AppLinks";
 import { Label } from "@/components/Label";
 import { type Section, TextPage } from "@/components/TextPage";
-import { completeness } from "@/lib/counts";
+import { completeness, yearly } from "@/lib/counts";
 import { getData } from "@/lib/data";
 import { huDate } from "@/lib/dates";
+import { yearAnchor } from "@/lib/history";
 import { GROUPS } from "@/lib/groups";
 import { licenseName } from "@/lib/license";
 import { repoLink } from "@/lib/repo-link";
@@ -121,6 +122,48 @@ function sections(): Section[] {
                     <td className={`${CELL} text-right`}>{c.described}</td>
                     <td className={`${CELL} text-right`}>{c.sampled}</td>
                     <td className={`${CELL} text-right`}>{c.errors}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      ),
+    },
+    {
+      id: "evenkent",
+      title: "Évről évre",
+      body: (
+        <>
+          <p>
+            A projekteket az olvasott változat kelte szerint számolja a táblázat: egy projekt abban az évben szerepel,
+            amikor a kódja utoljára változott, és a mellette álló szám azt mutatja, ebből hány működik ma. Azt nem
+            mutatja, mikor indult egy projekt, vagy mikor hívott egy végpontot; ilyen adat nincs az oldalon. Az utolsó
+            három oszlop a <Link href="/tortenet" prefetch={false}>Történet</Link> bejegyzéseit számolja témánként.
+          </p>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full min-w-[30rem] max-w-[46rem] text-left tabular-nums">
+              <thead>
+                <tr className="border-b border-line">
+                  <th scope="col" className="py-2 pr-4">Év</th>
+                  <th scope="col" className="py-2 pr-4 text-right">Projekt</th>
+                  <th scope="col" className="py-2 pr-4 text-right">Működik</th>
+                  <th scope="col" className="py-2 pr-4 text-right">Kréta</th>
+                  <th scope="col" className="py-2 pr-4 text-right">API</th>
+                  <th scope="col" className="py-2 text-right">Alkalmazás</th>
+                </tr>
+              </thead>
+              <tbody>
+                {yearly(getData()).map((y) => (
+                  <tr key={y.year} className="border-b border-line">
+                    <td className={CELL}>
+                      {y.kreta + y.api + y.app > 0 ? <Link href={`/tortenet#${yearAnchor(y.year)}`} prefetch={false}>{y.year}</Link> : y.year}
+                    </td>
+                    <td className={`${CELL} text-right`}>{y.projects}</td>
+                    <td className={`${CELL} text-right`}>{y.working}</td>
+                    <td className={`${CELL} text-right`}>{y.kreta}</td>
+                    <td className={`${CELL} text-right`}>{y.api}</td>
+                    <td className={`${CELL} text-right`}>{y.app}</td>
                   </tr>
                 ))}
               </tbody>
