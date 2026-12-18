@@ -28,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <Header pages={PAGES} />
         <main id="main" tabIndex={-1} className="grow outline-none">{children}</main>
-        <Footer pages={PAGES} />
+        <Footer />
       </body>
     </html>
   );
