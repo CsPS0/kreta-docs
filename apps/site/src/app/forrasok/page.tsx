@@ -4,8 +4,10 @@ import Link from "next/link";
 import { AppLinkList, AppLinks } from "@/components/AppLinks";
 import { Label } from "@/components/Label";
 import { type Section, TextPage } from "@/components/TextPage";
+import { completeness } from "@/lib/counts";
 import { getData } from "@/lib/data";
 import { huDate } from "@/lib/dates";
+import { GROUPS } from "@/lib/groups";
 import { licenseName } from "@/lib/license";
 import { repoLink } from "@/lib/repo-link";
 
@@ -49,6 +51,8 @@ function sections(): Section[] {
           <p>
             Minden végpont mellett egy címke áll. Azt mutatja, hány egymástól független helyen szerepel a cím.
             Azt, hogy ma is működik-e, csak az ellenőrzött címke jelenti.
+            {labels.every((l) => l !== "verified") &&
+              " Valódi fiókkal eddig egyetlen végpontot sem próbáltak ki, ezért most minden címke a forrásokat számolja, nem a működést."}
           </p>
           <dl className="mt-4 border-t border-line">
             {LABELS.map(({ value, meaning }) => (
@@ -60,6 +64,43 @@ function sections(): Section[] {
               </div>
             ))}
           </dl>
+        </>
+      ),
+    },
+    {
+      id: "teljesseg",
+      title: "Mennyire teljes a leírás",
+      body: (
+        <>
+          <p>
+            Csoportonként: hány végpontnak van leírása, ismert válasza (mintával vagy mezőlistával), és hány végpontnál
+            ismert a csak rá jellemző hiba. A minden végponton előforduló hibák a{" "}
+            <Link href="/bejelentkezes#elutasitas" prefetch={false}>Bejelentkezés</Link> oldalon vannak.
+          </p>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full min-w-[30rem] max-w-[46rem] text-left tabular-nums">
+              <thead>
+                <tr className="border-b border-line">
+                  <th scope="col" className="py-2 pr-4">Csoport</th>
+                  <th scope="col" className="py-2 pr-4 text-right">Végpont</th>
+                  <th scope="col" className="py-2 pr-4 text-right">Leírás</th>
+                  <th scope="col" className="py-2 pr-4 text-right">Válasz</th>
+                  <th scope="col" className="py-2 text-right">Saját hiba</th>
+                </tr>
+              </thead>
+              <tbody>
+                {completeness(getData()).map((c) => (
+                  <tr key={c.group} className="border-b border-line">
+                    <td className={CELL}><Link href={`/vegpontok?csoport=${c.group}`} prefetch={false}>{GROUPS[c.group].name}</Link></td>
+                    <td className={`${CELL} text-right`}>{c.total}</td>
+                    <td className={`${CELL} text-right`}>{c.described}</td>
+                    <td className={`${CELL} text-right`}>{c.sampled}</td>
+                    <td className={`${CELL} text-right`}>{c.errors}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </>
       ),
     },
@@ -95,7 +136,10 @@ function sections(): Section[] {
       title: `Leírások (${sources.length})`,
       body: (
         <>
-          <p>Ezeket mások írták. Hivatalos csak a KRÉTA Tudásbázis.</p>
+          <p>
+            Ezeket mások írták. Hivatalos csak a KRÉTA Tudásbázis. A kezdőlap azt a{" "}
+            {new Set(endpoints.flatMap((e) => e.sources)).size} leírást számolja, amelyből végpont származik.
+          </p>
           <dl className="mt-4 border-t border-line">
             {sources.map((s) => (
               <div key={s.slug} className="border-b border-line py-3">

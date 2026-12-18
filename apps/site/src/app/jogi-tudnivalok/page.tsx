@@ -17,6 +17,10 @@ export default function Legal() {
           Informatikai Zrt.-vel (korábban eKRÉTA Informatikai Zrt.), sem az iskolákkal vagy a fenntartóikkal. A KRÉTA
           név a jogosultjáé; az oldal csak a rendszer megnevezésére használja.
         </p>
+        <p>
+          Az oldalt magánszemély tartja fenn, aki nem nevezi meg magát. Elérni a nyilvános hibajegyeken át lehet,
+          ezért abba ne írj személyes adatot.
+        </p>
 
         <h2 className="pt-6">Mennyire lehet rá hagyatkozni</h2>
         <p>
@@ -26,7 +30,7 @@ export default function Legal() {
         </p>
         <p>
           A Kréta használatára a saját feltételei vonatkoznak. Csak a saját fiókodat és a saját adataidat használd, és
-          a <Link href="/szabalyok" prefetch={false}>Szabályok</Link> oldalon leírtakat tartsd be.
+          az <Link href="/szabalyok" prefetch={false}>Útmutató</Link> oldalon leírtakat tartsd be.
         </p>
 
         <h2 className="pt-6">Licenc</h2>

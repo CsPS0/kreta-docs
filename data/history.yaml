@@ -1,7 +1,7 @@
 - date: "2015"
   kind: kreta
   title: Az Educatio kiírja az új állami e-napló beszerzését
-  text: Az Index szerint az Educatio 2015 nyarán írt ki közbeszerzést az új rendszerre, és egyetlen céget, az SDA Informatika Zrt.-t hívta meg. Az Index és a KLIK is azzal magyarázta a választást, hogy a cég Neptun nevű rendszerének licence már az államé volt. A Kréta fejlesztése a Telex szerint nettó 728 millió forintba került.
+  text: Az Index szerint az Educatio 2015 nyarán írt ki közbeszerzést az új rendszerre, és egyetlen céget, az SDA Informatika Zrt.-t hívta meg. Az Index és a KLIK (Klebelsberg Intézményfenntartó Központ, az állami iskolák fenntartója) is azzal magyarázta a választást, hogy a cég Neptun nevű rendszerének licence már az államé volt. A Kréta fejlesztése a Telex szerint nettó 728 millió forintba került.
   sources:
     - title: "Index: Minden iskolába jut KRÉTA, csak kérni kell (2016. 09. 16.)"
       url: https://index.hu/tech/2016/09/16/e-naplo_kreta_kozoktatas_klik_sda_neptun
@@ -12,7 +12,7 @@
 - date: 2016-09
   kind: kreta
   title: A Kréta elindul a KLIK iskoláiban
-  text: A 2016/2017-es tanévtől a Kréta lett a Klebelsberg Intézményfenntartó Központ (KLIK) központi rendszere. A KLIK közlése szerint az @Naplót használó 736 iskolát automatikusan átállították rá. Az Index azt írta, hogy a használata elvileg nem volt kötelező, a gyakorlatban viszont szinte minden KLIK-es iskolának használnia kellett valamilyen formában.
+  text: A 2016/2017-es tanévtől a Kréta lett a KLIK központi rendszere. A KLIK közlése szerint az @Napló nevű korábbi naplóprogramot használó 736 iskolát automatikusan átállították rá. Az Index azt írta, hogy a használata elvileg nem volt kötelező, a gyakorlatban viszont szinte minden KLIK-es iskolának használnia kellett valamilyen formában.
   sources:
     - title: "Index: Minden iskolába jut KRÉTA, csak kérni kell (2016. 09. 16.)"
       url: https://index.hu/tech/2016/09/16/e-naplo_kreta_kozoktatas_klik_sda_neptun

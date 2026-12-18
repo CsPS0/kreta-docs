@@ -71,6 +71,11 @@ const SECTIONS: Section[] = [
           <li>Ctrl+C: kilépés és kijelentkezés.</li>
         </ol>
         <p>
+          <strong>A bemásolt cím egy belépési kódot tartalmaz.</strong> Csak ebbe a programba illeszd be: ne küldd
+          el senkinek, és ne tedd hibajegybe vagy képernyőképre. Közös gépen mindig Ctrl+C-vel lépj ki, és a
+          böngészőben is jelentkezz ki a Krétából, mert a belépőoldal megjegyezheti a belépést.
+        </p>
+        <p>
           Kapcsolók: <code>--port &lt;szám&gt;</code> (1024 és 65535 között, alapból 4020) és{" "}
           <code>--bovitmeny &lt;azonosító&gt;</code>, ha egy saját böngészőbővítményből hívnád.
         </p>

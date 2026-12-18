@@ -5,7 +5,7 @@ import { type Section, TextPage } from "@/components/TextPage";
 import { CODE_REFS } from "@/lib/code-refs";
 
 export const metadata: Metadata = {
-  title: "Szabályok",
+  title: "Útmutató",
   description: "Hogyan számol átlagot és mulasztást a Pala a Kréta adataiból, és mire kell figyelni a válaszok olvasásakor.",
 };
 
@@ -119,7 +119,7 @@ const SECTIONS: Section[] = [
         <h3>Késés vagy hiányzás</h3>
         <p>
           Késés az, amelynél a <code>KesesPercben</code> nagyobb nullánál, vagy amelynek a típusa „késés”. A késést a Pala nem
-          számolja bele a 250 órás keretbe, a perceit külön adja össze. Azt, hogy a késések perceiből mikor lesz
+          számolja bele a 250 órás keretbe (a mulasztott órák jogszabályban megadott határába), a perceit külön adja össze. Azt, hogy a késések perceiből mikor lesz
           hiányzott óra, nem számolja ki.
         </p>
         <h3>Igazolt, igazolatlan, nyitott</h3>
@@ -137,7 +137,7 @@ const SECTIONS: Section[] = [
 export default function Rules() {
   return (
     <TextPage
-      title="Szabályok"
+      title="Útmutató"
       lead={
         <p>
           A Kréta nyers adatokat ad, az átlagot és a mulasztások összegét a kliens számolja ki. Ezek a szabályok a Pala

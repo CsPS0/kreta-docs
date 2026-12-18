@@ -72,7 +72,7 @@ const HISTORY: Record<HistoryEvent["kind"], Look> = {
 /** The same kinds where they stand for all their entries, as in a filter. */
 export const HISTORY_TOPICS: Record<HistoryEvent["kind"], string> = { kreta: "Kréta", api: "API", app: "Alkalmazások" };
 
-const NOT_REVIEWED: Look = { text: "még nem ellenőrizte ember", tone: "text-soft" };
+const NOT_REVIEWED: Look = { text: "a leírást még nem nézte át ember", tone: "text-soft" };
 
 function lookOf(props: Exclude<Props, { kind: "method" }>): Look {
   switch (props.kind) {

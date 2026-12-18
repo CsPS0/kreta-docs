@@ -112,7 +112,8 @@ describe("home page", () => {
     expect(main).toContain("Nem hivatalos leírás fejlesztőknek");
     expect(main).toContain(`${n.endpoints} végpont`);
     expect(main).toContain(`${n.projects} nyilvános projekt`);
-    expect(main).toContain(`${n.sources} leírás`);
+    expect(main).toContain(`${n.sources} nem hivatalos leírás`);
+    expect(main).toContain("Ha a jegyeidet vagy a hiányzásaidat keresed, ez nem az");
   });
 
   test("lists the groups that have endpoints, and no other", () => {

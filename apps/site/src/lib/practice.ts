@@ -12,6 +12,7 @@ import {
   type Situation,
 } from "@kreta-docs/server";
 import { dataRoot, getData } from "./data";
+import { PRACTICE_GROUPS } from "./groups";
 
 export type LanguageExample = {
   id: string;
@@ -28,7 +29,6 @@ export type PracticeInfo = {
   examples: LanguageExample[];
 };
 
-const COVERED_GROUPS = new Set<Group>(["idp", "mobile", "eadmin", "global", "config"]);
 
 let cachedInfo: PracticeInfo | undefined;
 export function getPracticeInfo(): PracticeInfo {
@@ -84,7 +84,7 @@ function isCalledWrite(endpoint: Endpoint, operation: Operation): boolean {
 }
 
 function isAnsweredOperation(endpoint: Endpoint, operation: Operation, dataset: Dataset, customKeys: Set<string>): boolean {
-  if (!COVERED_GROUPS.has(endpoint.group) || operation.method === "unknown") return false;
+  if (!PRACTICE_GROUPS.has(endpoint.group) || operation.method === "unknown") return false;
   if (customKeys.has(`${operation.method.toUpperCase()} ${endpoint.id}`)) return true;
   if (hasResolvableResponse(operation, dataset)) return true;
   return isCalledWrite(endpoint, operation);
@@ -109,7 +109,7 @@ export function practiceCoverage(dataset: Dataset): CoverageSummary {
   const uncoveredGroups = new Set<Group>();
 
   for (const ep of dataset.endpoints) {
-    if (COVERED_GROUPS.has(ep.group)) coveredGroups.add(ep.group);
+    if (PRACTICE_GROUPS.has(ep.group)) coveredGroups.add(ep.group);
     else uncoveredGroups.add(ep.group);
 
     const hasCustom = ep.operations.some(

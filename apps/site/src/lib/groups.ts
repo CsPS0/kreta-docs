@@ -72,6 +72,9 @@ export const GROUPS: Record<Group, About> = {
 
 export const GROUP_ORDER = Object.keys(GROUPS) as Group[];
 
+/** The groups the practice server answers in. Here and not in practice.ts, which reads files and cannot go to the browser. */
+export const PRACTICE_GROUPS: ReadonlySet<Group> = new Set<Group>(["idp", "mobile", "eadmin", "global", "config"]);
+
 /** The sentence about signing in that holds for this endpoint, if there is one. */
 export function loginOf({ id, group }: Pick<Endpoint, "id" | "group">): string | undefined {
   const { login } = GROUPS[group];

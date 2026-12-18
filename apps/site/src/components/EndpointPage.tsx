@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { Dataset, Endpoint } from "@kreta-docs/schema";
 import { namedPath, shownHost } from "@/lib/address";
+import { newestUse } from "@/lib/counts";
+import { huDate } from "@/lib/dates";
 import { headingOf } from "@/lib/endpoint-metadata";
 import { GROUPS, loginOf } from "@/lib/groups";
 import { practiceCurl } from "@/lib/practice";
@@ -31,6 +33,7 @@ export function EndpointPage({ endpoint, data }: { endpoint: Endpoint; data: Dat
   const near = relatives.slice(0, MOST_RELATIVES);
   const entries = new Map(buildIndex({ ...data, endpoints: [endpoint, ...near] }).endpoints.map((entry) => [entry.id, entry]));
   const confidence = entries.get(id)?.confidence;
+  const newest = newestUse(endpoint, data);
 
   return (
     <article>
@@ -65,7 +68,13 @@ export function EndpointPage({ endpoint, data }: { endpoint: Endpoint; data: Dat
           {confidence && <Label kind="confidence" value={confidence} />}
           {effects.map((effect) => <Label key={effect} kind="effect" value={effect} />)}
           {!reviewed && <Label kind="review" value={reviewed} />}
+          <Link href="/forrasok#cimkek" prefetch={false} className="text-small">Mit jelentenek a címkék?</Link>
         </div>
+        {newest && (
+          <p className="pt-3 text-small text-soft">
+            A legfrissebb olvasott kód, amelyben szerepel: {newest.name}, {huDate(newest.date)} Valódi fiókkal nincs kipróbálva.
+          </p>
+        )}
 
         <div className="space-y-10 pb-16 pt-8">
           <section>
@@ -99,6 +108,17 @@ export function EndpointPage({ endpoint, data }: { endpoint: Endpoint; data: Dat
               called={usage.some(({ state, method }) => state === "called" && method === operation.method && method !== "unknown")}
             />
           ))}
+
+          <p className="max-w-[68ch]">
+            A minden végponton előforduló hibák (például a 401 és a 403), és hogy a kliensek mit kezdenek velük:{" "}
+            <Link href="/bejelentkezes#elutasitas" prefetch={false}>Ha a Kréta elutasít egy kérést</Link>.
+          </p>
+
+          {!curlCommand && (
+            <p className="max-w-[68ch] text-soft">
+              A <Link href="/gyakorloszerver" prefetch={false}>gyakorlószerver</Link> erre a végpontra még nem válaszol.
+            </p>
+          )}
 
           {curlCommand && (
             <section>

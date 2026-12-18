@@ -23,7 +23,11 @@ export default function Home() {
           </h1>
           <p className="mt-4 max-w-[60ch] text-lead text-chalk-soft">
             Nem hivatalos leírás fejlesztőknek: {endpoints}&nbsp;végpont, {projects}&nbsp;nyilvános projekt
-            és {sources}&nbsp;leírás alapján.
+            és {sources}&nbsp;nem hivatalos leírás alapján.
+          </p>
+          <p className="mt-3 max-w-[60ch] text-chalk-soft">
+            Ha a jegyeidet vagy a hiányzásaidat keresed, ez nem az: lépj be az iskolád Krétájába vagy a hivatalos
+            alkalmazásba. Ez az oldal azoknak szól, akik saját programot írnak, amely a Krétából olvas.
           </p>
           <AddressSearch index={index} example={example} />
         </div>
@@ -34,6 +38,7 @@ export default function Home() {
           Első klienst írsz? Kezdd a <Link href="/bejelentkezes" prefetch={false}>Bejelentkezés</Link> oldallal, aztán
           nézd meg a <Link href={`/vegpontok/${EXAMPLE}`} prefetch={false}>Jegyek és értékelések</Link> végpontot.{" "}
           Valódi fiók nélküli próbához ott a <Link href="/gyakorloszerver" prefetch={false}>Gyakorlószerver</Link>.
+          A teljes lista <a href="/openapi.json">OpenAPI-fájlként</a> is letölthető.
         </p>
         <h2>Végpontok csoportonként</h2>
         <ul className="mt-5">

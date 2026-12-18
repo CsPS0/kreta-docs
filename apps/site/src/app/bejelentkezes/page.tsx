@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import type { App } from "@kreta-docs/schema";
 import { AppLinkList, AppLinks } from "@/components/AppLinks";
 import { Code } from "@/components/Code";
@@ -99,6 +100,11 @@ function sections(): Section[] {
           <p>
             A minta értékei kitaláltak, és a sortörések csak az olvasást segítik: a valódi törzs egyetlen sor, benne
             minden érték URL-kódolva.
+          </p>
+          <p>
+            Az egész folyamat valódi fiók nélkül is végigpróbálható a{" "}
+            <Link href="/gyakorloszerver#fiokok" prefetch={false}>gyakorlószerver</Link> kitalált fiókjaival, a
+            helyi címeken (<Link href="/gyakorloszerver#cimek" prefetch={false}>Címek és előtagok</Link>).
           </p>
           <h3>Kliensnév és visszatérési cím</h3>
           <p>
@@ -336,6 +342,12 @@ export default function Login() {
           <p>
             Itt nem lehet belépni a Krétába: ez fejlesztőknek szóló, nem hivatalos leírás. Ha a jegyeidet keresed, az iskolád
             Kréta-címén vagy a hivatalos alkalmazásban lépj be.
+          </p>
+          <p>
+            Röviden: egy jól megírt alkalmazás a Kréta saját belépőoldalára küld. Ott lépsz be, a jelszavadat az
+            alkalmazás nem látja, és utána egy ideiglenes kulccsal, tokennel kéri le az adataidat. Van, amelyik
+            maga kéri el a jelszót; ezekről a <a href="#mas-utak">Más utak a projektekben</a> rész szól. Az oldal többi
+            része fejlesztőknek szól.
           </p>
           <p>
             A mobil API csak hozzáférési tokennel adja ki a tanuló adatait. Ez az oldal azt írja le, hogyan jut hozzá egy

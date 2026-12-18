@@ -12,4 +12,4 @@ license: ISC
 lastActive: "2025-11-03"
 login: A belépést a saját szervere végzi. A megújításhoz külön útvonala van.
 loginWays: [other]
-summary: Node.js szerver, amely a Kréta API-hoz ad hozzáférési tokent, és meg is újítja. A licenc a package.json-ból való (licencfájl nincs).
+summary: Node.js szerver, amely a Kréta API-hoz ad hozzáférési tokent, és meg is újítja. Az „(ÚJ)” a projekt saját nevének része. A licenc a package.json-ból való (licencfájl nincs).
