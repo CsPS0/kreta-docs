@@ -5,7 +5,7 @@ export type Page = { href: `/${string}`; label: string };
 
 /**
  * The menu in the header. A page is added here by the task that builds it, in this order:
- * Végpontok, Történet, Alkalmazások, Bejelentkezés, Gyakorlószerver, Útmutató, Források.
+ * Végpontok, Történet, Alkalmazások, Bejelentkezés, Gyakorlószerver, Fejlesztői útmutató, Források.
  * A page below another (Saját fiók under Gyakorlószerver) is reached from that page, and marks it in the menu.
  */
 export const PAGES: readonly Page[] = [
@@ -14,6 +14,6 @@ export const PAGES: readonly Page[] = [
   { href: "/alkalmazasok", label: "Alkalmazások" },
   { href: "/bejelentkezes", label: "Bejelentkezés" },
   { href: "/gyakorloszerver", label: "Gyakorlószerver" },
-  { href: "/szabalyok", label: "Útmutató" },
+  { href: "/szabalyok", label: "Fejlesztői útmutató" },
   { href: "/forrasok", label: "Források" },
 ];

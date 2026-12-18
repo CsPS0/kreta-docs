@@ -107,7 +107,7 @@ describe("/szabalyok", () => {
   });
 
   test("says what to keep in mind with a real account before anything else", () => {
-    expect(text.indexOf("Mielőtt valódi fiókkal próbálod")).toBeLessThan(text.indexOf("Mire figyelj a válaszok olvasásakor"));
+    expect(text.indexOf("Mielőtt valódi fiókkal kipróbálod")).toBeLessThan(text.indexOf("Mire figyelj a válaszok olvasásakor"));
     expect(text).toContain("nem ad engedélyt a Kréta használatára");
   });
 

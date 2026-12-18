@@ -191,8 +191,11 @@ describe("endpoint pages practice curl blocks", () => {
     for (const id of ANSWERED_SAMPLE_IDS) {
       const curl = extractPracticeCurl(builtPage(`/vegpontok/${id}`));
       expect(curl, `Missing curl block on ${id}`).toBeDefined();
-      expect(curl!).toContain(annaToken);
+      if (id.startsWith("global/") || id.startsWith("config/")) expect(curl!).not.toContain("Authorization");
+      else expect(curl!).toContain(annaToken);
     }
+    for (const login of ["idp/connect-token", "idp/connect-revocation", "idp/connect-authorize"])
+      expect(extractPracticeCurl(builtPage(`/vegpontok/${login}`))).toBeUndefined();
 
     for (const uncovered of [
       "web/adminisztracio-belepeskezelo",

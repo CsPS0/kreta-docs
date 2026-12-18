@@ -22,9 +22,9 @@ export default function Apps() {
         Ha egy projektnél nincs licenc megadva, a kódját csak a szerző engedélyével használhatod fel.
       </p>
       <p className="mt-2 max-w-[68ch]">
-        Egy nem hivatalos alkalmazás a te Kréta-fiókoddal lép be, és látja az adataidat. Ez az oldal nem tudja
+        Az oldal egyik alkalmazást sem ajánlja; a hivatalos alkalmazást a Kréta fejlesztője adja ki. Egy nem hivatalos alkalmazás a te Kréta-fiókoddal lép be, és látja az adataidat. Ez az oldal nem tudja
         megmondani, megbízható-e egy projekt, és azt sem, mi történik a fiókkal, ha a Kréta letiltja. Mielőtt
-        használnál vagy írnál egyet, olvasd el: <Link href="/szabalyok#valodi-fiok">Mielőtt valódi fiókkal próbálod</Link>.
+        használnál vagy írnál egyet, olvasd el: <Link href="/szabalyok#valodi-fiok">Mielőtt valódi fiókkal kipróbálod</Link>.
       </p>
       <p className="mt-2">
         <Link href="/alkalmazasok/osszehasonlitas" className="inline-flex min-h-touch items-center font-bold">

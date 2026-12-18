@@ -176,8 +176,15 @@ function preferredOperation(endpoint: Endpoint, dataset: Dataset, customKeys: Se
   return answered.find((op) => op.method.toUpperCase() === "GET") ?? answered[0];
 }
 
-/** Builds a runnable curl command for an answered endpoint, or undefined if not answered. */
+/** Called without the student's token: the shared services and the setting files. */
+const WITHOUT_TOKEN: ReadonlySet<Group> = new Set<Group>(["global", "config"]);
+
+/**
+ * Builds a runnable curl command for an answered endpoint, or undefined if not answered.
+ * The login (idp) gets none: its requests are forms and browser pages that one curl line cannot stand for.
+ */
 export function practiceCurl(endpoint: Endpoint, dataset: Dataset): string | undefined {
+  if (endpoint.group === "idp") return undefined;
   const customKeys = customAnswererKeys(dataset);
   const op = preferredOperation(endpoint, dataset, customKeys);
   if (!op) return undefined;
@@ -187,7 +194,7 @@ export function practiceCurl(endpoint: Endpoint, dataset: Dataset): string | und
   const url = `http://127.0.0.1:4010${fillPathBlanks(endpoint)}${queryForEndpoint(endpoint, op)}`;
   const parts = ["curl -sS"];
   if (method !== "GET") parts.push(`-X ${method}`);
-  parts.push(`-H "Authorization: Bearer ${annaToken}"`);
+  if (!WITHOUT_TOKEN.has(endpoint.group)) parts.push(`-H "Authorization: Bearer ${annaToken}"`);
   if (method !== "GET" && method !== "DELETE") {
     parts.push('-H "Content-Type: application/json"', "-d '{}'");
   }

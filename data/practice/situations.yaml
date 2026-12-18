@@ -22,7 +22,7 @@
     note: Nem forrásból való, a szerverhiba kezelésének teszteléséhez.
 - id: lassu
   title: Lassú válasz
-  effect: A válaszok késleltetve érkeznek (helyben 5 másodperc, közzétéve legfeljebb 2 másodperc).
+  effect: A válaszok késleltetve érkeznek (helyi futtatáskor 5 másodperc, nyilvános címen futtatva legfeljebb 2 másodperc).
   source:
     note: Nem forrásból való, az időkorlátok teszteléséhez.
 - id: ures

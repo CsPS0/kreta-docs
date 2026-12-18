@@ -3,6 +3,7 @@ group: global
 host: kretaglobalmobileapi2.ekreta.hu
 path: /api/v3/Institute
 address: confirmed
+addressNote: A Radír leírása szerint ez a cím a 2026. november 13-i próbán 404-et adott, ezért lehet, hogy már nem él.
 quirks:
   - A Radír leírása (`web/public/kreta-api/index.html:116`, `:441`) szerint ez a lista a 2026. november 13-i próbán 404-et adott; helyette az `idp.e-kreta.hu/logininstituteselector?searchValue=…` címet ajánlja.
   - A `kretaglobalmobileapi.ekreta.hu` és a `kretaglobalmobileapi2.ekreta.hu` név itt egy szolgáltatásnak számít; az Okos Kréta és a két forrás a `kretaglobalmobileapi2.ekreta.hu` címet hívja.

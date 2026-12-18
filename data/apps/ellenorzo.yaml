@@ -8,7 +8,7 @@ kind: app
 family: coware
 familyReason: Ugyanaz a szervezet (Coware-Apps) készítette, mint a Napló+ alkalmazást.
 status: unknown
-statusReason: A README a készítők beszámolója szerint a Play áruházból az alkalmazást a Kréta DMCA-kérelmére eltávolították; azt nem mondja, hogy a kliens már nem működik.
+statusReason: A README szerint a készítők arról számoltak be, hogy a Play áruházból az alkalmazást a Kréta DMCA-kérelmére eltávolították; azt nem mondja, hogy a kliens már nem működik.
 license: GPL-3.0
 lastActive: "2024-01-05"
 login: Jelszavas belépés, külön tokennel a mobil API-hoz és az e-ügyintézéshez. Mindkettőt a frissítő tokennel újítja meg.

@@ -62,7 +62,7 @@ usage:
     how: A `getHomework` kéri le a házi listáját.
 sources:
   - e-kreta-api-docs
-title: Tanulói házik egy órához
+title: A tanulók házi feladatai egy órához
 summary: Egy tanári házihoz tartozó, a tanulók által felvett házik listája.
 why:
   text: A Szivacs Napló ezzel mutatja a diák saját házijait a tanári házi mellett; a kreta-api-python könyvtár is tartalmazza.

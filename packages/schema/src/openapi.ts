@@ -157,7 +157,7 @@ const infoText = (leftOut: number) => paragraphs(
   leftOut > 0 ? `Kimaradt ${leftOut} művelet, mert nem ismert a módszere, OpenAPI-fájlban pedig módszer nélkül nem írható le művelet.` : undefined,
   [
     "Saját mezők minden műveletnél:",
-    "- x-confidence: mennyire megbízható a cím (verified: valódi fiókkal ellenőrzött, multiple: legalább két független forrás, single: egyetlen független forrás, old: csak régi leírás vagy már nem működő alkalmazás).",
+    "- x-confidence: mennyire megbízható a cím (verified: valódi fiókkal ellenőrzött, multiple: legalább két független forrás, single: egyetlen független forrás, old: csak régi leírás vagy már nem működő alkalmazás, illetve a régi API olyan címe, amelyet ma működő projekt nem hív).",
     "- x-effect: read, ha a kérés csak olvas, write, ha változtat is valamit, unknown, ha nem ismert.",
     "- x-address: assumed, ha a cím nincs megerősítve.",
     "- x-sources: a projektek (apps) és leírások (docs), amelyekben a cím szerepel, bármelyik módszerrel.",
@@ -204,12 +204,18 @@ export function toOpenApi(ds: Dataset): object {
     },
     servers: [SCHOOL_SERVER],
     // With or without the token: which operation needs it is not in the data.
-    security: [{}, { token: [] }],
+    security: [{}, { token: [] }, { token: [], apiKey: [] }],
     paths,
     components: {
       schemas: Object.fromEntries(ds.fields.map((f) => [f.name, fieldListSchema(f)])),
       securitySchemes: {
         token: { type: "http", scheme: "bearer", description: "Hozzáférési token. A /connect/token címen lehet kérni." },
+        apiKey: {
+          type: "apiKey",
+          in: "header",
+          name: "apiKey",
+          description: "A mobil API kliensei a token mellett küldik. Minden kliensben ugyanaz a kulcs; az értéke itt nem szerepel, és nem ismert, hogy a Kréta megköveteli-e.",
+        },
       },
     },
   };

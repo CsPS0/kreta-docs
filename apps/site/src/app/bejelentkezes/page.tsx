@@ -28,6 +28,19 @@ grant_type=authorization_code
 &code=KAPOTT_KOD
 &code_verifier=SAJAT_VELETLEN_ERTEK`;
 
+// The scope is the one Pala asks for (packages/real/src/kreta.ts); the line breaks are for reading.
+const AUTHORIZE_REQUEST = `GET /connect/authorize
+Host: idp.e-kreta.hu
+
+?client_id=KLIENSNEV
+&redirect_uri=VISSZATERESI_CIM
+&response_type=code
+&scope=openid email offline_access kreta-ellenorzo-webapi.public kreta-eugyintezes-webapi.public kreta-fileservice-webapi.public kreta-mobile-global-webapi.public kreta-dkt-webapi.public kreta-ier-webapi.public
+&code_challenge=LENYOMAT
+&code_challenge_method=S256
+&state=VELETLEN_ERTEK
+&prompt=login`;
+
 const REFRESH_REQUEST = `POST /connect/token
 Host: idp.e-kreta.hu
 Content-Type: application/x-www-form-urlencoded
@@ -96,6 +109,11 @@ function sections(): Section[] {
             </li>
           </ol>
           <CodeSource refs={CODE_REFS.officialPage} />
+          <Sample text={AUTHORIZE_REQUEST} label="A belépés megnyitása, kitalált értékekkel" />
+          <p>
+            A <code>scope</code> itt az, amit a Pala kér; a többi kliens listája a végpont oldalán olvasható. A
+            szóközöket a valódi címben <code>%20</code> jelöli.
+          </p>
           <Sample text={CODE_REQUEST} label="A kód beváltása, kitalált értékekkel" />
           <p>
             A minta értékei kitaláltak, és a sortörések csak az olvasást segítik: a valódi törzs egyetlen sor, benne
@@ -113,7 +131,19 @@ function sections(): Section[] {
             <code>kreta-ellenorzo-student-mobile-android</code>. Az ehhez tartozó visszatérési
             cím <code>https://mobil.e-kreta.hu/ellenorzo-student/prod/oauthredirect</code>. Ez a Kréta saját címe, ezért
             az alkalmazásnak a webnézetben kell figyelnie, mikor ér oda a böngésző.
-            A többi kliensnév is annak a végpontnak az oldalán olvasható.
+            A többi kliensnév is annak a végpontnak az oldalán olvasható: a szülői és a tanári alkalmazásoknak saját
+            nevük van, a Fecnify tanári része például a <code>kreta-naplo-mobile-ios</code> nevet küldi.
+          </p>
+          <h3>Az iskolakód</h3>
+          <p>
+            A token kéréséhez és a tanuló adataihoz kell az iskola kódja. Ez az iskola Kréta-címének első része: az{" "}
+            <code>iskolakod.e-kreta.hu</code> címnél <code>iskolakod</code>. Kereséshez a{" "}
+            <Link href="/vegpontok/idp/logininstituteselector" prefetch={false}>belépés iskolakeresője</Link> és a{" "}
+            <Link href="/vegpontok/global/intezmenyek-kreta-publikus" prefetch={false}>nyilvános intézménylista</Link> való.
+          </p>
+          <p>
+            Hogy egy nem hivatalos alkalmazás küldheti-e a hivatalos alkalmazás nevét, azt a Kréta felhasználási
+            feltételei döntik el, nem ez az oldal. Az oldal csak leírja, mit tesznek a projektek.
           </p>
           <CodeSource refs={CODE_REFS.clientName} />
         </>
@@ -181,7 +211,7 @@ function sections(): Section[] {
             </li>
             <li>
               Egyszerre csak egy megújítás fusson. Ha két kérés ugyanazt a frissítő tokent küldi el, a második már
-              érvénytelent küld. A Pala ezért zárolja a megújítást.
+              érvénytelen tokent küld. A Pala ezért zárolja a megújítást.
             </li>
             <li>
               A frissítő tokenben lehet <code>+</code> jel. Űrlapként küldve ez szóközt jelent, ezért <code>%2B</code>{" "}

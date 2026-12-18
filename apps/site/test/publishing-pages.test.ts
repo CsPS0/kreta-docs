@@ -35,7 +35,7 @@ describe("the page of the real-account tool", () => {
     for (const words of [
       "Csak ezen a gépen fut",
       "A jelszavadat soha nem kéri",
-      "a captchát és a kétlépcsős azonosítást is ott végzed el",
+      "a captchát és a kétfaktoros belépést is ott végzed el",
       "Csak olvas",
       "Ctrl+C-vel kilépve kijelentkezik a Krétából",
       "háromszor egymás után szerverhibát ad vagy nem válaszol",

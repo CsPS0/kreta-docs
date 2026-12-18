@@ -15,6 +15,8 @@ export type SearchEntry = Pick<Endpoint, "path" | "title"> & {
   confidence?: Confidence;
   /** The apps that use it, as places in SearchIndex.apps. */
   apps: number[];
+  /** How many of them call it, as the endpoint's page counts them. */
+  called: number;
 };
 
 /** Endpoints in the order the list shows them, and the apps that use any of them, by name. */
@@ -47,6 +49,7 @@ export function buildIndex(ds: Dataset): SearchIndex {
       effects: [...new Set(e.operations.map((o) => o.effect))],
       ...(confidence && { confidence }),
       apps: [...new Set(e.usage.map((u) => u.app))].flatMap((slug) => place.get(slug) ?? []),
+      called: new Set(e.usage.filter((u) => u.state === "called").map((u) => u.app)).size,
     };
   });
   endpoints.sort((a, b) =>

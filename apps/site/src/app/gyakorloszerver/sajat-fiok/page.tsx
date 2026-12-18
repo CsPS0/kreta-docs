@@ -32,7 +32,7 @@ const SECTIONS: Section[] = [
         </li>
         <li>
           A jelszavadat soha nem kéri. A Kréta saját belépőoldalán lépsz be a böngészőben, és a captchát és a
-          kétlépcsős azonosítást is ott végzed el.
+          kétfaktoros belépést is ott végzed el.
         </li>
         <li>
           Csak olvas: a leírásban olvasónak jelölt kéréseket adja tovább, egyszerre egyet, legalább egy másodperc

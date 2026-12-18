@@ -18,7 +18,9 @@ export const GROUPS: Record<Group, About> = {
   mobile: {
     name: "Mobil API",
     about: "Értékelések, órarend, mulasztások és házi feladatok a tanuló és a szülő szemével.",
-    login: { text: `${TOKEN}, és mellette egy \`apiKey\` fejlécet is.` },
+    login: {
+      text: `${TOKEN}, és mellette egy \`apiKey\` fejlécet is. Ez minden kliensben ugyanaz a kulcs, a nyilvános klienskódokban megtalálható; az oldal nem írja ki. Hogy a Kréta megköveteli-e, nem ismert, a gyakorlószerver nem nézi.`,
+    },
   },
   idp: { name: "Bejelentkezés", about: "Belépés, kétfaktoros belépés, token és kijelentkezés." },
   eadmin: {
@@ -38,8 +40,16 @@ export const GROUPS: Record<Group, About> = {
     },
   },
   files: { name: "Fájlok", about: "Csatolt fájlok feltöltése és letöltése." },
-  dkt: { name: "DKT közös", about: "A Digitális Kollaborációs Tér belépése és munkaterei." },
-  "dkt-mobil": { name: "DKT mobil", about: "Házi feladatok, órai feladatok és beadásuk a mobilalkalmazásból." },
+  dkt: {
+    name: "DKT közös",
+    about: "A Digitális Kollaborációs Tér belépése és munkaterei.",
+    login: { text: `${TOKEN}, ugyanazzal, amellyel a mobil API-t hívják; a Grafit és a KRETÉN Desktop egy szinkronban kéri a kettőt.` },
+  },
+  "dkt-mobil": {
+    name: "DKT mobil",
+    about: "Házi feladatok, órai feladatok és beadásuk a mobilalkalmazásból.",
+    login: { text: `${TOKEN}, és mellette az \`apiKey\` fejlécet, mint a mobil API-nál; a Kréta API C# könyvtára így hívja.` },
+  },
   "dkt-web": {
     name: "DKT web",
     about: "Feladatok, tananyagok és üzenőfalak a böngészős felületről.",

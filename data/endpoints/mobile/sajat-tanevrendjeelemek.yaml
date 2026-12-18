@@ -4,7 +4,7 @@ host: school
 path: /ellenorzo/v3/sajat/TanevRendjeElemek
 address: assumed
 addressNote: Csak az Arisztokréta kódjában szerepel, és ott sem hívja semmi. A többi kliens a `sajat/Intezmenyek/TanevRendjeElemek` címet használja. Nem ismert, hogy ez a cím létezik-e.
-title: Tanév rendje (Intezmenyek nélkül)
+title: Tanév rendje (az /Intezmenyek rész nélküli cím)
 summary: A tanév napjait kérné le egy olyan címen, amelyből hiányzik az `Intezmenyek/` rész.
 why:
   text: Nem ismert, mire használják.

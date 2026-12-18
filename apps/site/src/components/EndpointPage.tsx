@@ -111,12 +111,20 @@ export function EndpointPage({ endpoint, data }: { endpoint: Endpoint; data: Dat
 
           <p className="max-w-[68ch]">
             A minden végponton előforduló hibák (például a 401 és a 403), és hogy a kliensek mit kezdenek velük:{" "}
-            <Link href="/bejelentkezes#elutasitas" prefetch={false}>Ha a Kréta elutasít egy kérést</Link>.
+            <Link href="/bejelentkezes#elutasitas" prefetch={false}>Ha a Kréta elutasít egy kérést</Link>. Hogyan
+            változott az API az évek során: <Link href="/tortenet" prefetch={false}>Történet</Link>.
           </p>
 
           {!curlCommand && (
             <p className="max-w-[68ch] text-soft">
-              A <Link href="/gyakorloszerver" prefetch={false}>gyakorlószerver</Link> erre a végpontra még nem válaszol.
+              {group === "idp" ? (
+                <>
+                  A <Link href="/gyakorloszerver#fiokok" prefetch={false}>gyakorlószerveren</Link> ez a belépés része:
+                  egy kitalált fiókkal a böngészőben végigjárható.
+                </>
+              ) : (
+                <>A <Link href="/gyakorloszerver" prefetch={false}>gyakorlószerver</Link> erre a végpontra még nem válaszol.</>
+              )}
             </p>
           )}
 
@@ -125,7 +133,7 @@ export function EndpointPage({ endpoint, data }: { endpoint: Endpoint; data: Dat
               <h2 className="mb-3">Kipróbálás a gyakorlószerveren</h2>
               <p className="max-w-[68ch]">
                 Elindított helyi <Link href="/gyakorloszerver" prefetch={false}>gyakorlószerverrel</Link> azonnal
-                kipróbálható <code>minta.anna</code> beégetett tokenjével:
+                kipróbálható{group === "global" || group === "config" ? " token nélkül" : <> <code>minta.anna</code> fix teszttokenjével</>}:
               </p>
               <div className="mt-3">
                 <CopyButton

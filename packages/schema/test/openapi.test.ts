@@ -199,11 +199,12 @@ test("body parameters become a request body, with the content type where it is k
   expect(whole.content["*/*"].schema).not.toHaveProperty("properties");
 });
 
-test("the token is a security scheme, offered everywhere and demanded nowhere", () => {
+test("the token and the apiKey header are security schemes, offered everywhere and demanded nowhere", () => {
   const header = { name: "Authorization", in: "header" as const, required: "unknown" as const, note: "Csak az egyik módban küldik." };
   const doc = output({ endpoints: [endpoint({ summary: "Lista.", operations: [op({ params: [header] })] })] });
   expect(doc.components.securitySchemes.token).toMatchObject({ type: "http", scheme: "bearer" });
-  expect(doc.security).toEqual([{}, { token: [] }]);
+  expect(doc.components.securitySchemes.apiKey).toMatchObject({ type: "apiKey", in: "header", name: "apiKey" });
+  expect(doc.security).toEqual([{}, { token: [] }, { token: [], apiKey: [] }]);
   expect(doc.info.description).toContain("Authorization: Bearer");
   // OpenAPI ignores a parameter of this name, so what the data says about it stands in the description.
   expect(doc.paths["/a"].get).not.toHaveProperty("parameters");

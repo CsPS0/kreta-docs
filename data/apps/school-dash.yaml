@@ -10,6 +10,6 @@ status: unknown
 statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem írja, hogy működik-e.
 license: GPL-3.0
 lastActive: "2026-01-27"
-login: "Krétás belépése nincs: csak hivatkozik a Kréta tanári belépő oldalára."
+login: "Nem lép be a Krétába: csak a Kréta tanári belépő oldalára hivatkozik."
 loginWays: [other]
 summary: Iskolai webes irányítópult LDAP-azonosítással, amely a Kréta bejelentkezési oldalára is hivatkozik.

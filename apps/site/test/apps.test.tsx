@@ -73,8 +73,9 @@ test("an endpoint counts once for an app, whatever methods it uses, and as calle
   expect(countsOf(withMethods.endpoints, "ora")).toEqual({ endpoints: 4, called: 1, unchecked: 3 });
   expect(countsOf(withMethods.endpoints, "kek")).toEqual({ endpoints: 4, called: 0, unchecked: 3 });
   expect(appList(withMethods).find((a) => a.slug === "ora")).toMatchObject({ endpoints: 4, called: 1 });
-  expect(countText({ endpoints: 56, called: 24, unchecked: 0 })).toBe("56 végpont (hívja:\u00a024)");
-  expect(countText({ endpoints: 8, called: 0, unchecked: 7 })).toBe("8 végpont (hívja:\u00a00, még nincs átnézve:\u00a07)");
+  expect(countText({ endpoints: 56, called: 24, unchecked: 0 })).toBe("56 végpont (hívja:\u00a024, nem hívja:\u00a032)");
+  expect(countText({ endpoints: 24, called: 24, unchecked: 0 })).toBe("24 végpont (hívja:\u00a024)");
+  expect(countText({ endpoints: 8, called: 0, unchecked: 7 })).toBe("8 végpont (hívja:\u00a00, még nincs átnézve:\u00a07, nem hívja:\u00a01)");
   expect(countText({ endpoints: 0, called: 0, unchecked: 0 })).toBe("0 végpont");
 });
 

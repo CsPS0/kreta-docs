@@ -3,7 +3,7 @@ group: mobile
 host: school
 path: /ellenorzo/v3/Intezmenyek/TanevRendjeElemek
 address: confirmed
-title: Tanév rendje sajat nélkül
+title: Tanév rendje (a /sajat rész nélküli cím)
 summary: A tanév napjainak beosztását kéri egy olyan címen, amelyből hiányzik a `sajat/` rész.
 why:
   text: Nem ismert, mire használják.

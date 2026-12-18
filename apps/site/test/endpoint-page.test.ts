@@ -51,7 +51,7 @@ describe("operations", () => {
     expect(count(read(html), "Nem ismert.")).toBe(3);
     expect(read(html)).toContain("Ehhez a végponthoz még nem készült leírás.");
     expect(read(html)).toContain("hatása nem ismert");
-    for (const absent of ["Minta, kitalált adatokkal", "Hibák", "Amire figyelni kell", "Források", "Az oldal olvasata", "A válasz mezői"])
+    for (const absent of ["Minta, kitalált adatokkal", "Hibák", "Amire figyelni kell", "Források", "Az oldal következtetése", "A válasz mezői"])
       expect(read(html)).not.toContain(absent);
   });
 
@@ -143,7 +143,7 @@ describe("answer fields", () => {
 describe("why", () => {
   test("our reading is called that", () => {
     const text = textOf(x({ why: { text: "Ebből készül a lista.", origin: "our-reading" } }));
-    expect(text).toContain("Az oldal olvasata");
+    expect(text).toContain("Az oldal következtetése");
     expect(text).not.toContain("A szerző szerint");
   });
 
@@ -155,13 +155,13 @@ describe("why", () => {
 
   test("an app may have a reason of its own", () => {
     const why = { text: "Értesítéshez kell.", origin: "our-reading" } as const;
-    expect(textOf(x({ usage: [usage("ora", "called", { why })] }))).toContain("Az oldal olvasata: Értesítéshez kell.");
+    expect(textOf(x({ usage: [usage("ora", "called", { why })] }))).toContain("Az oldal következtetése: Értesítéshez kell.");
   });
 
   test("an unknown reason is not called a reading of ours", () => {
     const text = textOf(x({ why: { text: "Nem ismert, mire használják.", origin: "our-reading" } }));
     expect(text).toContain("Nem ismert, mire használják.");
-    expect(text).not.toContain("Az oldal olvasata");
+    expect(text).not.toContain("Az oldal következtetése");
   });
 });
 

@@ -23,7 +23,23 @@ const LABELS: readonly { value: Confidence; meaning: string }[] = [
     value: "single",
     meaning: "Egyetlen független forrásban szerepel. Lehet pontos, de nincs mivel összevetni, ezért ha erre építesz, előbb próbáld ki.",
   },
-  { value: "old", meaning: "Csak már nem működő alkalmazásokban vagy a régi mobil API leírásában szerepel. Új klienshez ne ezt válaszd." },
+  {
+    value: "old",
+    meaning: "Csak már nem működő alkalmazásokban vagy a régi mobil API leírásában szerepel, vagy a Régi API címe, és ma működő projekt nem hívja. Új klienshez ne ezt válaszd.",
+  },
+];
+
+/** The other marks on an endpoint page. They say who wrote a sentence and whether a person read it, not how sure it is. */
+const MARKS: readonly { mark: string; meaning: string }[] = [
+  {
+    mark: "a leírást még nem nézte át ember",
+    meaning: "Az adat a projektek kódjából és leírásaiból készült, de ember még nem vetette össze tételenként a forrásokkal.",
+  },
+  {
+    mark: "Az oldal következtetése",
+    meaning: "A projekt szerzője nem írta le, mire való a hívás; a mondat az, amit az oldal a kódjából és a leírásából kiolvasott.",
+  },
+  { mark: "A szerző szerint", meaning: "A projekt szerzőjének saját szavai, a linken ott, ahol leírta." },
 ];
 
 const isOnCodeberg = ({ url }: { url: string }) => new URL(url).hostname === "codeberg.org";
@@ -61,6 +77,15 @@ function sections(): Section[] {
                 <dd className="max-w-[62ch]">
                   {meaning} <span className="text-soft">Most {labels.filter((l) => l === value).length} végpont ilyen.</span>
                 </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-6">A végpontok oldalán más jelölések is állnak:</p>
+          <dl className="mt-2 border-t border-line">
+            {MARKS.map(({ mark, meaning }) => (
+              <div key={mark} className="grid gap-x-6 border-b border-line py-3 sm:grid-cols-[13rem_minmax(0,1fr)]">
+                <dt className="font-bold">{mark}</dt>
+                <dd className="max-w-[62ch]">{meaning}</dd>
               </div>
             ))}
           </dl>

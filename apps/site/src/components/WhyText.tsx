@@ -7,7 +7,7 @@ const UNKNOWN = "Nem ismert, mire használják.";
 /** A reason, and whose it is: the author's, with a link to where it stands, or our own reading of the code. */
 export function WhyText({ why }: { why: Why }) {
   if (why.text === UNKNOWN) return <p>{UNKNOWN}</p>;
-  const whose = why.origin === "author" ? "A szerző szerint" : "Az oldal olvasata";
+  const whose = why.origin === "author" ? "A szerző szerint" : "Az oldal következtetése";
   return (
     <p>
       <strong>{why.link ? <a href={why.link} rel="noreferrer">{whose}</a> : whose}:</strong> <DataText text={why.text} />

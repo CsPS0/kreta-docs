@@ -10,7 +10,7 @@ import { getPracticeInfo, practiceCoverage } from "@/lib/practice";
 
 export const metadata: Metadata = {
   title: "Gyakorlószerver",
-  description: "Helyi és online gyakorlószerver a Kréta API kipróbálásához, kitalált tanulókkal, állapotokkal és négynyelvű segédekkel.",
+  description: "Helyi gyakorlószerver a Kréta API kipróbálásához, kitalált tanulókkal, állapotokkal és négynyelvű segédekkel.",
 };
 
 const CodeBlock = ({ text, label, lang }: { text: string; label: string; lang?: Lang }) => (
@@ -100,7 +100,7 @@ function sections(): Section[] {
                   <>
                     <code>{acc.user}</code>
                     <br />
-                    <span className="text-small text-soft">jelszó: <code>{acc.password}</code></span>
+                    <span className="text-small text-soft">jelszó: <code>{acc.password}</code> (kitalált, csak a gyakorlószerveren működik)</span>
                   </>
                 ),
               },
@@ -112,7 +112,7 @@ function sections(): Section[] {
                   <div>
                     <p className="mt-0">{acc.note}</p>
                     <details className="mt-2">
-                      <summary className="cursor-pointer text-small text-link">Fix teszttoken ({acc.user})</summary>
+                      <summary className="cursor-pointer text-small text-link">Fix teszttoken ({acc.user}), kitalált, csak a gyakorlószerveren működik</summary>
                       <CodeBlock text={tokens[acc.user] ?? ""} label={`Fix token: ${acc.user}`} />
                     </details>
                   </div>

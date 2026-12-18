@@ -5,7 +5,7 @@ import { type Section, TextPage } from "@/components/TextPage";
 import { CODE_REFS } from "@/lib/code-refs";
 
 export const metadata: Metadata = {
-  title: "Útmutató",
+  title: "Fejlesztői útmutató",
   description: "Hogyan számol átlagot és mulasztást a Pala a Kréta adataiból, és mire kell figyelni a válaszok olvasásakor.",
 };
 
@@ -16,7 +16,7 @@ const ABSENCES = <EndpointLink id="mobile/sajat-mulasztasok" path="Mulasztasok" 
 const SECTIONS: Section[] = [
   {
     id: "valodi-fiok",
-    title: "Mielőtt valódi fiókkal próbálod",
+    title: "Mielőtt valódi fiókkal kipróbálod",
     body: (
       <>
         <p>
@@ -44,7 +44,7 @@ const SECTIONS: Section[] = [
         </p>
         <h3>Lehet olyan paraméter, amely nélkül hiba jön</h3>
         <p>
-          A {HOMEWORK} például 500-as hibát ad, ha hiányzik a <code>datumTol</code>. A Pala ezért mindig küldi, és
+          A {HOMEWORK} például a Pala leírása szerint 500-as, a Saját Kréta API megjegyzése szerint 400-as vagy 500-as hibát ad, ha hiányzik a <code>datumTol</code>. A Pala ezért mindig küldi, és
           ha nincs más megadva, az utolsó 30 napot kéri.
         </p>
         <h3>Egy mező típusa változhat</h3>
@@ -137,7 +137,7 @@ const SECTIONS: Section[] = [
 export default function Rules() {
   return (
     <TextPage
-      title="Útmutató"
+      title="Fejlesztői útmutató"
       lead={
         <p>
           A Kréta nyers adatokat ad, az átlagot és a mulasztások összegét a kliens számolja ki. Ezek a szabályok a Pala
