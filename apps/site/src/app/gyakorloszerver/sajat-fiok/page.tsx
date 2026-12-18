@@ -104,6 +104,7 @@ const SECTIONS: Section[] = [
 export default function OwnAccountPage() {
   return (
     <TextPage
+      up={{ href: "/gyakorloszerver", label: "Gyakorlószerver" }}
       title="Saját fiók"
       lead={
         <p>

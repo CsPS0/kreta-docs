@@ -70,6 +70,17 @@ function sections(): Section[] {
       ),
     },
     {
+      id: "sajat-fiok",
+      title: "A saját fiókoddal",
+      body: (
+        <p>
+          Ugyanez a program a saját Kréta-fiókoddal is futhat. Ekkor ugyanezeken a helyi címeken a valódi adataidat
+          adja vissza, csak olvasó kérésekkel, és összevetheti a válaszokat a leírással. Hogyan:{" "}
+          <Link href="/gyakorloszerver/sajat-fiok" prefetch={false}>Saját fiók</Link>.
+        </p>
+      ),
+    },
+    {
       id: "fiokok",
       title: "Fiókok",
       body: (

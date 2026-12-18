@@ -98,7 +98,14 @@
 }
 
 @layer base {
-  :root { color-scheme: dark; }
+  /* --header is the height of the sticky header, so jumps to a heading and sticky side lists stay below it. */
+  :root {
+    color-scheme: dark;
+    --header: 4rem;
+    scroll-padding-top: calc(var(--header) + 0.5rem);
+    scrollbar-color: var(--color-board-line) var(--color-paper);
+    scrollbar-width: thin;
+  }
 
   body {
     background: var(--color-paper);

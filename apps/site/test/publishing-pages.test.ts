@@ -18,12 +18,13 @@ function read(route: string, part: "main" | "footer") {
 }
 
 describe("the page of the real-account tool", () => {
-  test("is in the menu right after Gyakorlószerver", () => {
-    const at = PAGES.findIndex((p) => p.href === "/gyakorloszerver");
-    expect(PAGES[at + 1]).toEqual({ href: "/sajat-fiok", label: "Saját fiók" });
+  test("sits under Gyakorlószerver, which links to it, and not in the menu", () => {
+    expect(PAGES.map((p) => p.href)).not.toContain("/gyakorloszerver/sajat-fiok");
+    expect(read("/gyakorloszerver", "main").links).toContain("/gyakorloszerver/sajat-fiok");
+    expect(read("/gyakorloszerver/sajat-fiok", "main").links).toContain("/gyakorloszerver");
   });
 
-  const page = read("/sajat-fiok", "main");
+  const page = read("/gyakorloszerver/sajat-fiok", "main");
 
   test("names both ways to start it and every option", () => {
     for (const words of ["bun run real", "bun run real:check", "kreta-docs valodi", "kreta-docs ellenorzes", "--port", "--bovitmeny", "--vegpont"])

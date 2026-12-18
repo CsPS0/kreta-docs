@@ -26,7 +26,7 @@ function read(route: string) {
   return { links, ids, text: plain };
 }
 
-const TEXT_PAGES = ["/bejelentkezes", "/sajat-fiok", "/szabalyok", "/forrasok", "/kimaradt"];
+const TEXT_PAGES = ["/bejelentkezes", "/gyakorloszerver/sajat-fiok", "/szabalyok", "/forrasok", "/kimaradt"];
 
 describe.each(TEXT_PAGES)("%s", (route) => {
   const page = read(route);
@@ -60,8 +60,8 @@ describe("the first steps of a new reader", () => {
     expect(read("/alkalmazasok").text).toContain("Ha egy projektnél nincs licenc megadva"));
 });
 
-test("the menu leads to the login, practice server, own account, rules and source pages, in this order", () => {
-  expect(PAGES.map((p) => p.href).slice(-5)).toEqual(["/bejelentkezes", "/gyakorloszerver", "/sajat-fiok", "/szabalyok", "/forrasok"]);
+test("the menu leads to the login, practice server, rules and source pages, in this order", () => {
+  expect(PAGES.map((p) => p.href).slice(-4)).toEqual(["/bejelentkezes", "/gyakorloszerver", "/szabalyok", "/forrasok"]);
 });
 
 describe("/bejelentkezes", () => {

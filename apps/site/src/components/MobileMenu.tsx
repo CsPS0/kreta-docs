@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import type { Page } from "@/lib/pages";
 import { PageLink } from "./PageLink";
 
-/** The menu on phones: a button that opens every page as a list. It works without scripts too. */
+/** The menu below 64rem: a button that opens every page as a list. It works without scripts too. */
 export function MobileMenu({ pages }: { pages: readonly Page[] }) {
   const ref = useRef<HTMLDetailsElement>(null);
   const path = usePathname();
@@ -15,7 +15,7 @@ export function MobileMenu({ pages }: { pages: readonly Page[] }) {
   }, [path]);
   if (pages.length === 0) return null;
   return (
-    <details ref={ref} className="ml-auto sm:hidden">
+    <details ref={ref} className="ml-auto min-[64rem]:hidden">
       <summary className="inline-flex min-h-touch cursor-pointer list-none items-center rounded-control border border-line px-3.5 hover:border-ink [&::-webkit-details-marker]:hidden">
         Menü
       </summary>

@@ -43,7 +43,7 @@ export function EndpointList({ index }: { index: SearchIndex }) {
       <form
         aria-label="Szűrés"
         onSubmit={(e) => e.preventDefault()}
-        className="needs-script my-5 grid grid-cols-2 gap-x-4 gap-y-5 lg:sticky lg:top-4 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:-m-1.5 lg:mr-[2.125rem] lg:max-h-[calc(100vh-2rem)] lg:w-[16.75rem] lg:grid-cols-1 lg:overflow-auto lg:p-1.5"
+        className="needs-script my-5 grid grid-cols-2 gap-x-4 gap-y-5 lg:sticky lg:top-[calc(var(--header)+1rem)] lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:-m-1.5 lg:mr-[2.125rem] lg:max-h-[calc(100vh-var(--header)-2rem)] lg:w-[16.75rem] lg:grid-cols-1 lg:overflow-auto lg:p-1.5"
       >
         <Field id="kereses" label="Keresés" wide>
           <input

@@ -41,7 +41,7 @@ export default function Privacy() {
           adatokkal, és nem küld semmit máshová.
         </p>
         <p>
-          A <Link href="/sajat-fiok" prefetch={false}>saját fiókhoz</Link> való program is a gépeden fut. A Krétához
+          A <Link href="/gyakorloszerver/sajat-fiok" prefetch={false}>saját fiókhoz</Link> való program is a gépeden fut. A Krétához
           közvetlenül onnan kapcsolódik, a tokeneket csak a memóriában tartja, és kilépéskor visszavonja őket. Az
           ellenőrzés egy jelentésfájlt ír a gépedre; ebben nincs érték, név, azonosító vagy iskolakód, és csak te
           döntöd el, megosztod-e.

@@ -114,6 +114,7 @@ describe("practice server documentation page", () => {
     expect(headings).toEqual([
       "Mi ez?",
       "Indítás",
+      "A saját fiókoddal",
       "Fiókok",
       "Címek és előtagok",
       "A gyakorlónap",

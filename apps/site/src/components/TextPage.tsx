@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 export type Section = { id: string; title: string; body: ReactNode };
@@ -10,13 +11,20 @@ const PROSE = [
 ].join(" ");
 
 /** A page of running text: a title, a lead, and sections that a list at the side leads to. */
-export function TextPage({ title, lead, sections }: { title: string; lead: ReactNode; sections: readonly Section[] }) {
+export function TextPage({ title, lead, sections, up }: {
+  title: string;
+  lead: ReactNode;
+  sections: readonly Section[];
+  /** The page this one is under. */
+  up?: { href: string; label: string };
+}) {
   return (
     <div className="wrap pb-16 pt-8">
+      {up && <p><Link href={up.href} className="inline-flex min-h-touch items-center">{up.label}</Link></p>}
       <h1 className="text-h1">{title}</h1>
       <div className={PROSE}>{lead}</div>
       <div className="mt-8 grid grid-cols-1 items-start gap-x-10 gap-y-2 lg:grid-cols-[14rem_minmax(0,1fr)]">
-        <nav aria-label="Ezen az oldalon" className="lg:sticky lg:top-4 lg:mt-10">
+        <nav aria-label="Ezen az oldalon" className="lg:sticky lg:top-[calc(var(--header)+1rem)] lg:mt-10">
           <ul>
             {sections.map(({ id, title }) => (
               <li key={id}>

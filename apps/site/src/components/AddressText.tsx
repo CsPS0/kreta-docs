@@ -13,14 +13,14 @@ type Props = {
   hits?: readonly Range[];
 };
 
-/** An address that wraps only where `breakable` allows it, with its blanks drawn as blanks. */
+/** An address that wraps where `breakable` allows it, with its blanks drawn as blanks. A piece longer than the line breaks inside. */
 export function AddressText({ address, from = 0, hits }: Props) {
   const pieces = breakable(address);
   const starts = pieces.map((_, i) => from + pieces.slice(0, i).flat().reduce((sum, run) => sum + lengthOf(run), 0));
   return pieces.map((piece, i) => (
     <Fragment key={i}>
       {i > 0 && <wbr />}
-      <span className="whitespace-nowrap">
+      <span className="inline-block max-w-full break-all">
         {piece.map((run, j) => {
           const start = starts[i]! + piece.slice(0, j).reduce((sum, before) => sum + lengthOf(before), 0);
           const text = <Marked key={j} text={run.text} from={start} hits={hits} />;
