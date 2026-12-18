@@ -17,9 +17,8 @@ export default function History() {
       <h1 className="text-h1">Történet</h1>
       <p className="mt-3 max-w-[65ch]">
         Mi történt a Krétával, az API-jával és a nem hivatalos alkalmazásokkal, időrendben, a legrégebbitől.
-        Az összeállítás nyilvános forrásokból készült: sajtócikkekből, egy hatósági határozatból és a projektek
-        saját oldalaiból. Hiányozhat belőle esemény, és ahol a források eltérnek vagy valami nem derült ki, azt
-        megjegyzés jelzi.{readDay && ` Az összeállítás ${huOnDay(readDay)} készült.`}
+        A források sajtócikkek, egy hatósági határozat és a projektek saját oldalai. Hiányozhat belőle esemény;
+        ahol a források eltérnek, vagy valami nem derült ki, megjegyzés jelzi.{readDay && ` Az összeállítás ${huOnDay(readDay)} készült.`}
       </p>
       <HistoryList items={items} readDay={readDay} />
     </div>

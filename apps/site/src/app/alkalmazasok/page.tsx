@@ -15,7 +15,7 @@ export default function Apps() {
       <h1 className="text-h1">Alkalmazások</h1>
       <p className="mt-3 max-w-[68ch]">
         Nem hivatalos projektek, amelyeknek a kódjából a végpontok listája készült. Egyik sincs kipróbálva: az állapotuk a
-        kiadásaikból és a leírásukból derül ki, és nem jelenti azt, hogy ma működnek. A „friss kiadása van” azt jelenti, hogy 2026-ban jelent meg kiadása, és semmi
+        kiadásaikon és a leírásukon alapul, nem azon, hogy ma működnek-e. A „friss kiadása van” azt jelenti, hogy 2026-ban jelent meg kiadása, és semmi
         sem utal arra, hogy ne működne.
       </p>
       <p className="mt-2 max-w-[68ch]">

@@ -141,8 +141,8 @@ describe("practice server documentation page", () => {
     for (const s of situations) {
       expect(text).toContain(s.id);
       expect(text).toContain(s.title);
-      if (s.source.note?.includes("Saját döntés")) {
-        expect(text).toContain("Saját döntés");
+      if (s.source.note?.includes("Nem forrásból való")) {
+        expect(text).toContain("Nem forrásból való");
       }
     }
 

@@ -23,7 +23,7 @@ export default function Home() {
           </h1>
           <p className="mt-4 max-w-[60ch] text-lead text-chalk-soft">
             Nem hivatalos leírás fejlesztőknek: {endpoints}&nbsp;végpont, {projects}&nbsp;nyilvános projekt
-            és {sources}&nbsp;leírás átnézésével összegyűjtve.
+            és {sources}&nbsp;leírás alapján.
           </p>
           <AddressSearch index={index} example={example} />
         </div>

@@ -51,9 +51,9 @@ export function checkSituations(situations: Situation[]): string[] {
     for (const txt of [s.id, s.title, s.effect, s.source.endpoint, s.source.url, s.source.note]) {
       if (txt && hasEmoji(txt)) problems.push(`situations.yaml (${s.id}): contains an emoji`);
     }
-    const hasSource = Boolean(s.source.endpoint || s.source.url || s.source.note?.includes("Saját döntés"));
+    const hasSource = Boolean(s.source.endpoint || s.source.url || s.source.note?.includes("Nem forrásból való"));
     if (!hasSource) {
-      problems.push(`situations.yaml (${s.id}): source must name an endpoint, url, or Saját döntés`);
+      problems.push(`situations.yaml (${s.id}): source must name an endpoint, url, or Nem forrásból való`);
     }
   }
   return problems;

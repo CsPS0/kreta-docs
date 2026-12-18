@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 import { builtPage, builtRoutes } from "./built";
 
 /** Words with a first-person plural ending that are really third person ("to them", "their state"). */
-const THIRD_PERSON = new Set(["alakjuk", "hozzájuk", "köztük", "közéjük", "közöttük", "rájuk", "állapotuk"]);
+const THIRD_PERSON = new Set(["alakjuk", "hozzájuk", "köztük", "közéjük", "közöttük", "rájuk", "állapotuk", "legtöbbjük", "kódjuk"]);
 
 const visibleText = (html: string): string =>
   html.replace(/<(script|style|code|pre)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ");

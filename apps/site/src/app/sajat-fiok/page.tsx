@@ -34,7 +34,7 @@ const SECTIONS: Section[] = [
           kétlépcsős azonosítást is ott végzed el.
         </li>
         <li>
-          Csak olvas. Csak a leírásban olvasónak jelölt kéréseket adja tovább, egyszerre egyet, legalább egy másodperc
+          Csak olvas: a leírásban olvasónak jelölt kéréseket adja tovább, egyszerre egyet, legalább egy másodperc
           szünettel. Ha a Kréta lassítást kér, vagy háromszor egymás után szerverhibát ad vagy nem válaszol, leáll.
         </li>
         <li>

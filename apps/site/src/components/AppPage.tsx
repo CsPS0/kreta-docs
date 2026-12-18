@@ -82,7 +82,7 @@ function Relatives({ ds, app }: { ds: Dataset; app: App }) {
       <p className="mt-3 max-w-[68ch]">{app.familyReason}</p>
       <p className="mt-3 max-w-[68ch] text-soft">
         {alone
-          ? "Önálló forrásnak számít, amikor az számít, hány egymástól független helyen szerepel egy cím."
+          ? "Egyik projekttel sem rokon, ezért külön forrásnak számít, amikor az oldal a független forrásokat számolja."
           : "A rokon projektek együtt egy forrásnak számítanak: ha egy címet csak ők ismernek, az nem több független megerősítés."}
       </p>
       {!alone && (

@@ -20,8 +20,7 @@ export default function LeftOut() {
           végpontok: van köztük kép, egy másik cím eleje és olyan is, amelyet csak egy megjegyzés említ.
         </p>
         <p>
-          Azért szerepelnek itt, hogy ha valahol rájuk találsz, ne keresd hiába a listában, és lásd, hogy nem
-          véletlenül hiányoznak. A listában maradt címek a <Link href="/vegpontok">Végpontok</Link> oldalon vannak, a
+          Ha valahol ilyen címre találsz, itt láthatod, miért nincs a listában. A listában maradt címek a <Link href="/vegpontok">Végpontok</Link> oldalon vannak, a
           felhasznált projektek és leírások a <Link href="/forrasok">Források</Link> oldalon.
         </p>
       </div>

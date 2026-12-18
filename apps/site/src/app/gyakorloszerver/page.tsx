@@ -36,14 +36,14 @@ function sections(): Section[] {
       body: (
         <>
           <p>
-            A gyakorlószerver a leírás mellé készült helyi próbapéldány. Ugyanazokra a címekre és azonos mezőkkel
-            válaszol, mint amelyek az egyes végpontok oldalain szerepelnek, de kitalált tanulókkal és kitalált
-            tanévvel. Nem küld és nem fogad valódi Kréta-adatot, és soha nem szólít meg külső Kréta-szervert.
+            Ugyanazokon a címeken és ugyanazokkal a mezőkkel válaszol, mint amelyek a végpontok
+            oldalain szerepelnek, csak kitalált tanulókkal és kitalált tanévvel. Valódi Kréta-adatot nem küld és nem
+            fogad, és Kréta-szervert sem hív meg.
           </p>
           <p>
-            Minden válasz tartalmazza az <code>X-Gyakorlo</code> fejlécet, amely megmutatja, hogy az adat a kitalált
-            személyektől (<code>forras=szemelyek</code>) vagy a dokumentált mintából (<code>forras=minta</code>)
-            érkezett.
+            Minden válaszban ott az <code>X-Gyakorlo</code> fejléc. Ebből látszik, hogy az adat a kitalált
+            személyektől (<code>forras=szemelyek</code>) vagy a leírt mintából (<code>forras=minta</code>)
+            származik.
           </p>
         </>
       ),
@@ -60,8 +60,8 @@ function sections(): Section[] {
           </p>
           <CodeBlock text={"bun run practice\n# opcionálisan más porttal:\nbun run practice --port 4010\n# vagy a letöltött programmal (Linux, macOS):\n./kreta-docs gyakorlo\n# Windowson:\n.\\kreta-docs.exe gyakorlo"} label="Gyakorlószerver indítása" />
           <p>
-            Alapértelmezés szerint a <code>http://127.0.0.1:4010</code> címen figyel. Minden módosítás szobánként a
-            memóriában marad a szerver leállításáig vagy visszaállításáig.
+            Alapból a <code>http://127.0.0.1:4010</code> címen figyel. A módosítások a memóriában maradnak, szobánként
+            külön, amíg le nem állítod vagy vissza nem állítod a szervert.
           </p>
         </>
       ),
@@ -73,8 +73,8 @@ function sections(): Section[] {
         <>
           <p>
             A szerveren {practice.accounts.length} kitalált felhasználói fiók használható a <code>{school.code}</code>{" "}
-            iskolakóddal (<code>{school.name}</code>). Böngészős és űrlapos OAuth-belépés mellett mindegyik fiókhoz
-            tartozik egy beégetett, hosszú élettartamú teszttoken is gyors <code>curl</code> próbákhoz.
+            iskolakóddal (<code>{school.name}</code>). Beléphetsz velük böngészőben vagy űrlappal, és
+            mindegyikhez tartozik egy fix, hosszan érvényes teszttoken is a gyors <code>curl</code> próbákhoz.
           </p>
           <StackedTable
             rows={practice.accounts}
@@ -115,25 +115,25 @@ function sections(): Section[] {
       body: (
         <>
           <p>
-            A gyakorlószerver egyetlen HTTP-címen (<code>http://127.0.0.1:4010</code>) szolgálja ki az összes Kréta
-            útvonalat (<code>idp</code>, <code>mobil</code>, <code>eugyintezes</code>, globális és konfigurációs
-            címek). Az útvonal elé tetszőleges sorrendben az alábbi előtagok tehetők:
+            Minden Kréta-útvonal (<code>idp</code>, <code>mobil</code>, <code>eugyintezes</code>, globális és
+            konfigurációs címek) egyetlen címen, a <code>http://127.0.0.1:4010</code> alatt érhető el. Az útvonal elé
+            ezek az előtagok tehetők, bármilyen sorrendben:
           </p>
           <ul>
             <li>
-              <code>/_ido/&lt;datum-vagy-most&gt;</code> — az óra beállítása egy napra (például{" "}
-              <code>/_ido/2026-10-26</code>) vagy a valós időre (<code>/_ido/most</code>).
+              <code>/_ido/&lt;datum-vagy-most&gt;</code>: egy napra állítja az órát (például{" "}
+              <code>/_ido/2026-10-26</code>), a <code>/_ido/most</code> pedig a valós időre.
             </li>
             <li>
-              <code>/_helyzet/&lt;nev&gt;</code> — hiba- vagy szituációs mód bekapcsolása.
+              <code>/_helyzet/&lt;nev&gt;</code>: bekapcsol egy hibát vagy különleges helyzetet (lásd lent).
             </li>
             <li>
-              <code>/_szoba/&lt;nev&gt;</code> — elszeparált memória-állapot egy kliens vagy tesztfuttatás számára (1–40
+              <code>/_szoba/&lt;nev&gt;</code>: külön memória egy kliensnek vagy tesztfuttatásnak (a név 1–40
               betű, szám vagy kötőjel).
             </li>
             <li>
-              <code>POST /_gyakorlo/reset</code> — az aktuális szoba (vagy előtag nélkül minden szoba) módosításainak
-              törlése és alaphelyzetbe állítása.
+              <code>POST /_gyakorlo/reset</code>: törli az aktuális szoba módosításait, előtag nélkül pedig minden
+              szobáét.
             </li>
           </ul>
         </>
@@ -146,14 +146,13 @@ function sections(): Section[] {
         <>
           <p>
             Az órarendek, értékelések, mulasztások és faliújság-bejegyzések a kitalált <strong>2026/27</strong>-es
-            tanévben élnek ({schoolYear.firstDay} – {schoolYear.lastDay}, félévzárás: {schoolYear.firstSemesterEnd}).
-            Előtag nélkül a szerver egy rögzített alapértelmezett tanítási napon áll, így az órák és jegyek mindig
-            megtalálhatók.
+            tanévhez tartoznak ({schoolYear.firstDay} – {schoolYear.lastDay}, félévzárás: {schoolYear.firstSemesterEnd}).
+            Előtag nélkül a szerver mindig ugyanazon a tanítási napon áll, így mindig vannak órák és jegyek.
           </p>
           <p>
-            Ha azt szeretnéd, hogy az adatok a mai valódi dátum köré igazodjanak (például heti órarendnél vagy
-            határidőknél), használd az <code>/_ido/most</code> előtagot. A gyakorló naptár {breaks.length} szünetet,{" "}
-            {holidays.length} munkaszüneti ünnepnapot és {bellTimes.length} csengőrendi órát tartalmaz.
+            Ha a mai dátumhoz igazított adatok kellenek (például heti órarendhez vagy határidőkhöz), használd az{" "}
+            <code>/_ido/most</code> előtagot. A naptárban {breaks.length} szünet,{" "}
+            {holidays.length} munkaszüneti ünnepnap és {bellTimes.length} csengőrendi óra van.
           </p>
         </>
       ),
@@ -164,8 +163,8 @@ function sections(): Section[] {
       body: (
         <>
           <p>
-            A <code>/_helyzet/&lt;nev&gt;</code> előtaggal minden támogatott hiba- és különleges eset előidézhető. Több
-            előtag kombinálható tetszőleges sorrendben (például <code>/_ido/most/_helyzet/lejart-token</code>).
+            A <code>/_helyzet/&lt;nev&gt;</code> előtaggal az alábbi hibák és különleges esetek idézhetők elő. Az
+            előtagok bármilyen sorrendben kombinálhatók (például <code>/_ido/most/_helyzet/lejart-token</code>).
           </p>
           <StackedTable
             rows={situations}
@@ -217,22 +216,22 @@ function sections(): Section[] {
       body: (
         <>
           <p>
-            A dokumentált <strong>{coverage.total}</strong> végpont közül a gyakorlószerver jelenleg{" "}
-            <strong>{coverage.answered}</strong> végpontra tud választ adni, és{" "}
+            A leírt <strong>{coverage.total}</strong> végpont közül a gyakorlószerver{" "}
+            <strong>{coverage.answered}</strong> végpontra válaszol, és{" "}
             <strong>{coverage.unanswered}</strong> végpontra ad <code>501</code> választ:
           </p>
           <ul>
             <li>
-              <strong>{coverage.peopleOrBehavior}</strong> végpont működő viselkedéssel vagy a kitalált személyek
-              adataival válaszol (<code>forras=szemelyek</code> vagy teljes belépési folyamat).
+              <strong>{coverage.peopleOrBehavior}</strong> végpont a kitalált személyek adataival vagy
+              valódi működéssel válaszol (<code>forras=szemelyek</code>, illetve a teljes belépési folyamat).
             </li>
             <li>
-              <strong>{coverage.sampleOnly}</strong> további végpont a dokumentált mezőlisták mintáival vagy sikeres
-              írási nyugtával válaszol (<code>forras=minta</code>).
+              <strong>{coverage.sampleOnly}</strong> végpont a leírt mezők mintájával vagy egy sikeres
+              írás nyugtájával válaszol (<code>forras=minta</code>).
             </li>
             <li>
-              <strong>{coverage.unanswered}</strong> végpont még nem támogatott (<code>501</code>), ezek nagyrészt a
-              még le nem fedett csoportokhoz tartoznak:{" "}
+              <strong>{coverage.unanswered}</strong> végpontra még nincs válasz (<code>501</code>). A legtöbbjük
+              olyan csoportba tartozik, amelyet a szerver még nem fed le:{" "}
               {coverage.uncoveredGroupNames.map((g, i) => (
                 <span key={g}>
                   {i > 0 && ", "}
@@ -261,13 +260,13 @@ function sections(): Section[] {
       body: (
         <>
           <p>
-            Kliensprogramban érdemes az URL-eket az eredeti Kréta-címeken hagyni, és csak a HTTP-kérés küldésekor
-            átirányítani a gyakorlószerverre. Az alábbi segédek külső kéréseket is tiltanak, beleértve a 3xx
-            átirányításokat is. A forrásuk közvetlenül az <code>examples/</code> mappából töltődik be:
+            A kliensben hagyd a címeket az eredeti Kréta-címeken, és csak a kérés küldésekor irányítsd őket a
+            gyakorlószerverre. Az alábbi segédek külső kérést nem engednek, 3xx átirányítást sem. A kódjuk az{" "}
+            <code>examples/</code> mappából való:
           </p>
           {examples.map((ex) => (
             <div key={ex.id} className="mt-6">
-              <h3>{ex.label} — <code>{ex.file}</code></h3>
+              <h3>{ex.label} (<code>{ex.file}</code>)</h3>
               <div className="mt-2">
                 <CopyButton
                   text={ex.code}
@@ -289,17 +288,15 @@ function sections(): Section[] {
         <>
           <ul>
             <li>
-              <strong>A tanév zárása és félévi határidők:</strong> a naptárban szereplő zárási napok (félév és tanév
-              vége) gyakorló adatok, nem tükrözik minden iskola pontos helyi munkarendjét.
+              A félév és a tanév zárónapja gyakorló adat, nem egy valódi iskola munkarendje.
             </li>
             <li>
-              <strong>Jelszavas belépés:</strong> a <code>grant_type=password</code> támogatott az egyszerűbb
-              fejlesztői teszteléshez, de az OAuth PKCE űrlapos vagy böngészős folyamatot ajánlott használni. A kétfaktoros
-              lépés csak a <code>/_helyzet/ketfaktor</code> előtaggal jelenik meg (tesztkód: <code>123456</code>).
+              A jelszavas belépés (<code>grant_type=password</code>) az egyszerűbb teszteléshez működik, de a PKCE-s
+              belépést érdemes használni, űrlappal vagy böngészőben. A kétfaktoros lépés csak a <code>/_helyzet/ketfaktor</code> előtaggal jelenik meg (tesztkód: <code>123456</code>).
             </li>
             <li>
-              <strong>Naptár és ünnepnapok:</strong> a szünetek és ünnepnapok fix 2026/27-es gyakorló bejegyzések; ha a
-              valós dátumot használod, a dátumokon kívüli heteket a szerver a gyakorló tanévre képezi le.
+              A szünetek és az ünnepnapok a 2026/27-es gyakorló tanévhez rögzítettek. Valós dátummal a szerver a
+              gyakorló tanéven kívüli heteket a gyakorló tanévre vetíti.
             </li>
           </ul>
         </>
@@ -314,8 +311,8 @@ export default function PracticeServerPage() {
       title="Gyakorlószerver"
       lead={
         <p>
-          Indítsd el helyben a gyakorlószervert, és próbáld ki a Kréta végpontjait valódi fiók és élő iskola
-          bevonása nélkül, kitalált tanulókkal és reprodukálható hibahelyzetekkel.
+          Próbáld ki a kliensedet valódi fiók nélkül: a gyakorlószerver a saját gépeden, kitalált tanulókkal
+          válaszol a Kréta végpontjain, és a hibahelyzeteket is előidézheted rajta.
         </p>
       }
       sections={sections()}
