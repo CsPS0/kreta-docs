@@ -62,7 +62,8 @@ const SECTIONS: Section[] = [
           <li>Megnyílik a Kréta belépőoldala. Lépj be ott.</li>
           <li>
             A végén a böngésző egy <code>mobil.e-kreta.hu/.../oauthredirect</code> címre jut. Másold be ezt a teljes
-            címet a parancssorba.
+            címet a parancssorba. Az oldal maga lehet üres vagy hibás, csak a címsor számít; az{" "}
+            <code>idp.e-kreta.hu/connect/authorize</code> kezdetű cím még a belépőoldalé.
           </li>
           <li>
             A program kiír egy helyi címet és egy kulcsot. A kliensedben a címet állítsd be alapcímnek, a kulcsot pedig
