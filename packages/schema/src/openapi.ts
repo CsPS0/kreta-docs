@@ -196,7 +196,7 @@ export function toOpenApi(ds: Dataset): object {
   return {
     openapi: "3.1.1",
     info: {
-      title: "Kréta végpontok",
+      title: "kreta-docs",
       description: infoText(leftOut),
       license: { name: "MIT", identifier: "MIT" },
       // The day the newest source was read: the content has no version of its own.

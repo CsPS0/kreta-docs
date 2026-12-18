@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { App } from "@kreta-docs/schema";
 import { AppLinkList, AppLinks } from "@/components/AppLinks";
+import { Code } from "@/components/Code";
 import { CodeSource } from "@/components/CodeSource";
 import { EndpointLink } from "@/components/EndpointLink";
 import { type Section, TextPage } from "@/components/TextPage";
@@ -37,7 +38,7 @@ grant_type=refresh_token
 
 const Sample = ({ text, label }: { text: string; label: string }) => (
   <pre role="region" tabIndex={0} aria-label={label} className="mt-4 max-w-[62ch] overflow-x-auto rounded-control bg-sheet p-4 font-mono text-small leading-relaxed">
-    {text}
+    <Code code={text} lang="http" />
   </pre>
 );
 

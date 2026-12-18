@@ -16,14 +16,7 @@ export default function Privacy() {
       <div className="max-w-[62ch] space-y-3 pt-3">
         <p className="text-lead">
           Az oldal nem gyűjt személyes adatot. Nincs rajta fiók, bejelentkezés, űrlap, hirdetés, látogatottsági
-          statisztika, követés és süti, és nem kér le adatot a Krétától.
-        </p>
-
-        <h2 className="pt-6">Mit tárol a böngésződ</h2>
-        <p>
-          Ha átváltod a témát, a választásod (világos vagy sötét) a böngésző helyi tárolójában marad,
-          a <code>theme</code> kulcs alatt. Innen nem kerül el sehová, és a böngésző beállításaiban törölheted. Ha
-          nem váltasz témát, az oldal semmit nem tárol.
+          statisztika, követés és süti, nem tárol semmit a böngésződben, és nem kér le adatot a Krétától.
         </p>
 
         <h2 className="pt-6">Ki látja, hogy megnyitod az oldalt</h2>

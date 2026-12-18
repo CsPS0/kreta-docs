@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Code, type Lang } from "@/components/Code";
 import { CopyButton } from "@/components/CopyButton";
 import { StackedTable } from "@/components/StackedTable";
 import { type Section, TextPage } from "@/components/TextPage";
@@ -12,16 +13,18 @@ export const metadata: Metadata = {
   description: "Helyi és online gyakorlószerver a Kréta API kipróbálásához, kitalált tanulókkal, állapotokkal és négynyelvű segédekkel.",
 };
 
-const CodeBlock = ({ text, label }: { text: string; label: string }) => (
+const CodeBlock = ({ text, label, lang }: { text: string; label: string; lang?: Lang }) => (
   <pre
     role="region"
     tabIndex={0}
     aria-label={label}
     className="mt-4 max-w-[68ch] overflow-x-auto rounded-control bg-sheet p-4 font-mono text-small leading-relaxed"
   >
-    {text}
+    <Code code={text} lang={lang} />
   </pre>
 );
+
+const LANGS: Record<string, Lang> = { js: "javascript", dart: "dart", python: "python", csharp: "csharp" };
 
 function sections(): Section[] {
   const data = getData();
@@ -58,7 +61,7 @@ function sections(): Section[] {
             vagy Bun nélkül a <a href="https://github.com/CsPS0/kreta-docs/releases" rel="noreferrer">letölthető programmal</a>{" "}
             indíthatod:
           </p>
-          <CodeBlock text={"bun run practice\n# opcionálisan más porttal:\nbun run practice --port 4010\n# vagy a letöltött programmal (Linux, macOS):\n./kreta-docs gyakorlo\n# Windowson:\n.\\kreta-docs.exe gyakorlo"} label="Gyakorlószerver indítása" />
+          <CodeBlock text={"bun run practice\n# opcionálisan más porttal:\nbun run practice --port 4010\n# vagy a letöltött programmal (Linux, macOS):\n./kreta-docs gyakorlo\n# Windowson:\n.\\kreta-docs.exe gyakorlo"} label="Gyakorlószerver indítása" lang="bash" />
           <p>
             Alapból a <code>http://127.0.0.1:4010</code> címen figyel. A módosítások a memóriában maradnak, szobánként
             külön, amíg le nem állítod vagy vissza nem állítod a szervert.
@@ -275,7 +278,7 @@ function sections(): Section[] {
                   on="paper"
                 />
               </div>
-              <CodeBlock text={ex.code} label={ex.label} />
+              <CodeBlock text={ex.code} label={ex.label} lang={LANGS[ex.id]} />
             </div>
           ))}
         </>

@@ -130,7 +130,7 @@ describe("answer fields", () => {
 
   test("the sample is a list when the answer is one, and says that it is invented", () => {
     expect(headingsOf(html)).toContain("Minta, kitalált adatokkal");
-    const sample = /<pre[^>]*>(.*?)<\/pre>/s.exec(html)![1]!.replaceAll("&quot;", '"');
+    const sample = /<pre[^>]*>(.*?)<\/pre>/s.exec(html)![1]!.replace(/<[^>]*>/g, "").replaceAll("&quot;", '"');
     expect(JSON.parse(sample)).toEqual([lists[0]!.sample]);
   });
 

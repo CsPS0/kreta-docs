@@ -45,7 +45,7 @@ function extractPracticeCurl(html: string): string | undefined {
   const idx = html.indexOf("Kipróbálás a gyakorlószerveren");
   if (idx < 0) return undefined;
   const match = /<pre[^>]*>([\s\S]*?)<\/pre>/i.exec(html.slice(idx));
-  return match ? decodeEntities(match[1]!).trim() : undefined;
+  return match ? decodeEntities(match[1]!.replace(/<[^>]*>/g, "")).trim() : undefined;
 }
 
 function parseCurlCommand(cmd: string): Request {

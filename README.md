@@ -2,7 +2,7 @@
 
 Magyar nyelvű, statikus referenciaoldal a KRÉTA iskolai rendszer nem hivatalos, ismert végpontjairól: melyik cím mire való, milyen paramétert vár, mit ad vissza, és melyik nyílt forrású program hívja meg.
 
-Nem hivatalos oldal. Nincs kapcsolatban a KRÉTA üzemeltetőivel. Az oldal nem tárol és nem közvetít KRÉTA-adatot: nem kér bejelentkezést, nem hív KRÉTA-szervert, nincs benne követés, fiók vagy süti. A téma választását a böngésző helyben tárolja.
+Nem hivatalos oldal. Nincs kapcsolatban a KRÉTA üzemeltetőivel. Az oldal nem tárol és nem közvetít KRÉTA-adatot: nem kér bejelentkezést, nem hív KRÉTA-szervert, nincs benne követés, fiók vagy süti, és a böngészőben sem tárol semmit.
 
 ## Honnan származnak az adatok
 

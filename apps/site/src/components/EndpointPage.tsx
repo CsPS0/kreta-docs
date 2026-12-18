@@ -7,6 +7,7 @@ import { practiceCurl } from "@/lib/practice";
 import { oneStepAway } from "@/lib/related";
 import { buildIndex } from "@/lib/search";
 import { AddressParts } from "./AddressParts";
+import { Code } from "./Code";
 import { CopyButton } from "./CopyButton";
 import { DataText } from "./DataText";
 import { EndpointRow } from "./EndpointRow";
@@ -73,7 +74,7 @@ export function EndpointPage({ endpoint, data }: { endpoint: Endpoint; data: Dat
               ? <p className="max-w-[68ch]"><DataText text={summary} /></p>
               : <p className="text-soft">Ehhez a végponthoz még nem készült leírás.</p>}
             {why && (
-              <div className="mt-4 max-w-[68ch] border-l-4 border-board pl-4 dark:border-chalk-soft"><WhyText why={why} /></div>
+              <div className="mt-4 max-w-[68ch] border-l-4 border-chalk-soft pl-4"><WhyText why={why} /></div>
             )}
           </section>
 
@@ -120,7 +121,7 @@ export function EndpointPage({ endpoint, data }: { endpoint: Endpoint; data: Dat
                 aria-label="Kipróbálás curl paranccsal"
                 className="mt-3 max-w-[68ch] overflow-x-auto rounded-control bg-sheet p-4 font-mono text-small leading-relaxed"
               >
-                {curlCommand}
+                <Code code={curlCommand} lang="bash" />
               </pre>
             </section>
           )}

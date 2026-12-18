@@ -3,7 +3,6 @@ import { GROUPS } from "@/lib/groups";
 import { groupCounts, siteCounts } from "@/lib/counts";
 import { getData } from "@/lib/data";
 import { PAGES, SITE_NAME } from "@/lib/pages";
-import { THEME_SCRIPT } from "@/lib/theme";
 import { builtFiles, builtPage, builtRoutes, isBuilt } from "./built";
 import { isOtherHost, requestsInCss, requestsInHtml, requestsInJs } from "./requests";
 
@@ -40,12 +39,9 @@ describe.each(ONE_OF_EACH_TYPE)("layout of %s", (route) => {
 
   test("has the footer sentence", () => expect(textOf(html, "footer")).toContain(FOOTER));
 
-  test("sets the stored theme before anything is drawn", () => {
-    const inHead = tagsOf(html.slice(0, html.indexOf("<body"))).filter((t) => t.name === "script");
-    const inline = inHead.filter((t) => !("src" in t.attributes));
-    expect(textOf(html, "head script:not([src])")).toBe(THEME_SCRIPT);
-    expect(inline).toHaveLength(1);
-    for (const name of ["async", "defer", "type"]) expect(inline[0]?.attributes).not.toHaveProperty(name);
+  test("has one dark colour scheme and nothing that picks another", () => {
+    expect(html).not.toContain("data-theme");
+    expect(tagsOf(html.slice(0, html.indexOf("<body"))).filter((t) => t.name === "script" && !("src" in t.attributes))).toHaveLength(0);
   });
 
   test("has an icon of its own", () => {

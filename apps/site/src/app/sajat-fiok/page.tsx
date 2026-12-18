@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Code } from "@/components/Code";
 import { type Section, TextPage } from "@/components/TextPage";
 
 export const metadata: Metadata = {
@@ -15,7 +16,7 @@ const CodeBlock = ({ text, label }: { text: string; label: string }) => (
     aria-label={label}
     className="mt-4 max-w-[68ch] overflow-x-auto rounded-control bg-sheet p-4 font-mono text-small leading-relaxed"
   >
-    {text}
+    <Code code={text} lang="bash" />
   </pre>
 );
 

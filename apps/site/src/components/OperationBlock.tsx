@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import type { FieldList, Operation, Param } from "@kreta-docs/schema";
 import { listsOf, typeOf } from "@/lib/field-lists";
+import { Code } from "./Code";
 import { CodeName } from "./CodeName";
 import { CopyButton } from "./CopyButton";
 import { DataText } from "./DataText";
@@ -133,7 +134,7 @@ function Answer({ response, note, fields, prefix, sampleName }: {
       <div>
         <h3 className={HEADING}>Minta, kitalált adatokkal</h3>
         <pre tabIndex={0} role="region" aria-label={sampleName} className="mb-3 overflow-x-auto rounded-control bg-sheet p-4 font-mono text-small leading-[1.55]">
-          {sample}
+          <Code code={sample} lang="json" />
         </pre>
         <CopyButton text={sample} label="Minta másolása" instead="Jelöld ki a mintát." on="paper" />
       </div>

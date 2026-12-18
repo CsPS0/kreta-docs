@@ -1,5 +1,5 @@
-/** Working title: the name may still change, so it is written only here. */
-export const SITE_NAME = "Kréta végpontok";
+/** The name of the site, the same as the repository's. */
+export const SITE_NAME = "kreta-docs";
 
 export type Page = { href: `/${string}`; label: string };
 

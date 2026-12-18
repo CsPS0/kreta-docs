@@ -4,7 +4,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import type { Page } from "@/lib/pages";
 import { PageLink } from "./PageLink";
-import { ThemeToggle } from "./ThemeToggle";
 
 /** The menu on phones: a button that opens every page as a list. It works without scripts too. */
 export function MobileMenu({ pages }: { pages: readonly Page[] }) {
@@ -30,9 +29,6 @@ export function MobileMenu({ pages }: { pages: readonly Page[] }) {
             ))}
           </ul>
         </nav>
-        <div className="wrap flex py-3">
-          <ThemeToggle />
-        </div>
       </div>
     </details>
   );

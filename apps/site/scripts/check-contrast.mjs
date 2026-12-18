@@ -1,4 +1,4 @@
-// Checks the WCAG contrast of the colour tokens in src/app/globals.css, in both themes.
+// Checks the WCAG contrast of the colour tokens in src/app/globals.css.
 // Run: node apps/site/scripts/check-contrast.mjs  (exit 1 when a pair is too weak or a token is in no pair)
 import { readFileSync } from "node:fs";
 
@@ -12,6 +12,7 @@ const PAIRS = [
   ["chalk", "board", TEXT], ["chalk-soft", "board", TEXT],
   ["chalk", "board-well", TEXT], ["chalk-soft", "board-well", TEXT], // also code in a text on the board
   ["mark-ink", "mark", TEXT],
+  ...["keyword", "string", "constant", "function", "comment"].map((kind) => [`code-token-${kind}`, "sheet", TEXT]),
   ["mark", "board", SHAPE], ["mark", "board-well", SHAPE], // focus outline
 ];
 
@@ -22,11 +23,9 @@ const css = readFileSync(new URL("../src/app/globals.css", import.meta.url), "ut
 const HEX = "(#[0-9a-f]{6})";
 const tokens = new Map();
 for (const [, name, value] of css.matchAll(/--color-([\w-]+):\s*([^;]+);/g)) {
-  const pair = new RegExp(`^light-dark\\(${HEX}, ${HEX}\\)$`, "i").exec(value);
-  const same = new RegExp(`^${HEX}$`, "i").exec(value);
-  if (pair) tokens.set(name, { light: pair[1], dark: pair[2] });
-  else if (same) tokens.set(name, { light: same[1], dark: same[1] });
-  else throw new Error(`--color-${name}: expected #rrggbb or light-dark(#rrggbb, #rrggbb), got "${value}"`);
+  const hex = new RegExp(`^${HEX}$`, "i").exec(value);
+  if (!hex) throw new Error(`--color-${name}: expected #rrggbb, got "${value}"`);
+  tokens.set(name, hex[1]);
 }
 
 function luminance(hex) {
@@ -42,14 +41,12 @@ function contrast(a, b) {
 }
 
 const problems = [];
-for (const theme of ["light", "dark"]) {
-  for (const [front, back, least] of PAIRS) {
-    if (!tokens.has(front) || !tokens.has(back)) throw new Error(`No token for ${front} on ${back}`);
-    const ratio = contrast(tokens.get(front)[theme], tokens.get(back)[theme]);
-    const line = `${theme} ${front} on ${back}: ${ratio.toFixed(2)} (at least ${least})`;
-    console.log(`${ratio >= least ? "ok  " : "FAIL"} ${line}`);
-    if (ratio < least) problems.push(line);
-  }
+for (const [front, back, least] of PAIRS) {
+  if (!tokens.has(front) || !tokens.has(back)) throw new Error(`No token for ${front} on ${back}`);
+  const ratio = contrast(tokens.get(front), tokens.get(back));
+  const line = `${front} on ${back}: ${ratio.toFixed(2)} (at least ${least})`;
+  console.log(`${ratio >= least ? "ok  " : "FAIL"} ${line}`);
+  if (ratio < least) problems.push(line);
 }
 
 const covered = new Set([...PAIRS.flatMap(([front, back]) => [front, back]), ...DECORATION]);
