@@ -92,7 +92,7 @@ export const wordsOf = (props: Exclude<Props, { kind: "method" }>): string => lo
 
 /** The drawn mark of a label alone, where its words stand somewhere else. */
 export const Mark = (props: Exclude<Props, { kind: "method" }>) => (
-  <span aria-hidden="true" className="inline-flex flex-none gap-0.5">{lookOf(props).mark}</span>
+  <span aria-hidden="true" className="inline-flex flex-none gap-0.5 px-[3px]">{lookOf(props).mark}</span>
 );
 
 /** The words for values from the data, as small labels. Group names are in lib/groups.ts. */

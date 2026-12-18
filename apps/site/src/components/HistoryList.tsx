@@ -47,7 +47,7 @@ export function Timeline({ years, readDay }: { years: ReturnType<typeof byYear>;
   return (
     <>
       <nav aria-label="Évek" className="mt-2">
-        <ul className="-mx-1.5 flex flex-wrap">
+        <ul className="-ml-1.5 flex flex-wrap">
           {years.map(({ year }) => (
             <li key={year}>
               <a href={`#${yearAnchor(year)}`} className="inline-flex min-h-touch min-w-touch items-center justify-center px-1.5 tabular-nums">
