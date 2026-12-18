@@ -9,7 +9,7 @@ export function Header({ pages }: { pages: readonly Page[] }) {
       <Link href="/" className="inline-flex min-h-touch items-center text-h3 font-bold text-inherit no-underline">
         {SITE_NAME}
       </Link>
-      <PageLinks pages={pages} label="Fő menü" className="max-lg:order-last max-lg:basis-full" />
+      <PageLinks pages={pages} label="Fő menü" className="order-last min-w-0 basis-full max-sm:[&>ul]:flex-nowrap max-sm:[&>ul]:overflow-x-auto max-sm:[&>ul]:whitespace-nowrap" />
       <ThemeToggle />
     </header>
   );
