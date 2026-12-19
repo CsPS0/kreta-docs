@@ -12,7 +12,9 @@ quirks:
   - "Két mezőnév írásmódja eltér a megszokottól: `Bejelentettszamonkeresek` és `Hazifeladatok`."
   - Nem ismert, melyik időszakra vonatkoznak a számok.
 reviewed: false
-verified: null
+verified:
+  date: 2026-12-19
+  accounts: 1
 operations:
   - method: GET
     effect: read

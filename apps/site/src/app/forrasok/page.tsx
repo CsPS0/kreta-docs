@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { type Confidence, confidenceOf } from "@kreta-docs/schema";
 import Link from "next/link";
 import { AppLinkList, AppLinks } from "@/components/AppLinks";
@@ -31,10 +32,19 @@ const LABELS: readonly { value: Confidence; meaning: string }[] = [
 ];
 
 /** The other marks on an endpoint page. They say who wrote a sentence and whether a person read it, not how sure it is. */
-const MARKS: readonly { mark: string; meaning: string }[] = [
+const MARKS: readonly { mark: string; meaning: ReactNode }[] = [
   {
     mark: "a leírást még nem nézte át ember",
-    meaning: "Az adat a projektek kódjából és leírásaiból készült, de ember még nem vetette össze tételenként a forrásokkal.",
+    meaning: (
+      <>
+        Az adat a projektek kódjából és leírásaiból készült, de ember még nem vetette össze tételenként a forrásokkal.
+        Átnézni bárki tud, a lépéseket a{" "}
+        <a href="https://github.com/CsPS0/kreta-docs/blob/main/CONTRIBUTING.md#átnézés" rel="noreferrer">
+          közreműködési útmutató
+        </a>{" "}
+        írja le.
+      </>
+    ),
   },
   {
     mark: "Az oldal következtetése",

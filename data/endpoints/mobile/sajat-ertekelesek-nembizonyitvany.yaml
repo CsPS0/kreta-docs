@@ -11,7 +11,9 @@ why:
 quirks:
   - A párja a `Bizonyitvany` végű cím.
 reviewed: false
-verified: null
+verified:
+  date: 2026-12-19
+  accounts: 1
 operations:
   - method: GET
     effect: read

@@ -12,7 +12,9 @@ quirks:
   - Ugyanezek az adatok a tanuló adatlapján, az `Intezmeny` mezőben is megvannak. A Firka - reFilc legacy, a Folio és a Tinta ezért sosem hívja.
   - A kreta.js típusában nincs `TeljesNev`, csak `RovidNev`.
 reviewed: false
-verified: null
+verified:
+  date: 2026-12-19
+  accounts: 1
 operations:
   - method: GET
     effect: read

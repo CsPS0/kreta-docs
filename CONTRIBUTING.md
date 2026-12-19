@@ -64,6 +64,52 @@ A szerkezetet a `packages/schema/src/types.ts` írja le, és a `bun run check` e
 - Új helyzet felvételéhez add hozzá a `data/practice/situations.yaml` listához (`id`, `title`, `effect`, `source` mezőkkel; ha nincs külső hivatkozás, írd a megjegyzésbe a `Saját döntés` jelzést), valósítsd meg a viselkedését a `packages/server` kezelőiben, és írj rá tesztet a `packages/server/test/situations.test.ts` fájlban.
 - Az `examples/` alatti négynyelvű klienspéldák futtatásához az alábbi eszközök kellenek: `bun` (`examples/js`), Dart SDK (`examples/dart`), Python 3 (`examples/python`), valamint .NET 10 SDK (`examples/csharp`). A `packages/server/test/examples.test.ts` csak azokat a nyelveket futtatja le, amelyek eszköze elérhető a gépen; ha be van állítva a `PALA_DIR` változó egy Pala munkakönyvtárra, a böngészőbővítmény-teszt is lefut (a tároló csak olvasható marad).
 
+## Átnézés
+
+Minden végpont `reviewed: false` értékkel indul, és az oldal addig kiírja mellé: „a leírást még nem nézte át ember”. Átnézni bárki tud, Kréta-fiók nem kell hozzá, csak a források.
+
+Egy végpont átnézése:
+
+1. Nyisd meg a végpont fájlját (`data/endpoints/<csoport>/<név>.yaml`) és az oldalát.
+2. Nyisd meg a `usage` alatti bizonyítékokat: a fájlt és a sort a `data/repos.yaml` szerint rögzített commitban, dokumentációnál a webcímet. A végpont oldala mindegyikre hivatkozik.
+3. Vesd össze a leírást a forrásokkal:
+   - a címet a kis- és nagybetűkkel együtt, és a hosztot;
+   - a módszert (`GET`, `POST` és a többi), és hogy olvas vagy módosít (`effect`);
+   - a paramétereket: a nevüket, a helyüket (cím, lekérdezés, törzs), és hogy kötelezők-e;
+   - a válasz mezőit és típusait a `data/fields/` listában;
+   - a `usage.state` értékét (`called`, `defined-only` és a többi) a kódhoz képest;
+   - a `summary`, a `why` és a `quirks` mondatait: mindegyik következik-e a forrásból, és ha csak következtetés, jelölve van-e (`origin: our-reading`).
+4. Ha valami eltér, javítsd a fájlban.
+5. Ha minden egyezik, vagy a javítás után egyezik, írd át `reviewed: true` értékre.
+
+A `reviewed: true` azt jelenti, hogy a leírás egyezik a forrásokkal, nem azt, hogy a végpont ma működik. Azt a `verified` mező mutatja (lásd lent).
+
+A pull request leírásában sorold fel:
+
+- az átnézett végpontok azonosítóját;
+- végpontonként a megnézett forrásokat (fájl és sor, vagy webcím);
+- mit javítottál, és mit nem tudtál eldönteni.
+
+Egy pull request legfeljebb tíz végpontot nézzen át, hogy a karbantartó végig tudja követni. Az átnézés akkor jelenik meg az oldalon, amikor a karbantartó a felsorolt források alapján elfogadja és beolvasztja a pull requestet.
+
+Ne hivatkozz olyanra, amit más nem tud megnyitni: saját emlékre, egy alkalmazás viselkedésére vagy magánbeszélgetésre. Valódi választ, képernyőképet, nevet, azonosítót, tokent és iskolakódot ne tegyél a pull requestbe, a sajátodat sem.
+
+A pull request és a commitok nyilvánosak. Látszik rajtuk a GitHub-felhasználóneved, és a commitokban a git beállított e-mail-címe is. Ha ezt nem szeretnéd, a GitHub beállításaiban kérhetsz `noreply` e-mail-címet, és a gitben azt állítsd be.
+
+## Ellenőrzés saját fiókkal
+
+A `verified` mező akkor kap értéket, ha valaki saját fiókkal lefuttatta az ellenőrzést, és a válasz egyezett a leírással. Az ellenőrzés a saját gépeden fut, a leírása az oldal Saját fiók lapján van:
+
+```
+bun run real:check
+bun run real:check --egy-forras
+```
+
+- A végén egy `kreta-ellenorzes-<nap>.json` jelentés készül. Nincs benne érték, név, azonosító vagy iskolakód, csak végpontok, mezőnevek és típusok. Megosztás előtt nyisd meg, és nézd át magad is.
+- A jelentést hibajegyhez csatolhatod. A `verified` mezőt (`date`, `accounts`) a karbantartó írja át a jelentések alapján. Az „üres lista” eredmény nem számít egyezésnek.
+- Más fióktípussal (például gondviselőivel) futtatott ellenőrzés olyan végpontokat is lefedhet, amelyeket a diákfiók nem ér el.
+- A belépés végén kapott `oauthredirect` címet csak a terminálba másold be, máshová ne: hibajegybe, csevegésbe vagy képernyőképre se.
+
 ## Szabályok
 
 - Nem másolunk szöveget, kódot vagy mintaválaszt licenc nélküli forrásból. A Firka és a tinta-naplo (CC BY-NC-SA) is csak tényforrás. Saját szavaiddal írj.
