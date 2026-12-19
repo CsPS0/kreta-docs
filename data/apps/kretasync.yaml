@@ -1,15 +1,17 @@
 slug: kretasync
 repo: sarkozilenard/kretasync
 url: https://github.com/sarkozilenard/kretasync
+website: https://kretasync.vercel.app
 commit: "88c2315cfcd07c8dc48bcfc83281d660de77ff01"
 name: KrétaSync
 kind: tool
 family: kretasync
-familyReason: A README egy, a tárolóban nem szereplő kreta.py nevű programra hivatkozik, amelynek eredetét nem ismerjük; ezért önálló család.
+familyReason: A README egy, a tárolóban nem szereplő kreta.py nevű programra hivatkozik, amelynek eredete ismeretlen; ezért önálló család.
 status: unknown
 statusReason: A README szerint a projektet valódi Kréta ellen még nem tesztelték.
 license: null
 lastActive: "2026-11-16"
+started: "2026-11-15"
 login: Saját űrlapján kéri a nevet és a jelszót, majd ezekkel végigmegy a Kréta belépő oldalán, és PKCE értékkel kap tokent. A tokent a frissítő tokennel újítja meg.
 loginWays: [form]
 summary: Webszolgáltatás, amely a diákok órarendjét titkos ICS-naptárlinkre szinkronizálja.

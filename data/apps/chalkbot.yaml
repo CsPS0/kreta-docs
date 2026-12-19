@@ -5,11 +5,12 @@ commit: "f0be2a5d1e94c0668d045219d5192464d2242961"
 name: Chalkbot
 kind: app
 family: chalkbot
-familyReason: Nem találtunk közös eredetre utaló jelet.
+familyReason: Nincs közös eredetre utaló jel.
 status: unknown
-statusReason: A tároló archivált, de ez még nem jelenti azt, hogy az alkalmazás nem működik; 2026-os kiadást vagy változásnaplót nem találtunk.
+statusReason: A tároló archivált, de ez még nem jelenti azt, hogy az alkalmazás nem működik; 2026-os kiadás vagy változásnapló nincs.
 license: MIT
 lastActive: "2022-04-11"
+started: "2021-12-30"
 login: "Jelszavas belépés a regisztráláskor megadott adatokkal. Megújítás nincs: minden lekérdezés előtt új tokent kér."
 loginWays: [password]
 summary: Discord bot, amely parancsra jegyeket, átlagot, hiányzásokat és házi feladatokat mutat a Kréta adataiból. A licenc a package.json-ból való (licencfájl nincs).

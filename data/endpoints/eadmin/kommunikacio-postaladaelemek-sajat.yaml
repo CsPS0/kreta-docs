@@ -16,7 +16,9 @@ quirks:
   - Ugyanennek a szolgáltatásnak van régi mobil változata is, `/integration-kretamobile-api/v1/...` előtaggal (Régi API csoport). A Tinta Napló ezt az `/api/v1` címet és a régi mobil előtagút is kéri.
   - "A Kréta API könyvtár, a kreta.js és a SuliHub `X-Uzenet-Lokalizacio: hu-HU` fejlécet is küld; hogy a szerver megköveteli-e, nem ismert."
 reviewed: false
-verified: null
+verified:
+  date: 2026-12-19
+  accounts: 1
 operations:
   - method: GET
     effect: read

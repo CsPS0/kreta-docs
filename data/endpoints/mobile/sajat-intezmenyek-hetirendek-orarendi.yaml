@@ -13,7 +13,9 @@ quirks:
   - A hetek nevét az iskola adja meg. A Pala megjegyzése szerint a `Minden héten` az alapérték, amikor nincs váltakozó hét; ilyenkor a Pala nem ír ki semmit.
   - Az e-kreta-hun0r dátum nélkül kérdez. Nem ismert, hogy a szerver ezt elfogadja-e.
 reviewed: false
-verified: null
+verified:
+  date: 2026-12-19
+  accounts: 1
 operations:
   - method: GET
     effect: read

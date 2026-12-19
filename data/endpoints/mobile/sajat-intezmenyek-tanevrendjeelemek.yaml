@@ -14,7 +14,9 @@ quirks:
   - A Kréta API könyvtár egyetlen objektumot vár, a többi kliens listát dolgoz fel.
   - A `Datum` UTC-ben van, ezért helyi időre kell átszámolni.
 reviewed: false
-verified: null
+verified:
+  date: 2026-12-19
+  accounts: 1
 operations:
   - method: GET
     effect: read

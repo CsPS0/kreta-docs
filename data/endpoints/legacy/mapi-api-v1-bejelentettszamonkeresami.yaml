@@ -57,7 +57,7 @@ usage:
         line: 181
     how: A `getExams` kéri le a számonkéréseket.
 sources: []
-title: Számonkérések (mapi, Ami)
+title: Számonkérések (mapi, Ami végű cím)
 summary: A tanulónak bejelentett számonkéréseket adja dátumszűréssel.
 why:
   text: Az Atlantisz-Proxy és a Neo Napló ezzel tölti a számonkérések listáját. A mai megfelelője a Mobil API csoport `BejelentettSzamonkeresek` címe.

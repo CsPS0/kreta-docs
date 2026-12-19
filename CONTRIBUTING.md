@@ -2,6 +2,28 @@
 
 Az oldal szövege magyar, a kód, az azonosítók, a fájlnevek és az adatkulcsok angolok. Emojit sehová nem írunk.
 
+## Előkészítés
+
+A munkához a [Bun](https://bun.sh) kell, abból is a `.bun-version` fájlban megadott változat (most 1.4.5), mellette pedig a Node 24 (a kontrasztellenőrző script fut vele). A Bun telepítéséhez nem kell rendszergazdai jog:
+
+```
+# Windows (PowerShell)
+powershell -c "irm bun.sh/install.ps1 | iex"
+# Linux és macOS
+curl -fsSL https://bun.sh/install | bash
+```
+
+Utána a tároló mappájában:
+
+```
+bun --version            # egyezzen a .bun-version tartalmával
+bun install --frozen-lockfile
+```
+
+A tároló csak Bunnal működik, npm-mel, pnpm-mel vagy Yarnnal nem. A függőségeket a `bun.lock` rögzíti, a tesztek a `bun:test` futtatóval mennek, a gyakorlószerver és a letölthető program pedig a Bun saját eszközeit használja (`Bun.serve`, `bun build --compile`). Más csomagkezelő más zárolófájlt írna, és a függőségek eltérnének attól, amit a CI ellenőriz. Ezért ne tegyél be `package-lock.json`, `pnpm-lock.yaml` vagy `yarn.lock` fájlt.
+
+Az oldal olvasásához semmi nem kell, a gyakorlószerverhez és a saját fiókos eszközhöz pedig elég a [letölthető program](https://github.com/CsPS0/kreta-docs/releases), amelyben benne van a Bun.
+
 ## Egy adatfájl
 
 Egy végpont egy fájl: `data/endpoints/<csoport>/<név>.yaml`. Ez a valódi `data/endpoints/mobile/profil-aktiv.yaml` fájl:
@@ -63,6 +85,53 @@ A szerkezetet a `packages/schema/src/types.ts` írja le, és a `bun run check` e
 - Új kitalált személy felvételéhez hozz létre egy `data/practice/people/<azonosito>.yaml` fájlt a meglévő személyek sémája szerint, majd vedd fel a hozzá tartozó fiókokat a `data/practice/accounts.yaml` fájlba (kitalált jelszóval és `person: <azonosito>` hivatkozással). A `bun run check` mindkettőt ellenőrzi.
 - Új helyzet felvételéhez add hozzá a `data/practice/situations.yaml` listához (`id`, `title`, `effect`, `source` mezőkkel; ha nincs külső hivatkozás, írd a megjegyzésbe a `Saját döntés` jelzést), valósítsd meg a viselkedését a `packages/server` kezelőiben, és írj rá tesztet a `packages/server/test/situations.test.ts` fájlban.
 - Az `examples/` alatti négynyelvű klienspéldák futtatásához az alábbi eszközök kellenek: `bun` (`examples/js`), Dart SDK (`examples/dart`), Python 3 (`examples/python`), valamint .NET 10 SDK (`examples/csharp`). A `packages/server/test/examples.test.ts` csak azokat a nyelveket futtatja le, amelyek eszköze elérhető a gépen; ha be van állítva a `PALA_DIR` változó egy Pala munkakönyvtárra, a böngészőbővítmény-teszt is lefut (a tároló csak olvasható marad).
+
+## Átnézés
+
+Minden végpont `reviewed: false` értékkel indul, és az oldal addig kiírja mellé: „ember még nem nézte át, hibás lehet”. Az adatok a projektek kódjából és leírásaiból készültek, és ember még nem ellenőrizte őket rendesen: bármelyik lehet hibás, használhatatlan, vagy egyáltalán nem működik. Ezért minden átnézés a közösség hasznára van. Átnézni bárki tud, Kréta-fiók nem kell hozzá, csak a források.
+
+Egy végpont átnézése:
+
+1. Nyisd meg a végpont fájlját (`data/endpoints/<csoport>/<név>.yaml`) és az oldalát.
+2. Nyisd meg a `usage` alatti bizonyítékokat: a fájlt és a sort a `data/repos.yaml` szerint rögzített commitban, dokumentációnál a webcímet. A végpont oldala mindegyikre hivatkozik.
+3. Vesd össze a leírást a forrásokkal:
+   - a címet a kis- és nagybetűkkel együtt, és a hosztot;
+   - a módszert (`GET`, `POST` és a többi), és hogy olvas vagy módosít (`effect`);
+   - a paramétereket: a nevüket, a helyüket (cím, lekérdezés, törzs), és hogy kötelezők-e;
+   - a válasz mezőit és típusait a `data/fields/` listában;
+   - a `usage.state` értékét (`called`, `defined-only` és a többi) a kódhoz képest;
+   - a `summary`, a `why` és a `quirks` mondatait: mindegyik következik-e a forrásból, és ha csak következtetés, jelölve van-e (`origin: our-reading`).
+4. Ha valami eltér, javítsd a fájlban.
+5. Ha minden egyezik, vagy a javítás után egyezik, írd át `reviewed: true` értékre.
+
+A `reviewed: true` azt jelenti, hogy a leírás egyezik a forrásokkal, nem azt, hogy a végpont ma működik. Azt a `verified` mező mutatja (lásd lent).
+
+A pull request leírásában sorold fel:
+
+- az átnézett végpontok azonosítóját;
+- végpontonként a megnézett forrásokat (fájl és sor, vagy webcím);
+- mit javítottál, és mit nem tudtál eldönteni.
+
+Egy pull request legfeljebb tíz végpontot nézzen át, hogy a karbantartó végig tudja követni. Az átnézés akkor jelenik meg az oldalon, amikor a karbantartó a felsorolt források alapján elfogadja és beolvasztja a pull requestet.
+
+Ne hivatkozz olyanra, amit más nem tud megnyitni: saját emlékre, egy alkalmazás viselkedésére vagy magánbeszélgetésre. Valódi választ, képernyőképet, nevet, azonosítót, tokent és iskolakódot ne tegyél a pull requestbe, a sajátodat sem.
+
+A pull request és a commitok nyilvánosak. Látszik rajtuk a GitHub-felhasználóneved, és a commitokban a git beállított e-mail-címe is. Ha ezt nem szeretnéd, a GitHub beállításaiban kérhetsz `noreply` e-mail-címet, és a gitben azt állítsd be.
+
+## Ellenőrzés saját fiókkal
+
+A `verified` mező akkor kap értéket, ha valaki saját fiókkal lefuttatta az ellenőrzést, és a válasz egyezett a leírással. Az ellenőrzés a saját gépeden fut, a leírása az oldal Saját fiók lapján van:
+
+```
+bun run real:check
+bun run real:check --egy-forras
+```
+
+- A végén egy `kreta-ellenorzes-<nap>.json` jelentés készül. Nincs benne érték, név, azonosító vagy iskolakód, csak végpontok, mezőnevek és típusok. Megosztás előtt nyisd meg, és nézd át magad is.
+- Ami eddig ellenőrizve van, és ami kimaradt, az [ELLENORZES.md](ELLENORZES.md) fájlban áll.
+- A jelentést hibajegyhez csatolhatod. A `verified` mezőt (`date`, `accounts`) a karbantartó írja át a jelentések alapján. Az „üres lista” eredmény nem számít egyezésnek.
+- Más fióktípussal (például gondviselőivel) futtatott ellenőrzés olyan végpontokat is lefedhet, amelyeket a diákfiók nem ér el.
+- A belépés végén kapott `oauthredirect` címet csak a terminálba másold be, máshová ne: hibajegybe, csevegésbe vagy képernyőképre se.
 
 ## Szabályok
 

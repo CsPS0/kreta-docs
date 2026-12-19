@@ -10,7 +10,7 @@ import { WhyText } from "./WhyText";
 
 const STATES: readonly (readonly [Usage["state"], string])[] = [
   ["called", "Hívják"],
-  ["unchecked", "Benne van a kódjukban, de még nem néztük meg, hogyan hívják"],
+  ["unchecked", "Benne van a kódjukban, de még nincs átnézve, hogyan hívják"],
   ["defined-only", "Benne van, de nem hívják"],
   ["docs-only", "Csak a leírásukban szerepel"],
 ];
@@ -33,7 +33,7 @@ export function UsageTable({ usage, apps }: { usage: readonly Usage[]; apps: rea
   return (
     <>
       {usage.every(({ state }) => state === "docs-only") && (
-        <p>Egyik átnézett alkalmazás kódjában sem találtuk meg.</p>
+        <p>Egyik átnézett alkalmazás kódjában sem szerepel.</p>
       )}
       {STATES.map(([state, heading]) => {
         const usesOf = (app: App) => usage.filter((u) => u.app === app.slug && u.state === state);

@@ -42,7 +42,7 @@ usage:
         line: 210
     how: A `changeHomeworkState` függvény létezik, de egyetlen képernyő, útvonal vagy ütemezett feladat sem hívja. A képernyő a `changeHomeworkStateV3` hívást használja (`timetable-homeworks.page.ts:210`).
 sources: []
-title: Házi megoldottnak jelölése
+title: Házi feladat megjelölése megoldottként
 summary: Egy tanári házi feladatot megoldottnak vagy nem megoldottnak jelöl a tanulónál.
 why:
   text: Az Atlantisz-Proxy ezzel továbbítja a házi kész jelölését. Az Arisztokréta régi kódja is tudja, de a képernyő már a v3 hívást használja.

@@ -1,15 +1,17 @@
 slug: app-legacy
 repo: QwIT-Development/app-legacy
 url: https://github.com/QwIT-Development/app-legacy
+website: https://firka.app
 commit: "9025a6c6719254740c3243aa1985894eccf002d9"
 name: Firka - reFilc legacy
 kind: app
 family: filc-firka
 familyReason: Ugyanaz a készítő (QwIT-Development), mint a Firka és a firka-extension; a README szerint alapjaiban a Filc-re és a reFilc-re épül (közös kód).
 status: unknown
-statusReason: Az utolsó kiadása 2025-11-03-án volt; 2026-ból nem találtunk kiadást vagy változásnaplót.
+statusReason: Az utolsó kiadása 2025-11-03-án volt; 2026-ból nincs kiadás vagy változásnapló.
 license: AGPL-3.0
 lastActive: "2026-06-25"
+started: "2025-02-20"
 login: Webnézetben nyitja meg a Kréta belépő oldalát, és PKCE értékkel váltja tokenre a kapott kódot. A tokent a frissítő tokennel újítja meg.
 loginWays: [page]
 summary: Flutter alapú, nem hivatalos e-napló alkalmazás tanulóknak, a reFilc folytatása.

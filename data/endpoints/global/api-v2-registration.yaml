@@ -4,7 +4,7 @@ host: kretaglobalmobileapi2.ekreta.hu
 path: /api/v2/Registration
 address: confirmed
 quirks:
-  - A `kretaglobalmobileapi.ekreta.hu` és a `kretaglobalmobileapi2.ekreta.hu` nevet itt egy szolgáltatásnak vesszük; az Arisztokréta a `kretaglobalmobileapi2.ekreta.hu` címet hívja.
+  - A `kretaglobalmobileapi.ekreta.hu` és a `kretaglobalmobileapi2.ekreta.hu` név itt egy szolgáltatásnak számít; az Arisztokréta a `kretaglobalmobileapi2.ekreta.hu` címet hívja.
   - Az `apiKey` fejlécet az Arisztokréta üres szöveggel küldi, a hitelesítés a bearer tokenen megy.
   - A leiratkoztatás paramétereit a kliens a DELETE kérés mellé adja.
   - Az Arisztokréta kódja ezt a részt elavultnak jelöli (`kreta.service.ts:963`, `Push-notifications (deprecated)`).

@@ -45,7 +45,7 @@ function extractPracticeCurl(html: string): string | undefined {
   const idx = html.indexOf("Kipróbálás a gyakorlószerveren");
   if (idx < 0) return undefined;
   const match = /<pre[^>]*>([\s\S]*?)<\/pre>/i.exec(html.slice(idx));
-  return match ? decodeEntities(match[1]!).trim() : undefined;
+  return match ? decodeEntities(match[1]!.replace(/<[^>]*>/g, "")).trim() : undefined;
 }
 
 function parseCurlCommand(cmd: string): Request {
@@ -114,6 +114,7 @@ describe("practice server documentation page", () => {
     expect(headings).toEqual([
       "Mi ez?",
       "Indítás",
+      "A saját fiókoddal",
       "Fiókok",
       "Címek és előtagok",
       "A gyakorlónap",
@@ -141,8 +142,8 @@ describe("practice server documentation page", () => {
     for (const s of situations) {
       expect(text).toContain(s.id);
       expect(text).toContain(s.title);
-      if (s.source.note?.includes("Saját döntés")) {
-        expect(text).toContain("Saját döntés");
+      if (s.source.note?.includes("Nem forrásból való")) {
+        expect(text).toContain("Nem forrásból való");
       }
     }
 
@@ -190,8 +191,11 @@ describe("endpoint pages practice curl blocks", () => {
     for (const id of ANSWERED_SAMPLE_IDS) {
       const curl = extractPracticeCurl(builtPage(`/vegpontok/${id}`));
       expect(curl, `Missing curl block on ${id}`).toBeDefined();
-      expect(curl!).toContain(annaToken);
+      if (id.startsWith("global/") || id.startsWith("config/")) expect(curl!).not.toContain("Authorization");
+      else expect(curl!).toContain(annaToken);
     }
+    for (const login of ["idp/connect-token", "idp/connect-revocation", "idp/connect-authorize"])
+      expect(extractPracticeCurl(builtPage(`/vegpontok/${login}`))).toBeUndefined();
 
     for (const uncovered of [
       "web/adminisztracio-belepeskezelo",

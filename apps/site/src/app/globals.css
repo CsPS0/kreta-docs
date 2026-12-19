@@ -7,33 +7,38 @@
  *          link             ink blue, only for links and focus
  *          red              red pencil, only for what changes data
  *          mark             highlighter, only for search hits and for focus on the board
+ *          code-token-*     the colours of highlighted code, on sheet
  * Type     Atkinson Hyperlegible Next for reading, Mono for addresses, field names, methods and code.
  *          label < small < base < lead < h3 < h2 < h1 < display; "address" is the taken-apart address.
  * Space    page is the widest content, gutter its side margin, section the air above and below a block.
  * Labels   see components/Label.tsx: a method is a box in mono, everything else is a small drawn mark
  *          plus words. The words carry the meaning; mark and colour only repeat it.
  *
- * light-dark(light, dark) follows the system; data-theme on <html> overrides it.
  * Check every new colour with: node apps/site/scripts/check-contrast.mjs
  */
 @import "tailwindcss";
 
 @theme static {
   --color-*: initial;
-  --color-paper: light-dark(#ffffff, #143329);
-  --color-sheet: light-dark(#edf3ef, #1a3e32);
-  --color-ink: light-dark(#10241c, #f0f5ef);
-  --color-soft: light-dark(#4a5f55, #adc6ba);
-  --color-line: light-dark(#c5d5cc, #33594a);
-  --color-board: light-dark(#17483a, #0d261e);
-  --color-board-well: light-dark(#0f382c, #081b15);
-  --color-board-line: light-dark(#3f7261, #3a6152);
+  --color-paper: #143329;
+  --color-sheet: #1a3e32;
+  --color-ink: #f0f5ef;
+  --color-soft: #adc6ba;
+  --color-line: #33594a;
+  --color-board: #0d261e;
+  --color-board-well: #081b15;
+  --color-board-line: #3a6152;
   --color-chalk: #f2f7f2;
   --color-chalk-soft: #b4cfc2;
-  --color-link: light-dark(#1b45b4, #a9caff);
-  --color-red: light-dark(#a8221a, #ffab9d);
+  --color-link: #a9caff;
+  --color-red: #ffab9d;
   --color-mark: #ffe45c;
   --color-mark-ink: #10241c;
+  --color-code-token-keyword: #ffd27a;
+  --color-code-token-string: #b8eda0;
+  --color-code-token-constant: #ffb4c8;
+  --color-code-token-function: #8fdcf0;
+  --color-code-token-comment: #adc6ba;
 
   --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
   --font-mono: "Atkinson Hyperlegible Mono Variable", ui-monospace, monospace;
@@ -80,13 +85,6 @@
   }
 }
 
-@custom-variant dark {
-  &:where([data-theme="dark"], [data-theme="dark"] *) { @slot; }
-  @media (prefers-color-scheme: dark) {
-    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) { @slot; }
-  }
-}
-
 @utility wrap {
   width: 100%;
   max-width: var(--container-page);
@@ -100,9 +98,14 @@
 }
 
 @layer base {
-  :root { color-scheme: light dark; }
-  :root[data-theme="light"] { color-scheme: light; }
-  :root[data-theme="dark"] { color-scheme: dark; }
+  /* --header is the height of the sticky header, so jumps to a heading and sticky side lists stay below it. */
+  :root {
+    color-scheme: dark;
+    --header: 4rem;
+    scroll-padding-top: calc(var(--header) + 0.5rem);
+    scrollbar-color: var(--color-board-line) var(--color-paper);
+    scrollbar-width: thin;
+  }
 
   body {
     background: var(--color-paper);

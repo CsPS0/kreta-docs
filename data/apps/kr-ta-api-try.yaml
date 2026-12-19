@@ -7,9 +7,10 @@ kind: tool
 family: filc-firka
 familyReason: A README szerint a belépési folyamata a Firka nyílt forráskódú kliens megoldását követi.
 status: unknown
-statusReason: Nem találtunk 2026-os kiadást vagy változásnaplót, és a README sem írja, hogy működik-e.
+statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem írja, hogy működik-e.
 license: null
 lastActive: "2026-10-18"
+started: "2026-05-28"
 login: A felhasználó a böngészőben lép be a Kréta oldalán, majd a végén kapott címet bemásolja; a szerver PKCE értékkel váltja be a kódot. A tokent a frissítő tokennel újítja meg.
 loginWays: [page]
 summary: "Saját gépen futó kis Node.js szerver: belépés után REST API-n adja tovább a fiók adatait."

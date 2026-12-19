@@ -25,11 +25,11 @@ export function createRealHandler(options: {
     };
     const url = new URL(request.url);
     const match = findOperation(dataset, request.method, url.pathname);
-    if ("status" in match && match.status === 404) return refused(404, "ismeretlen", "Ezt a címet nem ismerjük, ezért nem küldjük tovább.");
-    if ("status" in match) return refused(403, "nem-olvaso", "Csak olvasó kéréseket küldünk tovább.");
+    if ("status" in match && match.status === 404) return refused(404, "ismeretlen", "Ez a cím nem ismert, ezért nem megy tovább.");
+    if ("status" in match) return refused(403, "nem-olvaso", "Csak olvasó kérések mennek tovább.");
     const { endpoint, operation, params } = match;
     if (operation.method !== "GET" || operation.effect !== "read" || endpoint.address !== "confirmed" || !GROUPS.has(endpoint.group))
-      return refused(403, "nem-olvaso", "Csak a mobil, az üzenet és a DKT mobil csoport biztos című olvasó GET kéréseit küldjük tovább.");
+      return refused(403, "nem-olvaso", "Csak a mobil, az üzenet és a DKT mobil csoport biztos című olvasó GET kérései mennek tovább.");
     const values = Object.values(params);
     if (values.some((v) => v === "" || BAD_VALUE.test(v))) return refused(400, "ervenytelen-ertek", "Az útvonal egyik értéke nem megengedett karaktert tartalmaz.");
 
@@ -37,7 +37,7 @@ export function createRealHandler(options: {
     const path = endpoint.path.split("/").map((seg) => (/^\{[^}]*\}$/.test(seg) ? encodeURIComponent(values[i++]!) : seg)).join("/");
     const host = endpoint.host === "school" ? `${session.instituteCode}.e-kreta.hu` : endpoint.host;
     // the real token goes to Kréta only, even if a data file names another host
-    if (!/^[a-z0-9-]+\.e-kreta\.hu$/.test(host)) return refused(403, "nem-kreta-cim", "Ennek a végpontnak az adatfájl szerint nem Kréta a címe, ezért nem küldjük tovább.");
+    if (!/^[a-z0-9-]+\.e-kreta\.hu$/.test(host)) return refused(403, "nem-kreta-cim", "Ennek a végpontnak az adatfájl szerint nem Kréta a címe, ezért nem megy tovább.");
     const query = new URLSearchParams(url.search).toString();
     const upstream = `https://${host}${path}${query ? `?${query}` : ""}`;
 
@@ -61,7 +61,7 @@ export function createRealHandler(options: {
     }
     log(`GET ${endpoint.path} ${res.status}`);
     if (body === undefined) return res; // the pace's own refusal: Kréta was not called
-    if (res.status >= 300 && res.status < 400) return refusal(502, "atiranyitas", "A Kréta átirányított; nem követjük.");
+    if (res.status >= 300 && res.status < 400) return refusal(502, "atiranyitas", "A Kréta átirányított; a program ezt nem követi.");
     const headers = new Headers();
     for (const name of ["Content-Type", "Content-Length"]) {
       const value = res.headers.get(name);

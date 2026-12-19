@@ -1,0 +1,48 @@
+name: Ellenőrzési jelentés
+description: A saját fiókkal futtatott ellenőrzés (bun run real:check vagy kreta-docs ellenorzes) jelentése.
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        A belépés végén kapott oauthredirect címet ne másold ide: abban a belépésed kódja van. A jelentésben nincs érték,
+        név, azonosító vagy iskolakód, de csatolás előtt nyisd meg, és nézd át. A hibajegy nyilvános.
+  - type: dropdown
+    id: account
+    attributes:
+      label: Fióktípus
+      options:
+        - Tanuló
+        - Gondviselő
+        - Más
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Verzió
+      description: A program verziója (kreta-docs --verzio), vagy a commit, amelyről futtattad.
+    validations:
+      required: true
+  - type: input
+    id: summary
+    attributes:
+      label: Összegzés
+      description: 'A futás utolsó előtti sora, például „Egyezik: 18, eltér: 4, üres lista: 11, …”.'
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Jelentés
+      description: Húzd ide a kreta-ellenorzes-<nap>.json fájlt.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Megosztás előtt
+      options:
+        - label: A jelentést átnéztem, és nincs benne érték, név, azonosító vagy iskolakód.
+          required: true
+        - label: A belépés végén kapott címet nem másoltam be ide.
+          required: true

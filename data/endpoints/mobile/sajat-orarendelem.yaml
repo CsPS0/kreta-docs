@@ -12,7 +12,9 @@ quirks:
   - Az azonosító nem a cím része, hanem az `orarendElemUid` paraméter.
   - Az e-kreta-hun0r-2.0 elírva, `ororendElemUid` néven küldi az azonosítót. Ugyanez a könyvtár a heti órarendet is innen kéri, `datumTol` és `datumIg` paraméterrel; a többi kliens ehhez az OrarendElemek címet hívja.
 reviewed: false
-verified: null
+verified:
+  date: 2026-12-19
+  accounts: 1
 operations:
   - method: GET
     effect: read

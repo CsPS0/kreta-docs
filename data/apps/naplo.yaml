@@ -1,6 +1,7 @@
 slug: naplo
 repo: Coware-Apps/naplo
 url: https://github.com/Coware-Apps/naplo
+website: https://coware-apps.github.io/naplo/
 commit: "880a5c275a7f66d35c51aaf5518f6a3c648537f9"
 name: Napló+
 kind: app
@@ -10,6 +11,7 @@ status: unknown
 statusReason: A README szerint a fejlesztőcég szerzői jogi kifogása miatt az alkalmazás kikerült az áruházakból, és a fejlesztése befejeződött; 2021 januárjában még működött.
 license: GPL-3.0
 lastActive: "2021-01-26"
+started: "2019-12-24"
 login: Jelszavas belépés tanároknak, külön tokennel a naplóhoz és az e-ügyintézéshez. Mindkettőt a frissítő tokennel újítja meg.
 loginWays: [password]
 summary: Tanároknak szóló, független e-napló alkalmazás a Kréta tanári funkcióihoz.

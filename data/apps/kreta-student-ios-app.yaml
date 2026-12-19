@@ -5,11 +5,12 @@ commit: "0b7b8dc67c90345195da80258c5f0e664f594017"
 name: KRÉTA Student
 kind: app
 family: kreta-student-ios
-familyReason: Nem találtunk közös eredetre utaló jelet.
+familyReason: Nincs közös eredetre utaló jel.
 status: unknown
 statusReason: A README ellenőrzött végpontokról ír, de dátumot, kiadást vagy változásnaplót nem ad, és 2026-os kiadás nincs.
 license: null
 lastActive: "2026-12-09"
+started: "2026-12-06"
 login: Az iskola webes felületére lép be a saját űrlapján megadott adatokkal, és sütikkel dolgozik, nem tokennel. Ha a Kréta további lépést kér, a felhasználó webnézetben fejezi be.
 loginWays: [web]
 summary: Swift nyelvű iOS alkalmazás tanulóknak, amely a Kréta webes felületének és az e-ügyintézés végpontjait használja.

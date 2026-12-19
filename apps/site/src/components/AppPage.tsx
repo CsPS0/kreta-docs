@@ -1,7 +1,7 @@
 import type { App, Dataset, Usage } from "@kreta-docs/schema";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { countsOf, countText, OWN_APP, relativesOf } from "@/lib/apps";
+import { countsOf, countText, relativesOf } from "@/lib/apps";
 import { inUseOrder } from "@/lib/compare";
 import { huDate } from "@/lib/dates";
 import { shortNames } from "@/lib/file-names";
@@ -33,7 +33,6 @@ export function AppPage({ ds, app }: { ds: Dataset; app: App }) {
       <p><Link href="/alkalmazasok" className="inline-flex min-h-touch items-center">Alkalmazások</Link></p>
       <h1 className="mt-1 text-h1">{app.name}</h1>
       {app.summary !== undefined && <p className="mt-3 max-w-[60ch] text-lead">{app.summary}</p>}
-      {app.slug === OWN_APP && <p className="mt-3 max-w-[68ch]">A Palát ennek az oldalnak a készítője írja.</p>}
 
       <dl className="mt-6 border-t border-line">
         <Fact name="Fajta">{wordsOf({ kind: "app-kind", value: app.kind })}</Fact>
@@ -41,6 +40,15 @@ export function AppPage({ ds, app }: { ds: Dataset; app: App }) {
           <strong>{wordsOf({ kind: "status", value: app.status })}</strong>: {app.statusReason}
         </Fact>
         <Fact name="Licenc">{licenseName(app.license)}</Fact>
+        <Fact name="Tároló">
+          <a href={app.url} rel="noreferrer">{app.url.replace(/^https:\/\//, "")}</a>
+        </Fact>
+        {app.website !== undefined && (
+          <Fact name="Weboldal">
+            <a href={app.website} rel="noreferrer">{app.website.replace(/^https:\/\//, "").replace(/\/$/, "")}</a>
+          </Fact>
+        )}
+        {app.started !== undefined && <Fact name="Tároló létrehozva">{huDate(app.started)}</Fact>}
         <Fact name="Olvasott változat">
           <a href={repoLink(app)} rel="noreferrer">
             {app.repo} (<span className="font-mono">{app.commit.slice(0, 7)}</span>)
@@ -83,7 +91,7 @@ function Relatives({ ds, app }: { ds: Dataset; app: App }) {
       <p className="mt-3 max-w-[68ch]">{app.familyReason}</p>
       <p className="mt-3 max-w-[68ch] text-soft">
         {alone
-          ? "Önálló forrásnak számít, amikor azt nézzük, hány egymástól független helyen szerepel egy cím."
+          ? "Egyik projekttel sem rokon, ezért külön forrásnak számít, amikor az oldal a független forrásokat számolja."
           : "A rokon projektek együtt egy forrásnak számítanak: ha egy címet csak ők ismernek, az nem több független megerősítés."}
       </p>
       {!alone && (
@@ -132,7 +140,7 @@ function UsedEndpoints({ app, count, used }: { app: App; count: string; used: Us
     <section className="mt-10">
       <h2>Végpontok</h2>
       {used.length === 0 ? (
-        <p className="mt-3">Nem találtunk végpontot a kódjában. Az okát a fenti összefoglaló írja le.</p>
+        <p className="mt-3">A kódjában nincs ismert végpont. Az okát a fenti összefoglaló írja le.</p>
       ) : (
         <p className="mt-3">
           {count}.{" "}
@@ -144,19 +152,19 @@ function UsedEndpoints({ app, count, used }: { app: App; count: string; used: Us
       {used.length > 0 && (
         <p className="mt-2 max-w-[68ch] text-soft">
           Hogy egy végpont mire való, azt a saját oldala írja le: a nevére kattintva nyílik meg. A cím alatti jelzés
-          magára a címre vonatkozik: azt mutatja, hány egymástól független forrásból ismerjük.
-          {used.some((u) => u.assumed) && " A feltételezett címet nem tudtuk megerősíteni; hogy miért, azt a végpont oldala írja le."}
+          magára a címre vonatkozik: azt mutatja, hány egymástól független forrásból ismert.
+          {used.some((u) => u.assumed) && " A feltételezett cím nincs megerősítve; hogy miért, azt a végpont oldala írja le."}
         </p>
       )}
       {usages.some((u) => u.state === "unchecked") && (
         <p className="mt-2 max-w-[68ch] text-soft">
-          Ahol az áll, hogy még nem néztük meg, ott a cím szerepel a kódban, de azt nem ellenőriztük, hogy a projekt
+          Ahol az áll, hogy még nincs átnézve, ott a cím szerepel a kódban, de nincs ellenőrizve, hogy a projekt
           tényleg hívja-e.
         </p>
       )}
       {usages.some((u) => u.method === "unknown") && (
         <p className="mt-2 max-w-[68ch] text-soft">
-          A kérdőjel azt jelzi, hogy ennél a projektnél nem ismerjük a módszert.
+          A kérdőjel azt jelzi, hogy ennél a projektnél a módszer ismeretlen.
         </p>
       )}
       {groups.length > 1 && (

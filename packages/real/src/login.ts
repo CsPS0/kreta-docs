@@ -3,6 +3,10 @@ import { CLIENT_ID, IDP, REDIRECT_URI, SCOPE, APP_HEADERS } from "./kreta.ts";
 import type { Tokens } from "./session.ts";
 
 const WRONG = "Ez nem a Kréta visszatérési címe ehhez a belépéshez.";
+const TOO_EARLY =
+  "Ez még a Kréta belépőoldalának címe, nem a visszatérési cím. A belépés után várd meg, amíg a böngésző címsorában " +
+  "a mobil.e-kreta.hu/ellenorzo-student/prod/oauthredirect cím jelenik meg (az oldal maga lehet üres vagy hibás), és azt másold be. " +
+  "Ha a „Tovább az alkalmazásba” gomb után a lap bezárul, a címet a böngésző előzményeiben (Ctrl+H) találod.";
 const random = () => randomBytes(32).toString("base64url");
 
 /** The login on Kréta's own page: the user finishes captcha and two-factor there, then pastes the final address. */
@@ -29,6 +33,7 @@ export function startLogin(): { url: string; finish(pasted: string, fetch: typeo
       } catch {
         throw new Error(WRONG);
       }
+      if (url.origin === IDP && url.pathname.startsWith("/connect/authorize")) throw new Error(TOO_EARLY);
       const codes = url.searchParams.getAll("code");
       if (url.origin + url.pathname !== REDIRECT_URI || url.searchParams.get("state") !== state || codes.length !== 1 || !codes[0])
         throw new Error(WRONG);

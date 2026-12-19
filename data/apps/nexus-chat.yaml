@@ -1,15 +1,17 @@
 slug: nexus-chat
 repo: qyopyy/nexus-chat
 url: https://github.com/qyopyy/nexus-chat
+website: https://nexus-chat-plum.vercel.app
 commit: "b865f2a88dd28c7cdd3cd47f955f28aaa495c6d8"
 name: Nexus
 kind: app
 family: nexus-chat
-familyReason: Nem találtunk közös eredetre utaló jelet.
+familyReason: Nincs közös eredetre utaló jel.
 status: unknown
 statusReason: A 2026-os kiadások az alkalmazás iOS-változatáról szólnak, nem a Kréta-modulról.
 license: MIT
 lastActive: "2026-12-13"
+started: "2026-10-23"
 login: Saját űrlapján kéri a nevet és a jelszót, majd ezekkel végigmegy a Kréta belépő oldalán, és PKCE értékkel kap tokent. A tokent a frissítő tokennel újítja meg.
 loginWays: [form]
 summary: "Csevegő- és médiamunkaterület, amelybe egy Kréta-modul is tartozik. A licenc a gyökér package.json-ból való (a gyökérben nincs licencfájl); a desktop almappák manifestjei UNLICENSED-et írnak."

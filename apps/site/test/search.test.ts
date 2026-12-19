@@ -305,7 +305,7 @@ describe("buildIndex", () => {
   test("holds only what search and rows need", () =>
     expect(small.endpoints[0]).toEqual({
       id: "mobile/lista-id", path: "/ellenorzo/v3/sajat/Lista/{}", methods: ["GET", "DELETE"],
-      effects: ["read", "write"], confidence: "multiple", apps: [1, 0, 2],
+      effects: ["read", "write"], confidence: "multiple", apps: [1, 0, 2], called: 0,
     }));
   test("lists the apps that use something, by name", () =>
     expect(small.apps.map((a) => a.slug)).toEqual(["kek", "ora", "szurke-ora"]));

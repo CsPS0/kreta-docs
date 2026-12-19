@@ -5,11 +5,12 @@ commit: "a5af54dbb32ed2ceb954a0e4adced3234fc1b4af"
 name: Novy Napló
 kind: app
 family: filc-firka
-familyReason: "A leírása szerint innen ismeri a címeket: a README a boapps dokumentációját és az új v3 API-nál a filc/naplo tárolót nevezi meg; a v3 miatt a Filc családba soroltuk."
+familyReason: "A leírása szerint innen ismeri a címeket: a README a boapps dokumentációját és az új v3 API-nál a filc/naplo tárolót nevezi meg; a v3 miatt a Filc családba tartozik."
 status: unknown
 statusReason: A README 2023-as állapotleírása a Flutter-frissítés miatti korlátokról szól, nem arról, hogy működik; 2026-os kiadás nincs.
 license: MIT
 lastActive: "2024-11-02"
+started: "2019-12-21"
 login: Webnézetben nyitja meg a Kréta belépő oldalát, és PKCE értékkel váltja tokenre a kapott kódot. A tokent a frissítő tokennel újítja meg.
 loginWays: [page]
 summary: Flutter alapú, nem hivatalos Kréta-kliens jegyekkel, dolgozatokkal, átlagokkal és feljegyzésekkel.

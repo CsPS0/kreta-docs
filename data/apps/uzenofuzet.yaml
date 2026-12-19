@@ -5,11 +5,12 @@ commit: "4a3ae8835eb00a3a2f6739fd3bf8850071b89c3e"
 name: Üzenőfüzet
 kind: tool
 family: uzenofuzet
-familyReason: Nem találtunk közös eredetre utaló jelet.
+familyReason: Nincs közös eredetre utaló jel.
 status: working
 statusReason: A v0.4.0 kiadás 2026-09-02-án jelent meg.
 license: Apache-2.0
 lastActive: "2026-11-19"
+started: "2026-09-02"
 login: A megadott névvel és jelszóval megy végig a Kréta belépő oldalán, PKCE értékkel. A tokent a frissítő tokennel újítja meg, a kapcsolat bontásakor pedig visszavonja.
 loginWays: [form]
 summary: Csak olvasható Kréta-integráció Claude-hoz, hosztolt szolgáltatásként vagy asztali bővítményként.

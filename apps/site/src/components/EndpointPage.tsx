@@ -1,12 +1,15 @@
 import Link from "next/link";
 import type { Dataset, Endpoint } from "@kreta-docs/schema";
 import { namedPath, shownHost } from "@/lib/address";
+import { newestUse } from "@/lib/counts";
+import { huDate } from "@/lib/dates";
 import { headingOf } from "@/lib/endpoint-metadata";
 import { GROUPS, loginOf } from "@/lib/groups";
 import { practiceCurl } from "@/lib/practice";
 import { oneStepAway } from "@/lib/related";
 import { buildIndex } from "@/lib/search";
 import { AddressParts } from "./AddressParts";
+import { Code } from "./Code";
 import { CopyButton } from "./CopyButton";
 import { DataText } from "./DataText";
 import { EndpointRow } from "./EndpointRow";
@@ -20,7 +23,7 @@ const MOST_RELATIVES = 8;
 
 /** Everything the data knows about one endpoint. */
 export function EndpointPage({ endpoint, data }: { endpoint: Endpoint; data: Dataset }) {
-  const { id, host, group, address, addressNote, summary, why, operations, quirks, usage, sources, reviewed } = endpoint;
+  const { id, host, group, address, addressNote, summary, why, operations, quirks, usage, sources, reviewed, verified } = endpoint;
   const path = namedPath(endpoint);
   const fullAddress = `https://${shownHost(host)}${path}`;
   const effects = [...new Set(operations.map(({ effect }) => effect))];
@@ -30,6 +33,7 @@ export function EndpointPage({ endpoint, data }: { endpoint: Endpoint; data: Dat
   const near = relatives.slice(0, MOST_RELATIVES);
   const entries = new Map(buildIndex({ ...data, endpoints: [endpoint, ...near] }).endpoints.map((entry) => [entry.id, entry]));
   const confidence = entries.get(id)?.confidence;
+  const newest = newestUse(endpoint, data);
 
   return (
     <article>
@@ -64,7 +68,16 @@ export function EndpointPage({ endpoint, data }: { endpoint: Endpoint; data: Dat
           {confidence && <Label kind="confidence" value={confidence} />}
           {effects.map((effect) => <Label key={effect} kind="effect" value={effect} />)}
           {!reviewed && <Label kind="review" value={reviewed} />}
+          <Link href="/forrasok#cimkek" prefetch={false} className="text-small">Mit jelentenek a címkék?</Link>
         </div>
+        {newest && (
+          <p className="pt-3 text-small text-soft">
+            A legfrissebb olvasott kód, amelyben szerepel: {newest.name}, {huDate(newest.date)}{" "}
+            {verified
+              ? `Valódi fiókkal kipróbálva: ${huDate(verified.date)} (fiók: ${verified.accounts}).`
+              : "Valódi fiókkal nincs kipróbálva."}
+          </p>
+        )}
 
         <div className="space-y-10 pb-16 pt-8">
           <section>
@@ -73,7 +86,7 @@ export function EndpointPage({ endpoint, data }: { endpoint: Endpoint; data: Dat
               ? <p className="max-w-[68ch]"><DataText text={summary} /></p>
               : <p className="text-soft">Ehhez a végponthoz még nem készült leírás.</p>}
             {why && (
-              <div className="mt-4 max-w-[68ch] border-l-4 border-board pl-4 dark:border-chalk-soft"><WhyText why={why} /></div>
+              <div className="mt-4 max-w-[68ch] border-l-4 border-chalk-soft pl-4"><WhyText why={why} /></div>
             )}
           </section>
 
@@ -99,12 +112,31 @@ export function EndpointPage({ endpoint, data }: { endpoint: Endpoint; data: Dat
             />
           ))}
 
+          <p className="max-w-[68ch]">
+            A minden végponton előforduló hibák (például a 401 és a 403), és hogy a kliensek mit kezdenek velük:{" "}
+            <Link href="/bejelentkezes#elutasitas" prefetch={false}>Ha a Kréta elutasít egy kérést</Link>. Hogyan
+            változott az API az évek során: <Link href="/tortenet" prefetch={false}>Történet</Link>.
+          </p>
+
+          {!curlCommand && (
+            <p className="max-w-[68ch] text-soft">
+              {group === "idp" ? (
+                <>
+                  A <Link href="/gyakorloszerver#fiokok" prefetch={false}>gyakorlószerveren</Link> ez a belépés része:
+                  egy kitalált fiókkal a böngészőben végigjárható.
+                </>
+              ) : (
+                <>A <Link href="/gyakorloszerver" prefetch={false}>gyakorlószerver</Link> erre a végpontra még nem válaszol.</>
+              )}
+            </p>
+          )}
+
           {curlCommand && (
             <section>
               <h2 className="mb-3">Kipróbálás a gyakorlószerveren</h2>
               <p className="max-w-[68ch]">
                 Elindított helyi <Link href="/gyakorloszerver" prefetch={false}>gyakorlószerverrel</Link> azonnal
-                kipróbálható <code>minta.anna</code> beégetett tokenjével:
+                kipróbálható{group === "global" || group === "config" ? " token nélkül" : <> <code>minta.anna</code> fix teszttokenjével</>}:
               </p>
               <div className="mt-3">
                 <CopyButton
@@ -120,7 +152,7 @@ export function EndpointPage({ endpoint, data }: { endpoint: Endpoint; data: Dat
                 aria-label="Kipróbálás curl paranccsal"
                 className="mt-3 max-w-[68ch] overflow-x-auto rounded-control bg-sheet p-4 font-mono text-small leading-relaxed"
               >
-                {curlCommand}
+                <Code code={curlCommand} lang="bash" />
               </pre>
             </section>
           )}

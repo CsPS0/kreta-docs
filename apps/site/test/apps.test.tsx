@@ -73,8 +73,9 @@ test("an endpoint counts once for an app, whatever methods it uses, and as calle
   expect(countsOf(withMethods.endpoints, "ora")).toEqual({ endpoints: 4, called: 1, unchecked: 3 });
   expect(countsOf(withMethods.endpoints, "kek")).toEqual({ endpoints: 4, called: 0, unchecked: 3 });
   expect(appList(withMethods).find((a) => a.slug === "ora")).toMatchObject({ endpoints: 4, called: 1 });
-  expect(countText({ endpoints: 56, called: 24, unchecked: 0 })).toBe("56 végpont (hívja:\u00a024)");
-  expect(countText({ endpoints: 8, called: 0, unchecked: 7 })).toBe("8 végpont (hívja:\u00a00, még nem néztük meg:\u00a07)");
+  expect(countText({ endpoints: 56, called: 24, unchecked: 0 })).toBe("56 végpont (hívja:\u00a024, nem hívja:\u00a032)");
+  expect(countText({ endpoints: 24, called: 24, unchecked: 0 })).toBe("24 végpont (hívja:\u00a024)");
+  expect(countText({ endpoints: 8, called: 0, unchecked: 7 })).toBe("8 végpont (hívja:\u00a00, még nincs átnézve:\u00a07, nem hívja:\u00a01)");
   expect(countText({ endpoints: 0, called: 0, unchecked: 0 })).toBe("0 végpont");
 });
 
@@ -91,12 +92,10 @@ test("a number or a name gets the article it is spoken with", () => {
   expect([4, 10, 15, 43, 100, 376, "Pala", "RozsdásFilc"].map(articleOf)).toEqual(Array(8).fill("a"));
 });
 
-test("says who writes Pala, and only there", () => {
+test("does not say who writes Pala", () => {
   const own = { ...ora, slug: "pala", name: "Pala" };
-  const said = "A Palát ennek az oldalnak a készítője írja.";
-  expect(renderToStaticMarkup(<AppPage ds={{ ...ds, apps: [own] }} app={own} />)).toContain(said);
-  expect(page("ora")).not.toContain(said);
-  expect(renderToStaticMarkup(<AppList apps={appList({ ...ds, apps: [own, ora] })} />).split(said)).toHaveLength(2);
+  expect(renderToStaticMarkup(<AppPage ds={{ ...ds, apps: [own] }} app={own} />)).not.toContain("készítője");
+  expect(renderToStaticMarkup(<AppList apps={appList({ ...ds, apps: [own, ora] })} />)).not.toContain("készítője");
 });
 
 test("dates are in Hungarian form, as exact as they are known", () => {
@@ -158,6 +157,15 @@ describe("the page of an app", () => {
     expect(hrefsOf(page("ora"))).toContain("https://github.com/a/ora/tree/0123456789abcdef");
   });
 
+  test("links the repository as it is now, and a website only when the project has one", () => {
+    const ora = ds.apps.find((a) => a.slug === "ora")!;
+    expect(hrefsOf(page("ora"))).toContain(ora.url);
+    expect(textOf(page("ora"))).not.toContain("Weboldal");
+    const html = renderToStaticMarkup(<AppPage ds={ds} app={{ ...ora, website: "https://ora.example/" }} />);
+    expect(hrefsOf(html)).toContain("https://ora.example/");
+    expect(textOf(html)).toContain("|Weboldal|ora.example|");
+  });
+
   test("says how it signs in only when that is known", () => {
     expect(headingsOf(page("ora"), 2)).toEqual(["Bejelentkezés", "Rokon projektek", "Történet", "Végpontok"]);
     expect(page("ora")).toContain("Webnézetben lép be.");
@@ -176,14 +184,14 @@ describe("the page of an app", () => {
   test("has its endpoints under their groups, with the state", () => {
     expect(headingsOf(page("ora"), 3)).toEqual(["Mobil API", "Bejelentkezés"]);
     expect(hrefsOf(page("ora"))).toContain("/vegpontok/idp/connect-token");
-    expect(textOf(page("ora"))).toContain("még nem néztük meg");
+    expect(textOf(page("ora"))).toContain("még nincs átnézve");
     expect(hrefsOf(page("ora"))).not.toContain("/vegpontok/mobile/lista-osszes");
   });
 
   test("shows each method next to its own state, and counts the endpoint once", () => {
     const html = renderToStaticMarkup(<AppPage ds={withMethods} app={ora} />);
     expect(hrefsOf(html).filter((href) => href === "/vegpontok/web/tobb")).toHaveLength(1);
-    expect(textOf(html)).toContain("4 végpont (hívja: 1, még nem néztük meg: 3)");
+    expect(textOf(html)).toContain("4 végpont (hívja: 1, még nincs átnézve: 3)");
     const row = html.split("<li").find((part) => part.includes("/vegpontok/web/tobb"))!;
     const uses = html.slice(html.indexOf(row)).split("</section>")[0]!;
     expect(textOf(uses)).toMatch(/\|GET\|hívja\|GET\|csak a leírásában\|DELETE\|hívja\|/);
@@ -223,7 +231,7 @@ describe("the page of an app", () => {
       expect(textOf(row("web/ketto"))).toContain("több forrás");
       expect(textOf(row("web/ketto"))).not.toContain("feltételezett");
       expect(textOf(html)).toContain("hány egymástól független forrásból");
-      expect(textOf(html)).toContain("A feltételezett címet nem tudtuk megerősíteni; hogy miért, azt a végpont oldala írja le.");
+      expect(textOf(html)).toContain("A feltételezett cím nincs megerősítve; hogy miért, azt a végpont oldala írja le.");
       expect(textOf(page("ora"))).not.toContain("feltételezett");
     });
 
@@ -255,7 +263,7 @@ describe("the page of an app", () => {
 
   test("without endpoints says so and offers no comparison", () => {
     expect(headingsOf(page("never-used"), 3)).toEqual([]);
-    expect(textOf(page("never-used"))).toContain("Nem találtunk");
+    expect(textOf(page("never-used"))).toContain("A kódjában nincs ismert végpont.");
     expect(hrefsOf(page("never-used")).some((href) => href.includes("osszehasonlitas"))).toBe(false);
     expect(hrefsOf(page("ora"))).toContain("/alkalmazasok/osszehasonlitas?app=ora");
   });
@@ -283,7 +291,7 @@ describe("the comparison", () => {
     const html = table(["ora", "never-used"]);
     expect([...html.matchAll(/<th scope="col"[^>]*>(.*?)<\/th>/g)].map((m) => textOf(m[1]!)))
       .toEqual(["Végpont", "|Kréta Óra|", "|Senkié|"]);
-    expect(textOf(/<thead.*?<\/thead>/s.exec(html)![0])).toContain("|Összesen|4 végpont (hívja: 1, még nem néztük meg: 3)|0 végpont|");
+    expect(textOf(/<thead.*?<\/thead>/s.exec(html)![0])).toContain("|Összesen|4 végpont (hívja: 1, még nincs átnézve: 3)|0 végpont|");
     expect([...html.matchAll(/<th scope="rowgroup"[^>]*>(.*?)<\/th>/g)].map((m) => textOf(m[1]!).replaceAll("|", "")))
       .toEqual(["Mobil API", "Bejelentkezés", "Webes napló"]);
   });
@@ -293,7 +301,7 @@ describe("the comparison", () => {
     const cells = (id: string) => [...rows.find((row) => row.includes(`/vegpontok/${id}"`))!.matchAll(/<td[^>]*>(.*?)<\/td>/g)]
       .map((m) => /sr-only">([^<]*)</.exec(m[1]!)?.[1]);
     expect(cells("web/egyforma")).toEqual(["hívja", "hívja"]);
-    expect(cells("mobile/lista")).toEqual(["még nem néztük meg", "nem találtuk"]);
+    expect(cells("mobile/lista")).toEqual(["még nincs átnézve", "nem szerepel"]);
   });
 
   test("names the methods where an endpoint has more than one", () => {
@@ -308,9 +316,9 @@ describe("the comparison", () => {
 
   test("explains only the signs that the chosen apps have, also while rows are hidden", () => {
     const legend = (html: string) => [...(/<dl.*?<\/dl>/s.exec(html)?.[0] ?? "").matchAll(/sr-only">([^<]*)</g)].map((m) => m[1]);
-    expect(legend(table(["ora", "kek"]))).toEqual(["hívja", "még nem néztük meg", "nem találtuk"]);
-    expect(legend(table(["ora", "kek"], true))).toEqual(["hívja", "még nem néztük meg", "nem találtuk"]);
-    expect(legend(table(["ora"]))).toEqual(["hívja", "még nem néztük meg"]);
+    expect(legend(table(["ora", "kek"]))).toEqual(["hívja", "még nincs átnézve", "nem szerepel"]);
+    expect(legend(table(["ora", "kek"], true))).toEqual(["hívja", "még nincs átnézve", "nem szerepel"]);
+    expect(legend(table(["ora"]))).toEqual(["hívja", "még nincs átnézve"]);
     expect(legend(table([]))).toEqual([]);
   });
 
@@ -332,16 +340,16 @@ describe("the comparison", () => {
   test("does not let a missing note look like a missing feature", () => {
     const warning = "A vonal nem azt jelenti, hogy az alkalmazás nem tudja az adott dolgot";
     expect(textOf(table(["ora", "kek"]))).toContain(warning);
-    expect(textOf(table(["ora", "kek"]))).toContain("ennél az alkalmazásnál nem jegyeztük fel ezt a címet");
+    expect(textOf(table(["ora", "kek"]))).toContain("ennél az alkalmazásnál ez a cím nem szerepel");
     expect(textOf(table(["ora"]))).not.toContain(warning);
-    expect(textOf(table(["ora", "kek"]))).toContain("5 végpontot jegyeztünk fel legalább az egyiknél; 2 sorban nem ugyanaz áll mindegyiknél.");
+    expect(textOf(table(["ora", "kek"]))).toContain("5 végpont szerepel legalább az egyiknél; 2 sorban nem ugyanaz áll mindegyiknél.");
     expect(textOf(table(["ora", "kek"], true))).toContain("2 eltérő sor az 5 közül.");
   });
 
   test("names the apps without endpoints, with the page that says why", () => {
     const html = table(["ora", "never-used"]);
-    expect(textOf(html)).toContain("A Senkié kódjában nem találtunk végpontot; az okát |az oldala|írja le.");
-    expect(textOf(table(["ora", "kek"]))).not.toContain("nem találtunk végpontot");
+    expect(textOf(html)).toContain("A Senkié kódjában nincs ismert végpont; az okát |az oldala|írja le.");
+    expect(textOf(table(["ora", "kek"]))).not.toContain("nincs ismert végpont");
   });
 
   test("says everything about a cell and a column once", () => {
@@ -408,7 +416,6 @@ describe("the built pages", () => {
   });
 
   test("the comparison starts with Firka, Folio and Pala without scripts", () => {
-    expect(builtPage("/alkalmazasok/osszehasonlitas")).toContain("a Palát ennek az oldalnak a készítője írja");
     const columns = [...builtPage("/alkalmazasok/osszehasonlitas").matchAll(/<th scope="col"[^>]*>(.*?)<\/th>/g)].map((m) => textOf(m[1]!));
     expect(columns.map((c) => c.split("|")[1] ?? c)).toEqual(["Végpont", "Firka", "Folio", "Pala"]);
   });

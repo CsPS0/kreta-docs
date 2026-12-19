@@ -5,11 +5,12 @@ commit: "949f4a9e20910707c492074c666799d1e51c04da"
 name: webkreten proxy
 kind: tool
 family: proxy
-familyReason: Nem találtunk közös eredetre utaló jelet.
+familyReason: Nincs közös eredetre utaló jel.
 status: unknown
-statusReason: Nem találtunk 2026-os kiadást vagy változásnaplót, és a README sem írja, hogy működik-e.
+statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem írja, hogy működik-e.
 license: null
 lastActive: "2025-12-11"
+started: "2025-12-11"
 login: A kérésben kapott névvel és jelszóval megy végig a Kréta belépő oldalán, PKCE értékkel. A megújításnak és a visszavonásnak külön útvonala van.
 loginWays: [form]
 summary: Elysia (Bun) alapú közvetítő szerver, amely a Kréta-bejelentkezést és a tanulói adatokat OpenAPI-leírt végpontokon adja tovább.

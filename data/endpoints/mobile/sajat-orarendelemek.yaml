@@ -16,7 +16,9 @@ quirks:
   - Az időpontok UTC-ben vannak. A SuliHub megjegyzése szerint a szűrés is az UTC szerinti napot nézi, ezért az első nap egész napos eseménye kimaradhat; a SuliHub egy nappal korábbról kérdez.
   - Elmaradt óránál az `Allapot.Nev` értéke `Elmaradt`, hiányzásnál a `TanuloJelenlet.Nev` értéke `Hianyzas`. Helyettesítésnél a `HelyettesTanarNeve` van kitöltve.
 reviewed: false
-verified: null
+verified:
+  date: 2026-12-19
+  accounts: 1
 operations:
   - method: GET
     effect: read

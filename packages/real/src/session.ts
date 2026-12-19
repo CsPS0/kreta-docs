@@ -3,7 +3,8 @@ import { CLIENT_ID, IDP, APP_HEADERS } from "./kreta.ts";
 export type Tokens = { access_token: string; refresh_token: string; expires_in: number };
 export type Session = { instituteCode: string; accessToken(): Promise<string>; revoke(): Promise<void> };
 
-const INSTITUTE_CODE = /^[a-z0-9]{3,40}$/i;
+// one host label: letters, digits and inner hyphens (codes such as abcde-fghij exist), never a dot
+const INSTITUTE_CODE = /^(?=.{3,40}$)[a-z0-9]+(?:-[a-z0-9]+)*$/i;
 
 const post = (fetch: typeof globalThis.fetch, path: string, form: Record<string, string>) =>
   fetch(`${IDP}${path}`, {
@@ -24,7 +25,7 @@ function instituteCodeOf(accessToken: string): string {
   try {
     const claims = JSON.parse(Buffer.from(accessToken.split(".")[1] ?? "", "base64url").toString()) as Record<string, unknown>;
     const code = claims["kreta:institute_code"];
-    if (typeof code === "string" && INSTITUTE_CODE.test(code)) return code;
+    if (typeof code === "string" && INSTITUTE_CODE.test(code)) return code.toLowerCase();
   } catch {
     // falls through to the error below
   }

@@ -5,11 +5,12 @@ commit: "028487aa739fde8276a5cedbea1691dd69e76c8a"
 name: webkreta
 kind: library
 family: webkreta
-familyReason: Nem találtunk közös eredetre utaló jelet.
+familyReason: Nincs közös eredetre utaló jel.
 status: working
 statusReason: A v0.2.0 kiadás 2026-12-12-én jelent meg.
 license: null
 lastActive: "2026-12-12"
+started: "2026-10-25"
 login: Az iskola webes felületére lép be a hívó által megadott névvel és jelszóval, a kétfaktoros kódot is a hívótól kéri. Sütikkel dolgozik, tokent csak a DKT-hez kér.
 loginWays: [web]
 summary: Csak olvasható JavaScript/TypeScript kliens a Kréta tanulói és tanári naplójához, a DKT-hez és az e-ügyintézéshez. A licenc nincs megadva (licencfájl nincs, a package.json UNLICENSED-et ír).

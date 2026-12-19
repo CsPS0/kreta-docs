@@ -1,15 +1,17 @@
 slug: pala
 repo: CsPS0/pala
 url: https://github.com/CsPS0/pala
+website: https://pala-app.hu
 commit: "9ba285215c069c92c2fbf1e2cedcc9c0b3e9b917"
 name: Pala
 kind: app
 family: pala
-familyReason: A README szerint a Pala a nyilvánosan dokumentált API alapján készült, és a felsorolt projektek egyikéből sem vett át kódot.
+familyReason: A README szerint a Pala a nyilvánosan dokumentált API alapján készült, és a felsorolt projektek egyikéből sem vett át kódot. Azt nem nevezi meg, melyik leírásból dolgozott, ezért egyik leírás családjához sem sorolható; ha kiderül, oda kerül. A Fejlesztői útmutató a Pala leírásából való, de a végpontok címkéit nem befolyásolja.
 status: working
 statusReason: A változásnapló 2.0.0 kiadása 2026-11-05-re datált.
 license: MIT
 lastActive: "2026-11-19"
+started: "2026-04-19"
 login: A felhasználó a Kréta oldalán, böngészőben vagy webnézetben lép be, vagy a saját űrlapon adja meg a nevét és a jelszavát. A tokent megújítja, kijelentkezéskor visszavonja.
 loginWays: [page, form]
 summary: Ingyenes, nyílt forráskódú Kréta-kliens böngészőbővítményként, mobil-, terminál- és asztali alkalmazásként.

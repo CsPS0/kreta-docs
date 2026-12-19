@@ -13,7 +13,9 @@ quirks:
   - "Üzenet küldésekor a címzett `tipus` mezőjébe ennek a listának az elemét kell tenni, nem a címezhető típusok listájáét: az Arisztokréta és a Napló+ a kettőt egy beépített átváltó táblázattal (1→9, 2→8, 3→7, 4→1, 5→2, 6→10, 7→11) kapcsolja össze. Ez a táblázat a két alkalmazás kódjából való, nem rögzített szerverválasz; hogy a szerver mindenkinek ugyanezt a listát adja-e, nem ismert."
   - A Filc-rokon kliensek (Firka - reFilc legacy, Folio, Tinta) és a Radír csak a `TANAR` és az `IGAZGATOSAG` kódú típust használják.
 reviewed: false
-verified: null
+verified:
+  date: 2026-12-19
+  accounts: 1
 operations:
   - method: GET
     effect: read

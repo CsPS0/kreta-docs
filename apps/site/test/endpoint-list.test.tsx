@@ -19,7 +19,7 @@ describe("a row", () => {
   test("leads to the endpoint's page", () => expect(row("mobile/lista-id")).toContain('href="/vegpontok/mobile/lista-id"'));
 
   test("without a title has the address, every method, the confidence and the projects", () =>
-    expect(textOf(row("mobile/lista-id"))).toBe("|GET|DELETE|/|ellenorzo/|v3/|sajat|/|Lista/|{}|több forrás|3 projekt|"));
+    expect(textOf(row("mobile/lista-id"))).toBe("|GET|DELETE|/|ellenorzo/|v3/|sajat|/|Lista/|{}|több forrás|hívja:\u00a00|"));
 
   test("with a title has it above the address", () => {
     const text = textOf(row("idp/connect-token"));

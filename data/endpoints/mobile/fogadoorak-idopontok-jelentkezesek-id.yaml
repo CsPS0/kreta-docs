@@ -3,7 +3,7 @@ group: mobile
 host: school
 path: /ellenorzo/v3/Fogadoorak/Idopontok/Jelentkezesek/{}
 address: confirmed
-title: Időpontfoglalás sajat nélkül
+title: Időpontfoglalás (a /sajat rész nélküli cím)
 summary: Fogadóóra-időpont foglalását küldi egy olyan címre, amelyből hiányzik a `sajat/` rész.
 why:
   text: Nem ismert, mire használják.

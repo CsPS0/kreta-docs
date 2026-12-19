@@ -1,6 +1,7 @@
 slug: folio
 repo: Zan1456/folio
 url: https://github.com/Zan1456/folio
+website: https://folio.zan1456.dev
 commit: "c4b2242288567b79a0f16d5134c03bf2956241eb"
 name: Folio
 kind: app
@@ -10,6 +11,7 @@ status: working
 statusReason: Az 1.2.1 kiadás 2026-10-20-án jelent meg.
 license: AGPL-3.0
 lastActive: "2026-10-14"
+started: "2026-03-26"
 login: Saját űrlapján kéri a nevet és a jelszót, majd ezekkel egy rejtett webnézetben végigmegy a Kréta belépő oldalán, és PKCE értékkel vált tokent. A kétfaktoros kódot is maga kéri be. A tokent a frissítő tokennel újítja meg.
 loginWays: [form]
 summary: Android-alkalmazás a Kréta e-naplóhoz Material You felülettel, a reFilc/Firka legacy tovább csiszolt változata.

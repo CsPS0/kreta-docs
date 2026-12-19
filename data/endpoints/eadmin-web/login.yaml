@@ -9,7 +9,7 @@ why:
   text: Az e-ügyintézés böngészős munkamenetét (`bff` süti) ezzel lehet megszerezni, ha az identitásszolgáltatónál már van érvényes munkamenet.
   origin: our-reading
 quirks:
-  - "A hívás még nem állítja be a `bff` sütit: az átirányítás az identitásszolgáltatón megy át (`kreta-eugyintezes-js-web` ügyfélkóddal és PKCE-vel), a süti az `api/signin-oidc` hívásnál jön létre (KRÉTA Student dokumentációja, authentication.md)."
+  - "A hívás még nem állítja be a `bff` sütit: az átirányítás az identitásszolgáltatón megy át (`kreta-eugyintezes-js-web` kliensnévvel és PKCE-vel), a süti az `api/signin-oidc` hívásnál jön létre (KRÉTA Student dokumentációja, authentication.md)."
   - A `returnUrl` paraméter mondja meg, hová kerül a felhasználó a bejelentkezés után (`/uzenetek`).
   - A KRÉTA Student a meglévő SSO-munkamenettel csendben végigköveti az átirányításokat (legfeljebb 8 lépés); a webkreta ugyanígy, és ha az átirányítás az e-ügyintézés címén kívülre vezet, a munkamenetet lejártnak tekinti.
   - A firka-extension és a folio-extension navigációs sávja ide mutat az Üzenetek hivatkozással, a böngésző követi.

@@ -3,7 +3,6 @@ import { GROUPS } from "@/lib/groups";
 import { groupCounts, siteCounts } from "@/lib/counts";
 import { getData } from "@/lib/data";
 import { PAGES, SITE_NAME } from "@/lib/pages";
-import { THEME_SCRIPT } from "@/lib/theme";
 import { builtFiles, builtPage, builtRoutes, isBuilt } from "./built";
 import { isOtherHost, requestsInCss, requestsInHtml, requestsInJs } from "./requests";
 
@@ -40,12 +39,9 @@ describe.each(ONE_OF_EACH_TYPE)("layout of %s", (route) => {
 
   test("has the footer sentence", () => expect(textOf(html, "footer")).toContain(FOOTER));
 
-  test("sets the stored theme before anything is drawn", () => {
-    const inHead = tagsOf(html.slice(0, html.indexOf("<body"))).filter((t) => t.name === "script");
-    const inline = inHead.filter((t) => !("src" in t.attributes));
-    expect(textOf(html, "head script:not([src])")).toBe(THEME_SCRIPT);
-    expect(inline).toHaveLength(1);
-    for (const name of ["async", "defer", "type"]) expect(inline[0]?.attributes).not.toHaveProperty(name);
+  test("has one dark colour scheme and nothing that picks another", () => {
+    expect(html).not.toContain("data-theme");
+    expect(tagsOf(html.slice(0, html.indexOf("<body"))).filter((t) => t.name === "script" && !("src" in t.attributes))).toHaveLength(0);
   });
 
   test("has an icon of its own", () => {
@@ -116,7 +112,8 @@ describe("home page", () => {
     expect(main).toContain("Nem hivatalos leírás fejlesztőknek");
     expect(main).toContain(`${n.endpoints} végpont`);
     expect(main).toContain(`${n.projects} nyilvános projekt`);
-    expect(main).toContain(`${n.sources} leírás`);
+    expect(main).toContain(`${n.sources} nem hivatalos leírás`);
+    expect(main).toContain("Ha a jegyeidet vagy a hiányzásaidat keresed, ez nem az");
   });
 
   test("lists the groups that have endpoints, and no other", () => {
@@ -125,6 +122,12 @@ describe("home page", () => {
     for (const [group, { name }] of Object.entries(GROUPS)) {
       expect({ group, listed: listed.includes(name) }).toEqual({ group, listed: shown.some((g) => g === group) });
     }
+  });
+
+  test("points to every other description, with its address", () => {
+    const hrefs = tagsOf(html).filter((t) => t.name === "a").map((t) => t.attributes.href);
+    expect(main).toContain("Ez nem az egyetlen leírás a Kréta API-ról.");
+    for (const s of getData().sources) expect({ s: s.slug, linked: hrefs.includes(s.url) }).toEqual({ s: s.slug, linked: true });
   });
 
   test("takes the address of the grades apart", () => {
@@ -198,7 +201,7 @@ describe("history page", () => {
 
   test("says once when the sources were read", () => {
     const days = new Set(history.flatMap((e) => e.sources.map((s) => s.readOn)));
-    expect(textOf(html, "main > div > p").match(/olvastuk/g)).toHaveLength(1);
+    expect(textOf(html, "main > div > p").match(/Az összeállítás \d{4}\./g)).toHaveLength(1);
     if (days.size === 1) expect(textOf(html, "main")).not.toContain("olvasva:");
   });
 

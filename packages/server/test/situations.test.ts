@@ -33,7 +33,7 @@ function cookiesOf(res: Response): string {
 }
 
 describe("error situations", () => {
-  test("data/practice/situations.yaml has all 10 situations, each with a source or Saját döntés", () => {
+  test("data/practice/situations.yaml has all 10 situations, each with a source or Nem forrásból való", () => {
     const situations = loadSituations(join(dataDir, "practice", "situations.yaml"));
     expect(checkSituations(situations)).toEqual([]);
     expect(situations.map((s) => s.id).sort()).toEqual([
@@ -49,7 +49,7 @@ describe("error situations", () => {
       "ures",
     ]);
     for (const s of situations) {
-      expect(Boolean(s.source.endpoint || s.source.url || s.source.note?.includes("Saját döntés"))).toBe(true);
+      expect(Boolean(s.source.endpoint || s.source.url || s.source.note?.includes("Nem forrásból való"))).toBe(true);
     }
   });
 

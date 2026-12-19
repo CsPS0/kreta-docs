@@ -7,9 +7,10 @@ kind: app
 family: filc-firka
 familyReason: "A leírása szerint innen ismeri a címeket: a README szerint a Kréta-integrációhoz a Folio projektet is felhasználta."
 status: unknown
-statusReason: Nem találtunk 2026-os kiadást vagy változásnaplót, és a README sem írja, hogy működik-e.
+statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem írja, hogy működik-e.
 license: AGPL-3.0
 lastActive: "2026-09-21"
+started: "2026-06-20"
 login: Saját űrlapján kéri a nevet és a jelszót, majd ezekkel végigmegy a Kréta belépő oldalán, és PKCE értékkel kap tokent. A tokent a frissítő tokennel újítja meg.
 loginWays: [form]
 summary: Go és Wails alapú asztali Kréta-kliens Windowsra, Linuxra és macOS-re.

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef, useSyncExternalStore } from "react";
 import { currentQuery, replaceQuery, subscribeToQuery } from "@/lib/address-bar";
 import { shownOf } from "@/lib/article";
-import { countText, filterApps, kindsOf, OWN_APP, readAppFilters, statusesOf, writeAppFilters, type AppEntry, type AppFilters } from "@/lib/apps";
+import { countText, filterApps, kindsOf, readAppFilters, statusesOf, writeAppFilters, type AppEntry, type AppFilters } from "@/lib/apps";
 import { licenseName } from "@/lib/license";
 import { AddressWatch } from "./AddressWatch";
 import { Choice, Field } from "./EndpointList";
@@ -78,7 +78,6 @@ function AppRow({ app }: { app: AppEntry }) {
       </div>
       <div className="max-lg:mt-2 lg:pt-0.5">
         {app.summary !== undefined && <p className="max-w-[68ch]">{app.summary}</p>}
-        {app.slug === OWN_APP && <p className="max-w-[68ch]">A Palát ennek az oldalnak a készítője írja.</p>}
         <p className="mt-1 text-small text-soft">
           <Label kind="app-kind" value={app.kind} />, licenc: {licenseName(app.license)}
         </p>

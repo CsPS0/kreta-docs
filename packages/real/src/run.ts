@@ -25,10 +25,11 @@ const USAGE = "Használat: bun run real [--port <1024 és 65535 közötti szám>
 /** Opens Kréta's login page and waits for the pasted address. Prints the reason and returns null on failure. */
 export async function logIn(io: RealIo): Promise<Session | null> {
   const login = startLogin();
-  io.print("Megnyitjuk a Kréta saját belépőoldalát. Ha nem nyílik meg, másold be ezt a címet a böngészőbe:");
+  io.print("Megnyílik a Kréta saját belépőoldala. Ha nem nyílik meg, másold be ezt a címet a böngészőbe:");
   io.print(login.url);
-  io.print("Lépj be ott (a captchát és a kétlépcsős azonosítást is ott végezd el).");
-  io.print("A végén a böngésző egy mobil.e-kreta.hu/.../oauthredirect címre jut. Másold be ide azt a teljes címet, és nyomj Entert:");
+  io.print("Lépj be ott (a captchát és a kétfaktoros belépést is ott végezd el).");
+  io.print("A végén a böngésző egy mobil.e-kreta.hu/.../oauthredirect címre jut. Ha a „Tovább az alkalmazásba” gomb után a lap bezárul, a címet a böngésző előzményeiben (Ctrl+H) találod.");
+  io.print("Másold be ide azt a teljes címet, és nyomj Entert:");
   io.openBrowser(login.url);
   let tokens: Tokens;
   try {
@@ -100,6 +101,6 @@ export async function runReal(argv: string[], io: RealIo): Promise<number> {
   io.print(`Valódi fiók módja: http://127.0.0.1:${server.port}`);
   io.print(`Kulcs: ${key.key}`);
   io.print("Állítsd be a kliensedben ezt a címet alapcímnek (vagy használd a gyakorlószerver átirányító segédjét), a kulcsot pedig hozzáférési tokennek.");
-  io.print("Csak olvasó kéréseket küldünk tovább, egyesével. Ctrl+C: kilépés és kijelentkezés a Krétából.");
+  io.print("Csak olvasó kérések mennek tovább, egyesével. Ctrl+C: kilépés és kijelentkezés a Krétából.");
   return 0;
 }

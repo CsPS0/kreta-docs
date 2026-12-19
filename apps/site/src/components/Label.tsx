@@ -44,7 +44,7 @@ const STATE: Record<Usage["state"], Look> = {
   called: { text: "hívja", mark: <Round className="bg-current" /> },
   "defined-only": { text: "benne van, de nem hívja", mark: <Round /> },
   "docs-only": { text: "csak a leírásában", mark: <Sheet /> },
-  unchecked: { text: "még nem néztük meg", mark: <Round className="border-dashed" /> },
+  unchecked: { text: "még nincs átnézve", mark: <Round className="border-dashed" /> },
 };
 
 const ASSUMED: Look = { text: "feltételezett cím", tone: "font-bold text-ink" };
@@ -59,7 +59,7 @@ const APP_KIND: Record<App["kind"], Look> = {
 const STATUS: Record<App["status"], Look> = {
   working: { text: "friss kiadása van" },
   retired: { text: "valószínűleg már nem működik" },
-  unknown: { text: "nem tudjuk, működik-e" },
+  unknown: { text: "nem ismert, működik-e" },
 };
 
 /** A piece of chalk's round end, the two slashes of an address, a phone. */
@@ -72,7 +72,7 @@ const HISTORY: Record<HistoryEvent["kind"], Look> = {
 /** The same kinds where they stand for all their entries, as in a filter. */
 export const HISTORY_TOPICS: Record<HistoryEvent["kind"], string> = { kreta: "Kréta", api: "API", app: "Alkalmazások" };
 
-const NOT_REVIEWED: Look = { text: "még nem ellenőrizte ember", tone: "text-soft" };
+const NOT_REVIEWED: Look = { text: "ember még nem nézte át, hibás lehet", tone: "text-soft" };
 
 function lookOf(props: Exclude<Props, { kind: "method" }>): Look {
   switch (props.kind) {
@@ -92,7 +92,7 @@ export const wordsOf = (props: Exclude<Props, { kind: "method" }>): string => lo
 
 /** The drawn mark of a label alone, where its words stand somewhere else. */
 export const Mark = (props: Exclude<Props, { kind: "method" }>) => (
-  <span aria-hidden="true" className="inline-flex flex-none gap-0.5">{lookOf(props).mark}</span>
+  <span aria-hidden="true" className="inline-flex flex-none gap-0.5 px-[3px]">{lookOf(props).mark}</span>
 );
 
 /** The words for values from the data, as small labels. Group names are in lib/groups.ts. */

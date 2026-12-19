@@ -5,11 +5,12 @@ commit: "9db535cb4aa33ebc76ad9b12f7d67904dad4614a"
 name: kreten
 kind: library
 family: filc-firka
-familyReason: Közös kód a reFilc Kréta-moduljával (azonos mappaszerkezet és függvénynevek); ugyanaz a készítő (bru02) írta az eFilcet és a Neo Naplót is, az erősebb kapcsolat, a közös kód szerint soroltuk ide.
+familyReason: Közös kód a reFilc Kréta-moduljával (azonos mappaszerkezet és függvénynevek); ugyanaz a készítő (bru02) írta az eFilcet és a Neo Naplót is, az erősebb kapcsolat, a közös kód szerint ide tartozik.
 status: unknown
-statusReason: Nem találtunk 2026-os kiadást vagy változásnaplót, és a README sem írja, hogy működik-e.
+statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem írja, hogy működik-e.
 license: BSD-3-Clause
 lastActive: "2021-09-29"
+started: "2021-09-11"
 login: Jelszavas belépés egyszer használatos értékkel. Megújítás helyett a tárolt adatokkal lép be újra.
 loginWays: [password]
 summary: Dart csomag a Kréta kéréseihez és adatmodelljeihez; külön leírás nincs hozzá.

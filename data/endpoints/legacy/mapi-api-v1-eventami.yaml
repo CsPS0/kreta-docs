@@ -41,7 +41,7 @@ usage:
         line: 162
     how: A `getEvents` kéri le az eseményeket.
 sources: []
-title: Események (mapi, Ami)
+title: Események (mapi, Ami végű cím)
 summary: A tanulónak szóló eseményeket adja, mint az `Event`, az `Ami` változatban.
 why:
   text: A Neo Napló ezzel tölti az események listáját. Az Arisztokréta kódjában is megvan, de ott semmi nem hívja.

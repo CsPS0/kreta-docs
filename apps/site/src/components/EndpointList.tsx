@@ -4,7 +4,7 @@ import { memo, useCallback, useDeferredValue, useMemo, useRef, useState, useSync
 import { currentQuery, replaceQuery, subscribeToQuery } from "@/lib/address-bar";
 import { shownOf } from "@/lib/article";
 import { applyFilters, choicesOf, keepFilters, readFilters, writeFilters, type Choices, type Filters } from "@/lib/filters";
-import { GROUPS, GROUP_ORDER } from "@/lib/groups";
+import { GROUPS, GROUP_ORDER, PRACTICE_GROUPS } from "@/lib/groups";
 import { groupOf, LONGEST_INPUT, type SearchEntry, type SearchIndex } from "@/lib/search";
 import { AddressWatch } from "./AddressWatch";
 import { EndpointRow } from "./EndpointRow";
@@ -43,7 +43,7 @@ export function EndpointList({ index }: { index: SearchIndex }) {
       <form
         aria-label="Szűrés"
         onSubmit={(e) => e.preventDefault()}
-        className="needs-script my-5 grid grid-cols-2 gap-x-4 gap-y-5 lg:sticky lg:top-4 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:-m-1.5 lg:mr-[2.125rem] lg:max-h-[calc(100vh-2rem)] lg:w-[16.75rem] lg:grid-cols-1 lg:overflow-auto lg:p-1.5"
+        className="needs-script my-5 grid grid-cols-2 gap-x-4 gap-y-5 lg:sticky lg:top-[calc(var(--header)+1rem)] lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:-m-1.5 lg:mr-[2.125rem] lg:max-h-[calc(100vh-var(--header)-2rem)] lg:w-[16.75rem] lg:grid-cols-1 lg:overflow-auto lg:p-1.5"
       >
         <Field id="kereses" label="Keresés" wide>
           <input
@@ -177,6 +177,7 @@ export const Results = memo(function Results({ endpoints, q, onClear }: {
         <header className="rounded-control bg-sheet px-4 py-3">
           <h2 className="text-h3">{GROUPS[group].name}</h2>
           <p className="text-soft">{GROUPS[group].about}</p>
+          {!PRACTICE_GROUPS.has(group) && <p className="text-small text-soft">Ebben a csoportban a gyakorlószerver nem válaszol.</p>}
         </header>
         <ul>{rows.map((entry) => <EndpointRow key={entry.id} entry={entry} q={q} />)}</ul>
       </section>

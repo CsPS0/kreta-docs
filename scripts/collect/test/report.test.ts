@@ -269,7 +269,7 @@ describe("runReport", () => {
       { fetchOne: async () => { throw new Error("offline"); }, log: (l) => lines.push(l) },
     );
     expect(code).not.toBe(0);
-    expect(lines.join("\n")).toContain("Nem olvastunk be egy tárolót sem.");
+    expect(lines.join("\n")).toContain("Egy tároló sincs beolvasva.");
     expect(lines.join("\n")).not.toContain("Nincs változás");
   });
 });

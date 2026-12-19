@@ -14,7 +14,9 @@ quirks:
   - A kreta és az Okos Kréta szerint egyszerre legfeljebb egy hónap kérhető le, ezért részletekben kérdeznek. A kreta szerzőjének próbája szerint a `datumIg` napja is benne van a válaszban.
   - "Dátum helyett azonosítókkal is lehet kérdezni: az e-kreta-hun0r és a kreta.js az `Uids` paramétert is ismeri, a kreta.js pontosvesszővel fűzi össze az azonosítókat."
 reviewed: false
-verified: null
+verified:
+  date: 2026-12-19
+  accounts: 1
 operations:
   - method: GET
     effect: read

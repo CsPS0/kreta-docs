@@ -88,8 +88,8 @@ describe("an entry", () => {
     expect(textOf(entry(0))).not.toContain("Megjegyzés");
   });
 
-  test("has its sources", () => {
-    expect(entry(0)).toMatch(/<a [^>]*href="https:\/\/example\.invalid\/a"[^>]*>Cikk<\/a>/);
+  test("has its sources, the title in quotes inside the link", () => {
+    expect(entry(0)).toMatch(/<a [^>]*href="https:\/\/example\.invalid\/a"[^>]*>„Cikk”<\/a>/);
     expect(entry(0)).toContain('rel="noreferrer"');
   });
 

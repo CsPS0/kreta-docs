@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { confidenceOf } from "@kreta-docs/schema";
+import { yearly } from "@/lib/counts";
 import { getData } from "@/lib/data";
 import { huDate } from "@/lib/dates";
 import { licenseName } from "@/lib/license";
@@ -17,16 +18,18 @@ function read(route: string) {
   const links: string[] = [];
   const ids: string[] = [];
   let text = "";
+  // each text node on its own line, so numbers in neighbouring table cells do not read as one long hash
+  let nodes = "";
   new HTMLRewriter()
     .on("main a", { element: (e) => void links.push(e.getAttribute("href") ?? "") })
     .on("main [id]", { element: (e) => void ids.push(e.getAttribute("id") ?? "") })
-    .on("main", { text: (t) => void (text += t.text) })
+    .on("main", { text: (t) => { text += t.text; nodes += t.lastInTextNode ? `${t.text}\n` : t.text; } })
     .transform(builtPage(route));
   const plain = text.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ");
-  return { links, ids, text: plain };
+  return { links, ids, text: plain, nodes };
 }
 
-const TEXT_PAGES = ["/bejelentkezes", "/szabalyok", "/forrasok", "/kimaradt"];
+const TEXT_PAGES = ["/bejelentkezes", "/gyakorloszerver/sajat-fiok", "/szabalyok", "/forrasok", "/kimaradt"];
 
 describe.each(TEXT_PAGES)("%s", (route) => {
   const page = read(route);
@@ -41,7 +44,7 @@ describe.each(TEXT_PAGES)("%s", (route) => {
   });
 
   test("shows no key, token or hash", () => {
-    expect(page.text).not.toMatch(/eyJ[\w-]+\.|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-|[0-9a-f]{32}/i);
+    expect(page.nodes).not.toMatch(/eyJ[\w-]+\.|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-|[0-9a-f]{32}/i);
   });
 });
 
@@ -107,7 +110,7 @@ describe("/szabalyok", () => {
   });
 
   test("says what to keep in mind with a real account before anything else", () => {
-    expect(text.indexOf("Mielőtt valódi fiókkal próbálod")).toBeLessThan(text.indexOf("Mire figyelj a válaszok olvasásakor"));
+    expect(text.indexOf("Mielőtt valódi fiókkal kipróbálod")).toBeLessThan(text.indexOf("Mire figyelj a válaszok olvasásakor"));
     expect(text).toContain("nem ad engedélyt a Kréta használatára");
   });
 
@@ -126,6 +129,14 @@ describe("/forrasok", () => {
       expect(text).toContain(huDate(s.readOn));
       expect(text).toContain(licenseName(s.license));
     }
+  });
+
+  test("counts every year and leads to its history entries", () => {
+    const years = yearly(ds);
+    expect(text).toContain("Évről évre");
+    expect(years.reduce((n, y) => n + y.projects, 0)).toBe(ds.apps.length);
+    expect(years.reduce((n, y) => n + y.started, 0)).toBe(ds.apps.filter((a) => a.started).length);
+    for (const y of years.filter((y) => y.kreta + y.api + y.app > 0)) expect(links).toContain(`/tortenet#ev-${y.year}`);
   });
 
   test("lists every app with its license and the version that was read", () => {

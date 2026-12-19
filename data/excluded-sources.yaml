@@ -2,19 +2,19 @@
 # Each entry names one file (no wildcards). The reason is the same for all of them.
 - app: neo-naplo
   file: resources/views/skeleton.blade.php
-  reason: Nem alkalmas forrásnak, ezért nem hivatkozunk rá.
+  reason: Nem alkalmas forrásnak, ezért nincs rá hivatkozás.
 - app: ekreta-rs
   file: src/endpoints/messages.rs
-  reason: Nem alkalmas forrásnak, ezért nem hivatkozunk rá.
+  reason: Nem alkalmas forrásnak, ezért nincs rá hivatkozás.
 - app: kreta-api-new
   file: routes/login.js
-  reason: Nem alkalmas forrásnak, ezért nem hivatkozunk rá.
+  reason: Nem alkalmas forrásnak, ezért nincs rá hivatkozás.
 - app: weboldal
   file: zsirkreta/config.py
-  reason: Nem alkalmas forrásnak, ezért nem hivatkozunk rá.
+  reason: Nem alkalmas forrásnak, ezért nincs rá hivatkozás.
 - app: tinta-naplo
   file: kreta_cli_test.py
-  reason: Nem alkalmas forrásnak, ezért nem hivatkozunk rá.
+  reason: Nem alkalmas forrásnak, ezért nincs rá hivatkozás.
 - app: atlantisz
   file: kreta_docs.md
-  reason: Nem alkalmas forrásnak, ezért nem hivatkozunk rá.
+  reason: Nem alkalmas forrásnak, ezért nincs rá hivatkozás.

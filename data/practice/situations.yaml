@@ -1,6 +1,6 @@
 - id: lejart-token
   title: Lejárt hozzáférési token
-  effect: A mobil és az e-ügyintézés kérései 401-es hibával elutasításra kerülnek a frissítésig; a megújított token már működik.
+  effect: A mobil és az e-ügyintézés kérései 401-es hibát kapnak, amíg a kliens meg nem újítja a tokent; a megújított token már működik.
   source:
     endpoint: idp/connect-token
     note: A kliensek 401 esetén a frissítő tokennel kérnek új hozzáférési tokent.
@@ -19,17 +19,17 @@
   title: Szerverhiba (500)
   effect: A mobil és az e-ügyintézés végpontjai 500-as hibával válaszolnak.
   source:
-    note: Saját döntés a szerverhiba-kezelés teszteléséhez.
+    note: Nem forrásból való, a szerverhiba kezelésének teszteléséhez.
 - id: lassu
   title: Lassú válasz
-  effect: A válaszok késleltetve érkeznek (helyben 5 másodperc, közzétéve legfeljebb 2 másodperc).
+  effect: A válaszok késleltetve érkeznek (helyi futtatáskor 5 másodperc, nyilvános címen futtatva legfeljebb 2 másodperc).
   source:
-    note: Saját döntés az időkorlátok teszteléséhez.
+    note: Nem forrásból való, az időkorlátok teszteléséhez.
 - id: ures
   title: Üres listák
   effect: Minden lista üres tömbbel válaszol, mintha Üres Ede lenne bejelentkezve.
   source:
-    note: Saját döntés az üres adatok kezelésének teszteléséhez.
+    note: Nem forrásból való, az üres adatok kezelésének teszteléséhez.
 - id: hosszu-hazi
   title: Túl hosszú házi feladat időszak
   effect: Ha a házi feladatok lekérésénél mindkét dátum meg van adva és 21 napnál távolabb vannak, 400-as hiba jön.
@@ -41,7 +41,7 @@
   effect: A mobil és az e-ügyintézés végpontjai 429-es hibával válaszolnak.
   source:
     endpoint: idp/account-login
-    note: A kliensek túlterhelés elleni várakozásának teszteléséhez.
+    note: Annak a teszteléséhez, hogyan várnak a kliensek, ha túl sok a kérés.
 - id: kozvetlen-atiranyitas
   title: Közvetlen átirányítás a Kréta címére
   effect: A belépés közvetlenül a Kréta rögzített visszatérési címére irányít a gyakorlószerver saját oldala helyett.

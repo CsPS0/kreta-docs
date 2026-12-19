@@ -65,6 +65,16 @@ describe("login on Kréta's own page", () => {
     }
     expect(fake.requests).toEqual([]);
   });
+
+  test("the login page's own address is refused with a pointer to the right one", async () => {
+    const login = startLogin();
+    const fake = createFakeKreta();
+    let message = "";
+    await login.finish(`${login.url.replace("/connect/authorize?", "/connect/authorize/callback?")}&suppressed_prompt=login`, fake.fetch)
+      .catch((e: Error) => void (message = e.message));
+    expect(message).toContain("mobil.e-kreta.hu/ellenorzo-student/prod/oauthredirect");
+    expect(fake.requests).toEqual([]);
+  });
 });
 
 describe("the real command", () => {

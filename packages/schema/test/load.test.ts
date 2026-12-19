@@ -101,7 +101,7 @@ test("an excluded source with a wildcard is refused", () => {
 
 test("excluded sources and the files manual.yaml names are loaded", () => {
   const ds = loadDataset(join(import.meta.dir, "fixtures", "excluded"));
-  expect(ds.excluded).toEqual([{ app: "alpha", file: "src/skipped.js", reason: "Nem alkalmas forrásnak, ezért nem hivatkozunk rá." }]);
+  expect(ds.excluded).toEqual([{ app: "alpha", file: "src/skipped.js", reason: "Nem alkalmas forrásnak, ezért nincs rá hivatkozás." }]);
   expect(ds.manualFiles).toEqual([
     { app: "alpha", file: "src/skipped.js", where: "add[0]" },
     { app: "alpha", file: "src/other.js", where: "ignore[0]" },

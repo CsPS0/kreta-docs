@@ -1,15 +1,17 @@
 slug: kreta-recap
 repo: szdanieldev/kreta-recap
 url: https://github.com/szdanieldev/kreta-recap
+website: https://kreta-recap-bice.vercel.app
 commit: "068497ae9d44506f0795e5828c1e418f7478ad79"
 name: Jegyem
 kind: app
 family: kreta-api
-familyReason: "A leírása szerint innen ismeri a címeket: a DEVELOPMENT.md az nzx.hu oldalait és az ekreta csomagot nevezi meg; az adatlekérdezéseknél az nzx.hu a megnevezett forrás, ezért ide soroltuk."
+familyReason: "A leírása szerint innen ismeri a címeket: a DEVELOPMENT.md az nzx.hu oldalait és az ekreta csomagot nevezi meg; az adatlekérdezéseknél az nzx.hu a megnevezett forrás, ezért ide tartozik."
 status: unknown
-statusReason: Nem találtunk 2026-os kiadást vagy változásnaplót, és a README sem írja, hogy működik-e.
+statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem írja, hogy működik-e.
 license: MIT
 lastActive: "2026-11-05"
+started: "2026-11-04"
 login: Saját űrlapján kéri a nevet és a jelszót, majd ezekkel végigmegy a Kréta belépő oldalán, és PKCE értékkel kap tokent. Megújítás nincs benne.
 loginWays: [form]
 summary: Webalkalmazás, amely a tanév jegyeiből és dolgozataiból lapozható, megosztható összefoglalót készít.
