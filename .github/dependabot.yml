@@ -12,6 +12,10 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    # a major version (TypeScript 7, ESLint 10) breaks the lint tooling until it catches up; update those by hand
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       packages:
         patterns: ["*"]
