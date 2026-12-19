@@ -28,7 +28,8 @@ export async function logIn(io: RealIo): Promise<Session | null> {
   io.print("Megnyílik a Kréta saját belépőoldala. Ha nem nyílik meg, másold be ezt a címet a böngészőbe:");
   io.print(login.url);
   io.print("Lépj be ott (a captchát és a kétfaktoros belépést is ott végezd el).");
-  io.print("A végén a böngésző egy mobil.e-kreta.hu/.../oauthredirect címre jut. Másold be ide azt a teljes címet, és nyomj Entert:");
+  io.print("A végén a böngésző egy mobil.e-kreta.hu/.../oauthredirect címre jut. Ha a „Tovább az alkalmazásba” gomb után a lap bezárul, a címet a böngésző előzményeiben (Ctrl+H) találod.");
+  io.print("Másold be ide azt a teljes címet, és nyomj Entert:");
   io.openBrowser(login.url);
   let tokens: Tokens;
   try {
