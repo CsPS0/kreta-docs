@@ -101,7 +101,7 @@ const SECTIONS: Section[] = [
         <p>
           A végén egy <code>kreta-ellenorzes-&lt;nap&gt;.json</code> jelentést ír az aktuális mappába. Nincs benne
           érték, név, azonosító, darabszám vagy iskolakód: csak az, hogy melyik mező egyezik, melyik hiányzik, és
-          melyik új. Te döntöd el, megosztod-e. Ha eltérést találsz a leírástól, nyiss hibajegyet.
+          melyik új. Az üres lista külön szerepel, mert bármilyen leírással egyezne. Te döntöd el, megosztod-e. Ha eltérést találsz a leírástól, nyiss hibajegyet.
         </p>
       </>
     ),

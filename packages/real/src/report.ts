@@ -1,6 +1,7 @@
 import type { AnswerFinding } from "@kreta-docs/schema";
 
-export type Outcome = "match" | "differs" | "not-checked" | "skipped";
+// "empty": an empty list, which matches any description, so it proves nothing about the fields
+export type Outcome = "match" | "differs" | "empty" | "not-checked" | "skipped";
 export type ReportFinding = { path: string; kind: string; expected?: string };
 export type Result = { endpoint: string; method: "GET"; status: number | null; outcome: Outcome; reason?: string; findings: ReportFinding[] };
 export type Report = { tool: "kreta-docs real:check"; day: string; results: Result[] };
@@ -49,5 +50,5 @@ export const toReport = (results: Result[], day: string): Report => ({ tool: "kr
 
 export function summary(results: Result[]): string {
   const count = (o: Outcome) => results.filter((r) => r.outcome === o).length;
-  return `Egyezik: ${count("match")}, eltér: ${count("differs")}, nem ellenőrizhető: ${count("not-checked")}, kihagyva: ${count("skipped")}.`;
+  return `Egyezik: ${count("match")}, eltér: ${count("differs")}, üres lista: ${count("empty")}, nem ellenőrizhető: ${count("not-checked")}, kihagyva: ${count("skipped")}.`;
 }

@@ -126,6 +126,10 @@ describe("the check run", () => {
     const results = (JSON.parse([...e.files.values()][0]!) as { results: { endpoint: string; outcome: string; reason?: string }[] }).results;
     const chained = results.find((r) => pathOf(r.endpoint).replace(/\{[^}]*\}/g, "{}") === "/ellenorzo/v3/sajat/hazifeladatok/{}");
     expect(chained).toMatchObject({ outcome: "skipped", reason: "üres a forrás válasza" });
+    // an empty list matches any description, so it is never counted as a match
+    expect(results.some((r) => r.outcome === "match")).toBe(false);
+    expect(results.filter((r) => r.outcome === "empty").length).toBeGreaterThan(0);
+    expect(e.printed.join("\n")).toMatch(/üres lista: [1-9]/);
   });
 
   test("an unknown option prints the usage", async () => {

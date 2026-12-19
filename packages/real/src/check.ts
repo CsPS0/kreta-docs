@@ -131,6 +131,10 @@ export async function runCheck(argv: string[], io: CheckIo): Promise<number> {
         continue;
       }
       answers.set(e.id, value);
+      if (Array.isArray(value) && value.length === 0) {
+        results.push({ endpoint: e.id, method: "GET", status: res.status, outcome: "empty", reason: "üres lista, nincs mit összevetni", findings: [] });
+        continue;
+      }
       const op = e.operations.find((o) => o.method === "GET")!;
       const findings = cleanFindings(answerFindings(value, op.response!, io.dataset));
       results.push({ endpoint: e.id, method: "GET", status: res.status, outcome: findings.length ? "differs" : "match", findings });
