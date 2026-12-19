@@ -48,6 +48,7 @@ export function AppPage({ ds, app }: { ds: Dataset; app: App }) {
             <a href={app.website} rel="noreferrer">{app.website.replace(/^https:\/\//, "").replace(/\/$/, "")}</a>
           </Fact>
         )}
+        {app.started !== undefined && <Fact name="Tároló létrehozva">{huDate(app.started)}</Fact>}
         <Fact name="Olvasott változat">
           <a href={repoLink(app)} rel="noreferrer">
             {app.repo} (<span className="font-mono">{app.commit.slice(0, 7)}</span>)

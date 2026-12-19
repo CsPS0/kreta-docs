@@ -19,14 +19,15 @@ const ds: Dataset = {
   apps: [app("a"), app("b"), app("never-used")], sources: [source("s"), source("never-cited")], fields: [], leftOut: [], excluded: [], manualFiles: [],
 };
 
-test("yearly fills every year between the first and the last, projects by their read version", () => {
+test("yearly fills every year between the first and the last, projects by their start and their read version", () => {
   const event = (date: string, kind: "kreta" | "api" | "app") => ({ date, kind, title: "", text: "", sources: [] });
-  const apps = [{ ...app("a"), lastActive: "2020-01-05", status: "working" as const }, { ...app("b"), lastActive: "2022-05-05" }, app("no-date")];
+  const apps = [{ ...app("a"), lastActive: "2020-01-05", started: "2018-03-01", status: "working" as const }, { ...app("b"), lastActive: "2022-05-05" }, app("no-date")];
   expect(yearly({ ...ds, apps, history: [event("2019", "kreta"), event("2022-03", "api"), event("2022-04-01", "api")] })).toEqual([
-    { year: "2019", projects: 0, working: 0, kreta: 1, api: 0, app: 0 },
-    { year: "2020", projects: 1, working: 1, kreta: 0, api: 0, app: 0 },
-    { year: "2021", projects: 0, working: 0, kreta: 0, api: 0, app: 0 },
-    { year: "2022", projects: 1, working: 0, kreta: 0, api: 2, app: 0 },
+    { year: "2018", started: 1, projects: 0, working: 0, kreta: 0, api: 0, app: 0 },
+    { year: "2019", started: 0, projects: 0, working: 0, kreta: 1, api: 0, app: 0 },
+    { year: "2020", started: 0, projects: 1, working: 1, kreta: 0, api: 0, app: 0 },
+    { year: "2021", started: 0, projects: 0, working: 0, kreta: 0, api: 0, app: 0 },
+    { year: "2022", started: 0, projects: 1, working: 0, kreta: 0, api: 2, app: 0 },
   ]);
   expect(yearly({ ...ds, apps: [app("no-date")], history: [] })).toEqual([]);
 });

@@ -90,6 +90,8 @@ export const AppSchema = obj({
   statusReason: z.string(),
   license: z.string().nullable(),
   lastActive: DaySchema,
+  /** The day the project's repository was created, as its host's API gives it; history copied from an older project can be earlier. */
+  started: DaySchema.optional(),
   login: z.string().optional(),
   /** Every way the login text names. */
   loginWays: z.array(LoginWaySchema).optional(),

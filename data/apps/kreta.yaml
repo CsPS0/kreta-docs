@@ -10,6 +10,7 @@ status: unknown
 statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem írja, hogy működik-e.
 license: null
 lastActive: "2026-12-10"
+started: "2025-09-21"
 login: A hívó által megadott névvel és jelszóval megy végig a Kréta belépő oldalán, PKCE értékkel. A tokent a frissítő tokennel újítja meg.
 loginWays: [form]
 summary: Rust-tároló Kréta-lekérdező könyvtárakkal, egy órarendből naptárat készítő szerverrel és hiányzáselemzővel.

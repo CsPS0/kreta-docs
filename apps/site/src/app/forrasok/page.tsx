@@ -34,11 +34,12 @@ const LABELS: readonly { value: Confidence; meaning: string }[] = [
 /** The other marks on an endpoint page. They say who wrote a sentence and whether a person read it, not how sure it is. */
 const MARKS: readonly { mark: string; meaning: ReactNode }[] = [
   {
-    mark: "a leírást még nem nézte át ember",
+    mark: "ember még nem nézte át, hibás lehet",
     meaning: (
       <>
-        Az adat a projektek kódjából és leírásaiból készült, de ember még nem vetette össze tételenként a forrásokkal.
-        Átnézni bárki tud, a lépéseket a{" "}
+        Az adat a projektek kódjából és leírásaiból készült, és ember még nem ellenőrizte rendesen: lehet hibás,
+        használhatatlan, vagy egyáltalán nem működik. Ha ráérsz, nézd át a közösség kedvéért. Átnézni bárki tud, a
+        lépéseket a{" "}
         <a href="https://github.com/CsPS0/kreta-docs/blob/main/CONTRIBUTING.md#átnézés" rel="noreferrer">
           közreműködési útmutató
         </a>{" "}
@@ -146,16 +147,18 @@ function sections(): Section[] {
       body: (
         <>
           <p>
-            A projekteket az olvasott változat kelte szerint számolja a táblázat: egy projekt abban az évben szerepel,
-            amikor a kódja utoljára változott, és a mellette álló szám azt mutatja, ebből hány működik ma. Azt nem
-            mutatja, mikor indult egy projekt, vagy mikor hívott egy végpontot; ilyen adat nincs az oldalon. Az utolsó
+            Az Indult oszlop azt számolja, hány projekt tárolója jött létre abban az évben (a GitHub és a Codeberg adata
+            szerint; egy régebbi projektből másolt kód ennél korábbi is lehet). A Projekt oszlop az olvasott változat
+            kelte szerint számol: egy projekt abban az évben szerepel, amikor a kódja utoljára változott, és a mellette
+            álló szám azt mutatja, ebből hány működik ma. Azt nem mutatja, mikor hívott egy projekt egy végpontot. Az utolsó
             három oszlop a <Link href="/tortenet" prefetch={false}>Történet</Link> bejegyzéseit számolja témánként.
           </p>
           <div className="mt-4 overflow-x-auto">
-            <table className="w-full min-w-[30rem] max-w-[46rem] text-left tabular-nums">
+            <table className="w-full min-w-[34rem] max-w-[50rem] text-left tabular-nums">
               <thead>
                 <tr className="border-b border-line">
                   <th scope="col" className="py-2 pr-4">Év</th>
+                  <th scope="col" className="py-2 pr-4 text-right">Indult</th>
                   <th scope="col" className="py-2 pr-4 text-right">Projekt</th>
                   <th scope="col" className="py-2 pr-4 text-right">Működik</th>
                   <th scope="col" className="py-2 pr-4 text-right">Kréta</th>
@@ -169,6 +172,7 @@ function sections(): Section[] {
                     <td className={CELL}>
                       {y.kreta + y.api + y.app > 0 ? <Link href={`/tortenet#${yearAnchor(y.year)}`} prefetch={false}>{y.year}</Link> : y.year}
                     </td>
+                    <td className={`${CELL} text-right`}>{y.started}</td>
                     <td className={`${CELL} text-right`}>{y.projects}</td>
                     <td className={`${CELL} text-right`}>{y.working}</td>
                     <td className={`${CELL} text-right`}>{y.kreta}</td>

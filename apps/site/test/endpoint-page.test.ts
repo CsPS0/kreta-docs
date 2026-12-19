@@ -165,6 +165,15 @@ describe("why", () => {
   });
 });
 
+test("the line under the labels says whether a real account tried the endpoint", () => {
+  const used = { usage: [usage("ora", "called")] };
+  const read = { ...data, apps: data.apps.map((a) => ({ ...a, lastActive: "2026-12-12" })) };
+  expect(textOf(x(used), read)).toContain("Valódi fiókkal nincs kipróbálva.");
+  const tried = textOf(x({ ...used, verified: { date: "2026-12-19", accounts: 1 } }), read);
+  expect(tried).toContain("Valódi fiókkal kipróbálva: 2026. december 19. (fiók: 1).");
+  expect(tried).not.toContain("nincs kipróbálva");
+});
+
 describe("apps", () => {
   const NOBODY = "Egyik átnézett alkalmazás kódjában sem szerepel";
 

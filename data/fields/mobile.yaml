@@ -816,7 +816,7 @@
       type: string?
     - name: TeljesNev
       type: unknown?
-      note: Egy valódi válaszban szerepelt 2026 decemberében; a típusa még nem ismert.
+      note: Egy valódi válaszban szerepelt 2026 decemberében; a típusa még nem ismert. Több projekt (például a Nexus és a KRETÉN Desktop) a tanuló adatlapjának Intezmeny objektumából szövegként olvas egy ugyanilyen nevű mezőt, az iskola nevét; hogy itt is az, nem ismert.
     - name: Rendszermodulok
       type: MobilRendszermodul[]
     - name: TestreszabasBeallitasok
@@ -963,8 +963,8 @@
     - name: Telefonszam
       type: string?
     - name: IsEmailMegerositve
-      type: unknown?
-      note: Egy valódi válaszban szerepelt 2026 decemberében; a típusa még nem ismert.
+      type: boolean?
+      note: Egy valódi válaszban szerepelt 2026 decemberében. A Tinta emailVerified néven, logikai értékként olvassa.
   sample:
     Email: minta.marta@example.com
     Telefonszam: "+36000000000"

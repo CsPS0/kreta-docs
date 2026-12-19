@@ -10,6 +10,7 @@ status: unknown
 statusReason: A README szerint még nem próbálták ki valódi Kréta-fiókkal, és 2026-os kiadás nincs.
 license: null
 lastActive: "2026-11-16"
+started: "2026-11-13"
 login: Webnézetben nyitja meg a Kréta belépő oldalát, és PKCE értékkel váltja tokenre a kapott kódot. A tokent a frissítő tokennel újítja meg.
 loginWays: [page]
 summary: Órarend-alkalmazás widgetekkel, Apple Watch-felülettel és értesítéssel az óraváltozásokról (iOS és Android).

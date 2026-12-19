@@ -10,6 +10,7 @@ status: unknown
 statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem írja, hogy működik-e.
 license: GPL-3.0
 lastActive: "2021-03-26"
+started: "2020-06-18"
 login: "Jelszavas belépés: névvel és jelszóval kér tokent. Nem újítja meg, minden indításkor új tokent kér."
 loginWays: [password]
 summary: Terminálban futó, Pythonban írt kliens jegyek, friss bejegyzések és órarend megtekintésére.

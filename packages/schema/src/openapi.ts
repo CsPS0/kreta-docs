@@ -214,7 +214,7 @@ export function toOpenApi(ds: Dataset): object {
           type: "apiKey",
           in: "header",
           name: "apiKey",
-          description: "A mobil API kliensei a token mellett küldik. Minden kliensben ugyanaz a kulcs; az értéke itt nem szerepel, és nem ismert, hogy a Kréta megköveteli-e.",
+          description: "A mobil API kliensei a token mellett küldik. Minden kliensben ugyanaz a kulcs; az értéke itt nem szerepel. Hogy a Kréta megköveteli-e, nem biztos: a Tinta kódja szerint egy 2026. október 31-i próbán nélküle is válaszolt.",
         },
       },
     },

@@ -11,6 +11,7 @@ status: unknown
 statusReason: A README szerint a fejlesztés átkerült a folio-extensionbe, és a tároló archivált; a 2026-03-28-i utolsó kiadás nem mutatja, hogy ma is működik.
 license: AGPL-3.0
 lastActive: "2026-10-20"
+started: "2025-03-14"
 login: A belépő és a kétfaktoros oldal űrlapját a sajátjára cseréli. A felhasználó a jelszót a bővítmény űrlapjába írja be, és az onnan egyenesen a Krétához megy. Tokent nem kezel.
 loginWays: [other]
 summary: Böngészőbővítmény, amely modernebb, testre szabható felületet ad az e-Kréta webes felületének.

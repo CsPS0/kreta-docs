@@ -11,6 +11,7 @@ status: working
 statusReason: A v4.1 kiadás 2026-12-13-án jelent meg.
 license: CC-BY-NC-SA-4.0
 lastActive: "2026-12-13"
+started: "2026-11-12"
 login: Webnézetben nyitja meg a Kréta belépő oldalát, és PKCE értékkel váltja tokenre a kapott kódot. A megújítást a telefon, a háttérben futó szinkron és az óra is el tudja végezni.
 loginWays: [page]
 summary: Alternatív Kréta-kliens Androidra és Wear OS-re.

@@ -12,6 +12,8 @@ export default function Home() {
   const data = getData();
   const { endpoints, projects, sources } = siteCounts(data);
   const index = buildIndex(data);
+  const reviewed = data.endpoints.filter((e) => e.reviewed).length;
+  const verified = data.endpoints.filter((e) => e.verified).length;
   const example = index.endpoints.find((e) => e.id === EXAMPLE);
 
   return (
@@ -29,11 +31,22 @@ export default function Home() {
             Ha a jegyeidet vagy a hiányzásaidat keresed, ez nem az: lépj be az iskolád Krétájába vagy a hivatalos
             alkalmazásba. Ez az oldal azoknak szól, akik saját programot írnak, amely a Krétából olvas.
           </p>
+          <p className="mt-3 max-w-[60ch] text-chalk-soft">
+            A Krétát a legtöbb iskola és óvoda használja. A főiskolák és az egyetemek a Neptunt használják, arról ez
+            az oldal nem szól.
+          </p>
           <AddressSearch index={index} example={example} />
         </div>
       </section>
 
       <section className="wrap py-section">
+        <p className="mb-8 max-w-[68ch] border-l-4 border-line pl-4">
+          <strong>Az adatokat még senki nem ellenőrizte rendesen.</strong> A leírások a projektek kódjából és
+          leírásaiból készültek, és bármelyik lehet hibás, használhatatlan, vagy egyáltalán nem működik. Ember által
+          átnézett végpont: {reviewed}/{endpoints}, valódi fiókkal kipróbált: {verified}/{endpoints}. Ha ráérsz, nézz át
+          néhányat a közösség kedvéért: a lépéseket a{" "}
+          <a href="https://github.com/CsPS0/kreta-docs/blob/main/CONTRIBUTING.md#átnézés" rel="noreferrer">közreműködési útmutató</a> írja le.
+        </p>
         <p className="mb-8 max-w-[68ch]">
           Első klienst írsz? Kezdd a <Link href="/bejelentkezes" prefetch={false}>Bejelentkezés</Link> oldallal, aztán
           nézd meg a <Link href={`/vegpontok/${EXAMPLE}`} prefetch={false}>Jegyek és értékelések</Link> végpontot.{" "}

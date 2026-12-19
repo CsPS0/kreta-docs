@@ -10,6 +10,7 @@ status: unknown
 statusReason: Nincs 2026-os kiadás vagy változásnapló, és a README sem írja, hogy működik-e.
 license: MIT
 lastActive: "2024-10-12"
+started: "2024-06-18"
 login: A hívó által megadott névvel és jelszóval megy végig a Kréta belépő oldalán, PKCE értékkel. A megújításra és a visszavonásra külön függvény szolgál.
 loginWays: [form]
 summary: Python programkönyvtár a Kréta lekérdezéséhez; a README szerint az adatszerkezetek feldolgozása még csak terv.

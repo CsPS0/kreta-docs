@@ -19,7 +19,7 @@ export const GROUPS: Record<Group, About> = {
     name: "Mobil API",
     about: "Értékelések, órarend, mulasztások és házi feladatok a tanuló és a szülő szemével.",
     login: {
-      text: `${TOKEN}, és mellette egy \`apiKey\` fejlécet is. Ez minden kliensben ugyanaz a kulcs, a nyilvános klienskódokban megtalálható; az oldal nem írja ki. Hogy a Kréta megköveteli-e, nem ismert, a gyakorlószerver nem nézi.`,
+      text: `${TOKEN}, és mellette egy \`apiKey\` fejlécet is. Ez minden kliensben ugyanaz a kulcs, a nyilvános klienskódokban megtalálható; az oldal nem írja ki. Hogy a Kréta megköveteli-e, nem biztos: a Tinta kódja szerint egy 2026. október 31-i próbán nélküle is válaszolt, de a Tinta alapból ott is elküldi. A gyakorlószerver nem nézi.`,
     },
   },
   idp: { name: "Bejelentkezés", about: "Belépés, kétfaktoros belépés, token és kijelentkezés." },

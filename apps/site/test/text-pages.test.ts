@@ -135,6 +135,7 @@ describe("/forrasok", () => {
     const years = yearly(ds);
     expect(text).toContain("Évről évre");
     expect(years.reduce((n, y) => n + y.projects, 0)).toBe(ds.apps.length);
+    expect(years.reduce((n, y) => n + y.started, 0)).toBe(ds.apps.filter((a) => a.started).length);
     for (const y of years.filter((y) => y.kreta + y.api + y.app > 0)) expect(links).toContain(`/tortenet#ev-${y.year}`);
   });
 

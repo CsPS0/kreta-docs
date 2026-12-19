@@ -11,6 +11,7 @@ status: unknown
 statusReason: Az archivált állapot és a 2024-es utolsó kiadás még nem jelenti, hogy nem működik; a tanári API egyik fő forrása, ezért nem a megszűntek között szerepel.
 license: MIT
 lastActive: "2024-03-31"
+started: "2023-04-01"
 login: Jelszavas belépés egyszer használatos értékkel. A megújításra és a visszavonásra külön függvény szolgál.
 loginWays: [password]
 summary: TypeScript modul a tanulói, gondviselői és tanári Kréta API-hoz.

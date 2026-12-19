@@ -11,6 +11,7 @@ status: working
 statusReason: Az 1.2.1 kiadás 2026-10-20-án jelent meg.
 license: AGPL-3.0
 lastActive: "2026-10-14"
+started: "2026-03-26"
 login: Saját űrlapján kéri a nevet és a jelszót, majd ezekkel egy rejtett webnézetben végigmegy a Kréta belépő oldalán, és PKCE értékkel vált tokent. A kétfaktoros kódot is maga kéri be. A tokent a frissítő tokennel újítja meg.
 loginWays: [form]
 summary: Android-alkalmazás a Kréta e-naplóhoz Material You felülettel, a reFilc/Firka legacy tovább csiszolt változata.

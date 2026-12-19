@@ -24,7 +24,7 @@ export function completeness(ds: Dataset): Completeness[] {
   });
 }
 
-export type Year = { year: string; projects: number; working: number; kreta: number; api: number; app: number };
+export type Year = { year: string; started: number; projects: number; working: number; kreta: number; api: number; app: number };
 
 /**
  * Every year from the first to the last that has anything: the projects whose read version is from that year (and how
@@ -32,14 +32,14 @@ export type Year = { year: string; projects: number; working: number; kreta: num
  */
 export function yearly(ds: Dataset): Year[] {
   const history = ds.history ?? [];
-  const known = [...ds.apps.map((a) => a.lastActive), ...history.map((h) => h.date)].map((d) => Number(d.slice(0, 4))).filter((y) => y > 0);
+  const known = [...ds.apps.flatMap((a) => [a.lastActive, a.started ?? ""]), ...history.map((h) => h.date)].map((d) => Number(d.slice(0, 4))).filter((y) => y > 0);
   if (known.length === 0) return [];
   const rows: Year[] = [];
   for (let y = Math.min(...known); y <= Math.max(...known); y++) {
     const year = String(y);
     const apps = ds.apps.filter((a) => a.lastActive.startsWith(year));
     const kind = (k: string) => history.filter((h) => h.date.startsWith(year) && h.kind === k).length;
-    rows.push({ year, projects: apps.length, working: apps.filter((a) => a.status === "working").length, kreta: kind("kreta"), api: kind("api"), app: kind("app") });
+    rows.push({ year, started: ds.apps.filter((a) => a.started?.startsWith(year)).length, projects: apps.length, working: apps.filter((a) => a.status === "working").length, kreta: kind("kreta"), api: kind("api"), app: kind("app") });
   }
   return rows;
 }

@@ -23,7 +23,7 @@ const MOST_RELATIVES = 8;
 
 /** Everything the data knows about one endpoint. */
 export function EndpointPage({ endpoint, data }: { endpoint: Endpoint; data: Dataset }) {
-  const { id, host, group, address, addressNote, summary, why, operations, quirks, usage, sources, reviewed } = endpoint;
+  const { id, host, group, address, addressNote, summary, why, operations, quirks, usage, sources, reviewed, verified } = endpoint;
   const path = namedPath(endpoint);
   const fullAddress = `https://${shownHost(host)}${path}`;
   const effects = [...new Set(operations.map(({ effect }) => effect))];
@@ -72,7 +72,10 @@ export function EndpointPage({ endpoint, data }: { endpoint: Endpoint; data: Dat
         </div>
         {newest && (
           <p className="pt-3 text-small text-soft">
-            A legfrissebb olvasott kód, amelyben szerepel: {newest.name}, {huDate(newest.date)} Valódi fiókkal nincs kipróbálva.
+            A legfrissebb olvasott kód, amelyben szerepel: {newest.name}, {huDate(newest.date)}{" "}
+            {verified
+              ? `Valódi fiókkal kipróbálva: ${huDate(verified.date)} (fiók: ${verified.accounts}).`
+              : "Valódi fiókkal nincs kipróbálva."}
           </p>
         )}
 
