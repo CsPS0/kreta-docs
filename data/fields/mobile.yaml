@@ -267,6 +267,9 @@
       type: datetime
     - name: UtolsoModositas
       type: datetime
+    - name: HaziFeladatUids
+      type: unknown?
+      note: Egy valódi válaszban szerepelt 2026 decemberében; a típusa még nem ismert.
   sample:
     Uid: 500100,TanitasiOra
     Datum: 2026-10-05T22:00:00Z
@@ -736,6 +739,9 @@
       type: MobilBankszamla
     - name: Intezmeny
       type: MobilIntezmenyAdat
+    - name: HozzaferesiProfil
+      type: unknown?
+      note: Egy valódi válaszban szerepelt 2026 decemberében; a típusa még nem ismert.
   sample:
     Uid: "250001"
     IdpUniqueId: "00000000-0000-4000-8000-000000000001"
@@ -782,6 +788,12 @@
         KovetkezoTelepitesDatuma: 2026-11-01T20:00:00Z
 - name: MobilIntezmenyBeallitas
   fields:
+    - name: IsDiakRogzithetHaziFeladatot
+      type: boolean?
+      note: Egy valódi válaszban szerepelt 2026 decemberében. A típusa a kliensek beállításlistájából való, ott logikai érték.
+    - name: IsElerhetosegSzerkesztheto
+      type: boolean?
+      note: Egy valódi válaszban szerepelt 2026 decemberében. A típusa a kliensek beállításlistájából való, ott logikai érték.
     - name: IsTanorakTemajaMegtekinthetoEllenorzoben
       type: boolean
     - name: IsOsztalyAtlagMegjeleniteseEllenorzoben
@@ -802,6 +814,9 @@
       type: string
     - name: RovidNev
       type: string?
+    - name: TeljesNev
+      type: unknown?
+      note: Egy valódi válaszban szerepelt 2026 decemberében; a típusa még nem ismert.
     - name: Rendszermodulok
       type: MobilRendszermodul[]
     - name: TestreszabasBeallitasok
@@ -947,6 +962,9 @@
       type: string?
     - name: Telefonszam
       type: string?
+    - name: IsEmailMegerositve
+      type: unknown?
+      note: Egy valódi válaszban szerepelt 2026 decemberében; a típusa még nem ismert.
   sample:
     Email: minta.marta@example.com
     Telefonszam: "+36000000000"

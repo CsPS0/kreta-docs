@@ -150,13 +150,13 @@ describe("createPracticeServer", () => {
       /^forras=minta; bizonyossag=(tobb-forras|egy-forras|regi); cim=feltetelezett$/,
     );
 
-    // mobile/sajat-ertekelesek has multiple sources, confirmed address, and answers from people
+    // mobile/sajat-ertekelesek has multiple sources (and a check with a real account), a confirmed address, and answers from people
     const multiRes = await server(
       new Request("http://127.0.0.1:4010/ellenorzo/v3/sajat/Ertekelesek", {
         headers: { Authorization: `Bearer ${annaToken}` },
       }),
     );
-    expect(multiRes.headers.get("X-Gyakorlo")).toBe("forras=szemelyek; bizonyossag=tobb-forras");
+    expect(multiRes.headers.get("X-Gyakorlo")).toMatch(/^forras=szemelyek; bizonyossag=(ellenorzott|tobb-forras)$/);
 
     // global/api-v2-institute uses documented sample
     const sampleRes = await server(new Request("http://127.0.0.1:4010/api/v2/Institute"));

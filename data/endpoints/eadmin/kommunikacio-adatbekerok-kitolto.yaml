@@ -12,7 +12,9 @@ quirks:
   - "A Pala Bearer-tokennel hívja ezt a címet; a webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
   - Az `isLezartakIs=true` lekérdezési paraméter a lezárt adatbekéréseket is hozza; a Pala előbb azzal, aztán nélküle kéri, és az első nem üres választ használja.
 reviewed: false
-verified: null
+verified:
+  date: 2026-12-19
+  accounts: 1
 operations:
   - method: GET
     effect: read

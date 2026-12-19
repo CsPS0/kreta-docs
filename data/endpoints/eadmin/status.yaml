@@ -12,7 +12,9 @@ quirks:
   - A KRÉTA Student dokumentációja szerint a válasz `fileHandlers` mezője említi a `files.e-kreta.hu` fájlszolgáltatót; a fájlletöltést nem rögzítették.
   - A KRÉTA Student `headers.md` fájlja szerint ez a cím bejelentkezés nélkül is elérhető (az `X-CSRF` fejléc itt nem kötelező), az `endpoints.md` viszont a `bff` süti mellett sorolja fel; a két állítás ellentmond.
 reviewed: false
-verified: null
+verified:
+  date: 2026-12-19
+  accounts: 1
 operations:
   - method: GET
     effect: read

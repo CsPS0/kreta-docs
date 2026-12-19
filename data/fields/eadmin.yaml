@@ -122,7 +122,8 @@
     - name: targy
       type: string
     - name: statusz
-      type: EadminTipus
+      type: EadminTipus?
+      note: Egy valódi válaszban volt olyan üzenet, amelyből hiányzott.
     - name: cimzettLista
       type: EadminCimzett[]
     - name: csatolmanyok

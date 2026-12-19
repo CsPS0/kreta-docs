@@ -16,7 +16,9 @@ quirks:
   - Az időpontok UTC-ben vannak, ezért a magyar nap az előző este 22 vagy 23 óraként jelenik meg.
   - Az Arisztokréta a magatartást és a szorgalmat az `ErtekFajta.Nev` `MagatartasErtek` és `SzorgalomErtek` értékéről ismeri fel.
 reviewed: false
-verified: null
+verified:
+  date: 2026-12-19
+  accounts: 1
 operations:
   - method: GET
     effect: read
