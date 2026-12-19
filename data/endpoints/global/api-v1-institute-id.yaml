@@ -25,7 +25,7 @@ operations:
 usage: []
 sources:
   - e-kreta-api-docs
-title: Intézmény azonosító szerint (v1)
+title: "Institute azonosító szerint (v1)"
 summary: Egy intézmény adatait adja a számazonosítója alapján.
 why:
   text: Nem ismert, mire használják.

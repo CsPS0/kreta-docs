@@ -49,7 +49,7 @@ usage:
         line: 52
     how: A bejelentkezés iskolaválasztóját tölti vele.
 sources: []
-title: Intézménylista (v2)
+title: "Institute (v2)"
 summary: Az összes intézmény listája, mint a v1, csak újabb változatban.
 why:
   text: A kliensek az iskolaválasztóhoz kérik le, és az iskola kódját olvassák ki belőle.

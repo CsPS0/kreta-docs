@@ -3,7 +3,7 @@ group: idp
 host: idp.e-kreta.hu
 path: /account/loginwithrecoverycode
 address: confirmed
-title: Helyreállító kódos belépés, másik cím
+title: "loginwithrecoverycode"
 summary: A firka-extension kétfaktoros oldalán a helyreállító kódos belépés gombja erre a címre mutat.
 why:
   text: A kétfaktoros oldal helyreállító kódot ajánló gombjához kellene, de a bővítmény ide nem küld kérést.

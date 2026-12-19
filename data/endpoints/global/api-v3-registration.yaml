@@ -143,7 +143,7 @@ usage:
         line: 153
     how: Az `api.dart` kiszámítja a címet, de a kód egyetlen helyen sem használja.
 sources: []
-title: Értesítés-regisztráció (v3)
+title: "Registration (v3)"
 summary: A telefon értesítési azonosítóját regisztrálja (POST), cseréli (PUT) vagy törli (DELETE).
 why:
   text: "A Folio ezzel kapcsolja a Kréta push értesítéseit a telefonhoz: bejelentkezéskor és induláskor feliratkozik, a telefon azonosítójának cseréjekor módosít."

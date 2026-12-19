@@ -3,7 +3,7 @@ group: idp
 host: idp.e-kreta.hu
 path: /.well-known/openid-configuration
 address: confirmed
-title: A belépési szolgáltatás leírása
+title: "openid-configuration"
 summary: "Az OpenID Connect szabvány szerinti leírás: megadja a belépés indításának és a tokenkérésnek a címét."
 why:
   text: Aki innen olvassa ki a címeket, annak nem kell őket a kódba írnia.

@@ -3,7 +3,7 @@ group: web
 host: school
 path: /Layout/LogOut
 address: confirmed
-title: Kijelentkezés (Layout)
+title: "Layout/LogOut"
 summary: Kijelentkezteti a felhasználót az iskolai portálról; a régi Coware alkalmazások küldik.
 why:
   text: A régi Coware alkalmazások a webes munkamenet végén ezzel zárják le a bejelentkezést.

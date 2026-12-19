@@ -3,7 +3,7 @@ group: eadmin
 host: eugyintezes.e-kreta.hu
 path: /api/v1/status
 address: confirmed
-title: Szolgáltatás állapota
+title: "status"
 summary: Az e-ügyintézés verziója, bekapcsolt funkciói és fájlkezelői.
 why:
   text: A kliensek a fájlkezelők címét és a funkciókat ellenőrizhetik belőle.

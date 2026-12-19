@@ -3,7 +3,7 @@ group: idp
 host: idp.e-kreta.hu
 path: /logininstituteselector
 address: confirmed
-title: Iskolakereső a belépéshez
+title: "logininstituteselector"
 summary: A beírt szövegre illő intézményeket adja vissza, kódjukkal együtt. Ugyanez a kereső tölti ki a belépő oldal iskolaválasztó mezőjét.
 why:
   text: A belépő űrlaphoz az intézmény kódja kell, a felhasználó viszont többnyire csak az iskola nevét tudja.

@@ -3,7 +3,7 @@ group: idp
 host: idp.e-kreta.hu
 path: /account/loginwithtwofactorrecoverycode
 address: confirmed
-title: Belépés helyreállító kóddal
+title: "loginwithtwofactorrecoverycode"
 summary: "Annak szól, aki bekapcsolta a kétfaktoros belépést, de nem fér hozzá a készülékéhez: a hatjegyű kód helyett a saját helyreállító kódjával léphet be."
 why:
   text: A kétfaktoros oldal gombja vezet ide, hogy a felhasználó a készüléke nélkül se maradjon ki a saját fiókjából.

@@ -3,7 +3,7 @@ group: dkt-web
 host: dkttanulo.e-kreta.hu
 path: /assets/config/config.deploy.json
 address: confirmed
-title: DKT webes konfiguráció
+title: "config.deploy.json"
 summary: "A DKT webes felületének konfigurációja: a kiszolgáló címe, a belépés módja és a belépéshez szükséges azonosítók."
 why:
   text: A webkreta ebből tudja meg, hová kell a DKT-kéréseket küldenie, és BFF vagy OAuth módban kell-e belépnie.

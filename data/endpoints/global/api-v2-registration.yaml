@@ -91,7 +91,7 @@ usage:
         line: 1045
     how: Az `unsubscribeFromNotifications` létezik, de a kód egyetlen helyen sem hívja; az elavultnak jelölt részben áll.
 sources: []
-title: Értesítés-regisztráció (v2)
+title: "Registration (v2)"
 summary: Feliratkoztatja a telefont a Kréta push értesítéseire (POST), vagy leiratkoztatja (DELETE).
 why:
   text: Az Arisztokréta kódjában van feliratkozó és leiratkozó függvény, de a gyűjteményben egyik sem fut; a Kréta értesítéseire való feliratkozásra valók voltak.

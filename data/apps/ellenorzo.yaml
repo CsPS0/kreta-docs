@@ -12,6 +12,6 @@ statusReason: A README szerint a készítők arról számoltak be, hogy a Play �
 license: GPL-3.0
 lastActive: "2024-01-05"
 started: "2020-01-06"
-login: Jelszavas belépés, külön tokennel a mobil API-hoz és az e-ügyintézéshez. Mindkettőt a frissítő tokennel újítja meg.
+login: Jelszavas belépés, külön tokennel a Mobile API-hoz és az e-ügyintézéshez. Mindkettőt a frissítő tokennel újítja meg.
 loginWays: [password]
 summary: Hibrid mobilalkalmazás a Kréta ellenőrző funkcióihoz; a fejlesztő leállította a munkát.

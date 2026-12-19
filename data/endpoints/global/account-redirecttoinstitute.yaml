@@ -32,7 +32,7 @@ usage:
     how: Az `api-docs/authentication.md` írja le; a kód nem hívja.
 sources:
   - kreta-student-ios-docs
-title: Átirányítás az intézményhez
+title: "redirecttoinstitute"
 summary: "Az intézménykereső oldal segédművelete: a kiválasztott intézmény kódjából átirányítja a böngészőt az iskola saját címére."
 why:
   text: A KRÉTA Student leírása szerint ez egy nem kötelező lépés a bejelentkezés előtt, az iskola megkeresésére.

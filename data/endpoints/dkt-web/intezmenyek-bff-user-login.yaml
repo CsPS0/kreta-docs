@@ -4,7 +4,7 @@ host: kretadktapi-kk.e-kreta.hu
 path: /dktapi/intezmenyek/bff/user-login
 address: assumed
 addressNote: A webkreta a config.deploy.json apiUrl értékéhez fűzi, ugyanahhoz az alaphoz, mint a bff/url kérést; az apiUrl értéke a kódban nincs meg, ezért a gépnév (kretadktapi-kk) feltevés.
-title: DKT BFF bejelentkezés
+title: "bff/user-login"
 summary: "A DKT BFF módú belépésének kérése: a webkreta az átirányítási címet adja át, a választ eldobja, és ezután ugyanazzal a sütitárolóval kéri a bff/url-t."
 why:
   text: Ha a config.deploy.json szerint a DKT BFF módú, a webkreta ezt kéri a bff/url előtt.

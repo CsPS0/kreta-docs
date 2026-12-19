@@ -3,7 +3,7 @@ group: idp
 host: idp.e-kreta.hu
 path: /connect/authorize/callback
 address: confirmed
-title: Visszatérés a belépésből
+title: "connect/authorize/callback"
 summary: A sikeres belépés után ide irányít a belépő oldal, és innen jut a böngésző a kóddal az alkalmazás visszatérési címére.
 why:
   text: Az egyszer használható kódot ez a lépés adja ki. A saját űrlapot küldő alkalmazások ezért maguk kérik le, a webnézetben futóknál a böngésző teszi meg.

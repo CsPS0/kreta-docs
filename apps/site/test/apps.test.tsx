@@ -182,7 +182,7 @@ describe("the page of an app", () => {
   });
 
   test("has its endpoints under their groups, with the state", () => {
-    expect(headingsOf(page("ora"), 3)).toEqual(["Mobil API", "Bejelentkezés"]);
+    expect(headingsOf(page("ora"), 3)).toEqual(["Mobile API", "IDP"]);
     expect(hrefsOf(page("ora"))).toContain("/vegpontok/idp/connect-token");
     expect(textOf(page("ora"))).toContain("még nincs átnézve");
     expect(hrefsOf(page("ora"))).not.toContain("/vegpontok/mobile/lista-osszes");
@@ -293,7 +293,7 @@ describe("the comparison", () => {
       .toEqual(["Végpont", "|Kréta Óra|", "|Senkié|"]);
     expect(textOf(/<thead.*?<\/thead>/s.exec(html)![0])).toContain("|Összesen|4 végpont (hívja: 1, még nincs átnézve: 3)|0 végpont|");
     expect([...html.matchAll(/<th scope="rowgroup"[^>]*>(.*?)<\/th>/g)].map((m) => textOf(m[1]!).replaceAll("|", "")))
-      .toEqual(["Mobil API", "Bejelentkezés", "Webes napló"]);
+      .toEqual(["Mobile API", "IDP", "Webes napló"]);
   });
 
   test("says every state in words, also when an app does not have the endpoint", () => {

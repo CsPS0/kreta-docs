@@ -18,7 +18,7 @@ quirks:
   - "A Tinta jegyzete szerint sok iskolában a diák csak válaszolhat: ilyenkor a címezhető típusok listája üres, a tanárok és az igazgatóság listája pedig 403-at ad („Címzett konfiguráció nem engedélyezett”)."
   - "A Pala csak tanár címzettet küld (`tipus.kod: TANAR`)."
   - A kreta.js a `kommunikacio/uzenetek` címen kívül `kommunikacio/uzenetek/kuldhetok/korlat` lekérdezést is kínál a napi korlát megtekintésére.
-  - Ugyanennek a szolgáltatásnak van régi mobil változata is, `/integration-kretamobile-api/v1/...` előtaggal (Régi API csoport).
+  - Ugyanennek a szolgáltatásnak van régi mobil változata is, `/integration-kretamobile-api/v1/...` előtaggal (Legacy API csoport).
 reviewed: false
 verified: null
 operations:

@@ -27,7 +27,7 @@ const LABELS: readonly { value: Confidence; meaning: string }[] = [
   },
   {
     value: "old",
-    meaning: "Csak már nem működő alkalmazásokban vagy a régi mobil API leírásában szerepel, vagy a Régi API címe, és ma működő projekt nem hívja. Új klienshez ne ezt válaszd.",
+    meaning: "Csak már nem működő alkalmazásokban vagy a Mobile API régi leírásában szerepel, vagy a Legacy API címe, és ma működő projekt nem hívja. Új klienshez ne ezt válaszd.",
   },
 ];
 

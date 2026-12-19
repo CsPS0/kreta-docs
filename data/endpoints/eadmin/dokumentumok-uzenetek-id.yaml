@@ -13,7 +13,7 @@ quirks:
   - "A válasz átirányítás is lehet: a SuliHub és a firka-extension szerint 302 a `files.e-kreta.hu` címre, ahonnan a fájl egyszer használatos `nonce` hivatkozással tölthető le; a SuliHub ehhez külön, token nélküli kérést küld, hogy a token ne kerüljön a fájlszolgáltatóhoz."
   - A Pala kódkommentje szerint a bájtokat maga az e-ügyintézés adja, a fájlszolgáltató csak feltöltést fogad. A két állítás ellentmond; hogy mikor melyik igaz, nem ismert.
   - A Firka - reFilc legacy, a Folio és a Tinta a tartalmat gyorsítótárazza, és az azonosítóra épülő kulcsot használ.
-  - A Tinta Napló ezt az `/api/v1` címet és a Régi API csoport megfelelő címét is próbálja, sorban.
+  - A Tinta Napló ezt az `/api/v1` címet és a Legacy API csoport megfelelő címét is próbálja, sorban.
   - A firka-extension `x-uzenet-lokalizacio` és `x-uzenet-verzio-szam` fejlécet is küld.
 reviewed: false
 verified: null

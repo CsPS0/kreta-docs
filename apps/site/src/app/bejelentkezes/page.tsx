@@ -324,7 +324,7 @@ function sections(): Section[] {
           <CodeSource refs={CODE_REFS.password} />
           <h3>Az iskola webes felülete</h3>
           <p>
-            Néhány projekt nem a mobil API-t használja, hanem a böngészős naplót. Ott a munkamenetet sütik tartják
+            Néhány projekt nem a Mobile API-t használja, hanem a böngészős naplót. Ott a munkamenetet sütik tartják
             fenn, nem token.
           </p>
           <CodeSource refs={CODE_REFS.webPortal} />
@@ -380,7 +380,7 @@ export default function Login() {
             része fejlesztőknek szól.
           </p>
           <p>
-            A mobil API csak hozzáférési tokennel adja ki a tanuló adatait. Ez az oldal azt írja le, hogyan jut hozzá egy
+            A Mobile API csak hozzáférési tokennel adja ki a tanuló adatait. Ez az oldal azt írja le, hogyan jut hozzá egy
             alkalmazás, mi történik, amikor lejár, és melyik projekt melyik utat választotta. A leírás nyilvános
             projektek kódján és leírásain alapul, nem hivatalos dokumentáción.
           </p>

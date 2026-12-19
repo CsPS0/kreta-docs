@@ -81,7 +81,7 @@ describe("a change in the list", () => {
     await choose("app", "ora");
     await choose("forras", "multiple");
     await choose("hatas", "write");
-    const mobile = page.all("label").find((e) => e.textContent.startsWith("Mobil API"))!.all("input")[0]!;
+    const mobile = page.all("label").find((e) => e.textContent.startsWith("Mobile API"))!.all("input")[0]!;
     mobile.checked = true;
     await press(mobile);
     expect(browser.location.search).toBe("?q=lista&app=ora&forras=multiple&hatas=write&csoport=mobile");

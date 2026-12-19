@@ -60,8 +60,8 @@
   note: A cikk nem nevezi meg, honnan származnak a számok.
 - date: 2018-10-21
   kind: api
-  title: Elindul a mobil API közösségi leírása, az e-kreta-api-docs
-  text: A tároló 2018. július 16-án jött létre, az első lekérdezések leírása október 21-én került bele. A README szerint a lekérdezéseket egy hálózati forgalmat rögzítő Android-alkalmazással gyűjtötték. A 2020-ban lezárt változat a v1 mobil API-t, az intézménylistát és az e-ügyintézés üzeneteit írja le.
+  title: Elindul a Mobile API közösségi leírása, az e-kreta-api-docs
+  text: A tároló 2018. július 16-án jött létre, az első lekérdezések leírása október 21-én került bele. A README szerint a lekérdezéseket egy hálózati forgalmat rögzítő Android-alkalmazással gyűjtötték. A 2020-ban lezárt változat a v1 Mobile API-t, az intézménylistát és az e-ügyintézés üzeneteit írja le.
   apps:
     - e-kreta-api-docs
   sources:

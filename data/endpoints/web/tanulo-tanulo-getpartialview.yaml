@@ -3,7 +3,7 @@ group: web
 host: school
 path: /Tanulo/Tanulo/GetPartialView
 address: confirmed
-title: Tanuló személyes adatai
+title: "GetPartialView"
 summary: Egy tanuló személyes adatainak HTML-részlete (név, születés, azonosítók, szülő neve) a tanári fióknak.
 why:
   text: A tanári fiók ebből olvassa egy tanuló személyes adatait; JSON-változat nincs.

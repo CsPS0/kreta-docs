@@ -3,7 +3,7 @@ group: eadmin-web
 host: eugyintezes.e-kreta.hu
 path: /api/bff/user
 address: confirmed
-title: A munkamenet felhasználója
+title: "bff/user"
 summary: A bejelentkezett felhasználó azonosítási állításait (claim) adja listaként, a munkamenet lejárati idejével és a kijelentkezési címmel.
 why:
   text: A kliensek ebből látják, él-e még a munkamenet, és ki a felhasználó.

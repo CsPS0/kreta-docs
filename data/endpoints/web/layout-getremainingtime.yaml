@@ -3,7 +3,7 @@ group: web
 host: school
 path: /Layout/GetRemainingTime
 address: confirmed
-title: Munkamenet hátralévő ideje
+title: "GetRemainingTime"
 summary: A munkamenet lejáratáig hátralévő időt adja másodpercben, egyszerű szövegként (például `2700`).
 why:
   text: A kliensek ebből tudják, mikor kell újra bejelentkezniük, és mutatják a hátralévő időt.

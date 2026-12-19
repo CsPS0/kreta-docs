@@ -64,7 +64,7 @@ usage:
     how: "Könyvtár: a nyilvános `getInstitutesV1` metódus előbb lekéri a beállításfájlt, abból veszi a szolgáltatás címét."
 sources:
   - e-kreta-api-docs
-title: Intézménylista (v1)
+title: "Institute (v1)"
 summary: "Az intézmények listája a régi v1 címen: név, kód, város és az iskola címe."
 why:
   text: Az e-Kréta CLI ebből kínál iskolát a beállításkor; a kreta.js és a kreta-api-python könyvtár is tartalmazza. Az Arisztokréta kódjában is megvan, de ott semmi nem hívja.

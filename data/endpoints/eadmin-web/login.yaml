@@ -3,7 +3,7 @@ group: eadmin-web
 host: eugyintezes.e-kreta.hu
 path: /api/bff/login
 address: confirmed
-title: Bejelentkezés indítása
+title: "bff/login"
 summary: "A böngészős felület bejelentkezését indítja: átirányít az identitásszolgáltató engedélyezési címére, ahonnan a hívás a `signin-oidc` címre tér vissza."
 why:
   text: Az e-ügyintézés böngészős munkamenetét (`bff` süti) ezzel lehet megszerezni, ha az identitásszolgáltatónál már van érvényes munkamenet.

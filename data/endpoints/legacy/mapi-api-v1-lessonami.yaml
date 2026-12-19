@@ -53,8 +53,8 @@ usage:
         line: 188
     how: A `timetable` függvény kéri le az órákat.
 sources: []
-title: Órarend (mapi, Ami végű cím)
+title: "LessonAmi (mapi)"
 summary: A tanuló óráit adja dátumok között, mint a `Lesson`, az `Ami` változatban.
 why:
-  text: Az Atlantisz-Proxy és a Neo Napló az órarendet ebből építi. A mai megfelelője a Mobil API csoport `OrarendElemek` címe.
+  text: Az Atlantisz-Proxy és a Neo Napló az órarendet ebből építi. A mai megfelelője a Mobile API csoport `OrarendElemek` címe.
   origin: our-reading

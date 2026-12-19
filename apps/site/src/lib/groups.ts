@@ -16,15 +16,15 @@ const TOKEN = "Ebben a csoportban a kliensek a bejelentkezéskor kapott tokent k
 /** Names and one-sentence descriptions of the endpoint groups, in the order the site shows them. */
 export const GROUPS: Record<Group, About> = {
   mobile: {
-    name: "Mobil API",
+    name: "Mobile API",
     about: "Értékelések, órarend, mulasztások és házi feladatok a tanuló és a szülő szemével.",
     login: {
       text: `${TOKEN}, és mellette egy \`apiKey\` fejlécet is. Ez minden kliensben ugyanaz a kulcs, a nyilvános klienskódokban megtalálható; az oldal nem írja ki. Hogy a Kréta megköveteli-e, nem biztos: a Tinta kódja szerint egy 2026. október 31-i próbán nélküle is válaszolt, de a Tinta alapból ott is elküldi. A gyakorlószerver nem nézi.`,
     },
   },
-  idp: { name: "Bejelentkezés", about: "Belépés, kétfaktoros belépés, token és kijelentkezés." },
+  idp: { name: "IDP", about: "Belépés, kétfaktoros belépés, token és kijelentkezés." },
   eadmin: {
-    name: "Üzenetek és ügyintézés",
+    name: "eAdmin",
     about: "Üzenetek, címzettek, csatolmányok és ügyek.",
     login: {
       text: "Ebben a csoportban a bejelentkezéskor kapott tokent használó kliensek az `Authorization: Bearer {token}` fejlécet küldik a kéréssel, a böngészős bejelentkezést használók pedig a `bff` sütit és az `X-CSRF: 1` fejlécet.",
@@ -32,7 +32,7 @@ export const GROUPS: Record<Group, About> = {
     },
   },
   "eadmin-web": {
-    name: "Ügyintézés (web)",
+    name: "eAdmin web",
     about: "Az ügyintézés böngészős felületének címei.",
     login: {
       text: "Ebben a csoportban a kliensek a böngészős bejelentkezés `bff` sütijét és az `X-CSRF: 1` fejlécet küldik a kéréssel.",
@@ -43,12 +43,12 @@ export const GROUPS: Record<Group, About> = {
   dkt: {
     name: "DKT közös",
     about: "A Digitális Kollaborációs Tér belépése és munkaterei.",
-    login: { text: `${TOKEN}, ugyanazzal, amellyel a mobil API-t hívják; a Grafit és a KRETÉN Desktop egy szinkronban kéri a kettőt.` },
+    login: { text: `${TOKEN}, ugyanazzal, amellyel a Mobile API-t hívják; a Grafit és a KRETÉN Desktop egy szinkronban kéri a kettőt.` },
   },
   "dkt-mobil": {
     name: "DKT mobil",
     about: "Házi feladatok, órai feladatok és beadásuk a mobilalkalmazásból.",
-    login: { text: `${TOKEN}, és mellette az \`apiKey\` fejlécet, mint a mobil API-nál; a Kréta API C# könyvtára így hívja.` },
+    login: { text: `${TOKEN}, és mellette az \`apiKey\` fejlécet, mint a Mobile API-nál; a Kréta API C# könyvtára így hívja.` },
   },
   "dkt-web": {
     name: "DKT web",
@@ -59,7 +59,7 @@ export const GROUPS: Record<Group, About> = {
     },
   },
   teacher: {
-    name: "Tanári API",
+    name: "Teacher API",
     about: "Óranaplózás, osztályok, értékelés és tanmenet a tanár szemével.",
     login: { text: `${TOKEN}.` },
   },
@@ -71,10 +71,10 @@ export const GROUPS: Record<Group, About> = {
       except: ["web/adminisztracio-elfelejtettjelszo", "web/adminisztracio-login", "web/adminisztracio-login-logincheck"],
     },
   },
-  global: { name: "Közös szolgáltatások", about: "Intézménykereső és feliratkozás értesítésekre." },
-  config: { name: "Beállításfájlok", about: "Fájlok, amelyeket az alkalmazások beállításként olvasnak." },
+  global: { name: "Global API", about: "Intézménykereső és feliratkozás értesítésekre." },
+  config: { name: "Config", about: "Fájlok, amelyeket az alkalmazások beállításként olvasnak." },
   legacy: {
-    name: "Régi API",
+    name: "Legacy API",
     about: "Korábbi címek, főleg régebbi alkalmazások kódjából.",
     login: { text: `${TOKEN}.`, except: ["legacy/idp-api-v1-token"] },
   },

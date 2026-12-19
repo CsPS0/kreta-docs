@@ -3,7 +3,7 @@ group: web
 host: school
 path: /Intezmeny/Faliujsag/GetMoreEntries
 address: confirmed
-title: Faliújság bejegyzései
+title: "GetMoreEntries"
 summary: A faliújság bejegyzéseit adja lapozva, és a legutóbbi értékelések, mulasztások, feljegyzések és számonkérések összegzését.
 why:
   text: A kezdőlap hírei és a faliújság képernyők ebből készülnek.

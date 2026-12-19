@@ -3,7 +3,7 @@ group: idp
 host: idp.e-kreta.hu
 path: /connect/authorize
 address: confirmed
-title: Belépés indítása
+title: "connect/authorize"
 summary: Fogadja a kliens nevét, a visszatérési címet és a PKCE értéket, majd a belépő oldalra irányít. A belépés végén a visszatérési cím kapja meg a kódot.
 why:
   text: "Az OAuth2 szerinti belépés első lépése: a jelszó a Kréta oldalán marad, az alkalmazás csak egy egyszer használható kódot kap."

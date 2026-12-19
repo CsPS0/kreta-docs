@@ -13,4 +13,4 @@ lastActive: "2026-12-02"
 started: "2022-09-24"
 login: A hívó által megadott névvel és jelszóval megy végig a Kréta belépő oldalán, PKCE értékkel; a kétfaktoros kódot is átveszi a hívótól. A megújításhoz külön függvénye van.
 loginWays: [form]
-summary: C# könyvtár a Kréta bejelentkezéséhez, mobil API-jához, e-ügyintézéséhez és DKT-jéhez.
+summary: C# könyvtár a Kréta bejelentkezéséhez, Mobile API-jához, e-ügyintézéséhez és DKT-jéhez.

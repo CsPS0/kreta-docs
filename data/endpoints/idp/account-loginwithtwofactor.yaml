@@ -3,7 +3,7 @@ group: idp
 host: idp.e-kreta.hu
 path: /account/loginwithtwofactor
 address: confirmed
-title: Kétfaktoros belépés
+title: "loginwithtwofactor"
 summary: Ha a fiókhoz kétfaktoros belépés tartozik, a belépő űrlap után ez az oldal kéri be a hitelesítő alkalmazás hatjegyű kódját.
 why:
   text: Aki bekapcsolta a kétfaktoros belépést, ezen a lépésen át jut be. A saját űrlapot használó kliensek vagy bekérik tőle a kódot, vagy a Kréta oldalára küldik.

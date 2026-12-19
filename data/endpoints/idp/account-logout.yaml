@@ -3,7 +3,7 @@ group: idp
 host: idp.e-kreta.hu
 path: /Account/Logout
 address: confirmed
-title: Kijelentkezés a belépési oldalról
+title: "Account/Logout"
 summary: A belépési szolgáltatás kijelentkező oldala, amelyet az iskola webes felületéről való kilépés után nyitnak meg.
 why:
   text: A kód sorrendjéből az látszik, hogy az iskola felületén való kilépést önmagában nem tartják elégnek.

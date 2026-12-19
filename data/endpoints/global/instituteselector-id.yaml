@@ -121,7 +121,7 @@ usage:
 sources:
   - kreta-student-ios-docs
   - kreten-desktop-docs
-title: Intézménykereső
+title: "instituteSelector"
 summary: Név vagy kód szerint keres intézményt; egy HTML-részletet ad, nem JSON-t.
 why:
   text: A bejelentkező képernyők ebből kínálnak iskolát gépelés közben, a találat kódjából lesz az iskolai cím.

@@ -12,7 +12,7 @@ quirks:
   - "A mobilkliensek (Firka - reFilc legacy, kreten, ekreta-rs, Arisztokréta, Folio, KRETÉN Desktop, KRETÉN, Napló+, Radír, Tinta és Tinta Napló) Bearer-tokennel hívják ezt a címet; a webkreta a címhez a `bff` munkamenet-sütit és az `X-CSRF: 1` fejlécet használja, nem Bearer-tokent."
   - "A KRETÉN Desktop és a KRETÉN `X-Uzenet-Lokalizacio: hu-HU` fejlécet is küld; hogy a szerver megköveteli-e, nem ismert."
   - Az elem `azonosito` mezője a postaládaelem azonosítója, az `uzenetAzonosito` az üzeneté.
-  - Ugyanennek a szolgáltatásnak van régi mobil változata is, `/integration-kretamobile-api/v1/...` előtaggal (Régi API csoport). A Tinta Napló ezt az `/api/v1` címet és a régi mobil előtagút is kéri.
+  - Ugyanennek a szolgáltatásnak van régi mobil változata is, `/integration-kretamobile-api/v1/...` előtaggal (Legacy API csoport). A Tinta Napló ezt az `/api/v1` címet és a régi mobil előtagút is kéri.
 reviewed: false
 verified: null
 operations:

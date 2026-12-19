@@ -4,7 +4,7 @@
   license: BSD-2-Clause
   readOn: "2026-12-13"
   family: boapps
-  covers: A régi mobil API (mapi/api/v1), a régi bejelentkezés és az e-ügyintézés v1 végpontjai, az intézménylista és a beállításfájl.
+  covers: A régi Mobile API (mapi/api/v1), a régi bejelentkezés és az e-ügyintézés v1 végpontjai, az intézménylista és a beállításfájl.
   era: v1
 - slug: ekreta-api-2023
   name: E-Kréta API 2023/05
@@ -12,7 +12,7 @@
   license: null
   readOn: "2026-12-13"
   family: ekreta-api-2023
-  covers: Az intézménylista, a bejelentkezés és a mobil API végpontjai 2023 májusi állapotban.
+  covers: Az intézménylista, a bejelentkezés és a Mobile API végpontjai 2023 májusi állapotban.
   era: current
 - slug: ekreta-api-docs-2022
   name: EKRÉTA api dokumentáció
@@ -28,7 +28,7 @@
   license: MIT
   readOn: "2026-12-13"
   family: filc-firka
-  covers: A mobil API 3-as változata, az e-ügyintézés, a bejelentkezés, az intézménylista és a beállításfájl.
+  covers: A Mobile API 3-as változata, az e-ügyintézés, a bejelentkezés, az intézménylista és a beállításfájl.
   era: current
 - slug: kreta-student-ios-docs
   name: KRÉTA Student API-dokumentáció
@@ -44,7 +44,7 @@
   license: null
   readOn: "2026-12-13"
   family: filc-firka
-  covers: A Firka mobil protokollján alapuló bejelentkezés, az intézménylista és a mobil API végpontjai.
+  covers: A Firka mobil protokollján alapuló bejelentkezés, az intézménylista és a Mobile API végpontjai.
   era: current
 - slug: nzx
   name: nzx.hu Kréta API
@@ -52,7 +52,7 @@
   license: null
   readOn: "2026-12-13"
   family: kreta-api
-  covers: A mobil API, az e-ügyintézés, a DKT mobil végpontjai, a bejelentkezés és az intézménylista.
+  covers: A Mobile API, az e-ügyintézés, a DKT mobil végpontjai, a bejelentkezés és az intézménylista.
   era: current
 - slug: tudasbazis
   name: KRÉTA Tudásbázis

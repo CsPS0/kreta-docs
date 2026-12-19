@@ -3,7 +3,7 @@ group: web
 host: school
 path: /Home/Logout
 address: confirmed
-title: Kijelentkezés (Home)
+title: "Home/Logout"
 summary: Kijelentkezteti a felhasználót az iskolai portálról. A bővítmények a lejárati számláló nullánál erre navigálnak.
 why:
   text: A bővítmények a saját kijelentkezés-gombjukat és a munkamenet lejáratakor az automatikus kijelentkezést ide kötik.

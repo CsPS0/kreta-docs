@@ -44,7 +44,7 @@ usage:
 sources:
   - ekreta-api-docs-2022
   - ekreta-docs-v3
-title: Intézménylista (v3)
+title: "Institute (v3)"
 summary: "Az intézmények listája a v3 címen: név, kód, város és az iskola címe."
 why:
   text: Az Okos Kréta ebből tölti az iskolaválasztót; a Radír szerint a lista a 2026. november 13-i próbán 404-et adott.

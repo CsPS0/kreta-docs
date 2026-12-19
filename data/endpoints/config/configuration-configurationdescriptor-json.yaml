@@ -35,7 +35,7 @@ usage:
 sources:
   - e-kreta-api-docs
   - ekreta-docs-v3
-title: Beállításfájl
+title: "ConfigurationDescriptor.json"
 summary: Egy JSON-fájl, amely megadja a globális mobil szolgáltatás címét környezetenként (fejlesztői, teszt, éles).
 why:
   text: Aki innen veszi a címet, az akkor sem szorul frissítésre, ha a szolgáltatás költözik.

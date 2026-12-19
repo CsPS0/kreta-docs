@@ -3,7 +3,7 @@ group: idp
 host: idp.e-kreta.hu
 path: /security
 address: confirmed
-title: Biztonsági beállítások oldala
+title: "security"
 summary: A belépéshez tartozó biztonsági beállítások weboldala. A returnUrl cím mutatja, hová lehet onnan visszatérni.
 why:
   text: A bővítmények saját profiloldalt rajzolnak, a biztonsági beállításokat viszont a Kréta oldalán hagyják.

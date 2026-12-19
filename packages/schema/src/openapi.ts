@@ -153,7 +153,7 @@ function operationOf(e: Endpoint, op: Operation, blanks: string[], ds: Dataset):
 
 const infoText = (leftOut: number) => paragraphs(
   "Nem hivatalos leírás, nyilvános projektek kódjából és leírásokból összegyűjtve. Nincs kapcsolatban a KRÉTA üzemeltetőivel.",
-  "A mobil API hívásaihoz hozzáférési token kell (Authorization: Bearer). Hogy egy adott művelet kéri-e, azt az adatok nem mindig mondják meg.",
+  "A Mobile API hívásaihoz hozzáférési token kell (Authorization: Bearer). Hogy egy adott művelet kéri-e, azt az adatok nem mindig mondják meg.",
   leftOut > 0 ? `Kimaradt ${leftOut} művelet, mert nem ismert a módszere, OpenAPI-fájlban pedig módszer nélkül nem írható le művelet.` : undefined,
   [
     "Saját mezők minden műveletnél:",
@@ -214,7 +214,7 @@ export function toOpenApi(ds: Dataset): object {
           type: "apiKey",
           in: "header",
           name: "apiKey",
-          description: "A mobil API kliensei a token mellett küldik. Minden kliensben ugyanaz a kulcs; az értéke itt nem szerepel. Hogy a Kréta megköveteli-e, nem biztos: a Tinta kódja szerint egy 2026. október 31-i próbán nélküle is válaszolt.",
+          description: "A Mobile API kliensei a token mellett küldik. Minden kliensben ugyanaz a kulcs; az értéke itt nem szerepel. Hogy a Kréta megköveteli-e, nem biztos: a Tinta kódja szerint egy 2026. október 31-i próbán nélküle is válaszolt.",
         },
       },
     },

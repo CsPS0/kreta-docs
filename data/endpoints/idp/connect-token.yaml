@@ -3,10 +3,10 @@ group: idp
 host: idp.e-kreta.hu
 path: /connect/token
 address: confirmed
-title: Tokenkérés és megújítás
+title: "connect/token"
 summary: A belépés végén kapott kódot hozzáférési és frissítő tokenre váltja. Ugyanitt újítható meg a lejárt hozzáférési token is.
 why:
-  text: A mobil API minden lekérdezése hozzáférési tokent vár, és az rövid ideig él. A frissítő tokennel az alkalmazás új belépés nélkül kérhet másikat.
+  text: A Mobile API minden lekérdezése hozzáférési tokent vár, és az rövid ideig él. A frissítő tokennel az alkalmazás új belépés nélkül kérhet másikat.
   origin: our-reading
 quirks:
   - "Az itt vizsgált, 2025-ben vagy 2026-ban is módosított alkalmazások többsége a hivatalos tanulói alkalmazás kliensnevét küldi: kreta-ellenorzo-student-mobile-ios vagy kreta-ellenorzo-student-mobile-android. A Firka a futtató rendszer szerint választ a kettő közül."
@@ -148,7 +148,7 @@ usage:
   - app: ellenorzo
     method: POST
     state: called
-    how: Névvel és jelszóval kér tokent külön a mobil API-hoz és az e-ügyintézéshez, később a frissítő tokennel újítja meg mindkettőt.
+    how: Névvel és jelszóval kér tokent külön a Mobile API-hoz és az e-ügyintézéshez, később a frissítő tokennel újítja meg mindkettőt.
     evidence:
       - file: src/app/_services/administration.service.ts
         line: 139

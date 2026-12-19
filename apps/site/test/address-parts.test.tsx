@@ -7,11 +7,11 @@ const plain = (html: string) => html.replace(/<\/(dt|dd)>/g, "|").replace(/<[^>]
 test("names the school's host, the group and the endpoint", () =>
   expect(plain(renderToStaticMarkup(
     <AddressParts host="school" path="/ellenorzo/v3/sajat/Ertekelesek" group="mobile" title="Értékelések" />,
-  ))).toBe("iskola.e-kreta.hu|az iskola saját címe|/ellenorzo/v3/sajat|Mobil API|/Ertekelesek|Értékelések|"));
+  ))).toBe("iskola.e-kreta.hu|az iskola saját címe|/ellenorzo/v3/sajat|Mobile API|/Ertekelesek|Értékelések|"));
 
 test("without a title the last part is called the endpoint itself", () =>
   expect(plain(renderToStaticMarkup(<AddressParts host="idp.e-kreta.hu" path="/connect/token" group="idp" />)))
-    .toBe("idp.e-kreta.hu|közös szerver|/connect|Bejelentkezés|/token|maga a végpont|"));
+    .toBe("idp.e-kreta.hu|közös szerver|/connect|IDP|/token|maga a végpont|"));
 
 test("a path without a known beginning has two parts", () =>
   expect(plain(renderToStaticMarkup(<AddressParts host="idp.e-kreta.hu" path="/nonce" group="idp" />)))

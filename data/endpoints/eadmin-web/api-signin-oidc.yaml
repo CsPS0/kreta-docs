@@ -3,7 +3,7 @@ group: eadmin-web
 host: eugyintezes.e-kreta.hu
 path: /api/signin-oidc
 address: confirmed
-title: Bejelentkezés visszatérési címe
+title: "signin-oidc"
 summary: "Az engedélyezési kód visszatérési címe: beállítja a `bff` munkamenet-sütit, és átirányít az `/uzenetek` oldalra."
 why:
   text: Ezzel válik érvényessé az e-ügyintézés böngészős munkamenete.

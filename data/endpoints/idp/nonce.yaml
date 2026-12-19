@@ -3,7 +3,7 @@ group: idp
 host: idp.e-kreta.hu
 path: /nonce
 address: confirmed
-title: Egyszer használatos érték
+title: "nonce"
 summary: A jelszavas tokenkéréshez ad egy egyszer használatos szöveget, amelyet a kérés fejlécében kell visszaküldeni.
 why:
   text: Egyes jelszóval belépő kliensek ebből képzik a tokenkérés fejléceit. A kóddal és PKCE értékkel belépő kliensek nem használják.

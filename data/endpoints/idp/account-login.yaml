@@ -3,7 +3,7 @@ group: idp
 host: idp.e-kreta.hu
 path: /Account/Login
 address: confirmed
-title: Belépő oldal és űrlap
+title: "Account/Login"
 summary: GET kérésre a Kréta belépő oldalát adja, POST kéréssel a kitöltött űrlap küldhető el. Sikeres belépés után a ReturnUrl mezőben megadott cím adja ki a kódot.
 why:
   text: A kóddal és PKCE értékkel végzett belépések mind ezen az oldalon mennek át. A Kréta oldalát megmutató alkalmazások a felhasználóra hagyják a kitöltést, a saját űrlapot mutatók maguk küldik el az adatokat.

@@ -32,7 +32,7 @@ usage:
         line: 37
     how: A `/kreta/getschools/:schoolID` útvonalán továbbítja egy iskola adatait.
 sources: []
-title: Intézmény azonosító szerint (v2)
+title: "Institute azonosító szerint (v2)"
 summary: Egy intézmény adatait adja az azonosítója alapján.
 why:
   text: Az Atlantisz-Proxy ezzel továbbítja egyetlen iskola adatait a saját kliensének.

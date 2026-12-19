@@ -3,7 +3,7 @@ group: web
 host: school
 path: /Layout/GetLayoutInformation
 address: confirmed
-title: Elrendezési információ
+title: "GetLayoutInformation"
 summary: "A portál fejlécének adatait adja: intézmény neve, kezdőlap címe, felhasználó neve, üzenet- és eseményszám."
 why:
   text: A KRÉTA Student ebből veszi a felhasználó és az intézmény nevét a profil képernyőre.

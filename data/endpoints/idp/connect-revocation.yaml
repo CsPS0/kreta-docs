@@ -3,7 +3,7 @@ group: idp
 host: idp.e-kreta.hu
 path: /connect/revocation
 address: confirmed
-title: Token visszavonása
+title: "connect/revocation"
 summary: Érvényteleníti a frissítő tokent, így azzal többé nem kérhető új hozzáférési token.
 why:
   text: "A kijelentkezéshez kell: nélküle egy lemásolt frissítő token a helyi adatok törlése után is használható maradna."

@@ -48,7 +48,7 @@ usage:
         line: 107
     how: A `getEvents` tölti az események képernyőt.
 sources: []
-title: Események (mapi)
+title: "Event (mapi)"
 summary: "A tanulónak szóló eseményeket adja: cím, szöveg, kezdő és záró nap."
 why:
   text: A kliensek az események listáját mutatják a képernyőn.

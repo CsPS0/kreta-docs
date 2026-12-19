@@ -13,7 +13,7 @@ quirks:
   - A SuliHub az `isToroltElem` mezővel és a `tipus.kod` értékkel szűri ki a törölteket és az elküldötteket.
   - A Pala kódkommentje szerint a lista az üzenetszövegnek csak az első 100 karakterét hordozza, a teljeset az egyenkénti lekérés adja.
   - A Firka - reFilc legacy, a kreten, a Folio, a Novy Napló és a Tinta kódjában a címet kikommentezték, a mappánkénti címeket használják.
-  - Ugyanennek a szolgáltatásnak van régi mobil változata is, `/integration-kretamobile-api/v1/...` előtaggal (Régi API csoport). A Tinta Napló ezt az `/api/v1` címet és a régi mobil előtagút is kéri.
+  - Ugyanennek a szolgáltatásnak van régi mobil változata is, `/integration-kretamobile-api/v1/...` előtaggal (Legacy API csoport). A Tinta Napló ezt az `/api/v1` címet és a régi mobil előtagút is kéri.
   - "A Kréta API könyvtár, a kreta.js és a SuliHub `X-Uzenet-Lokalizacio: hu-HU` fejlécet is küld; hogy a szerver megköveteli-e, nem ismert."
 reviewed: false
 verified:

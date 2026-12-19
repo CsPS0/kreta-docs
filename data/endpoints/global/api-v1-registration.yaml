@@ -46,7 +46,7 @@ usage:
         line: 577
     how: A `getPushRegId` függvény létezik, de a kód egyetlen helyen sem hívja.
 sources: []
-title: Értesítésre feliratkozás (v1)
+title: "Registration (v1)"
 summary: A telefon értesítési azonosítóját regisztrálja egy felhasználóhoz, hogy a Kréta push értesítést küldhessen.
 why:
   text: Az eFilc kódja ezzel iratkozna fel a Kréta értesítéseire, de a függvénynek nincs hívója.

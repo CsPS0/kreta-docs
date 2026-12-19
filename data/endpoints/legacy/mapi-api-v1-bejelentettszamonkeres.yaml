@@ -39,5 +39,5 @@ sources:
 title: Számonkérések (mapi)
 summary: A tanulónak bejelentett számonkéréseket adja.
 why:
-  text: A Szivacs Napló ezzel tölti a számonkérések lapját. A mai megfelelője a Mobil API csoport `BejelentettSzamonkeresek` címe.
+  text: A Szivacs Napló ezzel tölti a számonkérések lapját. A mai megfelelője a Mobile API csoport `BejelentettSzamonkeresek` címe.
   origin: our-reading

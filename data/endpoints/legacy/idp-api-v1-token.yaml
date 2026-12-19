@@ -130,7 +130,7 @@ usage:
     how: A `getBearer` kéri le a tokent a mentett adatokkal, minden lekérés előtt (`UserInfoHelper`, `main.dart`).
 sources:
   - e-kreta-api-docs
-title: Régi bejelentkezés
+title: "Token (régi IDP)"
 summary: Jelszavas bejelentkezéssel vagy frissítő tokennel hozzáférési tokent ad az iskola saját szerverén.
 why:
   text: A régi alkalmazások ezzel léptek be és tartották fenn a belépést. Utódja az IdP `connect/token` címe (az `idp` csoportban).

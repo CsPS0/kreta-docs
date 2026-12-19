@@ -3,7 +3,7 @@ group: dkt-web
 host: kretadktapi-kk.e-kreta.hu
 path: /dktapi/intezmenyek/bff/url
 address: confirmed
-title: Iskola DKT-alapcíme
+title: "bff/url"
 summary: "Egyetlen JSON-szöveget ad: az iskola saját DKT-szolgáltatásának alapcímét. A további DKT-kéréseket ehhez kell fűzni."
 why:
   text: A kliens ebből tudja meg, melyik kiszolgálón kell kérdezni az iskola DKT-adatait; a webkreta és a kreta-tui is ezzel kezd.
