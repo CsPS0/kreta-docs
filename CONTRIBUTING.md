@@ -88,7 +88,7 @@ A szerkezetet a `packages/schema/src/types.ts` írja le, és a `bun run check` e
 
 ## Átnézés
 
-Minden végpont `reviewed: false` értékkel indul, és az oldal addig kiírja mellé: „a leírást még nem nézte át ember”. Átnézni bárki tud, Kréta-fiók nem kell hozzá, csak a források.
+Minden végpont `reviewed: false` értékkel indul, és az oldal addig kiírja mellé: „ember még nem nézte át, hibás lehet”. Az adatok a projektek kódjából és leírásaiból készültek, és ember még nem ellenőrizte őket rendesen: bármelyik lehet hibás, használhatatlan, vagy egyáltalán nem működik. Ezért minden átnézés a közösség hasznára van. Átnézni bárki tud, Kréta-fiók nem kell hozzá, csak a források.
 
 Egy végpont átnézése:
 
@@ -128,6 +128,7 @@ bun run real:check --egy-forras
 ```
 
 - A végén egy `kreta-ellenorzes-<nap>.json` jelentés készül. Nincs benne érték, név, azonosító vagy iskolakód, csak végpontok, mezőnevek és típusok. Megosztás előtt nyisd meg, és nézd át magad is.
+- Ami eddig ellenőrizve van, és ami kimaradt, az [ELLENORZES.md](ELLENORZES.md) fájlban áll.
 - A jelentést hibajegyhez csatolhatod. A `verified` mezőt (`date`, `accounts`) a karbantartó írja át a jelentések alapján. Az „üres lista” eredmény nem számít egyezésnek.
 - Más fióktípussal (például gondviselőivel) futtatott ellenőrzés olyan végpontokat is lefedhet, amelyeket a diákfiók nem ér el.
 - A belépés végén kapott `oauthredirect` címet csak a terminálba másold be, máshová ne: hibajegybe, csevegésbe vagy képernyőképre se.
