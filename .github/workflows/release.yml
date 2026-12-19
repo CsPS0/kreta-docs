@@ -18,6 +18,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # the whole history, so the check below can see main
+          fetch-depth: 0
+      # a release is made only from a commit that is on main
+      - run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version-file: .bun-version
@@ -25,13 +29,20 @@ jobs:
         with:
           node-version: "24"
       - run: bun install --frozen-lockfile
+      # the same checks as ci.yml, so a tag on an unchecked commit is not released
+      - run: bun run typecheck
+      - run: bun run lint
+      - run: bun run check
+      - run: bun run check --complete
       - run: bun run build
       - run: bun test
+      - run: node apps/site/scripts/check-contrast.mjs
       # release.ts refuses anything but three numbers, so a tag like v0.1.0-test stops here
       - run: bun run release:build "${GITHUB_REF_NAME#v}"
       - run: >-
-          gh release create "$GITHUB_REF_NAME" dist/*.zip
+          gh release create "$GITHUB_REF_NAME" dist/*.zip dist/SHA256SUMS.txt
           --title "kreta-docs $GITHUB_REF_NAME"
-          --notes "Letölthető program Windowsra, Linuxra és macOS-re (Apple processzorral). A zip tartalmát csomagold ki egy mappába, és olvasd el az OLVASSEL.txt fájlt."
+          --notes "Letölthető program Windowsra, Linuxra és macOS-re (Apple processzorral). A zip tartalmát csomagold ki egy mappába, és olvasd el az OLVASSEL.txt fájlt. A letöltés ellenőrző összegei a SHA256SUMS.txt fájlban vannak."
+          --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync, rmSync } from "node:fs";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { inflateRawSync } from "node:zlib";
 import { buildRelease, checkVersion, readMe, zip } from "../src/release.ts";
 
@@ -66,6 +66,10 @@ describe("release build", () => {
       const notices = new TextDecoder().decode(unzip(readFileSync(file!)).find((f) => f.name === `${top}HARMADIK-FELEK.txt`)!.data);
       for (const words of ["zod", "yaml", "Bun", "Permission is hereby granted", "Permission to use, copy, modify"]) expect(notices).toContain(words);
       expect(names.some((n) => n.startsWith(`${top}data/endpoints/`))).toBe(true);
+      const sum = new Bun.CryptoHasher("sha256").update(readFileSync(file!)).digest("hex");
+      expect(readFileSync(join(out, "SHA256SUMS.txt"), "utf8")).toBe(`${sum}  ${basename(file!)}\n`);
+      const program = join(out, process.platform === "win32" ? "windows-x64" : process.platform === "darwin" ? "macos-arm64" : "linux-x64", process.platform === "win32" ? "kreta-docs.exe" : "kreta-docs");
+      expect(Bun.spawnSync([program, "--verzio"]).stdout.toString().trim()).toBe("kreta-docs 0.0.0");
     } finally {
       rmSync(out, { recursive: true, force: true });
     }

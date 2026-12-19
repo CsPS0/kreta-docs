@@ -1,0 +1,31 @@
+name: Hiba a leírásban
+description: Egy végpont, mező vagy mondat nem egyezik a forrásokkal vagy a Kréta valódi válaszával.
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        A hibajegy nyilvános. Ne írj bele valódi választ, nevet, azonosítót, tokent vagy iskolakódot, és ne tölts fel
+        valódi adatot mutató képernyőképet.
+  - type: input
+    id: endpoint
+    attributes:
+      label: Végpont
+      description: Az azonosítója vagy az oldal címe, például mobile/sajat-ertekelesek.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Mi nem egyezik?
+      description: Mit ír az oldal, és mi a helyes.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Forrás
+      description: >-
+        Fájl és sor a rögzített commitban, egy webcím, vagy egy ellenőrzési jelentés. Amit más nem tud megnyitni, az nem
+        forrás.
+    validations:
+      required: true

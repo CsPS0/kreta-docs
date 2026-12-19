@@ -1,5 +1,5 @@
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { deflateRawSync } from "node:zlib";
 
 const root = join(import.meta.dir, "..", "..", "..");
@@ -123,7 +123,7 @@ export async function buildRelease(version: string, { onlyHost = false, out = jo
     const work = join(out, t.name);
     mkdirSync(work, { recursive: true });
     const program = join(work, t.exe);
-    run([process.execPath, "build", "--compile", `--target=${t.target}`, entry, "--outfile", program]);
+    run([process.execPath, "build", "--compile", `--target=${t.target}`, `--define=process.env.KRETA_DOCS_VERSION:${JSON.stringify(version)}`, entry, "--outfile", program]);
     // a macOS program built elsewhere carries a signature the Mac rejects; sign it here, then check it
     if (t.name === "macos-arm64") {
       run(["codesign", "--force", "--sign", "-", program]);
@@ -142,6 +142,9 @@ export async function buildRelease(version: string, { onlyHost = false, out = jo
     );
     made.push(file);
   }
+  // in the format sha256sum -c reads, so a download can be checked against the release page
+  const sums = made.map((f) => `${new Bun.CryptoHasher("sha256").update(readFileSync(f)).digest("hex")}  ${basename(f)}\n`).join("");
+  writeFileSync(join(out, "SHA256SUMS.txt"), sums);
   return made;
 }
 

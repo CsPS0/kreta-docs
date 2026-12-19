@@ -54,7 +54,9 @@ A program mappájából, parancssorból indítsd (Windowson `.\kreta-docs.exe`):
 ./kreta-docs ellenorzes   # mint a bun run real:check
 ```
 
-A program nincs aláírva fejlesztői tanúsítvánnyal, ezért az első indításnál a rendszer figyelmeztethet. A kiadást a `v` betűvel kezdődő, három számból álló címke (például `v0.1.0`) indítja; a `.github/workflows/release.yml` építi meg.
+A program nincs aláírva fejlesztői tanúsítvánnyal, ezért az első indításnál a rendszer figyelmeztethet. Hogy a letöltés sértetlen-e, a kiadás `SHA256SUMS.txt` fájljával ellenőrizheted (Linuxon és macOS-en `shasum -a 256 -c SHA256SUMS.txt --ignore-missing`, Windowson `Get-FileHash <fájl>`). A program verzióját a `--verzio` kapcsoló írja ki.
+
+Kiadás: a `main` ágon, tiszta munkakönyvtárral `bun run release:tag 0.1.0` létrehozza a `v0.1.0` címkét ezen a gépen (előtte ellenőrzi, hogy a verzió három szám, és nagyobb az előzőnél). A `git push origin v0.1.0` indítja a `.github/workflows/release.yml` folyamatot: az lefuttatja a CI ellenőrzéseit, megépíti a programot a három rendszerre, és közzéteszi a kiadást. Helyben a `bun run release:build 0.1.0 --only-host` csak a saját rendszerre épít, a `dist` mappába.
 
 ## Hol vannak az adatok
 

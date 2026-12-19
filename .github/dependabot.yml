@@ -1,0 +1,17 @@
+version: 2
+updates:
+  # the workflows pin actions by commit; this keeps the pins and their version comments current
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: bun
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      packages:
+        patterns: ["*"]
