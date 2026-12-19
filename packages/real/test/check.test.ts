@@ -132,6 +132,14 @@ describe("the check run", () => {
     expect(e.printed.join("\n")).toMatch(/üres lista: [1-9]/);
   });
 
+  test("--egy-forras takes in every endpoint known from one source", async () => {
+    const t = io();
+    t.fake.setDefault(200, []);
+    expect(await runCheck(["--egy-forras"], t.value)).toBe(0);
+    const results = (JSON.parse([...t.files.values()][0]!) as { results: { reason?: string }[] }).results;
+    expect(results.some((r) => r.reason === "egy forrás")).toBe(false);
+  });
+
   test("an unknown option prints the usage", async () => {
     const t = io();
     expect(await runCheck(["--x"], t.value)).toBe(1);

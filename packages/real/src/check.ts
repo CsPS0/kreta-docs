@@ -11,7 +11,7 @@ type Chain = { from: string; pick(answer: unknown): unknown; into: "path" | stri
 export type Planned = { endpointId: string; query: Record<string, string>; chain?: Chain };
 export type Skipped = { endpointId: string; reason: string };
 
-const USAGE = "Használat: bun run real:check [--vegpont <azonosító>]...";
+const USAGE = "Használat: bun run real:check [--egy-forras] [--vegpont <azonosító>]...";
 const GROUPS = new Set(["mobile", "eadmin", "dkt-mobil"]);
 const DATE_PAIRS = [["datumTol", "datumIg"], ["orarendElemKezdoNapDatuma", "orarendElemVegNapDatuma"]] as const;
 const first = (v: unknown): Record<string, unknown> | undefined => (Array.isArray(v) ? (v[0] as Record<string, unknown> | undefined) : undefined);
@@ -75,6 +75,7 @@ export async function runCheck(argv: string[], io: CheckIo): Promise<number> {
   for (let i = 0; i < argv.length; i++) {
     const id = argv[i + 1];
     if (argv[i] === "--vegpont" && id !== undefined && io.dataset.endpoints.some((e) => e.id === id)) named.push(argv[++i]!);
+    else if (argv[i] === "--egy-forras") named.push(...io.dataset.endpoints.filter((e) => confidenceOf(e, io.dataset) === "single").map((e) => e.id));
     else {
       io.print(`Ismeretlen vagy hibás kapcsoló: ${argv[i] ?? ""}\n${USAGE}`);
       return 1;

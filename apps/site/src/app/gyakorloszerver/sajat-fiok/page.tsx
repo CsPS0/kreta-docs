@@ -92,10 +92,12 @@ const SECTIONS: Section[] = [
         <p>
           Az ellenőrzés belépés után végighívja a mobil, az e-ügyintézési és a DKT mobil csoport több forrásból
           ismert olvasó végpontjait, amelyeknek a válasza le van írva, és összeveti a valódi választ a leírással. A{" "}
-          <code>--vegpont</code> kapcsolóval egy csak egy forrásból ismert végpontot is hozzávehetsz.
+          <code>--vegpont</code> kapcsolóval egy csak egy forrásból ismert végpontot is hozzávehetsz, az{" "}
+          <code>--egy-forras</code> kapcsolóval mindet. Azokat, amelyekhez azonosító vagy kötelező paraméter kell, így is
+          kihagyja.
         </p>
         <CodeBlock
-          text={"bun run real:check\n# vagy a letöltött programmal:\n./kreta-docs ellenorzes\n# egy csak egy forrásból ismert végpont hozzávétele:\nkreta-docs ellenorzes --vegpont mobile/sajat-igazolasok"}
+          text={"bun run real:check\n# vagy a letöltött programmal:\n./kreta-docs ellenorzes\n# egy csak egy forrásból ismert végpont hozzávétele:\nkreta-docs ellenorzes --vegpont mobile/sajat-igazolasok\n# az összes csak egy forrásból ismert végpont hozzávétele:\nkreta-docs ellenorzes --egy-forras"}
           label="Az ellenőrzés indítása"
         />
         <p>
