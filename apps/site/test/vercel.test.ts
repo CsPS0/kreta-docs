@@ -6,11 +6,11 @@ const root = join(import.meta.dir, "..", "..", "..");
 const json = (file: string) => JSON.parse(readFileSync(join(root, file), "utf8"));
 
 test("Vercel serves the built static site and nothing else", () => {
-  const bun = readFileSync(join(root, ".bun-version"), "utf8").trim();
   expect(json("vercel.json")).toEqual({
     $schema: "https://openapi.vercel.sh/vercel.json",
     framework: null,
-    installCommand: `bunx bun@${bun} install --frozen-lockfile`,
+    // Vercel's own Bun 1, the one that also runs the build; a bunx-fetched Bun exited 1 there without a message
+    installCommand: "bun install --frozen-lockfile",
     buildCommand: "bun run build",
     outputDirectory: "apps/site/out",
     // the export writes kimaradt.html; without this, /kimaradt is a 404 on a direct load
