@@ -24,8 +24,9 @@ const dotnetAvailable = hasCommand("dotnet", ["--version"]);
 const otherLanguages = process.env.CI !== "true" || process.env.REQUIRE_EXAMPLES === "1";
 
 // CI sets REQUIRE_EXAMPLES=1: there a missing tool fails the run instead of skipping its client.
+// PALA_DIR is not required: CI downloads no repository, so the Pala extension test runs only on a machine that has Pala.
 if (process.env.REQUIRE_EXAMPLES === "1") {
-  const missing = [!dartAvailable && "dart", !pythonCmd && "python", !dotnetAvailable && "dotnet", !process.env.PALA_DIR && "PALA_DIR"]
+  const missing = [!dartAvailable && "dart", !pythonCmd && "python", !dotnetAvailable && "dotnet"]
     .filter(Boolean);
   if (missing.length > 0) throw new Error(`REQUIRE_EXAMPLES=1, de hiányzik: ${missing.join(", ")}`);
 }
