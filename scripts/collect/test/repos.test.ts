@@ -134,7 +134,8 @@ test("fetchRepo does not run hooks", async () => {
   writeFileSync(hook, `#!/bin/sh\necho ran > "${ran.replaceAll("\\", "/")}"\n`, { mode: 0o755 });
   await fetchRepo(repoEntry(second), cache);
   expect(existsSync(ran)).toBe(false);
-  git(dir, "checkout", "-q", "--detach", first); // the hook itself works
+  // the hook itself works; symlinks stay off as fetchRepo had them, or Linux sees the plain "link" file as changed
+  git(dir, "-c", "core.symlinks=false", "checkout", "-q", "--detach", first);
   expect(existsSync(ran)).toBe(true);
 });
 

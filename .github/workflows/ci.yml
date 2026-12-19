@@ -54,7 +54,10 @@ jobs:
         with:
           python-version: "3.13"
       - run: python -m pip install "requests>=2.32,<3"
+      # the Pala extension test reads Pala's public extension code; only read, nothing from it is run or installed
+      - run: git clone --depth 1 --no-tags https://github.com/CsPS0/pala.git "$RUNNER_TEMP/pala"
       - run: bun install --frozen-lockfile
       - run: bun test packages/server/test/examples.test.ts
         env:
           REQUIRE_EXAMPLES: "1"
+          PALA_DIR: ${{ runner.temp }}/pala
