@@ -58,6 +58,14 @@ describe("review fixes", () => {
     expect(revocations(fake)).toEqual([bad.refresh_token, bad.access_token]);
   });
 
+  test("a school code with an inner hyphen is accepted, a host or a stray hyphen is not", () => {
+    const now = () => new Date();
+    const fake = createFakeKreta();
+    expect(createSession({ fetch: fake.fetch, now, tokens: fakeTokenAnswer("abcde-fghij", "t") }).instituteCode).toBe("abcde-fghij");
+    for (const bad of ["evil.example", "-abc", "abc-", "a--b-", "ab"])
+      expect(() => createSession({ fetch: fake.fetch, now, tokens: fakeTokenAnswer(bad, "t") })).toThrow("intézménykód");
+  });
+
   test("the real token goes only to a Kréta host, whatever the data says", async () => {
     const fake = createFakeKreta();
     const messages = ds.endpoints.find((e) => e.group === "eadmin" && e.address === "confirmed" && !e.path.includes("{") && e.operations.some((o) => o.method === "GET" && o.effect === "read"))!;
