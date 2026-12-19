@@ -16,3 +16,8 @@ kreta-ellenorzes-*.json
 # release downloads, built by scripts/release
 dist/
 dist-test/
+
+# only bun.lock pins the dependencies (CONTRIBUTING.md, Előkészítés)
+package-lock.json
+pnpm-lock.yaml
+yarn.lock

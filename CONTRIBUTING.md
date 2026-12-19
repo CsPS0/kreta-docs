@@ -2,6 +2,28 @@
 
 Az oldal szövege magyar, a kód, az azonosítók, a fájlnevek és az adatkulcsok angolok. Emojit sehová nem írunk.
 
+## Előkészítés
+
+A munkához a [Bun](https://bun.sh) kell, abból is a `.bun-version` fájlban megadott változat (most 1.4.5), mellette pedig a Node 24 (a kontrasztellenőrző script fut vele). A Bun telepítéséhez nem kell rendszergazdai jog:
+
+```
+# Windows (PowerShell)
+powershell -c "irm bun.sh/install.ps1 | iex"
+# Linux és macOS
+curl -fsSL https://bun.sh/install | bash
+```
+
+Utána a tároló mappájában:
+
+```
+bun --version            # egyezzen a .bun-version tartalmával
+bun install --frozen-lockfile
+```
+
+A tároló csak Bunnal működik, npm-mel, pnpm-mel vagy Yarnnal nem. A függőségeket a `bun.lock` rögzíti, a tesztek a `bun:test` futtatóval mennek, a gyakorlószerver és a letölthető program pedig a Bun saját eszközeit használja (`Bun.serve`, `bun build --compile`). Más csomagkezelő más zárolófájlt írna, és a függőségek eltérnének attól, amit a CI ellenőriz. Ezért ne tegyél be `package-lock.json`, `pnpm-lock.yaml` vagy `yarn.lock` fájlt.
+
+Az oldal olvasásához semmi nem kell, a gyakorlószerverhez és a saját fiókos eszközhöz pedig elég a [letölthető program](https://github.com/CsPS0/kreta-docs/releases), amelyben benne van a Bun.
+
 ## Egy adatfájl
 
 Egy végpont egy fájl: `data/endpoints/<csoport>/<név>.yaml`. Ez a valódi `data/endpoints/mobile/profil-aktiv.yaml` fájl:
